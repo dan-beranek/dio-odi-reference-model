@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.11.0",
+  "registry_version": "2.11.1",
   "status": "canonical-approved",
-  "approved_on": "2026-11-19",
+  "approved_on": "2026-11-28",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
   "principles": [
     "Keywords are an ordered metadata grammar, not an unordered bag of tags.",
@@ -944,8 +944,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "home",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/"
+          "https://concept.danielberanek.cz/",
+          "https://concept.danielberanek.cz/en/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1007,8 +1007,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "visibility",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/dio-viditelnost/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/ai-visibility/"
+          "https://concept.danielberanek.cz/dio-viditelnost/",
+          "https://concept.danielberanek.cz/en/ai-visibility/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1071,8 +1071,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "entity",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/dio-ai-data/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/entity-resolution/"
+          "https://concept.danielberanek.cz/dio-ai-data/",
+          "https://concept.danielberanek.cz/en/entity-resolution/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1141,8 +1141,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "odi",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/odi/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/ontology-of-digital-identity/"
+          "https://concept.danielberanek.cz/odi/",
+          "https://concept.danielberanek.cz/en/ontology-of-digital-identity/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1213,8 +1213,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "partnerships",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/partnerstvi/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/partnerships/"
+          "https://concept.danielberanek.cz/partnerstvi/",
+          "https://concept.danielberanek.cz/en/partnerships/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1258,8 +1258,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "evidence",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/dukazy/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/evidence/"
+          "https://concept.danielberanek.cz/dukazy/",
+          "https://concept.danielberanek.cz/en/evidence/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1326,8 +1326,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "author",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/autor/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/author/"
+          "https://concept.danielberanek.cz/autor/",
+          "https://concept.danielberanek.cz/en/author/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
