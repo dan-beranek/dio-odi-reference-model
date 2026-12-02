@@ -232,7 +232,6 @@ def search_serper_private(
             # Serper's Search API exposes a page number but no reliable next-page
             # token. A short page is not treated as an end marker; continue until
             # a page is empty, the request fails, or the configured budget ends.
-            time.sleep(0.15)
 
         per_query_stats.append({
             "query_id": query.get("id", ""),
