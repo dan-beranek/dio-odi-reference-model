@@ -1,3 +1,62 @@
+# Automated Serper intake (preferred workflow)
+
+The normal workflow no longer requires a per-result human checkbox decision. Use
+`scripts/run_serper_intake.py` to verify, route, and group the evidence in one
+pass. The older manual-review sequence below remains available as a fallback,
+not as a prerequisite.
+
+## Process the existing report without another Serper search
+
+This reuses the already collected results, so it spends **zero additional
+Serper search credits**:
+
+```powershell
+python scripts/run_serper_intake.py --input-report ".local\\serper-one-off-review.json"
+```
+
+The script fetches each unique normalized source URL at most once during
+verification. Repeated organic-result occurrences remain separate records with
+their original query, page, rank, title, snippet, date, and URL.
+
+## Run a fresh Serper intake
+
+```powershell
+python scripts/run_serper_intake.py --max-pages-per-query 10
+```
+
+The API key is read from `SERPER_API_KEY` or requested as hidden terminal
+input. The existing four-second delay after every Serper request remains in
+effect. Source-page fetching then runs once per unique normalized URL, with a
+default 0.25-second inter-request delay. Search collection does not fetch pages
+itself, preventing the old double-fetch pattern.
+
+The command writes timestamped files to `.local/`:
+
+- `serper-intake-<run-id>-raw.json` — untouched search-result occurrences;
+- `serper-intake-<run-id>-verified.json` — page verification and automated routing;
+- `serper-intake-<run-id>-deduplicated.json` — provisional identity groups;
+- `serper-intake-<run-id>-exceptions.json` — only cases the routing logic could not classify.
+
+## Automated routing policy
+
+- Strong evidence is verified and routed to its supported destination.
+- Relevant but insufficiently attributed evidence is retained in a provisional
+  destination such as `unattributed-or-ambiguous`,
+  `external-reception-lead`, or `author-corpus-provisional`. It is not
+  promoted to verified External Reception.
+- A source that cannot be fetched is retained under `unverified-source`.
+- A successfully fetched page with no identity signal in either the page or
+  the original SERP metadata is excluded from active grouping, but its complete
+  row remains in the verified audit report.
+- Deduplication occurs only after verification and uses refreshed DOI/arXiv
+  identifiers where available. Groups never cross destination classes, and
+  every original result occurrence remains inside the group records.
+
+Human review is no longer a per-result gate. The exceptions file is reserved
+for unexpected states that the automated routes do not handle. The process
+does not write to External Reception, application mappings, Research Genealogy,
+or the Semantic Change Feed. Provisional grouping is not a registry decision.
+
 # High-recall Serper discovery and manual review
 
 This is a local, manually run discovery pass. It does not add Serper to the scheduled SCF workflow and does not send results to GitHub Actions.
