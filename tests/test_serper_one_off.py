@@ -201,7 +201,7 @@ class SerperOneOffTests(unittest.TestCase):
 
         with patch.object(
             discovery, "fetch_json", side_effect=fetch_json
-        ) as api_call, patch.object(serper.time, "sleep"):
+        ) as api_call, patch.object(serper.time, "sleep") as sleep:
             rows, stats = serper.search_serper_private(
                 [{"id": "arxiv-url", "query": '"arxiv.org/abs/2610.37407"', "group": "work-identifier"}],
                 "test-key",
@@ -220,6 +220,7 @@ class SerperOneOffTests(unittest.TestCase):
         )
         self.assertEqual(stats["per_query"][0]["stop_reason"], "empty-page")
         self.assertEqual(stats["per_query"][0]["organic_results"], 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [4.0, 4.0, 4.0])
 
     def test_max_page_budget_is_reported_without_dropping_short_pages(self):
         responses = [
