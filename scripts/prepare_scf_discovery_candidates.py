@@ -168,7 +168,7 @@ def extract_dois(*values: Any) -> list[str]:
         for match in DOI_RE.findall(value):
             doi = match.rstrip(".,;:)]}>").casefold()
             doi = re.sub(
-                r"\\.(?:svg|png|jpe?g|gif|webp|pdf|html?|json|xml|ttl|rdf|nt|nq)$",
+                r"\.(?:svg|png|jpe?g|gif|webp|pdf|html?|json|xml|ttl|rdf|nt|nq)$",
                 "",
                 doi,
                 flags=re.IGNORECASE,
