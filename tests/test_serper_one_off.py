@@ -188,6 +188,7 @@ class SerperOneOffTests(unittest.TestCase):
                 [{"id": "q", "query": "example query", "group": "identity"}],
                 "test-key",
                 fetch_pages=True,
+                max_pages_per_query=1,
             )
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["page_fetch_status"], "not-retrieved")
