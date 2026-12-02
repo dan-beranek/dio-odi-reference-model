@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.8",
+  "registry_version": "0.1.9",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -101,7 +101,7 @@
     {
       "id": "mcp-directory-discovery",
       "label": "MCP server directories and discovery",
-      "description": "External directory and catalogue listings that make the DIO/ODI MCP service discoverable. A directory listing is recorded as an external discovery surface; it does not by itself establish endorsement, adoption, or independent technical validation."
+      "description": "External MCP server-directory listings and connector-catalogue records that make the DIO/ODI MCP service discoverable and connectable. Records distinguish server-directory entries from connector records; inclusion documents an external discovery or integration surface and does not by itself establish endorsement, adoption, or independent technical validation."
     }
   ],
   "entries": [
@@ -1146,6 +1146,122 @@
       "cited_sources": [],
       "provenance": {
         "basis": "The public mcptry server-directory URL was supplied by the service maintainer and recorded as an external discovery listing. The entry is intentionally classified as link-only; no independent technical review or endorsement is inferred.",
+        "review_date": "2026-12-02",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "glama-dio-odi-mcp-server-listing",
+      "title": "DIO/ODI MCP — Glama server directory listing",
+      "url": "https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp",
+      "platform": "Glama MCP Servers",
+      "category": "mcp-directory-discovery",
+      "content_kind": "external-mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-external-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "external-directory-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "Glama's MCP Servers directory publishes a distinct DIO/ODI MCP server page. The page identifies the remotely hosted server, describes its public read-only scope and links to a separate connector record for connection details, authentication requirements, and setup. This entry records the server-directory discovery surface; it is distinct from the Glama connector record.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Public DIO/ODI MCP server-directory page on Glama",
+        "Identifies the remotely hosted Streamable HTTP MCP service",
+        "Links to a separate connector record for connection details",
+        "Records directory discovery, not endorsement or independent technical validation"
+      ],
+      "related_entry_ids": [
+        "glama-dio-odi-mcp-connector"
+      ],
+      "provenance": {
+        "basis": "The public Glama MCP server page and its link to the separate connector record were reviewed on 2 December 2026. The entry records the directory listing only; connector-specific operational details are preserved in a separate record.",
+        "review_date": "2026-12-02",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "glama-dio-odi-mcp-connector",
+      "title": "DIO/ODI MCP — Glama connector record",
+      "url": "https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp",
+      "platform": "Glama MCP Connectors",
+      "category": "mcp-directory-discovery",
+      "content_kind": "external-mcp-connector-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-connector-in-external-platform",
+      "citation_status": "connector-listing; no scholarly citation asserted",
+      "content_origin": "external-connector-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "Glama maintains a separate connector record for the remotely hosted DIO/ODI MCP service. At the 2 December 2026 observation, Glama displayed verified ownership, Healthy status, 100.0% uptime over the preceding 24 hours, Streamable HTTP transport using MCP revision 2025-11-25, and 10 available tools. Its tool-description quality score was displayed as A4.1/5.0. These are platform-reported observations, not a continuing availability guarantee or an authorization/endorsement claim.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Separate Glama connector record, distinct from the server-directory page",
+        "Ownership displayed as verified",
+        "Health displayed as Healthy; uptime displayed as 100.0% over the previous 24 hours",
+        "Transport: Streamable HTTP; protocol revision: MCP 2025-11-25",
+        "10 tools exposed in the connector record",
+        "Tool-description quality score displayed as A4.1/5.0"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-02",
+        "ownership_status": "verified",
+        "health_status": "Healthy",
+        "uptime_24h_display": "100.0%",
+        "last_tested_display": "2026-12-02 13:19",
+        "transport": "Streamable HTTP",
+        "mcp_protocol_revision": "2025-11-25",
+        "tool_count": 10,
+        "tdqs_score_display": "A4.1/5.0",
+        "tdqs_scored_at_display": "2026-12-02 12:20",
+        "tdqs_scope": "10 tools"
+      },
+      "notes": "Health, uptime, last-tested time, and TDQS are a point-in-time snapshot of values displayed by Glama on 2 December 2026. They are not an SLA or a guarantee of later availability.",
+      "related_entry_ids": [
+        "glama-dio-odi-mcp-server-listing"
+      ],
+      "provenance": {
+        "basis": "The public Glama connector page was reviewed on 2 December 2026. Its Server Details section displayed Ownership verified, Healthy status, 100.0% uptime over 24 hours, last-tested time 2026-12-02 13:19, Streamable HTTP using MCP 2025-11-25, and 10 available tools. Its TDQS section displayed A4.1/5.0 scored at 2026-12-02 12:20 across 10 tools. These dynamic values are preserved as a dated platform snapshot.",
+        "review_date": "2026-12-02",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "lobehub-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — LobeHub server directory listing",
+      "url": "https://lobehub.com/mcp/dan-beranek-dio-odi-mcp",
+      "platform": "LobeHub MCP Marketplace",
+      "category": "mcp-directory-discovery",
+      "content_kind": "external-mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-external-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "external-directory-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "LobeHub's public MCP server catalogue lists DIO/ODI MCP as a public, read-only server and links its service endpoint and technical documentation. The public page displays the publisher record as claimed. This entry records LobeHub as an external MCP discovery surface; the catalogue's displayed software version is not treated as authoritative release metadata, and no endorsement or independent technical validation is inferred.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Public DIO/ODI MCP server listing in the LobeHub catalogue",
+        "Describes the service as read-only and links its remote MCP endpoint",
+        "Publisher record displayed as claimed",
+        "Directory inclusion is not treated as endorsement or independent technical validation"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-02",
+        "publisher_claim_status": "claimed"
+      },
+      "provenance": {
+        "basis": "The public LobeHub DIO/ODI MCP catalogue page was reviewed on 2 December 2026. The page identifies the read-only server, links its service endpoint and documentation, and displays the publisher record as claimed. Its displayed version is not used as canonical software-release metadata.",
         "review_date": "2026-12-02",
         "reviewed_by": "author-assisted-curation"
       }
