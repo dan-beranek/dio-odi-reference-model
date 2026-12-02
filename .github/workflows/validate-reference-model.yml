@@ -23,6 +23,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Run local one-off Serper audit unit tests
+        run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
+
       - name: Run SCF review-intake unit tests when present
         run: |
           if [ -f scripts/prepare_scf_review_candidates.py ]; then
