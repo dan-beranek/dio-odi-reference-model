@@ -146,9 +146,8 @@ def verify_candidate(
         page_fetch_status == "fetched"
         and observation is not None
         and not signals
-        and not primary_ids
-        and not referenced_ids
         and not relevance_score
+        and not observation.get("related_work_ids")
     )
 
     if no_relevance_evidence:
