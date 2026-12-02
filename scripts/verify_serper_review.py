@@ -142,12 +142,28 @@ def verify_candidate(
 
     # A successfully fetched page with no identity, title, or identifier signal
     # is not silently discarded: it is returned for a human relevance decision.
+    relevance_signals = {
+        "core-identity-phrase",
+        "distinctive-identity-phrase",
+        "distinctive-concept-anchor",
+        "exact-known-work-title",
+        "similar-known-work-title",
+        "known-doi",
+        "known-doi-reference",
+        "known-arxiv-reference",
+        "known-arxiv-identifier",
+        "author-linked-identity",
+        "identity-linked-concept",
+        "identity-linked-identity",
+    }
+    has_identity_evidence = bool(
+        relevance_signals.intersection(signals)
+        or (observation and observation.get("related_work_ids"))
+    )
     no_relevance_evidence = (
         page_fetch_status == "fetched"
         and observation is not None
-        and not signals
-        and not relevance_score
-        and not observation.get("related_work_ids")
+        and not has_identity_evidence
     )
 
     if no_relevance_evidence:
