@@ -6,19 +6,21 @@ This is a local, manually run discovery pass. It does not add Serper to the sche
 
 The runner uses the canonical DIO/ODI query profile, then submits each query to the Serper Google Search API.
 
-- The default is **100 organic results per query**, the maximum accepted by the Serper Search request schema.
+- The default is **100 organic results per page**, the maximum accepted by the Serper Search request schema.
+- The runner paginates with Serper's one-based `page` parameter. The default budget is **10 pages per query** (up to 1,000 organic result rows per query if Google supplies them). Use `--max-pages-per-query` to change this budget (1–100). Every page is a separate API request.
+- Serper does not provide a reliable next-page token. The runner continues after short pages and stops only when a page has no organic results, a request fails, or the per-query page budget is reached. The report records pages requested and the stop reason for each query.
 - The runner does not explicitly inject `gl` or `hl`. Serper may still apply provider-side defaults when those fields are omitted; this change removes our hard-coded US/English overrides, but does not claim exhaustive coverage of every language or country.
 - It does not append `-site:danielberanek.cz`. First-party results and subdomains remain visible in the review queue.
 - It does not apply a relevance threshold. The resolver attaches identity signals and a score, but even a result with no detected DIO/ODI signal remains reviewable with `match_class: unmatched-review-lead` and score `0`.
 - Canonical arXiv works generate explicit searches for the `arXiv:` identifier, the quoted `https://arxiv.org/abs/…` URL, the quoted `arxiv.org/abs/…` host/path, an `intext:` variant, and an `inurl:` variant.
 
-The result ceiling is a request limit, not a promise that Google will return that many results. Serper may return fewer organic results for a query. This is the maximum result count for one request; the runner does not currently paginate beyond the 100-result response.
+The page size is a request limit, not a promise that Google will return that many results. Serper may return fewer organic results on a page. Pagination is bounded by the explicit page budget because the API does not expose a reliable end-of-results marker.
 
 ## Review-first data model
 
 The report contains **one row per organic search result**, including repeated URLs returned by different queries or positions. Every row retains:
 
-- query ID, query text, query group, and result position;
+- query ID, query text, query group, page number, and result position;
 - the SERP title, snippet, date (when supplied), and original URL;
 - URL/identifier matches and non-binding relevance signals;
 - an optional primary-source fetch status and any parsed source metadata;
@@ -42,6 +44,14 @@ To fetch each unique valid URL once while retaining all result rows:
 ```powershell
 python scripts/run_serper_one_off.py --fetch-pages
 ```
+
+Increase the result-page budget explicitly when a broader and more expensive pass is appropriate:
+
+```powershell
+python scripts/run_serper_one_off.py --max-pages-per-query 20
+```
+
+With 25 queries, the default budget can issue up to 250 Serper requests; a 20-page budget can issue up to 500. The report's `provider_stats.requests_attempted` and `per_query` records show the actual request count and where each query stopped.
 
 A fetch is cached by normalized URL only to avoid repeating the same network request. This cache does not collapse review rows. Failed fetches remain in the queue with `page_fetch_status: not-retrieved`.
 
