@@ -37,7 +37,6 @@
     "The Match Is Easy, the Merge Is Not"
   ],
   "max_results_per_query": 5,
-  "serper_results_per_query": 100,
   "query_policy": {
     "exact_phrases": true,
     "include_orcid": true,
