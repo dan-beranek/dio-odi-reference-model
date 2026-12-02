@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.7",
+  "registry_version": "0.1.8",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -1146,6 +1146,30 @@
       "cited_sources": [],
       "provenance": {
         "basis": "The public mcptry server-directory URL was supplied by the service maintainer and recorded as an external discovery listing. The entry is intentionally classified as link-only; no independent technical review or endorsement is inferred.",
+        "review_date": "2026-12-02",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "fairsharing-dio-odi-reference-vocabulary",
+      "title": "DIO/ODI Reference Vocabulary — FAIRsharing record",
+      "url": "https://fairsharing.org/9470/",
+      "platform": "FAIRsharing",
+      "category": "registry-interoperability",
+      "content_kind": "external-terminology-registry-record",
+      "target_work_ids": [
+        "reference-vocabulary"
+      ],
+      "relation_to_work": "listed-in-external-research-resource-registry",
+      "citation_status": "registry-entry; no scholarly citation asserted",
+      "content_origin": "external-registry-record",
+      "authors": [],
+      "review_status": "link-only",
+      "summary": "FAIRsharing record #9470 is an external registry listing associated with the DIO/ODI Reference Vocabulary. It is recorded as a registry-discovery and interoperability reference, separate from the vocabulary's canonical SKOS ConceptScheme identity and from the enclosing DIO/ODI Reference Model archive DOI. This entry does not assert a FAIRsharing curation decision, a specific record subtype, or a FAIRsharing-issued DOI.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "provenance": {
+        "basis": "The FAIRsharing record locator and its association with the DIO/ODI Reference Vocabulary were supplied by the resource maintainer. The public record page did not return readable metadata during this review; the entry is therefore intentionally classified as link-only and makes no claim about curator approval, record subtype, or a FAIRsharing-issued DOI.",
         "review_date": "2026-12-02",
         "reviewed_by": "author-assisted-curation"
       }
