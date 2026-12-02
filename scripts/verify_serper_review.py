@@ -102,6 +102,10 @@ def verify_candidate(
     observation = _candidate_observation(
         row, profile=profile, context=context, source_page=source_page
     )
+    if observation and observation.get("url"):
+        # Keep the canonical URL parsed from the primary page separately;
+        # the original SERP URL remains unchanged for occurrence provenance.
+        row["source_page_url"] = observation["url"]
 
     refreshed = deepcopy(row)
     if observation:
