@@ -479,6 +479,20 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertEqual(github["subclass"], "author-profile-or-repository")
         self.assertEqual(github_pages["subclass"], "author-maintained-web-presence")
         self.assertEqual(huggingface["subclass"], "author-associated-distribution")
+        self.assertEqual(huggingface["confidence"], "high")
+        zenodo_community = discovery.detect_source_ownership(
+            "https://zenodo.org/communities/digital-identity-optimization-dio/about",
+            context,
+        )
+        instagram = discovery.detect_source_ownership(
+            "https://www.instagram.com/p/DeCLZ6BABPS/",
+            context,
+            "Digital Identity Optimization (DIO) - @danielberanek.cz on October 3, 2026",
+        )
+        self.assertEqual(zenodo_community["subclass"], "author-managed-platform-community")
+        self.assertEqual(zenodo_community["confidence"], "high")
+        self.assertEqual(instagram["subclass"], "author-associated-social-content")
+        self.assertEqual(instagram["confidence"], "high")
         researchgate = discovery.detect_source_ownership(
             "https://researchgate.net/profile/Daniel-Beranek", context
         )
@@ -488,6 +502,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
         )
         self.assertEqual(researchgate["subclass"], "author-profile")
         self.assertEqual(linkedin["subclass"], "author-associated-social-content")
+        self.assertEqual(linkedin["confidence"], "high")
 
     def test_external_registry_record_is_classified_as_a_review_lead(self):
         candidate = {
