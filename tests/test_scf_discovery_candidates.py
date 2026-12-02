@@ -501,6 +501,20 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "https://example.com/Article?v=2",
         )
 
+    def test_normalise_url_preserves_ambiguous_ref_and_source_parameters(self):
+        self.assertEqual(
+            discovery.normalise_url(
+                "https://example.org/article?ref=chapter-2&source=archive&utm_source=google"
+            ),
+            "https://example.org/article?ref=chapter-2&source=archive",
+        )
+
+    def test_normalise_url_rejects_malformed_port_without_crashing(self):
+        self.assertEqual(
+            discovery.normalise_url("https://example.org:not-a-port/article"),
+            "",
+        )
+
     def test_query_profile_has_no_platform_allowlist(self):
         queries = discovery.build_search_queries(self.profile, self.works)
         self.assertEqual(queries[0]["query"], '"Digital Identity Optimization"')
