@@ -6,14 +6,14 @@ The discovery intake is a broad, query-led discovery layer. It complements the t
 
 The engine starts from the canonical DIO/ODI identity and works outward. It does not maintain a preferred list of publication platforms or a fixed list of external registries.
 
-The query profile in discovery/query-profile.json currently supplies:
+The query profile in discovery/query-profile.json supplies an explicit set of outbound identity queries:
 
-- the canonical identity phrases Digital Identity Optimization, Ontology of Digital Identity, and DIO/ODI;
-- the author's ORCID and a name query coupled to the full identity phrase;
-- distinctive concept anchors validated against the canonical keyword grammar in metadata/keywords.json;
-- exact titles and the works' own version/concept DOI and arXiv identifiers drawn from the canonical works registry in metadata/works.json.
+- Digital Identity Optimization (DIO), Ontology of Digital Identity (ODI), and Beránek Digital Identity Optimization are sent without search operators;
+- "DIO/ODI" and "dio-odi" are sent as exact-phrase queries;
+- the author's ORCID, the distinctive concepts "Semantic Connectome" and "Reconstruction Failure Modes", selected canonical work titles, and the works' own DOI/arXiv identifiers supplement those identity queries;
+- "The Match Is Easy, the Merge Is Not" is explicitly excluded from the work-title query set.
 
-A small, explicit relationship-query set supplements those anchors with queries for third-party registry/vocabulary records, implementation/application traces, and independent citations or reviews. These are relationship intents, not preferred platforms. The three added Tavily queries keep the daily general-web scan at 27 basic queries (about 810 credits over a 30-day month at one credit per basic search); the scholarly adapters also include these three queries in their selected subset.
+The identity phrases used later for candidate relevance matching remain distinct from the literal outbound query strings. The query builder preserves punctuation and quotation marks so that DIO/ODI and dio-odi remain separate forms. A small, explicit relationship-query set supplements those anchors with queries for third-party registry/vocabulary records, implementation/application traces, and independent citations or reviews. These are relationship intents, not preferred platforms.
 
 The profile can be extended when the identity vocabulary changes. Work-title queries are derived from the work registry rather than duplicated as another manually maintained publication inventory. A small number of distinctive concept anchors are selected deliberately; the engine does not send every generic keyword to a search provider.
 
@@ -22,7 +22,7 @@ The profile can be extended when the identity vocabulary changes. Work-title que
 The collector uses adapters rather than a platform allowlist:
 
 - **Tavily Search** provides general indexed-web discovery and retains its current review-candidate metadata path. Configure the repository Actions secret TAVILY_API_KEY to enable it.
-- **Brave Search API** provides a second general-web index. Configure the repository Actions secret BRAVE_SEARCH_API_KEY to enable it. Brave responses are used only transiently to obtain candidate URLs; the collector does not retain or publish Brave titles, snippets, ranking, scores, or per-candidate query provenance. Each URL is fetched directly from its public source page, with redirect and public-IP validation. Only metadata and a short description parsed from that independently fetched page can enter the review report. Search request bodies and raw responses are not written to workflow logs, summaries, or artifacts.
+- **Brave Search API** provides a second general-web index. Configure the repository Actions secret BRAVE_SEARCH_API_KEY to enable it. Every Brave query adds the operator `NOT site:danielberanek.cz`, excluding the first-party domain and its subdomains. Brave responses are used only transiently to obtain candidate URLs; the collector does not retain or publish Brave titles, snippets, ranking, scores, or per-candidate query provenance. Each URL is fetched directly from its public source page, with redirect and public-IP validation. Only metadata and a short description parsed from that independently fetched page can enter the review report. Search request bodies and raw responses are not written to workflow logs, summaries, or artifacts.
 - **OpenAlex** searches scholarly works and author/work metadata. Basic queries are available without a key; an optional OPENALEX_API_KEY Actions secret can be supplied for the account's larger daily budget.
 - **Crossref** searches registered scholarly metadata through the public Works API. The collector uses the public author contact in metadata/works.json as its polite-pool mailto parameter.
 
