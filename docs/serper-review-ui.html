@@ -70,7 +70,7 @@
         <div class="stat"><strong id="autoExcludeCount">0</strong><span>Automaticky vyřazené z External Reception</span></div>
         <div class="stat"><strong id="manualCount">0</strong><span>Sporné – čekají na rozhodnutí</span></div>
       </div>
-      <p class="notice"><strong>Rozhodování:</strong> Zaškrtnuté = přibrat pro další kontrolu. Nezaškrtnuté = vyhodit z další kontroly. Automaticky vyhodnocené položky zůstávají v původním reportu; nic se nemaže ani nezapisuje do registrů nebo SCF.</p>
+      <p class="notice"><strong>Rozhodování:</strong> Zaškrtnuté = přibrat pro další zpracování bez ohledu na cílovou evidenci. Nezaškrtnuté = vyřadit pouze tento výsledek z dalšího zpracování. Vlastní korpus, External Reception i registry/aplikace mají oddělené cílové klasifikace. Nic se nemaže ani nezapisuje do registrů nebo SCF.</p>
     </div>
 
     <div class="panel">
@@ -131,18 +131,13 @@
     const confidence = candidate.classification_confidence || "low";
 
     if (category === "author-corpus" && confidence === "high") {
-      return {
-        mode: "auto-exclude",
-        status: "rejected",
-        reason: "Vysoká jistota: jde o vlastní publikační korpus, nikoli nezávislou External Reception."
-      };
+      return { mode: "auto-include", status: "accepted", destination: "author-corpus", reason: "Vlastní autorský korpus: není External Reception, ale zůstává v dalším zpracování." };
     }
     if (category === "independent-external-reception" && confidence === "high") {
-      return {
-        mode: "auto-include",
-        status: "accepted",
-        reason: "Vysoká jistota: externí autorství a vazba na známou práci jsou doloženy metadaty."
-      };
+      return { mode: "auto-include", status: "accepted", destination: "external-reception", reason: "Nezávislá External Reception: předat k ověření." };
+    }
+    if (category === "external-registry-or-application" && confidence === "high") {
+      return { mode: "auto-include", status: "accepted", destination: "registry-or-application", reason: "Externí registr nebo aplikace: zachovat pro příslušnou evidenci." };
     }
     return {
       mode: "manual",
@@ -307,8 +302,6 @@
         manualRows.push({ candidate, index });
       } else if (decision.mode === "auto-include") {
         autoInclude += 1;
-      } else {
-        autoExclude += 1;
       }
     });
 
@@ -371,30 +364,19 @@
 
     output.candidates.forEach((candidate, index) => {
       const decision = triage(candidate);
-      let status;
-      let source;
-      let reason;
+      let status, source, reason, destination, processingDecision;
       if (decision.mode === "auto-include") {
-        status = "accepted";
-        source = "automatic";
-        reason = decision.reason;
-        autoInclude += 1;
-      } else if (decision.mode === "auto-exclude") {
-        status = "rejected";
-        source = "automatic";
-        reason = decision.reason;
-        autoExclude += 1;
+        status = "accepted"; source = "automatic"; reason = decision.reason;
+        destination = decision.destination; processingDecision = "include"; autoInclude += 1;
       } else if (selected.has(index)) {
-        status = "accepted";
-        source = "human";
-        reason = "Ručně přibráno pro další kontrolu.";
-        manualInclude += 1;
+        status = "accepted"; source = "human"; reason = "Ručně přibráno pro další zpracování.";
+        destination = "unresolved"; processingDecision = "include"; manualInclude += 1;
       } else {
-        status = "rejected";
-        source = "human";
-        reason = "Ručně vyřazeno z další kontroly.";
-        manualExclude += 1;
+        status = "rejected"; source = "human"; reason = "Ručně vyřazeno z dalšího zpracování.";
+        destination = "excluded"; processingDecision = "exclude"; manualExclude += 1;
       }
+      candidate.processing_decision = processingDecision;
+      candidate.destination_classification = destination;
       candidate.human_review_status = status;
       candidate.review_decision_source = source;
       candidate.review_decision_reason = reason;
@@ -405,10 +387,14 @@
       ...(output.review_policy || {}),
       manual_review_scope: "ambiguous-cases-only",
       manual_review_interface: "offline-html-checkbox-table",
-      checkbox_semantics: "checked=accepted; unchecked=rejected",
-      algorithmic_deduplication: "after-human-review",
+      checkbox_semantics: "checked=include-for-further-processing; unchecked=exclude-from-further-processing",
+      processing_decision_field: "processing_decision",
+      destination_classification_field: "destination_classification",
+      algorithmic_deduplication: "after-human-review-and-within-destination-class",
       human_review_status_field: "human_review_status",
       accepted_review_value: "accepted",
+      author_corpus_is_preserved: true,
+      external_reception_is_a_destination_not_a_processing_gate: true,
       all_source_rows_preserved: true
     };
     output.human_review_summary = {
@@ -418,8 +404,8 @@
       auto_excluded: autoExclude,
       manually_included: manualInclude,
       manually_excluded: manualExclude,
-      accepted_for_deduplication: autoInclude + manualInclude,
-      excluded_from_deduplication: autoExclude + manualExclude
+      included_for_further_processing: autoInclude + manualInclude,
+      excluded_from_further_processing: manualExclude
     };
 
     const blob = new Blob([JSON.stringify(output, null, 2) + "\n"], { type: "application/json;charset=utf-8" });

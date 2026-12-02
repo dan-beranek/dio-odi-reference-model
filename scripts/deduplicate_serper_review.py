@@ -36,20 +36,26 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
     for row in rows:
         if not isinstance(row, dict):
             continue
-        decision = row.get("human_review_status", "pending")
-        if decision == "rejected":
+        decision = row.get("processing_decision")
+        if decision is None:
+            decision = "include" if row.get("human_review_status") == "accepted" else (
+                "exclude" if row.get("human_review_status") == "rejected" else "pending"
+            )
+        if decision == "exclude":
             rejected += 1
             continue
-        if decision != "accepted":
+        if decision != "include":
             pending += 1
             continue
 
         accepted += 1
+        destination = str(row.get("destination_classification") or row.get("discovery_class") or "unresolved")
         key = row.get("post_review_deduplication_key")
         if not isinstance(key, str) or not key.strip():
             unresolved.append(row)
             continue
-        groups.setdefault(key, []).append(row)
+        group_key = f"{destination}::{key}"
+        groups.setdefault(group_key, []).append(row)
 
     output_groups: list[dict[str, Any]] = []
     for key, records in sorted(groups.items()):
@@ -74,7 +80,8 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
         )
         output_groups.append({
             "group_id": f"deduplicated:{stable_fingerprint(key)[:16]}",
-            "deduplication_key": key,
+            "deduplication_key": records[0].get("post_review_deduplication_key"),
+            "destination_classification": records[0].get("destination_classification") or records[0].get("discovery_class") or "unresolved",
             "representative_title": representative.get("title", ""),
             "candidate_count": len(records),
             "candidate_ids": candidate_ids,
@@ -92,9 +99,10 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
         "source_report_generated_at": review_report.get("generated_at"),
         "source_report_type": review_report.get("report_type"),
         "review_policy": {
-            "only_human_accepted_rows_deduplicated": True,
-            "accepted_value": "accepted",
-            "pending_and_rejected_rows_excluded_from_groups": True,
+            "only_rows_included_for_processing_are_deduplicated": True,
+            "legacy_human_accepted_rows_supported": True,
+            "groups_separated_by_destination_classification": True,
+            "pending_and_excluded_rows_excluded_from_groups": True,
             "all_row_provenance_preserved_inside_groups": True,
             "canonical_registry_writes": False,
             "semantic_change_feed_writes": False,

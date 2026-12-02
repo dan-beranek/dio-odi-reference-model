@@ -44,6 +44,7 @@ def search_serper_private(
     hl: str | None = None,
     results_per_query: int = 100,
     max_pages_per_query: int = 10,
+    request_delay: float = 4.0,
     fetch_json: Callable[..., Any] | None = None,
     fetch_page: Callable[..., Any] | None = None,
     fetch_pages: bool = False,
@@ -60,6 +61,8 @@ def search_serper_private(
         raise ValueError("results_per_query must be between 1 and 100")
     if not 1 <= max_pages_per_query <= 100:
         raise ValueError("max_pages_per_query must be between 1 and 100")
+    if request_delay < 0:
+        raise ValueError("request_delay must be non-negative")
 
     request_json = fetch_json or discovery.fetch_json
     fetch_source_page = fetch_page or discovery.fetch_primary_page
@@ -78,6 +81,7 @@ def search_serper_private(
     source_pages_fetched = 0
     source_pages_not_retrieved = 0
     per_query_stats: list[dict[str, Any]] = []
+    request_errors: list[dict[str, Any]] = []
     stop_all_queries = False
 
     for query in queries:
@@ -103,6 +107,7 @@ def search_serper_private(
                 payload["hl"] = hl
 
             requests_attempted += 1
+            wait_seconds = request_delay
             try:
                 response = request_json(
                     SERPER_ENDPOINT,
@@ -117,23 +122,35 @@ def search_serper_private(
                 if not isinstance(response, dict) or response.get("error"):
                     requests_failed += 1
                     stop_reason = "request-error"
+                    request_errors.append({"query_id": query.get("id", ""), "page": page_number, "status_code": None, "reason": "invalid-or-error-response"})
+                    stop_all_queries = True
                     break
                 organic = response.get("organic", [])
                 if not isinstance(organic, list):
                     requests_failed += 1
                     stop_reason = "invalid-organic-response"
+                    request_errors.append({"query_id": query.get("id", ""), "page": page_number, "status_code": None, "reason": "organic-field-not-a-list"})
+                    stop_all_queries = True
                     break
                 requests_succeeded += 1
                 query_pages_requested += 1
             except discovery.DiscoveryError as exc:
                 requests_failed += 1
                 stop_reason = "request-error"
-                # Invalid credentials or rate limits are not helped by spending
-                # quota on more pages or identical subsequent queries.
-                detail = str(exc)
-                if any(code in detail for code in ("HTTP 401", "HTTP 403", "HTTP 429")):
-                    stop_all_queries = True
+                if exc.retry_after is not None:
+                    wait_seconds = max(wait_seconds, exc.retry_after)
+                request_errors.append({
+                    "query_id": query.get("id", ""),
+                    "page": page_number,
+                    "status_code": exc.status_code,
+                    "retry_after_seconds": exc.retry_after,
+                    "reason": f"HTTP {exc.status_code}" if exc.status_code else "network-or-response-error",
+                })
+                stop_all_queries = True
                 break
+            finally:
+                if wait_seconds:
+                    time.sleep(wait_seconds)
 
             if not organic:
                 stop_reason = "empty-page"
@@ -215,7 +232,6 @@ def search_serper_private(
             # Serper's Search API exposes a page number but no reliable next-page
             # token. A short page is not treated as an end marker; continue until
             # a page is empty, the request fails, or the configured budget ends.
-            time.sleep(0.15)
 
         per_query_stats.append({
             "query_id": query.get("id", ""),
@@ -230,6 +246,8 @@ def search_serper_private(
         "requests_attempted": requests_attempted,
         "requests_succeeded": requests_succeeded,
         "requests_failed": requests_failed,
+        "request_delay_seconds": request_delay,
+        "request_errors": request_errors,
         "pages_with_results": sum(item["pages_with_results"] for item in per_query_stats),
         "organic_results_seen": organic_results_seen,
         "organic_results_without_url": organic_results_without_url,
