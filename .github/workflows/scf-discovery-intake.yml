@@ -28,7 +28,7 @@ jobs:
   discover-external-evidence:
     name: Discover public DIO ODI evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out canonical SCF repository
         uses: actions/checkout@v4
@@ -47,6 +47,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           python scripts/prepare_scf_discovery_candidates.py \
