@@ -327,6 +327,30 @@ class DiscoveryIntakeTests(unittest.TestCase):
             [],
         )
 
+    def test_doi_extraction_removes_common_asset_file_suffixes(self):
+        self.assertEqual(
+            discovery.extract_dois(
+                "https://zenodo.org/records/24085589/files/10.5281/zenodo.24085589.svg"
+            ),
+            ["10.5281/zenodo.24085589"],
+        )
+
+    def test_result_doi_field_resolves_primary_arxiv_identifier(self):
+        result = discovery.resolve_result(
+            {
+                "title": "A paper profile",
+                "url": "https://example.org/paper-profile",
+                "doi": "10.48550/arXiv.2610.37407",
+            },
+            provider="OpenAlex",
+            query={"id": "q", "query": '"arXiv:2610.37407"', "group": "work-identifier"},
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertEqual(result["primary_arxiv_ids"], ["2610.37407"])
+        self.assertIn("known-arxiv-identifier", result["matched_signals"])
+
     def test_arxiv_doi_landing_url_resolves_its_arxiv_identifier(self):
         dois, arxiv_ids = discovery.identifiers_from_url(
             "https://doi.org/10.48550/arXiv.2610.37407"
