@@ -603,14 +603,6 @@ def build_search_queries(
     if isinstance(orcid, str) and orcid.strip():
         add("author-orcid", f'"{orcid.strip()}"', "author-identifier")
 
-    author_name = author.get("name") if isinstance(author, dict) else None
-    if isinstance(author_name, str) and author_name.strip():
-        add(
-            "author-identity",
-            f'"{author_name.strip()}" "Digital Identity Optimization"',
-            "author-identity",
-        )
-
     for index, anchor in enumerate(profile.get("concept_anchors", []), start=1):
         if isinstance(anchor, str) and anchor.strip():
             add(f"concept-{index}", f'"{anchor.strip()}"', "concept-anchor")
