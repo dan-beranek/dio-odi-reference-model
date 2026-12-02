@@ -1621,14 +1621,22 @@ def classify_candidate(candidate: dict[str, Any], context: dict[str, Any]) -> di
                 "category": "independent-external-reception",
                 "subcategory": "externally-authored-work-referencing-dio-odi",
                 "confidence": "high",
-                "basis": "Structured publication metadata lists other authors and the result references a known DIO/ODI work.",
+                "basis": "Structured publication metadata lists other authors and a referenced DOI/arXiv identifier resolves to a canonical DIO/ODI work.",
             }
-        return {
-            "category": "independent-external-reception",
-            "subcategory": "externally-authored-identity-related-work",
-            "confidence": "medium",
-            "basis": "Structured publication metadata lists other authors; topical relevance still requires primary-source review.",
-        }
+        identity_related = bool(
+            "core-identity-phrase" in candidate.get("matched_signals", [])
+            or "distinctive-identity-phrase" in candidate.get("matched_signals", [])
+            or "distinctive-concept-anchor" in candidate.get("matched_signals", [])
+            or "identity-linked-concept" in candidate.get("matched_signals", [])
+            or "identity-linked-identity" in candidate.get("matched_signals", [])
+        )
+        if identity_related:
+            return {
+                "category": "independent-external-reception",
+                "subcategory": "externally-authored-identity-related-work",
+                "confidence": "medium",
+                "basis": "Structured publication metadata lists other authors and the primary source contains a DIO/ODI identity or concept signal; no canonical-work citation was verified.",
+            }
     if references_known_work:
         return {
             "category": "unattributed-or-ambiguous",
