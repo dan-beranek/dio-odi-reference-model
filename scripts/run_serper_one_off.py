@@ -492,7 +492,7 @@ def run_audit(
     }
 
     return {
-        "report_type": "serper-one-off-primary-source-review",
+        "report_type": "serper-one-off-manual-review-queue",
         "report_version": "1.1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "search_provider": "Serper Google Search API",
