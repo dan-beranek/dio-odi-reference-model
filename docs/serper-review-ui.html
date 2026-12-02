@@ -13,7 +13,7 @@
     p { line-height: 1.45; }
     .muted { color: #555; }
     .panel { background: white; border: 1px solid #d5d9de; border-radius: 8px; padding: 16px; margin: 16px 0; }
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 10px; }
     .stat { border: 1px solid #d5d9de; border-radius: 6px; padding: 12px; }
     .stat strong { display: block; font-size: 25px; font-variant-numeric: tabular-nums; }
     .stat span { color: #444; font-size: 13px; }
@@ -66,8 +66,10 @@
     <div class="panel">
       <div class="stats">
         <div class="stat"><strong id="totalCount">0</strong><span>Všechny výsledky</span></div>
-        <div class="stat"><strong id="autoAuthorCount">0</strong><span>Automaticky zachovány jako vlastní korpus/distribuce</span></div>
-        <div class="stat"><strong id="autoExternalCount">0</strong><span>Automaticky přibrány jako External Reception</span></div>
+        <div class="stat"><strong id="autoAuthorCount">0</strong><span>Vlastní korpus – vysoká jistota</span></div>
+        <div class="stat"><strong id="autoAuthorProvisionalCount">0</strong><span>Vlastní zdroje – předběžně</span></div>
+        <div class="stat"><strong id="autoExternalCount">0</strong><span>External Reception – vysoká jistota</span></div>
+        <div class="stat"><strong id="autoRegistryCount">0</strong><span>Registry / application leads</span></div>
         <div class="stat"><strong id="manualCount">0</strong><span>Sporné – čekají na rozhodnutí</span></div>
       </div>
       <p class="notice"><strong>Rozhodování:</strong> Zaškrtnuté = přibrat pro další zpracování. Nezaškrtnuté = vyřadit z dalšího zpracování. Checkbox nepotvrzuje External Reception. Vlastní zdroje se zachovávají v author corpus/distribution; externí recepce má samostatné cílové zařazení. Nic se nemaže ani nezapisuje do registrů nebo SCF.</p>
@@ -137,11 +139,25 @@
         reason: "Vysoká jistota: vlastní publikace, profil nebo distribuce. Zachovat v author corpus/distribution; nejde o External Reception."
       };
     }
+    if (category === "author-corpus") {
+      return {
+        mode: "auto-include",
+        destination: "author-corpus-provisional",
+        reason: "Automatika našla signál vlastního profilu/distribuce, ale vlastnictví nebo přesné zařazení má nižší jistotu. Zachovat jako předběžný author-corpus lead, nikoli zahodit."
+      };
+    }
     if (category === "independent-external-reception" && confidence === "high") {
       return {
         mode: "auto-include",
         destination: "external-reception",
         reason: "Vysoká jistota: externí autorství a vazba na známou práci jsou doloženy metadaty."
+      };
+    }
+    if (category === "external-registry-or-application") {
+      return {
+        mode: "auto-include",
+        destination: "registry-application-review",
+        reason: "Externí registr nebo aplikační stopa. Zachovat jako samostatnou větev k ověření; nejde automaticky o External Reception."
       };
     }
     return {
@@ -299,7 +315,9 @@
     selected.clear();
     manualRows = [];
     let autoAuthor = 0;
+    let autoAuthorProvisional = 0;
     let autoExternal = 0;
+    let autoRegistry = 0;
 
     report.candidates.forEach((candidate, index) => {
       const decision = triage(candidate);
@@ -307,14 +325,20 @@
         manualRows.push({ candidate, index });
       } else if (decision.destination === "author-corpus") {
         autoAuthor += 1;
+      } else if (decision.destination === "author-corpus-provisional") {
+        autoAuthorProvisional += 1;
       } else if (decision.destination === "external-reception") {
         autoExternal += 1;
+      } else if (decision.destination === "registry-application-review") {
+        autoRegistry += 1;
       }
     });
 
     el("totalCount").textContent = report.candidates.length.toLocaleString("cs-CZ");
     el("autoAuthorCount").textContent = autoAuthor.toLocaleString("cs-CZ");
+    el("autoAuthorProvisionalCount").textContent = autoAuthorProvisional.toLocaleString("cs-CZ");
     el("autoExternalCount").textContent = autoExternal.toLocaleString("cs-CZ");
+    el("autoRegistryCount").textContent = autoRegistry.toLocaleString("cs-CZ");
     el("manualCount").textContent = manualRows.length.toLocaleString("cs-CZ");
     el("fileStatus").textContent = "Načteno: " + fileName + " · report " + (report.report_version || "bez verze") + " · " + new Date(report.generated_at || Date.now()).toLocaleString("cs-CZ");
     el("workspace").hidden = false;
@@ -363,7 +387,9 @@
     if (!report) return;
     const output = JSON.parse(JSON.stringify(report));
     let autoAuthor = 0;
+    let autoAuthorProvisional = 0;
     let autoExternal = 0;
+    let autoRegistry = 0;
     let manualInclude = 0;
     let manualExclude = 0;
     const reviewedAt = new Date().toISOString();
@@ -382,7 +408,9 @@
         processingDecision = "include";
         destination = decision.destination;
         if (destination === "author-corpus") autoAuthor += 1;
+        if (destination === "author-corpus-provisional") autoAuthorProvisional += 1;
         if (destination === "external-reception") autoExternal += 1;
+        if (destination === "registry-application-review") autoRegistry += 1;
       } else if (selected.has(index)) {
         status = "accepted";
         source = "human";
@@ -401,6 +429,7 @@
       candidate.human_review_status = status;
       candidate.processing_decision = processingDecision;
       candidate.destination_classification = destination;
+      candidate.destination_confidence = candidate.classification_confidence || "unresolved";
       candidate.suggested_destination_classification = candidate.discovery_class || "unresolved";
       candidate.review_decision_source = source;
       candidate.review_decision_reason = reason;
@@ -414,6 +443,8 @@
       checkbox_semantics: "checked=include-for-processing; unchecked=exclude-from-processing",
       checkbox_does_not_confirm_external_reception: true,
       automatic_author_corpus_rows_preserved: true,
+      provisional_author_source_rows_preserved: true,
+      registry_application_leads_preserved: true,
       automatic_external_reception_rows_preserved: true,
       algorithmic_deduplication: "after-human-review",
       human_review_status_field: "human_review_status",
@@ -424,10 +455,12 @@
       reviewed_at: reviewedAt,
       total_rows: output.candidates.length,
       auto_included_author_corpus: autoAuthor,
+      auto_included_author_corpus_provisional: autoAuthorProvisional,
       auto_included_external_reception: autoExternal,
+      auto_included_registry_application_leads: autoRegistry,
       manually_included_for_processing: manualInclude,
       manually_excluded_from_processing: manualExclude,
-      accepted_for_deduplication: autoAuthor + autoExternal + manualInclude,
+      accepted_for_deduplication: autoAuthor + autoAuthorProvisional + autoExternal + autoRegistry + manualInclude,
       excluded_from_deduplication: manualExclude
     };
 
@@ -440,7 +473,7 @@
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    el("exportStatus").textContent = "Export hotov: " + (autoAuthor + autoExternal + manualInclude) + " řádků předáno dalšímu zpracování; " + manualExclude + " vyřazeno. Vlastní korpus/distribuce zůstávají zachovány. Ulož soubor jako serper-one-off-reviewed.json.";
+    el("exportStatus").textContent = "Export hotov: " + (autoAuthor + autoAuthorProvisional + autoExternal + autoRegistry + manualInclude) + " řádků předáno dalšímu zpracování; " + manualExclude + " vyřazeno. Vlastní korpus/distribuce i registry/application leads zůstávají zachovány. Ulož soubor jako serper-one-off-reviewed.json.";
   });
 })();
 </script>
