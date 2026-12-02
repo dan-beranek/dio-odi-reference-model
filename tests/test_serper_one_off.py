@@ -82,6 +82,7 @@ class SerperOneOffTests(unittest.TestCase):
                 [{"id": "test-query", "query": '"DIO/ODI"', "group": "identity"}],
                 "test-api-key",
                 fetch_pages=True,
+                max_pages_per_query=1,
             )
 
         self.assertEqual(len(rows), 5)
@@ -110,6 +111,64 @@ class SerperOneOffTests(unittest.TestCase):
         self.assertEqual(rows[2]["page_fetch_status"], "fetched")
         self.assertEqual(rows[3]["page_fetch_status"], "invalid-or-missing-url")
         self.assertEqual(rows[4]["page_fetch_status"], "invalid-or-missing-url")
+
+    def test_pagination_continues_after_a_short_page_and_stops_on_empty_page(self):
+        page_one = {
+            "organic": [
+                {"title": "Page one result 1", "link": "https://example.org/a", "position": 1},
+                {"title": "Page one result 2", "link": "https://example.org/b", "position": 2},
+            ]
+        }
+        page_two = {
+            "organic": [
+                {"title": "Page two result 1", "link": "https://example.org/c", "position": 1},
+            ]
+        }
+        page_three = {"organic": []}
+        responses = {1: page_one, 2: page_two, 3: page_three}
+
+        def fetch_json(_url, **kwargs):
+            return responses[kwargs["payload"]["page"]]
+
+        with patch.object(
+            discovery, "fetch_json", side_effect=fetch_json
+        ) as api_call, patch.object(serper.time, "sleep"):
+            rows, stats = serper.search_serper_private(
+                [{"id": "arxiv-url", "query": '"arxiv.org/abs/2610.37407"', "group": "work-identifier"}],
+                "test-key",
+                results_per_query=100,
+                max_pages_per_query=10,
+            )
+
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(stats["requests_attempted"], 3)
+        self.assertEqual(stats["requests_succeeded"], 3)
+        self.assertEqual(stats["pages_with_results"], 2)
+        self.assertEqual([row["search_observation"]["page"] for row in rows], [1, 1, 2])
+        self.assertEqual(
+            [call.kwargs["payload"]["page"] for call in api_call.call_args_list],
+            [1, 2, 3],
+        )
+        self.assertEqual(stats["per_query"][0]["stop_reason"], "empty-page")
+        self.assertEqual(stats["per_query"][0]["organic_results"], 3)
+
+    def test_max_page_budget_is_reported_without_dropping_short_pages(self):
+        responses = [
+            {"organic": [{"title": "page one", "link": "https://example.org/1"}]},
+            {"organic": [{"title": "page two", "link": "https://example.org/2"}]},
+        ]
+        with patch.object(
+            discovery, "fetch_json", side_effect=responses
+        ), patch.object(serper.time, "sleep"):
+            rows, stats = serper.search_serper_private(
+                [{"id": "q", "query": "wide query", "group": "identity"}],
+                "test-key",
+                max_pages_per_query=2,
+            )
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(stats["requests_attempted"], 2)
+        self.assertEqual(stats["per_query"][0]["stop_reason"], "page-budget-reached")
+        self.assertEqual(stats["per_query"][0]["pages_requested"], 2)
 
     def test_primary_page_fetch_is_opt_in_and_failed_fetches_do_not_drop_results(self):
         response = {
