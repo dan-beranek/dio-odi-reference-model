@@ -207,6 +207,14 @@ def verify_candidate(
         "discovery_subclass": classification["subcategory"],
         "confidence": confidence,
         "basis": classification["basis"],
+        "authorship_status": (
+            observation.get("authorship_status")
+            if observation else row.get("authorship_status", "not-provided")
+        ),
+        "detected_authors": (
+            observation.get("detected_authors", [])
+            if observation else row.get("detected_authors", [])
+        ),
         "match_class": observation.get("match_class") if observation else row.get("match_class"),
         "relevance_score": relevance_score,
         "matched_signals": signals,
