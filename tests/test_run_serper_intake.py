@@ -5,6 +5,7 @@ from scripts import prepare_scf_discovery_candidates as discovery
 from scripts.deduplicate_serper_review import build_deduplication_report
 from scripts.run_serper_intake import (
     apply_automatic_triage,
+    combine_intake_reports,
     prepare_automatic_verification,
     run_automated_intake,
 )
@@ -360,6 +361,85 @@ class AutomatedSerperIntakeTests(unittest.TestCase):
         self.assertEqual(exceptions["exception_count"], 0)
         self.assertEqual(len(verified["candidates"]), 1)
         self.assertIn("10.9999/unrelated", row["verification"]["referenced_doi_values"])
+
+
+    def test_combined_reports_are_verified_once_and_grouped_as_one_intake(self):
+        url = "https://example.org/shared-reference"
+        row = {
+            "candidate_id": "discovery:same-result",
+            "source_url": url,
+            "source_urls": [url],
+            "title": "Digital Identity Optimization overview",
+            "serp_title": "Digital Identity Optimization overview",
+            "serp_snippet": "",
+            "search_observation": {
+                "query_id": "identity-dio",
+                "query": '"Digital Identity Optimization (DIO)"',
+                "query_group": "identity",
+            },
+            "matched_signals": ["core-identity-phrase"],
+            "doi_values": [],
+            "referenced_doi_values": [],
+            "primary_arxiv_ids": [],
+            "referenced_arxiv_ids": [],
+            "relevance_score": 50,
+        }
+        existing = {
+            "report_type": "serper-one-off-manual-review-queue",
+            "generated_at": "2026-12-02T18:55:00+00:00",
+            "query_count": 51,
+            "organic_result_count": 255,
+            "provider_stats": {"requests_attempted": 81},
+            "candidates": [row],
+        }
+        fresh = {
+            "report_type": "serper-one-off-manual-review-queue",
+            "generated_at": "2026-12-02T22:00:00+00:00",
+            "query_count": 51,
+            "organic_result_count": 1,
+            "provider_stats": {"requests_attempted": 10},
+            "candidates": [row],
+        }
+        combined = combine_intake_reports([existing, fresh])
+
+        self.assertEqual(len(combined["candidates"]), 2)
+        self.assertEqual(combined["query_count"], 102)
+        self.assertEqual(combined["organic_result_count"], 256)
+        self.assertEqual(combined["provider_stats"]["requests_attempted"], 91)
+        self.assertEqual(combined["provider_stats"]["unique_source_urls"], 1)
+        self.assertEqual(
+            combined["provider_stats"]["duplicate_url_occurrences_retained"], 1
+        )
+        self.assertEqual(
+            {candidate["source_candidate_id"] for candidate in combined["candidates"]},
+            {"discovery:same-result"},
+        )
+        self.assertEqual(
+            len({candidate["candidate_id"] for candidate in combined["candidates"]}),
+            2,
+        )
+
+        page = {
+            "title": "Digital Identity Optimization overview",
+            "url": url,
+            "content": "This page discusses Digital Identity Optimization.",
+            "public_description": "An external overview.",
+            "published_date": None,
+        }
+        fetcher = Mock(return_value=page)
+        verified, grouped, exceptions = run_automated_intake(
+            combined,
+            profile=self.profile,
+            context=self.context,
+            fetch_page=fetcher,
+            page_fetch_delay=0,
+        )
+        self.assertEqual(fetcher.call_count, 1)
+        self.assertEqual(len(verified["candidates"]), 2)
+        self.assertEqual(grouped["counts"]["accepted_rows_grouped"], 2)
+        self.assertEqual(grouped["counts"]["unique_identity_groups"], 1)
+        self.assertEqual(grouped["groups"][0]["candidate_count"], 2)
+        self.assertEqual(exceptions["exception_count"], 0)
 
 
 if __name__ == "__main__":
