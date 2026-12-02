@@ -7,7 +7,9 @@ on:
   pull_request:
     paths:
       - "scripts/prepare_scf_discovery_candidates.py"
+      - "scripts/run_serper_one_off.py"
       - "tests/test_scf_discovery_candidates.py"
+      - "tests/test_serper_one_off.py"
       - "discovery/query-profile.json"
       - ".github/workflows/scf-discovery-intake.yml"
       - "docs/scf-discovery-intake.md"
@@ -42,6 +44,9 @@ jobs:
 
       - name: Run discovery-intake unit tests
         run: python -m unittest discover -s tests -p "test_scf_discovery_candidates.py" -v
+
+      - name: Run local Serper audit unit tests
+        run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
 
       - name: Search web and scholarly metadata indexes
         if: github.event_name != 'pull_request'
