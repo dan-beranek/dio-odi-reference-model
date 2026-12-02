@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Run a local, one-off Serper discovery pass without retaining SERP metadata.
+"""Run a high-recall Serper discovery pass and create a human-review queue.
 
-The Serper response is used only to obtain transient source URLs. Each URL is
-fetched independently with the existing SSRF-safe primary-page fetcher. The
-local JSON report contains source-page-derived candidates only: no SERP title,
-snippet, position, rank, query text, or query-to-candidate association.
+Every organic result is retained as a separate review row with its query,
+position, title, snippet, and URL. Search-result occurrences and different URLs
+are not deduplicated before human review. Optional source-page fetching enriches
+rows but never gates retention. This script never writes canonical registries
+or the Semantic Change Feed.
 """
 from __future__ import annotations
 
@@ -461,7 +462,7 @@ def run_audit(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run one private Serper pass and save only source-page-derived candidates."
+        description="Run a high-recall Serper pass and save every organic result for manual review."
     )
     parser.add_argument(
         "--output",
