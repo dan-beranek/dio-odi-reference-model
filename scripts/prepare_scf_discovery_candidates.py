@@ -31,6 +31,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 TAVILY_ENDPOINT = "https://api.tavily.com/search"
 BRAVE_SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
+BRAVE_EXCLUDED_DOMAIN = "danielberanek.cz"
 OPENALEX_ENDPOINT = "https://api.openalex.org/works"
 CROSSREF_ENDPOINT = "https://api.crossref.org/works"
 USER_AGENT = "DIO-ODI-SCF-Discovery/0.1 (+https://vocab.danielberanek.cz/)"
@@ -485,6 +486,16 @@ def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | No
     return None
 
 
+def brave_search_query(query: str) -> str:
+    """Apply the first-party domain exclusion to every Brave query."""
+    if not isinstance(query, str) or not query.strip():
+        raise DiscoveryError("Brave search query must be a non-empty string")
+    exclusion = f"NOT site:{BRAVE_EXCLUDED_DOMAIN}"
+    if exclusion.casefold() in query.casefold():
+        return query.strip()
+    return f"{query.strip()} {exclusion}"
+
+
 def search_brave_private(
     queries: list[dict[str, str]], api_key: str, max_results: int
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
@@ -502,11 +513,12 @@ def search_brave_private(
                 method="POST",
                 headers={"X-Subscription-Token": api_key},
                 payload={
-                    "q": query["query"],
+                    "q": brave_search_query(query["query"]),
                     "count": result_limit,
                     "country": "ALL",
                     "search_lang": "en",
                     "spellcheck": False,
+                    "operators": True,
                     "result_filter": "web",
                 },
                 timeout=15,
@@ -589,14 +601,32 @@ def build_search_queries(
     seen: set[str] = set()
 
     def add(query_id: str, query: str, group: str) -> None:
-        key = normalise_text(query)
+        # Keep punctuation and quotation marks: DIO/ODI and dio-odi are
+        # deliberately distinct query forms, and quotes change search semantics.
+        key = re.sub(r"\s+", " ", query).strip().casefold()
         if key and key not in seen:
             seen.add(key)
             queries.append({"id": query_id, "query": query, "group": group})
 
-    for index, phrase in enumerate(profile.get("identity_phrases", []), start=1):
-        if isinstance(phrase, str) and phrase.strip():
-            add(f"identity-{index}", f'"{phrase.strip()}"', "identity")
+    configured_identity_queries = profile.get("identity_queries")
+    if configured_identity_queries is None:
+        # Backwards compatibility for older profiles without explicit query syntax.
+        for index, phrase in enumerate(profile.get("identity_phrases", []), start=1):
+            if isinstance(phrase, str) and phrase.strip():
+                add(f"identity-{index}", f'"{phrase.strip()}"', "identity")
+    else:
+        if not isinstance(configured_identity_queries, list):
+            raise DiscoveryError("identity_queries must be an array")
+        for item in configured_identity_queries:
+            if not isinstance(item, dict):
+                raise DiscoveryError("Each identity query must be an object")
+            query_id = item.get("id")
+            query = item.get("query")
+            if not isinstance(query_id, str) or not query_id.strip():
+                raise DiscoveryError("Each identity query needs a non-empty id")
+            if not isinstance(query, str) or not query.strip():
+                raise DiscoveryError("Each identity query needs a non-empty query")
+            add(query_id.strip(), query.strip(), "identity")
 
     author = works.get("author", {})
     orcid = author.get("orcid") if isinstance(author, dict) else None
@@ -619,11 +649,25 @@ def build_search_queries(
             "web-publication", "research-report",
         }
     ]
-    # Existing registry order is canonical; no platform preference is introduced.
-    for index, work in enumerate(eligible[:limit], start=1):
+    excluded_titles_value = profile.get("excluded_work_titles", [])
+    if not isinstance(excluded_titles_value, list):
+        raise DiscoveryError("excluded_work_titles must be an array")
+    excluded_titles = {
+        normalise_text(title)
+        for title in excluded_titles_value
+        if isinstance(title, str) and title.strip()
+    }
+
+    # Existing registry order is canonical; exclusions do not pull in later titles.
+    title_query_index = 0
+    for work in eligible[:limit]:
+        title = work["title"].strip()
+        if normalise_text(title) in excluded_titles:
+            continue
+        title_query_index += 1
         add(
-            f"work-title-{index}",
-            f'"{work["title"].strip()}"',
+            f"work-title-{title_query_index}",
+            f'"{title}"',
             "known-work-title",
         )
 
