@@ -5,30 +5,41 @@ The normal workflow no longer requires a per-result human checkbox decision. Use
 pass. The older manual-review sequence below remains available as a fallback,
 not as a prerequisite.
 
-## Process the existing report without another Serper search
+## Run the next intake and include the existing 255 results
 
-This reuses the already collected results, so it spends **zero additional
-Serper search credits**:
+This is the recommended next run. It performs a **fresh Serper search and
+combines it with the existing raw report before verification**:
+
+```powershell
+python scripts/run_serper_intake.py --include-report ".local\serper-one-off-review.json" --max-pages-per-query 10
+```
+
+The previous 255 occurrences and the new search results then pass through one
+verification and grouping run. Every occurrence keeps its original query,
+page, rank, title, snippet, date, URL, and source-report reference. Candidate
+IDs are made unique across source reports. If a URL occurs in both reports,
+its primary page is fetched only once across the combined intake; no source
+occurrence is dropped.
+
+Additional raw reports can be supplied by repeating `--include-report`.
+
+The API key is read from `SERPER_API_KEY` or requested as hidden terminal
+input. The existing four-second delay after every Serper API request remains
+in effect. Source-page fetching runs once per unique normalized URL, with a
+default 0.25-second inter-request delay. Search collection does not fetch pages
+itself, preventing the old double-fetch pattern.
+
+## Process an existing report without another Serper search
+
+This alternative reuses existing results and spends **zero additional Serper
+search credits**:
 
 ```powershell
 python scripts/run_serper_intake.py --input-report ".local\serper-one-off-review.json"
 ```
 
-The script fetches each unique normalized source URL at most once during
-verification. Repeated organic-result occurrences remain separate records with
-their original query, page, rank, title, snippet, date, and URL.
-
-## Run a fresh Serper intake
-
-```powershell
-python scripts/run_serper_intake.py --max-pages-per-query 10
-```
-
-The API key is read from `SERPER_API_KEY` or requested as hidden terminal
-input. The existing four-second delay after every Serper request remains in
-effect. Source-page fetching then runs once per unique normalized URL, with a
-default 0.25-second inter-request delay. Search collection does not fetch pages
-itself, preventing the old double-fetch pattern.
+Use it only when no new search pass is planned. It follows the same automatic
+verification, routing, and grouping path.
 
 The command writes timestamped files to `.local/`:
 
