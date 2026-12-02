@@ -327,6 +327,13 @@ class DiscoveryIntakeTests(unittest.TestCase):
             [],
         )
 
+    def test_arxiv_doi_landing_url_resolves_its_arxiv_identifier(self):
+        dois, arxiv_ids = discovery.identifiers_from_url(
+            "https://doi.org/10.48550/arXiv.2610.37407"
+        )
+        self.assertEqual(dois, ["10.48550/arxiv.2610.37407"])
+        self.assertEqual(arxiv_ids, ["2610.37407"])
+
     def test_ssrn_doi_and_abstract_page_deduplicate(self):
         shared = {
             "title": "Digital Identity Optimization: A Test Framework",
