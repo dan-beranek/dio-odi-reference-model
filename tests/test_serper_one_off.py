@@ -75,7 +75,7 @@ class SerperOneOffTests(unittest.TestCase):
         self.assertIn('"First Canonical Paper"', title_queries)
         self.assertIn('"Second Canonical Paper"', title_queries)
         self.assertIn('"Third Canonical Paper"', title_queries)
-        self.assertEqual(len(doi_queries), 4)
+        self.assertEqual(len(doi_queries), 5)
         self.assertGreaterEqual(len(arxiv_queries), 5)
         self.assertTrue(any('"https://arxiv.org/abs/2610.37407"' == q for q in arxiv_queries))
         self.assertTrue(any('intext:"arxiv.org/abs/2610.37407"' == q for q in arxiv_queries))
