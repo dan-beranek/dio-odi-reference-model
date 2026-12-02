@@ -533,6 +533,55 @@ class DiscoveryIntakeTests(unittest.TestCase):
             'example NOT site:danielberanek.cz',
         )
 
+    def test_build_report_filters_first_party_urls_from_every_provider(self):
+        first_party = {
+            "title": "Own-site copy of the DIO/ODI work",
+            "url": "https://vocab.danielberanek.cz/dio-odi/",
+            "content": "Digital Identity Optimization and Ontology of Digital Identity.",
+            "published_date": "2026-11-22",
+        }
+        external = {
+            "title": "External DIO/ODI reference",
+            "url": "https://example.org/dio-odi-reference",
+            "content": "Digital Identity Optimization and Ontology of Digital Identity.",
+            "published_date": "2026-11-22",
+            "public_description": "Independent source page.",
+        }
+        query = {"id": "identity-1", "query": '"Digital Identity Optimization"', "group": "identity"}
+        with patch.object(
+            discovery, "search_tavily",
+            return_value=([ (first_party, query), (external, query) ], {
+                "provider": "Tavily Search", "enabled": True,
+                "queries_attempted": 1, "requests_succeeded": 1,
+                "raw_results": 2, "errors": [], "complete": True,
+            }),
+        ), patch.object(
+            discovery, "search_brave_private", return_value=([], {
+                "provider": "Brave Search (private discovery)", "enabled": False,
+                "complete": None,
+            })
+        ), patch.object(
+            discovery, "search_openalex", return_value=([ (first_party, query) ], {
+                "provider": "OpenAlex", "enabled": True, "queries_attempted": 1,
+                "raw_results": 1, "errors": [], "complete": True,
+            })
+        ), patch.object(
+            discovery, "search_crossref", return_value=([], {
+                "provider": "Crossref", "enabled": True, "queries_attempted": 0,
+                "raw_results": 0, "errors": [], "complete": True,
+            })
+        ):
+            report = discovery.build_report(
+                self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
+                tavily_api_key="configured-test-key",
+            )
+        self.assertEqual(report["stats"]["unique_candidates"], 1)
+        self.assertEqual(report["policy"]["first_party_observations_excluded"], 2)
+        self.assertTrue(all(
+            "danielberanek.cz" not in candidate["source_url"]
+            for candidate in report["candidates"]
+        ))
+
     def test_author_identifier_without_identity_or_work_signal_is_not_enough(self):
         result = discovery.resolve_result(
             {
@@ -915,6 +964,69 @@ class DiscoveryIntakeTests(unittest.TestCase):
         )
         self.assertTrue(payload["operators"])
         self.assertEqual(payload["count"], 3)
+
+    def test_first_party_domain_exclusion_covers_apex_and_subdomains(self):
+        for url in (
+            "https://danielberanek.cz/",
+            "https://www.danielberanek.cz/article",
+            "https://apps.danielberanek.cz/tool/",
+            "https://vocab.danielberanek.cz/concept/",
+            "https://mcp.danielberanek.cz/mcp",
+            "https://DANIELBERANEK.CZ./path",
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(discovery.is_first_party_url(url))
+
+        for url in (
+            "https://notdanielberanek.cz/",
+            "https://danielberanek.cz.example.org/",
+            "https://example.org/danielberanek.cz",
+            "https://github.com/dan-beranek/",
+        ):
+            with self.subTest(url=url):
+                self.assertFalse(discovery.is_first_party_url(url))
+
+    def test_tavily_search_uses_native_exclude_domains_filter(self):
+        query = {"id": "test", "query": '"DIO/ODI"', "group": "identity"}
+        with patch.object(
+            discovery, "fetch_json", return_value={"results": []}
+        ) as api_call, patch.object(discovery.time, "sleep"):
+            observations, check = discovery.search_tavily(
+                [query], "test-api-key", 5
+            )
+        self.assertEqual(observations, [])
+        self.assertTrue(check["complete"])
+        self.assertEqual(
+            api_call.call_args.kwargs["payload"]["exclude_domains"],
+            ["danielberanek.cz"],
+        )
+
+    def test_brave_skips_first_party_result_urls_before_fetching_pages(self):
+        results = [
+            {"url": "https://danielberanek.cz/own-page"},
+            {"url": "https://apps.danielberanek.cz/tool/"},
+            {"url": "https://example.org/external-source"},
+        ]
+        page = {
+            "title": "External DIO/ODI source",
+            "url": "https://example.org/external-source",
+            "published_date": "2026-11-20",
+            "content": "Digital Identity Optimization and DIO/ODI.",
+            "public_description": "Source-authored description.",
+        }
+        with patch.object(
+            discovery, "fetch_json", return_value={"web": {"results": results}}
+        ), patch.object(
+            discovery, "fetch_primary_page", return_value=page
+        ) as fetch_page, patch.object(discovery.time, "sleep"):
+            observations, check = discovery.search_brave_private(
+                [{"id": "q", "query": '"DIO/ODI"', "group": "identity"}],
+                "test-api-key", 5
+            )
+        self.assertEqual(len(observations), 1)
+        self.assertEqual(check["first_party_urls_excluded"], 2)
+        self.assertEqual(fetch_page.call_count, 1)
+        self.assertEqual(fetch_page.call_args.args[0], "https://example.org/external-source")
 
     def test_primary_page_html_parser_uses_source_metadata_not_search_metadata(self):
         html = """
