@@ -31,6 +31,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 TAVILY_ENDPOINT = "https://api.tavily.com/search"
 BRAVE_SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
+FIRST_PARTY_DOMAIN = "danielberanek.cz"
 OPENALEX_ENDPOINT = "https://api.openalex.org/works"
 CROSSREF_ENDPOINT = "https://api.crossref.org/works"
 USER_AGENT = "DIO-ODI-SCF-Discovery/0.1 (+https://vocab.danielberanek.cz/)"
@@ -485,6 +486,25 @@ def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | No
     return None
 
 
+def is_first_party_url(value: str) -> bool:
+    """Match the first-party apex domain and every subdomain, not lookalikes."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    host = (urlparse(value.strip()).hostname or "").casefold().rstrip(".")
+    domain = FIRST_PARTY_DOMAIN.casefold().rstrip(".")
+    return host == domain or host.endswith(f".{domain}")
+
+
+def brave_search_query(query: str) -> str:
+    """Apply the first-party domain exclusion to every Brave query."""
+    if not isinstance(query, str) or not query.strip():
+        raise DiscoveryError("Brave search query must be a non-empty string")
+    exclusion = f"NOT site:{FIRST_PARTY_DOMAIN}"
+    if exclusion.casefold() in query.casefold():
+        return query.strip()
+    return f"{query.strip()} {exclusion}"
+
+
 def search_brave_private(
     queries: list[dict[str, str]], api_key: str, max_results: int
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
@@ -493,6 +513,7 @@ def search_brave_private(
     successful_requests = 0
     failed_requests = 0
     pages_not_retrieved = 0
+    first_party_urls_excluded = 0
     result_limit = max(1, min(int(max_results), 3))
 
     for query in queries:
@@ -502,11 +523,12 @@ def search_brave_private(
                 method="POST",
                 headers={"X-Subscription-Token": api_key},
                 payload={
-                    "q": query["query"],
+                    "q": brave_search_query(query["query"]),
                     "count": result_limit,
                     "country": "ALL",
                     "search_lang": "en",
                     "spellcheck": False,
+                    "operators": True,
                     "result_filter": "web",
                 },
                 timeout=15,
@@ -528,6 +550,9 @@ def search_brave_private(
             locator = result.get("url")
             if not isinstance(locator, str) or not locator:
                 continue
+            if is_first_party_url(locator):
+                first_party_urls_excluded += 1
+                continue
             page = fetch_primary_page(locator)
             if page:
                 observations.append((
@@ -547,6 +572,7 @@ def search_brave_private(
         "requests_succeeded": successful_requests,
         "primary_pages_fetched": len(observations),
         "primary_pages_not_retrieved": pages_not_retrieved,
+        "first_party_urls_excluded": first_party_urls_excluded,
         "errors": errors,
         "complete": failed_requests == 0,
     }
@@ -589,27 +615,37 @@ def build_search_queries(
     seen: set[str] = set()
 
     def add(query_id: str, query: str, group: str) -> None:
-        key = normalise_text(query)
+        # Keep punctuation and quotation marks: DIO/ODI and dio-odi are
+        # deliberately distinct query forms, and quotes change search semantics.
+        key = re.sub(r"\s+", " ", query).strip().casefold()
         if key and key not in seen:
             seen.add(key)
             queries.append({"id": query_id, "query": query, "group": group})
 
-    for index, phrase in enumerate(profile.get("identity_phrases", []), start=1):
-        if isinstance(phrase, str) and phrase.strip():
-            add(f"identity-{index}", f'"{phrase.strip()}"', "identity")
+    configured_identity_queries = profile.get("identity_queries")
+    if configured_identity_queries is None:
+        # Backwards compatibility for older profiles without explicit query syntax.
+        for index, phrase in enumerate(profile.get("identity_phrases", []), start=1):
+            if isinstance(phrase, str) and phrase.strip():
+                add(f"identity-{index}", f'"{phrase.strip()}"', "identity")
+    else:
+        if not isinstance(configured_identity_queries, list):
+            raise DiscoveryError("identity_queries must be an array")
+        for item in configured_identity_queries:
+            if not isinstance(item, dict):
+                raise DiscoveryError("Each identity query must be an object")
+            query_id = item.get("id")
+            query = item.get("query")
+            if not isinstance(query_id, str) or not query_id.strip():
+                raise DiscoveryError("Each identity query needs a non-empty id")
+            if not isinstance(query, str) or not query.strip():
+                raise DiscoveryError("Each identity query needs a non-empty query")
+            add(query_id.strip(), query.strip(), "identity")
 
     author = works.get("author", {})
     orcid = author.get("orcid") if isinstance(author, dict) else None
     if isinstance(orcid, str) and orcid.strip():
         add("author-orcid", f'"{orcid.strip()}"', "author-identifier")
-
-    author_name = author.get("name") if isinstance(author, dict) else None
-    if isinstance(author_name, str) and author_name.strip():
-        add(
-            "author-identity",
-            f'"{author_name.strip()}" "Digital Identity Optimization"',
-            "author-identity",
-        )
 
     for index, anchor in enumerate(profile.get("concept_anchors", []), start=1):
         if isinstance(anchor, str) and anchor.strip():
@@ -627,11 +663,25 @@ def build_search_queries(
             "web-publication", "research-report",
         }
     ]
-    # Existing registry order is canonical; no platform preference is introduced.
-    for index, work in enumerate(eligible[:limit], start=1):
+    excluded_titles_value = profile.get("excluded_work_titles", [])
+    if not isinstance(excluded_titles_value, list):
+        raise DiscoveryError("excluded_work_titles must be an array")
+    excluded_titles = {
+        normalise_text(title)
+        for title in excluded_titles_value
+        if isinstance(title, str) and title.strip()
+    }
+
+    # Existing registry order is canonical; exclusions do not pull in later titles.
+    title_query_index = 0
+    for work in eligible[:limit]:
+        title = work["title"].strip()
+        if normalise_text(title) in excluded_titles:
+            continue
+        title_query_index += 1
         add(
-            f"work-title-{index}",
-            f'"{work["title"].strip()}"',
+            f"work-title-{title_query_index}",
+            f'"{title}"',
             "known-work-title",
         )
 
@@ -1508,6 +1558,7 @@ def search_tavily(
                     "include_published_date": True,
                     "include_usage": True,
                     "language": "en",
+                    "exclude_domains": [FIRST_PARTY_DOMAIN],
                 },
             )
             calls += 1
@@ -1750,7 +1801,12 @@ def build_report(
     provider_checks.append(check)
 
     resolved: list[dict[str, Any]] = []
+    first_party_observations_excluded = 0
     for item, query, provider in raw_observations:
+        source_url = item.get("url") or item.get("source_url") or ""
+        if is_first_party_url(source_url):
+            first_party_observations_excluded += 1
+            continue
         candidate = resolve_result(
             item, provider=provider, query=query, context=context,
             identity_phrases=identity_phrases, concept_anchors=concept_anchors,
@@ -1869,6 +1925,8 @@ def build_report(
             "limitation": coverage_limitation,
         },
         "policy": {
+            "first_party_domain_excluded": FIRST_PARTY_DOMAIN,
+            "first_party_observations_excluded": first_party_observations_excluded,
             "review_required": True,
             "automatic_scf_writes": False,
             "automatic_registry_writes": False,

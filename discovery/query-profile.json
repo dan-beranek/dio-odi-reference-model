@@ -1,23 +1,46 @@
 {
-  "profile_version": "0.2.0",
-  "purpose": "Discovery anchors for the DIO/ODI identity. Query terms come from the canonical identity, work registry and keyword grammar; no publication platform or external registry is preferred. A small relationship-query set targets independent reception, external registry records, and applications without introducing a platform allowlist.",
+  "profile_version": "0.2.1",
+  "purpose": "Discovery anchors for the DIO/ODI identity. Exact outbound query strings are explicitly configured so that phrase matching and operator use are deliberate. Search terms come from the canonical identity, work registry and keyword grammar; no publication platform or external registry is preferred.",
   "identity_phrases": [
     "Digital Identity Optimization",
     "Ontology of Digital Identity",
     "DIO/ODI"
   ],
+  "identity_queries": [
+    {
+      "id": "identity-dio",
+      "query": "Digital Identity Optimization (DIO)"
+    },
+    {
+      "id": "identity-odi",
+      "query": "Ontology of Digital Identity (ODI)"
+    },
+    {
+      "id": "author-project",
+      "query": "Beránek Digital Identity Optimization"
+    },
+    {
+      "id": "identity-dio-odi",
+      "query": "\"DIO/ODI\""
+    },
+    {
+      "id": "identity-slug",
+      "query": "\"dio-odi\""
+    }
+  ],
   "concept_anchors": [
-    "K6 Semantic Connectome",
-    "Reconstruction Failure Modes",
-    "Semantic Fragmentation",
-    "Identity Collapse"
+    "Semantic Connectome",
+    "Reconstruction Failure Modes"
   ],
   "work_title_query_limit": 8,
+  "excluded_work_titles": [
+    "The Match Is Easy, the Merge Is Not"
+  ],
   "max_results_per_query": 5,
   "query_policy": {
     "exact_phrases": true,
     "include_orcid": true,
-    "include_author_name_only_with_identity_phrase": true,
+    "include_author_name_only_with_identity_phrase": false,
     "include_known_work_titles": true,
     "platform_allowlist": [],
     "platform_denylist": [],

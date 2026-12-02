@@ -14,7 +14,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 "DIO/ODI",
             ],
             "concept_anchors": [
-                "K6 Semantic Connectome",
+                "Semantic Connectome",
                 "Reconstruction Failure Modes",
             ],
             "work_title_query_limit": 2,
@@ -51,7 +51,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
                         "ODI",
                     ]
                 },
-                "C4": {"terms": ["K6 Semantic Connectome"]},
+                "C4": {"terms": ["Semantic Connectome"]},
                 "C5": {"terms": ["Reconstruction Failure Modes"]},
             }
         }
@@ -484,6 +484,9 @@ class DiscoveryIntakeTests(unittest.TestCase):
         queries = discovery.build_search_queries(self.profile, self.works)
         self.assertEqual(queries[0]["query"], '"Digital Identity Optimization"')
         self.assertTrue(any(item["id"] == "author-orcid" for item in queries))
+        self.assertFalse(any(item["id"] == "author-identity" for item in queries))
+        self.assertFalse(any("Daniel Beránek" in item["query"] for item in queries))
+        self.assertFalse(any("Identity Collapse" in item["query"] or "Semantic Fragmentation" in item["query"] or "K6" in item["query"] for item in queries))
         self.assertTrue(any(item["id"] == "work-doi-1" for item in queries))
         self.assertFalse(any("10.9999/external-reference" in item["query"] for item in queries))
         self.assertEqual(
@@ -497,6 +500,87 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertTrue(any(item["id"] == "external-registry" and item["group"] == "external-relationship" for item in expanded))
         self.assertTrue(any(item["id"] == "external-reception" and item["group"] == "external-relationship" for item in expanded))
 
+
+    def test_canonical_query_profile_uses_explicit_terms_and_exclusions(self):
+        profile = discovery.read_json("discovery/query-profile.json")
+        works = discovery.read_json("metadata/works.json")
+        queries = [
+            item["query"]
+            for item in discovery.build_search_queries(profile, works)
+        ]
+
+        self.assertIn("Digital Identity Optimization (DIO)", queries)
+        self.assertIn("Ontology of Digital Identity (ODI)", queries)
+        self.assertIn("Beránek Digital Identity Optimization", queries)
+        self.assertIn('"DIO/ODI"', queries)
+        self.assertIn('"dio-odi"', queries)
+        self.assertIn('"Semantic Connectome"', queries)
+        self.assertIn('"Reconstruction Failure Modes"', queries)
+        self.assertNotIn('"Ontology of Digital Identity"', queries)
+        self.assertFalse(any("The Match Is Easy, the Merge Is Not" in q for q in queries))
+        self.assertFalse(any("Identity Collapse" in q for q in queries))
+        self.assertFalse(any("Semantic Fragmentation" in q for q in queries))
+        self.assertFalse(any("K6" in q for q in queries))
+        self.assertFalse(any('"Daniel Beránek"' in q for q in queries))
+
+    def test_brave_query_excludes_first_party_domain(self):
+        self.assertEqual(
+            discovery.brave_search_query('"DIO/ODI"'),
+            '"DIO/ODI" NOT site:danielberanek.cz',
+        )
+        self.assertEqual(
+            discovery.brave_search_query('example NOT site:danielberanek.cz'),
+            'example NOT site:danielberanek.cz',
+        )
+
+    def test_build_report_filters_first_party_urls_from_every_provider(self):
+        first_party = {
+            "title": "Own-site copy of the DIO/ODI work",
+            "url": "https://vocab.danielberanek.cz/dio-odi/",
+            "content": "Digital Identity Optimization and Ontology of Digital Identity.",
+            "published_date": "2026-11-22",
+        }
+        external = {
+            "title": "External DIO/ODI reference",
+            "url": "https://example.org/dio-odi-reference",
+            "content": "Digital Identity Optimization and Ontology of Digital Identity.",
+            "published_date": "2026-11-22",
+            "public_description": "Independent source page.",
+        }
+        query = {"id": "identity-1", "query": '"Digital Identity Optimization"', "group": "identity"}
+        with patch.object(
+            discovery, "search_tavily",
+            return_value=([ (first_party, query), (external, query) ], {
+                "provider": "Tavily Search", "enabled": True,
+                "queries_attempted": 1, "requests_succeeded": 1,
+                "raw_results": 2, "errors": [], "complete": True,
+            }),
+        ), patch.object(
+            discovery, "search_brave_private", return_value=([], {
+                "provider": "Brave Search (private discovery)", "enabled": False,
+                "complete": None,
+            })
+        ), patch.object(
+            discovery, "search_openalex", return_value=([ (first_party, query) ], {
+                "provider": "OpenAlex", "enabled": True, "queries_attempted": 1,
+                "raw_results": 1, "errors": [], "complete": True,
+            })
+        ), patch.object(
+            discovery, "search_crossref", return_value=([], {
+                "provider": "Crossref", "enabled": True, "queries_attempted": 0,
+                "raw_results": 0, "errors": [], "complete": True,
+            })
+        ):
+            report = discovery.build_report(
+                self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
+                tavily_api_key="configured-test-key",
+            )
+        self.assertEqual(report["stats"]["unique_candidates"], 1)
+        self.assertEqual(report["policy"]["first_party_observations_excluded"], 2)
+        self.assertTrue(all(
+            "danielberanek.cz" not in candidate["source_url"]
+            for candidate in report["candidates"]
+        ))
 
     def test_author_identifier_without_identity_or_work_signal_is_not_enough(self):
         result = discovery.resolve_result(
@@ -559,14 +643,14 @@ class DiscoveryIntakeTests(unittest.TestCase):
     def test_concept_anchor_requires_identity_context(self):
         result = discovery.resolve_result(
             {
-                "title": "K6 Semantic Connectome overview",
-                "url": "https://example.org/k6",
-                "content": "A description of the K6 Semantic Connectome.",
+                "title": "Semantic Connectome overview",
+                "url": "https://example.org/semantic-connectome",
+                "content": "A description of the Semantic Connectome.",
             },
             provider="Tavily Search",
             query={
                 "id": "concept-1",
-                "query": '"K6 Semantic Connectome"',
+                "query": '"Semantic Connectome"',
                 "group": "concept-anchor",
             },
             context=self.context,
@@ -578,14 +662,14 @@ class DiscoveryIntakeTests(unittest.TestCase):
     def test_concept_anchor_with_core_identity_is_a_candidate(self):
         result = discovery.resolve_result(
             {
-                "title": "DIO/ODI and the K6 Semantic Connectome",
-                "url": "https://example.org/k6-dio",
-                "content": "Digital Identity Optimization and the K6 Semantic Connectome.",
+                "title": "DIO/ODI and the Semantic Connectome",
+                "url": "https://example.org/semantic-connectome-dio",
+                "content": "Digital Identity Optimization and the Semantic Connectome.",
             },
             provider="Tavily Search",
             query={
                 "id": "concept-1",
-                "query": '"K6 Semantic Connectome"',
+                "query": '"Semantic Connectome"',
                 "group": "concept-anchor",
             },
             context=self.context,
@@ -874,8 +958,75 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertNotIn("PRIVATE QUERY TEXT", serialized)
         self.assertNotIn("example.org/source-record", repr(check))
         payload = api_call.call_args.kwargs["payload"]
-        self.assertEqual(payload["q"], '"PRIVATE QUERY TEXT"')
+        self.assertEqual(
+            payload["q"],
+            '"PRIVATE QUERY TEXT" NOT site:danielberanek.cz',
+        )
+        self.assertTrue(payload["operators"])
         self.assertEqual(payload["count"], 3)
+
+    def test_first_party_domain_exclusion_covers_apex_and_subdomains(self):
+        for url in (
+            "https://danielberanek.cz/",
+            "https://www.danielberanek.cz/article",
+            "https://apps.danielberanek.cz/tool/",
+            "https://vocab.danielberanek.cz/concept/",
+            "https://mcp.danielberanek.cz/mcp",
+            "https://DANIELBERANEK.CZ./path",
+        ):
+            with self.subTest(url=url):
+                self.assertTrue(discovery.is_first_party_url(url))
+
+        for url in (
+            "https://notdanielberanek.cz/",
+            "https://danielberanek.cz.example.org/",
+            "https://example.org/danielberanek.cz",
+            "https://github.com/dan-beranek/",
+        ):
+            with self.subTest(url=url):
+                self.assertFalse(discovery.is_first_party_url(url))
+
+    def test_tavily_search_uses_native_exclude_domains_filter(self):
+        query = {"id": "test", "query": '"DIO/ODI"', "group": "identity"}
+        with patch.object(
+            discovery, "fetch_json", return_value={"results": []}
+        ) as api_call, patch.object(discovery.time, "sleep"):
+            observations, check = discovery.search_tavily(
+                [query], "test-api-key", 5
+            )
+        self.assertEqual(observations, [])
+        self.assertTrue(check["complete"])
+        self.assertEqual(
+            api_call.call_args.kwargs["payload"]["exclude_domains"],
+            ["danielberanek.cz"],
+        )
+
+    def test_brave_skips_first_party_result_urls_before_fetching_pages(self):
+        results = [
+            {"url": "https://danielberanek.cz/own-page"},
+            {"url": "https://apps.danielberanek.cz/tool/"},
+            {"url": "https://example.org/external-source"},
+        ]
+        page = {
+            "title": "External DIO/ODI source",
+            "url": "https://example.org/external-source",
+            "published_date": "2026-11-20",
+            "content": "Digital Identity Optimization and DIO/ODI.",
+            "public_description": "Source-authored description.",
+        }
+        with patch.object(
+            discovery, "fetch_json", return_value={"web": {"results": results}}
+        ), patch.object(
+            discovery, "fetch_primary_page", return_value=page
+        ) as fetch_page, patch.object(discovery.time, "sleep"):
+            observations, check = discovery.search_brave_private(
+                [{"id": "q", "query": '"DIO/ODI"', "group": "identity"}],
+                "test-api-key", 5
+            )
+        self.assertEqual(len(observations), 1)
+        self.assertEqual(check["first_party_urls_excluded"], 2)
+        self.assertEqual(fetch_page.call_count, 1)
+        self.assertEqual(fetch_page.call_args.args[0], "https://example.org/external-source")
 
     def test_primary_page_html_parser_uses_source_metadata_not_search_metadata(self):
         html = """
@@ -887,7 +1038,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
           <link rel="canonical" href="https://example.org/source-record">
         </head><body>
           <main><h1>Digital Identity Optimization</h1>
-          <p>Ontology of Digital Identity and K6 Semantic Connectome.</p></main>
+          <p>Ontology of Digital Identity and Semantic Connectome.</p></main>
           <script>Search result title and ranking must not be parsed.</script>
         </body></html>
         """
