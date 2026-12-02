@@ -839,5 +839,100 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertIn("not a broad web scan", report["coverage"]["limitation"])
 
 
+
+    def test_brave_results_are_transient_locators_and_never_candidate_metadata(self):
+        api_result = {
+            "title": "API-only result title must not be retained",
+            "url": "https://example.org/source-record",
+            "description": "API-only search snippet must not be retained",
+            "score": 0.999,
+        }
+        primary_page = {
+            "title": "Title fetched from the original source",
+            "url": "https://example.org/source-record",
+            "published_date": "2026-11-20",
+            "content": "The original source discusses Digital Identity Optimization and DIO/ODI.",
+            "public_description": "Description independently parsed from the original source page.",
+        }
+        query = {"id": "private-query-id", "query": '"PRIVATE QUERY TEXT"', "group": "identity"}
+        with patch.object(
+            discovery, "fetch_json", return_value={"web": {"results": [api_result]}}
+        ) as api_call, patch.object(
+            discovery, "fetch_primary_page", return_value=primary_page
+        ):
+            observations, check = discovery.search_brave_private([query], "test-api-key", 5)
+
+        self.assertEqual(len(observations), 1)
+        item, private_query = observations[0]
+        self.assertEqual(item, primary_page)
+        self.assertEqual(private_query, {"id": "", "query": "", "group": "private-discovery"})
+        self.assertEqual(check["primary_pages_fetched"], 1)
+        serialized = repr((item, private_query, check))
+        self.assertNotIn("API-only result title", serialized)
+        self.assertNotIn("API-only search snippet", serialized)
+        self.assertNotIn("0.999", serialized)
+        self.assertNotIn("PRIVATE QUERY TEXT", serialized)
+        self.assertNotIn("example.org/source-record", repr(check))
+        payload = api_call.call_args.kwargs["payload"]
+        self.assertEqual(payload["q"], '"PRIVATE QUERY TEXT"')
+        self.assertEqual(payload["count"], 3)
+
+    def test_primary_page_html_parser_uses_source_metadata_not_search_metadata(self):
+        html = """
+        <html><head>
+          <title>HTML source title</title>
+          <meta property="og:title" content="Source page title">
+          <meta name="description" content="This page describes Digital Identity Optimization and the DIO/ODI reference vocabulary.">
+          <meta property="article:published_time" content="2026-11-20T10:00:00Z">
+          <link rel="canonical" href="https://example.org/source-record">
+        </head><body>
+          <main><h1>Digital Identity Optimization</h1>
+          <p>Ontology of Digital Identity and K6 Semantic Connectome.</p></main>
+          <script>Search result title and ranking must not be parsed.</script>
+        </body></html>
+        """
+        page = discovery.parse_primary_page_html(
+            html, "https://example.org/discovered-path",
+            final_url="https://example.org/source-record"
+        )
+        self.assertEqual(page["title"], "Source page title")
+        self.assertEqual(page["url"], "https://example.org/source-record")
+        self.assertEqual(page["published_date"], "2026-11-20")
+        self.assertIn("Ontology of Digital Identity", page["content"])
+        self.assertNotIn("Search result title", page["content"])
+        self.assertLessEqual(len(page["public_description"].split()), 20)
+
+    def test_private_primary_page_candidates_do_not_retain_brave_query_or_result_score(self):
+        source = {
+            "title": "An independent source discussing DIO/ODI",
+            "url": "https://example.org/dio-odi-analysis",
+            "content": "Digital Identity Optimization and Ontology of Digital Identity.",
+            "public_description": "A source-authored description.",
+            "published_date": "2026-11-20",
+        }
+        candidate_observation = discovery.resolve_result(
+            source, provider="Primary source page",
+            query={"id": "", "query": "", "group": "private-discovery"},
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertIsNotNone(candidate_observation)
+        self.assertIsNone(candidate_observation["provider_score"])
+        self.assertEqual(candidate_observation["snippet"], "A source-authored description.")
+        candidate = discovery.merge_observations([candidate_observation])[0]
+        self.assertEqual(candidate["queries"], [])
+        self.assertEqual(candidate["observations"][0]["provider"], "Primary source page")
+        self.assertIsNone(candidate["observations"][0]["provider_score"])
+        serialized = repr(candidate)
+        self.assertNotIn("private-discovery", serialized)
+        self.assertNotIn("query_id", serialized)
+
+    def test_public_page_fetch_rejects_loopback_and_private_ip_targets(self):
+        for url in ("http://127.0.0.1/", "http://10.0.0.1/", "http://[::1]/"):
+            with self.subTest(url=url):
+                with self.assertRaises(discovery.DiscoveryError):
+                    discovery.validate_public_http_url(url)
+
 if __name__ == "__main__":
     unittest.main()
