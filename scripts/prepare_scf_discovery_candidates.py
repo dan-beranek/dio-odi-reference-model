@@ -69,13 +69,20 @@ def normalise_text(value: str) -> str:
 def normalise_url(value: str) -> str:
     if not isinstance(value, str) or not value.strip():
         return ""
-    parsed = urlparse(value.strip())
-    if parsed.scheme.casefold() not in {"http", "https"} or not parsed.netloc:
+    try:
+        parsed = urlparse(value.strip())
+        if parsed.scheme.casefold() not in {"http", "https"} or not parsed.netloc:
+            return ""
+        host = (parsed.hostname or "").casefold()
+        port = parsed.port
+    except ValueError:
+        # Malformed ports and bracketed hosts are retained by the calling
+        # review queue as invalid URLs instead of aborting the whole run.
         return ""
-    host = (parsed.hostname or "").casefold()
+    if not host:
+        return ""
     if host.startswith("www."):
         host = host[4:]
-    port = parsed.port
     netloc = host if port is None or (parsed.scheme == "https" and port == 443) or (
         parsed.scheme == "http" and port == 80
     ) else f"{host}:{port}"
