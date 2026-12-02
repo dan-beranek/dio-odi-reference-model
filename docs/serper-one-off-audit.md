@@ -65,23 +65,39 @@ Parameters named `ref` and `source` are preserved because they can identify mean
 
 ## Human review and second-stage deduplication
 
-The discovery report is intentionally not deduplicated. Review individual entries in the JSON file and edit only the `human_review_status` field:
+The discovery report is intentionally not deduplicated. Human review is limited to **ambiguous cases**, not the complete result set.
 
-- `accepted` — relevant evidence; include it in the later grouping pass;
-- `rejected` — reviewed and irrelevant; exclude it from grouping;
-- `pending` — not reviewed yet; leave it out of grouping.
-
-Do not change the stored source URL, query, position, snippets, or provenance fields while making the decision.
-
-After saving the reviewed JSON, run:
+Open the offline review table from the repository root:
 
 ```powershell
-python scripts/deduplicate_serper_review.py
+start .\docs\serper-review-ui.html
 ```
 
-The script reads `.local/serper-one-off-review.json` and writes `.local/serper-one-off-deduplicated.json`. It groups only rows explicitly marked `accepted`, using the prospective DOI/arXiv/URL key. Every accepted source row remains inside its group, including its original query, rank, title, snippet, fetch status, and URL. Accepted rows without a usable key are listed separately rather than discarded. Pending and rejected rows are counted but are not added to groups.
+In the browser:
 
-This is still a local review artefact. The deduplication script does not add or update entries in External Reception, Research Genealogy, application mappings, or the Semantic Change Feed. Grouping is not a decision that two sources are interchangeable; inspect the retained records before any canonical change.
+1. Select the local `.local/serper-one-off-review.json` report.
+2. The table shows only cases that the automatic classification cannot confidently include or exclude. Search and pagination operate locally; the page makes no network requests.
+3. Check **Přibrat** for results to pass to the next verification stage. Leave the box unchecked to exclude that ambiguous result.
+4. Export the reviewed report. The browser downloads `serper-one-off-reviewed.json`.
+
+The review table applies conservative automatic triage:
+- High-confidence `author-corpus` rows are excluded from the External Reception intake.
+- High-confidence `independent-external-reception` rows are included automatically for the next verification stage.
+- All other rows remain in the manual queue. This includes low/medium confidence classifications, third-party registry/application leads, unresolved authorship, and already-registered/cited rows whose exact External Reception status may need checking.
+- A missing relevance signal is **not** an automatic rejection. The result remains reviewable because SERP snippets and metadata can be incomplete.
+
+The original discovery JSON is not modified. The reviewed export retains every original result occurrence and provenance row. No URL, DOI, or arXiv deduplication happens before this human decision.
+
+Copy the downloaded reviewed report into the local working directory and run the second-stage grouping:
+
+```powershell
+Copy-Item "$HOME\Downloads\serper-one-off-reviewed.json" ".local\serper-one-off-reviewed.json" -Force
+python scripts/deduplicate_serper_review.py --input ".local\serper-one-off-reviewed.json"
+```
+
+The deduplication script groups only rows whose `human_review_status` is `accepted`. It preserves every accepted source row inside its group, including original query, page, rank, title, snippet, fetch status, and URL. Accepted rows without a usable key are listed separately. Pending and rejected rows are not grouped.
+
+This remains a local review artefact. Neither the review table nor the deduplication script writes to External Reception, Research Genealogy, application mappings, or the Semantic Change Feed. Grouping does not itself establish that two sources are interchangeable; inspect the retained evidence before any canonical change.
 
 ## Run locally
 
