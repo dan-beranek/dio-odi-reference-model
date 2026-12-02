@@ -1599,9 +1599,19 @@ def classify_candidate(candidate: dict[str, Any], context: dict[str, Any]) -> di
             "basis": basis,
         }
 
+    # A DOI/arXiv string is not automatically a DIO/ODI citation.
+    # Only identifiers resolving to the canonical work registry count.
     references_known_work = bool(
-        candidate.get("referenced_doi_values")
-        or candidate.get("referenced_arxiv_ids")
+        any(
+            doi in context["doi_to_work"]
+            for doi in candidate.get("referenced_doi_values", [])
+            if isinstance(doi, str)
+        )
+        or any(
+            arxiv_id in context["arxiv_to_work"]
+            for arxiv_id in candidate.get("referenced_arxiv_ids", [])
+            if isinstance(arxiv_id, str)
+        )
         or "known-doi-reference" in candidate.get("matched_signals", [])
         or "known-arxiv-reference" in candidate.get("matched_signals", [])
     )
