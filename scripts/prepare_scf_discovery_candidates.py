@@ -110,6 +110,7 @@ def identifiers_from_url(value: str) -> tuple[list[str], list[str]]:
     arxiv_ids: set[str] = set()
     if host in {"doi.org", "dx.doi.org"}:
         dois.update(extract_dois(path))
+        arxiv_ids.update(extract_arxiv_ids(path))
     elif host == "zenodo.org" or host.endswith(".zenodo.org"):
         match = re.search(r"/records/(\d+)(?:/|$)", path)
         if match:
