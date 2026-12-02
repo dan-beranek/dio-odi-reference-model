@@ -934,5 +934,24 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 with self.assertRaises(discovery.DiscoveryError):
                     discovery.validate_public_http_url(url)
 
+
+    def test_public_page_fetch_rejects_urls_with_credentials_or_token_parameters(self):
+        for url in (
+            "https://user:password@example.org/public-page",
+            "https://example.org/public-page?access_token=secret",
+            "https://example.org/public-page?api_key=secret",
+        ):
+            with self.subTest(url=url):
+                with self.assertRaises(discovery.DiscoveryError):
+                    discovery.validate_public_http_url(url)
+
+    def test_public_url_validation_returns_the_pinned_public_ip(self):
+        with patch.object(
+            discovery.socket, "getaddrinfo",
+            return_value=[(None, None, None, None, ("93.184.216.34", 443))],
+        ):
+            addresses = discovery.validate_public_http_url("https://example.org/")
+        self.assertEqual(addresses, ["93.184.216.34"])
+
 if __name__ == "__main__":
     unittest.main()
