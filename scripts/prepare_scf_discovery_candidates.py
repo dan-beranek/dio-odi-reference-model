@@ -1322,7 +1322,7 @@ def resolve_result(
 
     if provider in {"OpenAlex", "Crossref"} and re.match(r"^authors\s*:", content, re.IGNORECASE):
         authors_text = content.split(":", 1)[1]
-        canonical_authors = context.get("author_names", [])
+        canonical_authors = context.get("author_names") or [context.get("author_name", "")]
         author_names = [
             normalise_text(name) for name in canonical_authors
             if isinstance(name, str) and normalise_text(name)
