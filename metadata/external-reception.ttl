@@ -57,6 +57,27 @@
     schema:name "DIO/ODI Reference Vocabulary — FAIRsharing record"@en ;
     schema:url <https://fairsharing.org/9470/> .
 
+<https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "Glama maintains a separate connector record for the remotely hosted DIO/ODI MCP service. At the 2 December 2026 observation, Glama displayed verified ownership, Healthy status, 100.0% uptime over the preceding 24 hours, Streamable HTTP transport using MCP revision 2025-11-25, and 10 available tools. Its tool-description quality score was displayed as A4.1/5.0. These are platform-reported observations, not a continuing availability guarantee or an authorization/endorsement claim."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Glama connector record"@en ;
+    schema:url <https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "Glama's MCP Servers directory publishes a distinct DIO/ODI MCP server page. The page identifies the remotely hosted server, describes its public read-only scope and links to a separate connector record for connection details, authentication requirements, and setup. This entry records the server-directory discovery surface; it is distinct from the Glama connector record."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Glama server directory listing"@en ;
+    schema:url <https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "LobeHub's public MCP server catalogue lists DIO/ODI MCP as a public, read-only server and links its service endpoint and technical documentation. The public page displays the publisher record as claimed. This entry records LobeHub as an external MCP discovery surface; the catalogue's displayed software version is not treated as authoritative release metadata, and no endorsement or independent technical validation is inferred."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — LobeHub server directory listing"@en ;
+    schema:url <https://lobehub.com/mcp/dan-beranek-dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "An external directory listing for the public DIO/ODI MCP server. The listing URL identifies the server using the published identifier io.github.dan-beranek/dio-odi-mcp. This record preserves mcptry as an external MCP discovery surface; it does not assert independent technical review, endorsement, or third-party adoption."@en ;
@@ -94,6 +115,9 @@
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,
+        <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
