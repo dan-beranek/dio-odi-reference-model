@@ -84,12 +84,15 @@ In the browser:
 3. Check **Přibrat** for results to pass to the next verification stage. Leave the box unchecked to exclude that ambiguous result.
 4. Export the reviewed report. The browser downloads `serper-one-off-reviewed.json`.
 
-The review table applies conservative automatic triage:
-- High-confidence `author-corpus` rows are automatically **preserved for author-corpus/distribution processing**. They are not External Reception, but they are not discarded.
-- High-confidence `independent-external-reception` rows are automatically included for the External Reception verification stage.
-- All other rows remain in the manual queue. This includes low/medium confidence classifications, third-party registry/application leads, unresolved authorship, and already-registered/cited rows whose exact destination may need checking.
+The review table applies destination-aware automatic triage:
+- High-confidence `author-corpus` rows are preserved as `author-corpus`.
+- Lower-confidence `author-corpus` rows are still preserved as `author-corpus-provisional`; the weaker ownership signal is retained in `destination_confidence` for later verification, rather than silently discarding the result.
+- `external-registry-or-application` leads are preserved in their own `registry-application-review` branch. They are not automatically treated as External Reception.
+- High-confidence `independent-external-reception` rows are included in the External Reception verification branch.
+- Only `unattributed-or-ambiguous` and other unrecognized destinations remain in the manual queue. This includes unresolved authorship, citations whose destination is unclear, and results whose identity/relevance cannot yet be established.
 - The checkbox means only **include/exclude from further processing**. It does not confirm that an item belongs to External Reception. Manually accepted rows carry `destination_classification: requires-destination-review`.
-- Post-review deduplication separates `author-corpus`, `external-reception`, and unresolved destination groups, so one type cannot be merged into another.
+- Post-review deduplication separates author corpus, provisional author sources, External Reception, registry/application leads, and unresolved destination groups, so different types cannot be merged into one another.
+- A confirmed Instagram handle in SERP metadata and the author's Zenodo community URL are recognized as author-owned sources; Hugging Face owner slugs and recognized LinkedIn/Witter account slugs are classified as author-associated sources.
 - A missing relevance signal is **not** an automatic rejection. The result remains reviewable because SERP snippets and metadata can be incomplete.
 
 The original discovery JSON is not modified. The reviewed export retains every original result occurrence and provenance row. No URL, DOI, or arXiv deduplication happens before this human decision.
