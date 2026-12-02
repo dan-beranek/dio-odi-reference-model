@@ -11,6 +11,75 @@ class SerperOneOffTests(unittest.TestCase):
         profile, _ = serper.load_canonical_context()
         self.assertIn("Semantic Connectome", profile["concept_anchors"])
 
+    def test_serper_queries_include_all_eligible_work_titles_and_dois(self):
+        profile = {
+            "identity_queries": [],
+            "identity_phrases": [],
+            "concept_anchors": [],
+            "work_title_query_limit": 1,
+            "identifier_query_limit": 1,
+            "excluded_work_titles": [],
+            "relationship_queries": [],
+        }
+        works = {
+            "author": {"name": "Researcher", "orcid": "0000-0000-0000-0000"},
+            "works": [
+                {
+                    "id": "paper-one",
+                    "title": "First Canonical Paper",
+                    "type": "publication-preprint",
+                    "version_doi": "10.5281/zenodo.1111111",
+                    "concept_doi": "10.5281/zenodo.1111110",
+                },
+                {
+                    "id": "paper-two",
+                    "title": "Second Canonical Paper",
+                    "type": "publication-article",
+                    "versions": [
+                        {"version": "1.0", "doi": "10.5281/zenodo.2222222"},
+                    ],
+                },
+                {
+                    "id": "software",
+                    "title": "Software Is Not a Work-Title Query",
+                    "type": "software",
+                    "version_doi": "10.5281/zenodo.3333333",
+                },
+                {
+                    "id": "arxiv-paper",
+                    "title": "Third Canonical Paper",
+                    "type": "publication-preprint",
+                    "version_doi": "10.5281/zenodo.4444444",
+                    "arxiv": {"id": "2610.37407"},
+                },
+            ],
+        }
+
+        queries = serper.build_serper_queries(profile, works)
+        title_queries = [
+            item["query"] for item in queries
+            if item["group"] == "known-work-title"
+        ]
+        doi_queries = [
+            item["query"] for item in queries
+            if item["group"] == "work-identifier"
+            and item["query"].startswith('"10.')
+        ]
+        arxiv_queries = [
+            item["query"] for item in queries
+            if item["group"] == "work-identifier"
+            and ("2610.37407" in item["query"] or "arXiv:2610.37407" in item["query"])
+        ]
+
+        self.assertEqual(len(title_queries), 3)
+        self.assertIn('"First Canonical Paper"', title_queries)
+        self.assertIn('"Second Canonical Paper"', title_queries)
+        self.assertIn('"Third Canonical Paper"', title_queries)
+        self.assertEqual(len(doi_queries), 4)
+        self.assertGreaterEqual(len(arxiv_queries), 5)
+        self.assertTrue(any('"https://arxiv.org/abs/2610.37407"' == q for q in arxiv_queries))
+        self.assertTrue(any('intext:"arxiv.org/abs/2610.37407"' == q for q in arxiv_queries))
+
     def test_build_serper_query_does_not_inject_a_domain_exclusion(self):
         self.assertEqual(
             serper.build_serper_query('"DIO/ODI"'),
