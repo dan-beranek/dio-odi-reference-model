@@ -390,5 +390,29 @@ class SerperOneOffTests(unittest.TestCase):
         self.assertEqual(candidates[0]["serp_title"], "An organic result without a URL")
 
 
+
+    def test_serper_requests_are_delayed_and_rate_limit_stops_the_run(self):
+        queries = [
+            {"id": "q1", "query": "first", "group": "identity"},
+            {"id": "q2", "query": "second", "group": "identity"},
+        ]
+        error = discovery.DiscoveryError(
+            "HTTP 429 for https://google.serper.dev/search",
+            status_code=429,
+            retry_after=9,
+        )
+        with patch.object(discovery, "fetch_json", side_effect=error) as api_call, patch.object(serper.time, "sleep") as sleep:
+            rows, stats = serper.search_serper_private(
+                queries, "test-key", request_delay=4, max_pages_per_query=1
+            )
+        self.assertEqual(rows, [])
+        self.assertEqual(api_call.call_count, 1)
+        sleep.assert_called_once_with(9)
+        self.assertEqual(stats["requests_attempted"], 1)
+        self.assertEqual(stats["requests_failed"], 1)
+        self.assertEqual(stats["request_errors"][0]["status_code"], 429)
+        self.assertEqual(stats["request_errors"][0]["retry_after_seconds"], 9)
+        self.assertEqual(stats["per_query"][0]["stop_reason"], "request-error")
+
 if __name__ == "__main__":
     unittest.main()
