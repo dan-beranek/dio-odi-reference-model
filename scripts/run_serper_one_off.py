@@ -294,6 +294,7 @@ def build_candidate_records(
         identity = {
             "url": normalized_url or discovered_url,
             "query_id": str(hit.get("query_id") or ""),
+            "page": hit.get("page", 1),
             "position": hit.get("position"),
         }
         fingerprint = discovery.stable_fingerprint(identity)
@@ -330,6 +331,7 @@ def build_candidate_records(
             "snippet": source_description or search_snippet,
             "serp_title": search_title,
             "serp_snippet": search_snippet,
+            "serp_page": hit.get("page", 1),
             "serp_position": hit.get("position"),
             "search_query_id": hit.get("query_id"),
             "search_query": hit.get("query"),
