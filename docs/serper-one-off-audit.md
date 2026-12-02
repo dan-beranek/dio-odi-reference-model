@@ -4,7 +4,7 @@ This is a local, manually run discovery pass. It does not add Serper to the sche
 
 ## Discovery scope
 
-The runner uses the canonical DIO/ODI query profile, then submits each query to the Serper Google Search API.
+The runner uses the canonical DIO/ODI query profile, but overrides the shared provider caps for this Serper pass: it searches all eligible canonical work titles and all registered primary DOI identifiers, not just the first eight titles and six DOI values. Explicit title exclusions in the profile remain in force. It also searches every explicit arXiv identifier and its URL/operator variants.
 
 - The default is **100 organic results per page**, the maximum accepted by the Serper Search request schema.
 - The runner paginates with Serper's one-based `page` parameter. The default budget is **10 pages per query** (up to 1,000 organic result rows per query if Google supplies them). Use `--max-pages-per-query` to change this budget (1–100). Every page is a separate API request.
