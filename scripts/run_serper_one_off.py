@@ -43,28 +43,33 @@ def search_serper_private(
     gl: str | None = None,
     hl: str | None = None,
     results_per_query: int = 100,
+    max_pages_per_query: int = 10,
     fetch_json: Callable[..., Any] | None = None,
     fetch_page: Callable[..., Any] | None = None,
     fetch_pages: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Retain every organic result for manual review before any semantic deduplication.
+    """Retain every organic result across a bounded, paginated Serper search.
 
-    Repeated hits are kept as separate rows with their query and rank. Optional
-    primary-page fetching is cached by normalized URL, but it never removes a row.
+    Repeated hits are kept as separate rows with their query, page, and rank.
+    A short page does not end pagination; only an empty page, request failure,
+    or the explicit per-query page budget stops the loop.
     """
     if not api_key or not api_key.strip():
         raise ValueError("A Serper API key is required")
     if not 1 <= results_per_query <= 100:
         raise ValueError("results_per_query must be between 1 and 100")
+    if not 1 <= max_pages_per_query <= 100:
+        raise ValueError("max_pages_per_query must be between 1 and 100")
 
     request_json = fetch_json or discovery.fetch_json
     fetch_source_page = fetch_page or discovery.fetch_primary_page
     review_rows: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     page_cache: dict[str, dict[str, Any] | None] = {}
-    attempted = 0
-    succeeded = 0
-    failed = 0
+    queries_attempted = 0
+    requests_attempted = 0
+    requests_succeeded = 0
+    requests_failed = 0
     organic_results_seen = 0
     organic_results_without_url = 0
     organic_results_with_invalid_url = 0
@@ -72,125 +77,157 @@ def search_serper_private(
     first_party_urls_included = 0
     source_pages_fetched = 0
     source_pages_not_retrieved = 0
+    per_query_stats: list[dict[str, Any]] = []
+    stop_all_queries = False
 
     for query in queries:
-        attempted += 1
-        payload: dict[str, Any] = {
-            "q": build_serper_query(query["query"]),
-            "num": results_per_query,
-        }
-        # No default country or language is injected. Explicit overrides are
-        # available only when the operator deliberately wants localization.
-        if gl:
-            payload["gl"] = gl
-        if hl:
-            payload["hl"] = hl
+        if stop_all_queries:
+            break
+        queries_attempted += 1
+        query_pages = 0
+        query_results = 0
+        stop_reason = "page-budget-reached"
 
-        try:
-            response = request_json(
-                SERPER_ENDPOINT,
-                method="POST",
-                headers={
-                    "X-API-KEY": api_key,
-                    "Content-Type": "application/json",
-                },
-                payload=payload,
-                timeout=60,
-            )
-            if not isinstance(response, dict) or response.get("error"):
-                failed += 1
-                continue
-            organic = response.get("organic", [])
-            if not isinstance(organic, list):
-                failed += 1
-                continue
-            succeeded += 1
-        except discovery.DiscoveryError as exc:
-            failed += 1
-            # Invalid credentials or rate limits are not helped by spending the
-            # remaining quota on identical requests. Never persist provider text.
-            detail = str(exc)
-            if any(code in detail for code in ("HTTP 401", "HTTP 403", "HTTP 429")):
-                break
-            continue
-
-        for index, result in enumerate(organic, start=1):
-            if not isinstance(result, dict):
-                continue
-            organic_results_seen += 1
-
-            locator_value = result.get("link")
-            locator = (
-                locator_value.strip()
-                if isinstance(locator_value, str) and locator_value.strip()
-                else ""
-            )
-            search_observation = {
-                "provider": "Serper Google Search API",
-                "query_id": query.get("id", ""),
-                "query": query.get("query", ""),
-                "query_group": query.get("group", ""),
-                "position": result.get("position", index),
-                "title": str(result.get("title") or ""),
-                "snippet": str(result.get("snippet") or ""),
-                "date": result.get("date"),
-                "url": locator,
+        for page_number in range(1, max_pages_per_query + 1):
+            payload: dict[str, Any] = {
+                "q": build_serper_query(query["query"]),
+                "num": results_per_query,
+                "page": page_number,
             }
+            # No default country or language is injected. Explicit overrides are
+            # available only when the operator deliberately wants localization.
+            if gl:
+                payload["gl"] = gl
+            if hl:
+                payload["hl"] = hl
 
-            normalized_url = discovery.normalise_url(locator) if locator else ""
-            if not locator:
-                organic_results_without_url += 1
-            elif not normalized_url:
-                organic_results_with_invalid_url += 1
+            requests_attempted += 1
+            try:
+                response = request_json(
+                    SERPER_ENDPOINT,
+                    method="POST",
+                    headers={
+                        "X-API-KEY": api_key,
+                        "Content-Type": "application/json",
+                    },
+                    payload=payload,
+                    timeout=120,
+                )
+                if not isinstance(response, dict) or response.get("error"):
+                    requests_failed += 1
+                    stop_reason = "request-error"
+                    break
+                organic = response.get("organic", [])
+                if not isinstance(organic, list):
+                    requests_failed += 1
+                    stop_reason = "invalid-organic-response"
+                    break
+                requests_succeeded += 1
+                query_pages += 1
+            except discovery.DiscoveryError as exc:
+                requests_failed += 1
+                stop_reason = "request-error"
+                # Invalid credentials or rate limits are not helped by spending
+                # quota on more pages or identical subsequent queries.
+                detail = str(exc)
+                if any(code in detail for code in ("HTTP 401", "HTTP 403", "HTTP 429")):
+                    stop_all_queries = True
+                break
 
-            source_page = None
-            if normalized_url:
-                if normalized_url in seen_urls:
-                    duplicate_url_occurrences += 1
-                else:
-                    seen_urls.add(normalized_url)
+            if not organic:
+                stop_reason = "empty-page"
+                break
 
-                if discovery.is_first_party_url(locator):
-                    first_party_urls_included += 1
+            for index, result in enumerate(organic, start=1):
+                if not isinstance(result, dict):
+                    continue
+                organic_results_seen += 1
+                query_results += 1
 
-                if fetch_pages:
-                    if normalized_url not in page_cache:
-                        try:
-                            page = fetch_source_page(locator)
-                        except discovery.DiscoveryError:
-                            page = None
-                        page_cache[normalized_url] = (
-                            page if isinstance(page, dict) else None
-                        )
-                        if page_cache[normalized_url] is None:
-                            source_pages_not_retrieved += 1
-                        else:
-                            source_pages_fetched += 1
-                        time.sleep(0.1)
-                    source_page = page_cache[normalized_url]
+                locator_value = result.get("link")
+                locator = (
+                    locator_value.strip()
+                    if isinstance(locator_value, str) and locator_value.strip()
+                    else ""
+                )
+                search_observation = {
+                    "provider": "Serper Google Search API",
+                    "query_id": query.get("id", ""),
+                    "query": query.get("query", ""),
+                    "query_group": query.get("group", ""),
+                    "page": page_number,
+                    "position": result.get("position", index),
+                    "title": str(result.get("title") or ""),
+                    "snippet": str(result.get("snippet") or ""),
+                    "date": result.get("date"),
+                    "url": locator,
+                }
 
-            # One row per organic result, including repeated URLs and failed
-            # fetches. The human reviewer sees what Google returned and why.
-            review_rows.append({
-                "discovered_url": locator,
-                "normalized_url": normalized_url,
-                "source_page": source_page,
-                "page_fetch_status": (
-                    "not-requested" if not fetch_pages
-                    else "fetched" if source_page is not None
-                    else "not-retrieved" if normalized_url
-                    else "invalid-or-missing-url"
-                ),
-                "search_observation": search_observation,
-            })
+                normalized_url = discovery.normalise_url(locator) if locator else ""
+                if not locator:
+                    organic_results_without_url += 1
+                elif not normalized_url:
+                    organic_results_with_invalid_url += 1
 
-        # A small delay keeps the one-off run polite; no automatic retries.
-        time.sleep(0.15)
+                source_page = None
+                if normalized_url:
+                    if normalized_url in seen_urls:
+                        duplicate_url_occurrences += 1
+                    else:
+                        seen_urls.add(normalized_url)
+
+                    if discovery.is_first_party_url(locator):
+                        first_party_urls_included += 1
+
+                    if fetch_pages:
+                        if normalized_url not in page_cache:
+                            try:
+                                page = fetch_source_page(locator)
+                            except discovery.DiscoveryError:
+                                page = None
+                            page_cache[normalized_url] = (
+                                page if isinstance(page, dict) else None
+                            )
+                            if page_cache[normalized_url] is None:
+                                source_pages_not_retrieved += 1
+                            else:
+                                source_pages_fetched += 1
+                            time.sleep(0.1)
+                        source_page = page_cache[normalized_url]
+
+                # One row per organic result, including repeated URLs and failed
+                # fetches. The human reviewer sees what Google returned and why.
+                review_rows.append({
+                    "discovered_url": locator,
+                    "normalized_url": normalized_url,
+                    "source_page": source_page,
+                    "page_fetch_status": (
+                        "not-requested" if not fetch_pages
+                        else "fetched" if source_page is not None
+                        else "not-retrieved" if normalized_url
+                        else "invalid-or-missing-url"
+                    ),
+                    "search_observation": search_observation,
+                })
+
+            # Serper's Search API exposes a page number but no reliable next-page
+            # token. A short page is not treated as an end marker; continue until
+            # a page is empty, the request fails, or the configured budget ends.
+            time.sleep(0.15)
+
+        per_query_stats.append({
+            "query_id": query.get("id", ""),
+            "pages_requested": query_pages,
+            "organic_results": query_results,
+            "stop_reason": stop_reason,
+        })
 
     stats = {
-        "queries_attempted": attempted,
-        "requests_succeeded": succeeded,
-        "requests_failed": failed,
+        "queries_attempted": queries_attempted,
+        "requests_attempted": requests_attempted,
+        "requests_succeeded": requests_succeeded,
+        "requests_failed": requests_failed,
+        "pages_with_results": sum(item["pages_requested"] for item in per_query_stats),
         "organic_results_seen": organic_results_seen,
         "organic_results_without_url": organic_results_without_url,
         "organic_results_with_invalid_url": organic_results_with_invalid_url,
@@ -201,6 +238,8 @@ def search_serper_private(
         "source_page_fetch_requested": fetch_pages,
         "source_pages_fetched": source_pages_fetched,
         "source_pages_not_retrieved": source_pages_not_retrieved,
+        "max_pages_per_query": max_pages_per_query,
+        "per_query": per_query_stats,
     }
     return review_rows, stats
 
@@ -384,6 +423,7 @@ def run_audit(
     gl: str | None = None,
     hl: str | None = None,
     results_per_query: int = 100,
+    max_pages_per_query: int = 10,
     fetch_pages: bool = False,
 ) -> dict[str, Any]:
     """Run one Serper pass and return a source-page-only review report."""
@@ -400,6 +440,7 @@ def run_audit(
         gl=gl,
         hl=hl,
         results_per_query=results_per_query,
+        max_pages_per_query=max_pages_per_query,
         fetch_pages=fetch_pages,
     )
     if stats["requests_succeeded"] == 0:
@@ -432,6 +473,7 @@ def run_audit(
         "query_profile_version": profile.get("profile_version"),
         "query_count": len(queries),
         "results_per_query": results_per_query,
+        "max_pages_per_query": max_pages_per_query,
         "primary_page_fetch_enabled": fetch_pages,
         "provider_stats": stats,
         "candidate_count": len(candidates),
@@ -487,6 +529,12 @@ def main() -> int:
         help="Maximum organic results per query (1-100, default: 100)",
     )
     parser.add_argument(
+        "--max-pages-per-query",
+        type=int,
+        default=10,
+        help="Maximum Serper result pages per query (1-100, default: 10)",
+    )
+    parser.add_argument(
         "--fetch-pages",
         action="store_true",
         help="Also fetch each unique result URL; failures remain in the review queue",
@@ -505,6 +553,7 @@ def main() -> int:
             gl=args.gl,
             hl=args.hl,
             results_per_query=args.results_per_query,
+            max_pages_per_query=args.max_pages_per_query,
             fetch_pages=args.fetch_pages,
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -523,7 +572,8 @@ def main() -> int:
         f"{report['query_count']} queries, "
         f"{report['organic_result_count']} organic results retained, "
         f"{report['candidate_count']} review rows; "
-        f"{report['provider_stats']['unique_source_urls']} unique URLs."
+        f"{report['provider_stats']['unique_source_urls']} unique URLs; "
+        f"{report['provider_stats']['requests_attempted']} API requests."
     )
     print(f"Local report: {args.output}")
     return 0
