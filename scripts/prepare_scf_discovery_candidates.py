@@ -437,7 +437,10 @@ def search_brave_private(
                 },
                 timeout=15,
             )
-            results = payload.get("web", {}).get("results", []) if isinstance(payload, dict) else []
+            web_payload = payload.get("web") if isinstance(payload, dict) else None
+            if not isinstance(web_payload, dict):
+                raise DiscoveryError("Invalid Brave response")
+            results = web_payload.get("results", [])
             if not isinstance(results, list):
                 raise DiscoveryError("Invalid Brave response")
             successful_requests += 1
