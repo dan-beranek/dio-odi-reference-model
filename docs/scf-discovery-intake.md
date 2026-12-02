@@ -21,11 +21,12 @@ The profile can be extended when the identity vocabulary changes. Work-title que
 
 The collector uses adapters rather than a platform allowlist:
 
-- **Tavily Search** provides general indexed-web discovery. Configure the repository Actions secret TAVILY_API_KEY to enable it. Without that secret, the workflow still checks scholarly metadata indexes but labels the run scholarly-only; it must not be described as a broad web scan.
+- **Tavily Search** provides general indexed-web discovery and retains its current review-candidate metadata path. Configure the repository Actions secret TAVILY_API_KEY to enable it.
+- **Brave Search API** provides a second general-web index. Configure the repository Actions secret BRAVE_SEARCH_API_KEY to enable it. Brave responses are used only transiently to obtain candidate URLs; the collector does not retain or publish Brave titles, snippets, ranking, scores, or per-candidate query provenance. Each URL is fetched directly from its public source page, with redirect and public-IP validation. Only metadata and a short description parsed from that independently fetched page can enter the review report. Search request bodies and raw responses are not written to workflow logs, summaries, or artifacts.
 - **OpenAlex** searches scholarly works and author/work metadata. Basic queries are available without a key; an optional OPENALEX_API_KEY Actions secret can be supplied for the account's larger daily budget.
 - **Crossref** searches registered scholarly metadata through the public Works API. The collector uses the public author contact in metadata/works.json as its polite-pool mailto parameter.
 
-The initial implementation deliberately uses public metadata and short search-result snippets. It does not crawl full pages, scrape social-network interfaces, or infer platform support. When discovery identifies a useful source with a stable record, feed, API, or change history, that source can later be added to a targeted monitor where appropriate.
+The collector uses two distinct general-web handling paths. Tavily's existing path retains short search-result snippets for review. Brave's private-discovery path treats Search API URLs only as transient locators: its search-result title, text, ranking, score, and result metadata are discarded in memory after the locator is used to fetch the original public HTML page. The page fetcher accepts only HTTP(S) HTML, rejects destinations resolving to non-public IP addresses (including redirect targets), and limits response size and request time. Candidate titles, dates, and short descriptions for this path are parsed from the fetched source page, not copied from Brave. The shared canonical query profile remains the query source; per-candidate Brave query provenance is not retained. The collector does not scrape social-network interfaces or infer platform support.
 
 The workflow runs daily at 07:17 UTC and can also be started manually. Search queries are not limited to a publication-date window: a page newly indexed today may describe an older event, and a current search result is not reliable evidence of when the underlying event occurred.
 
@@ -82,13 +83,13 @@ These are matching outcomes, not semantic judgments. A result may still be a dup
 
 Each run creates:
 
-- scf-discovery-candidates.json — structured candidate records, snippets, URLs, identifiers, dates, relevance signals, query provenance, provider observations, and current reference status;
+- scf-discovery-candidates.json — structured candidate records, source URLs, identifiers, dates, relevance signals, and provider observations. Tavily observations retain the existing query/snippet fields; Brave-derived candidates contain only independently fetched source-page metadata and do not retain Brave result data or per-candidate queries;
 - scf-discovery-candidates.md — a human-readable triage report containing query and provider coverage.
 
 Reports are uploaded as GitHub Actions artifacts for 30 days and the Markdown report is added to the workflow summary. An API error from an enabled provider is reported as an incomplete scan; missing Tavily credentials are not silently passed off as general-web coverage.
 
 Zenodo record landing pages are matched to registered Zenodo DOIs through their numeric record IDs. This prevents already registered archived versions from reappearing as new review candidates merely because a search provider returned the `zenodo.org/records/{id}` URL instead of the DOI URL.
 
-The collector is review-only. It does not assign SCF event IDs, classify semantic change, decide whether an event is material, establish a definitive event date, update the External Reception Registry or any other canonical registry, modify semantic-change-feed/events.json, increment the feed version, create an archive, open issues, or deploy the site. All discovered items remain candidates for editorial assessment against primary evidence.
+The collector is review-only. It does not assign SCF event IDs, classify semantic change, decide whether an event is material, establish a definitive event date, update the External Reception Registry or any other canonical registry, modify semantic-change-feed/events.json, increment the feed version, create an archive, open issues, or deploy the site. All discovered items remain candidates for editorial assessment against primary evidence. Brave Search responses are not published or archived; only metadata from independently fetched source pages can become Brave-discovered review candidates.
 
 The workflow reads the canonical registries but does not make any changes to them. No search provider is treated as an authority for DIO/ODI identity or for the truth of a candidate's claims.
