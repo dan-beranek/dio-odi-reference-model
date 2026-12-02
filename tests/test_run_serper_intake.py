@@ -1,0 +1,205 @@
+import unittest
+from unittest.mock import Mock
+
+from scripts import prepare_scf_discovery_candidates as discovery
+from scripts.deduplicate_serper_review import build_deduplication_report
+from scripts.run_serper_intake import (
+    apply_automatic_triage,
+    prepare_automatic_verification,
+    run_automated_intake,
+)
+
+
+class AutomatedSerperIntakeTests(unittest.TestCase):
+    def setUp(self):
+        self.profile = {
+            "identity_phrases": [
+                "Digital Identity Optimization",
+                "Ontology of Digital Identity",
+                "DIO/ODI",
+            ],
+            "concept_anchors": ["Semantic Connectome"],
+        }
+        self.works = {
+            "author": {
+                "name": "Daniel Beránek",
+                "orcid": "0009-0004-0050-0264",
+                "person_uri": "https://danielberanek.cz/#person",
+            },
+            "works": [{
+                "id": "manifest",
+                "title": "Manifest of DIO/ODI",
+                "version_doi": "10.5281/zenodo.1234567",
+            }],
+        }
+        self.context = discovery.build_known_context(
+            self.works, {}, {}, {}, {"events": []}
+        )
+        self.context["orcid_values"] = [self.works["author"]["orcid"]]
+        self.context["author_names"] = [self.works["author"]["name"]]
+
+    def test_all_unreviewed_occurrences_are_sent_to_verification(self):
+        report = {
+            "candidates": [
+                {"candidate_id": "pending", "human_review_status": "pending"},
+                {"candidate_id": "explicitly-excluded", "human_review_status": "rejected"},
+            ]
+        }
+        prepared = prepare_automatic_verification(report)
+        self.assertEqual(prepared["candidates"][0]["processing_decision"], "include")
+        self.assertEqual(prepared["candidates"][1]["processing_decision"], "exclude")
+        self.assertFalse(
+            prepared["automation_intake_policy"]["per_result_human_decision_required"]
+        )
+
+    def test_fetched_low_evidence_result_is_excluded_but_retained_in_audit(self):
+        report = {
+            "report_type": "serper-one-off-post-review-verification",
+            "candidates": [{
+                "candidate_id": "unrelated",
+                "source_url": "https://example.org/unrelated",
+                "processing_decision": "review",
+                "automation_intake": {"serp_evidence": {}},
+                "verification": {
+                    "status": "needs-manual-review",
+                    "page_fetch_status": "fetched",
+                    "matched_signals": [],
+                    "primary_doi_values": [],
+                    "referenced_doi_values": [],
+                    "primary_arxiv_ids": [],
+                    "referenced_arxiv_ids": [],
+                    "relevance_score": 0,
+                },
+            }],
+        }
+        routed = apply_automatic_triage(report)
+        row = routed["candidates"][0]
+        self.assertEqual(len(routed["candidates"]), 1)
+        self.assertEqual(row["processing_decision"], "exclude")
+        self.assertEqual(
+            row["verification"]["status"], "auto-excluded-low-evidence"
+        )
+        self.assertEqual(row["destination_classification"], "excluded-low-evidence")
+        self.assertEqual(routed["automation_summary"]["auto_excluded_low_evidence"], 1)
+
+    def test_unavailable_source_is_retained_in_a_separate_unverified_bucket(self):
+        report = {
+            "candidates": [{
+                "candidate_id": "unavailable",
+                "source_url": "https://example.org/blocked",
+                "processing_decision": "review",
+                "automation_intake": {"serp_evidence": {"matched_signals": ["core-identity-phrase"]}},
+                "verification": {
+                    "status": "needs-manual-review",
+                    "page_fetch_status": "not-retrieved",
+                    "matched_signals": [],
+                    "relevance_score": 0,
+                },
+            }]
+        }
+        routed = apply_automatic_triage(report)
+        row = routed["candidates"][0]
+        self.assertEqual(row["processing_decision"], "include")
+        self.assertEqual(
+            row["verification"]["status"], "auto-routed-unverified-source"
+        )
+        self.assertEqual(row["destination_classification"], "unverified-source")
+        self.assertEqual(routed["automation_summary"]["manual_exceptions"], 0)
+
+    def test_relevant_but_unattributed_source_is_grouped_without_becoming_er(self):
+        url = "https://example.org/reference"
+        page = {
+            "title": "Digital Identity Optimization overview",
+            "url": url,
+            "content": "This page discusses Digital Identity Optimization and its concepts.",
+            "public_description": "A third-party overview.",
+            "published_date": None,
+        }
+        candidates = [
+            {
+                "candidate_id": "occurrence-one",
+                "source_url": url,
+                "source_urls": [url],
+                "title": "DIO overview",
+                "serp_title": "DIO overview",
+                "serp_snippet": "",
+                "search_observation": {"query_id": "identity", "query": '"DIO/ODI"', "query_group": "identity"},
+                "matched_signals": [],
+                "doi_values": [],
+                "referenced_doi_values": [],
+                "primary_arxiv_ids": [],
+                "referenced_arxiv_ids": [],
+                "relevance_score": 0,
+            },
+            {
+                "candidate_id": "occurrence-two",
+                "source_url": url,
+                "source_urls": [url],
+                "title": "DIO overview",
+                "serp_title": "DIO overview",
+                "serp_snippet": "",
+                "search_observation": {"query_id": "identity", "query": '"DIO/ODI"', "query_group": "identity"},
+                "matched_signals": [],
+                "doi_values": [],
+                "referenced_doi_values": [],
+                "primary_arxiv_ids": [],
+                "referenced_arxiv_ids": [],
+                "relevance_score": 0,
+            },
+        ]
+        fetcher = Mock(return_value=page)
+        verified, grouped, exceptions = run_automated_intake(
+            {"report_type": "serper-one-off-manual-review-queue", "candidates": candidates},
+            profile=self.profile,
+            context=self.context,
+            fetch_page=fetcher,
+            page_fetch_delay=0,
+        )
+
+        self.assertEqual(fetcher.call_count, 1)
+        self.assertEqual(len(verified["candidates"]), 2)
+        self.assertEqual(
+            {row["verification"]["status"] for row in verified["candidates"]},
+            {"auto-routed-unattributed-lead"},
+        )
+        self.assertEqual(
+            {row["destination_classification"] for row in verified["candidates"]},
+            {"unattributed-or-ambiguous"},
+        )
+        self.assertEqual(grouped["counts"]["unique_identity_groups"], 1)
+        self.assertEqual(grouped["groups"][0]["candidate_count"], 2)
+        self.assertEqual(exceptions["exception_count"], 0)
+        self.assertFalse(grouped["review_policy"]["canonical_registry_writes"])
+        self.assertFalse(grouped["review_policy"]["semantic_change_feed_writes"])
+
+    def test_provisional_identical_identifiers_stay_separate_by_destination(self):
+        key = "doi:10.5281/zenodo.1234567"
+        review = {
+            "report_type": "serper-one-off-post-review-verification",
+            "candidates": [
+                {
+                    "candidate_id": "unattributed",
+                    "processing_decision": "include",
+                    "verification": {"status": "auto-routed-unattributed-lead"},
+                    "destination_classification": "unattributed-or-ambiguous",
+                    "post_review_deduplication_key": key,
+                },
+                {
+                    "candidate_id": "external-lead",
+                    "processing_decision": "include",
+                    "verification": {"status": "auto-routed-external-reception-lead"},
+                    "destination_classification": "external-reception-lead",
+                    "post_review_deduplication_key": key,
+                },
+            ],
+        }
+        grouped = build_deduplication_report(review)
+        self.assertEqual(grouped["counts"]["unique_identity_groups"], 2)
+        self.assertEqual(
+            {group["destination_classification"] for group in grouped["groups"]},
+            {"unattributed-or-ambiguous", "external-reception-lead"},
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
