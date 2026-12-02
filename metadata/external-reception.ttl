@@ -48,6 +48,13 @@
     schema:name "DIO/ODI Reference Vocabulary — BioRegistry prefix record"@en ;
     schema:url <https://bioregistry.io/registry/dio-odi> .
 
+<https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "An external directory listing for the public DIO/ODI MCP server. The listing URL identifies the server using the published identifier io.github.dan-beranek/dio-odi-mcp. This record preserves mcptry as an external MCP discovery surface; it does not assert independent technical review, endorsement, or third-party adoption."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — mcptry server directory listing"@en ;
+    schema:url <https://mcptry.com/servers/io.github.dan-beranek/dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix> a schema:CreativeWork ;
     dcterms:source <https://semantic.farm/registry/dio-odi>,
         <https://semantic.farm/summary> ;
@@ -77,6 +84,7 @@
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-neo-konsi-permission-escalation>,
