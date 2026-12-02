@@ -484,6 +484,9 @@ class DiscoveryIntakeTests(unittest.TestCase):
         queries = discovery.build_search_queries(self.profile, self.works)
         self.assertEqual(queries[0]["query"], '"Digital Identity Optimization"')
         self.assertTrue(any(item["id"] == "author-orcid" for item in queries))
+        self.assertFalse(any(item["id"] == "author-identity" for item in queries))
+        self.assertFalse(any("Daniel Beránek" in item["query"] for item in queries))
+        self.assertFalse(any("Identity Collapse" in item["query"] or "Semantic Fragmentation" in item["query"] or "K6" in item["query"] for item in queries))
         self.assertTrue(any(item["id"] == "work-doi-1" for item in queries))
         self.assertFalse(any("10.9999/external-reference" in item["query"] for item in queries))
         self.assertEqual(
