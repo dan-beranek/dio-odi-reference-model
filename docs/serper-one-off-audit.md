@@ -51,7 +51,7 @@ Increase the result-page budget explicitly when a broader and more expensive pas
 python scripts/run_serper_one_off.py --max-pages-per-query 20
 ```
 
-With 25 queries, the default budget can issue up to 250 Serper requests; a 20-page budget can issue up to 500. The report's `provider_stats.requests_attempted` and `per_query` records show the actual request count and where each query stopped.
+The upper bound is the report's actual `query_count` multiplied by `max_pages_per_query`. Because all eligible work titles and DOI identifiers are included, the query count is derived from the current canonical registry and can change when that registry changes. The report's `provider_stats.requests_attempted` and `per_query` records show the actual request count and where each query stopped.
 
 A fetch is cached by normalized URL only to avoid repeating the same network request. This cache does not collapse review rows. Failed fetches remain in the queue with `page_fetch_status: not-retrieved`.
 
