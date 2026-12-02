@@ -25,7 +25,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1043,12 +1043,36 @@ def build_known_context(
     }
 
 
-def detect_source_ownership(url: str, context: dict[str, Any]) -> dict[str, str] | None:
-    """Return a cautious ownership/profile signal derived from canonical author metadata."""
+def detect_source_ownership(
+    url: str, context: dict[str, Any], content: str = ""
+) -> dict[str, str] | None:
+    """Return an ownership/profile signal backed by canonical identity or explicit source metadata."""
     parsed = urlparse(url)
     host = (parsed.hostname or "").casefold()
-    path = (parsed.path or "").casefold()
+    path = unquote(parsed.path or "").casefold()
     normalised = normalise_url(url)
+
+    # The DIO/ODI Zenodo community is an author-managed project space, not
+    # independent reception. Preserve it in the author genealogy/distribution.
+    if host in {"zenodo.org", "www.zenodo.org"} and path.startswith(
+        "/communities/digital-identity-optimization-dio"
+    ):
+        return {
+            "subclass": "author-managed-platform-community",
+            "confidence": "high",
+            "basis": "The URL identifies the author-managed DIO Zenodo community.",
+        }
+
+    # Instagram post permalinks do not contain the account handle. Only infer
+    # ownership when the SERP metadata explicitly names the author's confirmed handle.
+    if (
+        host == "instagram.com" or host.endswith(".instagram.com")
+    ) and re.search(r"(?<![\\w.])@?danielberanek\\.cz(?![\\w])", content, re.IGNORECASE):
+        return {
+            "subclass": "author-associated-social-content",
+            "confidence": "high",
+            "basis": "The Instagram result metadata explicitly identifies the author's confirmed @danielberanek.cz account.",
+        }
     if normalised and normalised in context.get("author_research_artifact_urls", set()):
         return {
             "subclass": "author-curated-research-artefact",
@@ -1120,14 +1144,20 @@ def detect_source_ownership(url: str, context: dict[str, Any]) -> dict[str, str]
     if host == "huggingface.co" and len(segments) >= 2 and segments[1] in handles:
         return {
             "subclass": "author-associated-distribution",
-            "confidence": "medium",
-            "basis": "The Hugging Face owner slug matches the canonical author name and the page refers to a canonical DIO/ODI work.",
+            "confidence": "high",
+            "basis": "The Hugging Face owner segment exactly matches the canonical author handle in DIO/ODI metadata.",
         }
     if host == "linkedin.com" or host.endswith(".linkedin.com"):
         return {
             "subclass": "author-associated-social-content",
-            "confidence": "medium",
-            "basis": "The LinkedIn URL slug contains the canonical author name; post ownership should still be confirmed on the platform.",
+            "confidence": "high",
+            "basis": "The LinkedIn post/article slug contains the canonical author's confirmed profile handle.",
+        }
+    if host == "witter.cz" and segments and segments[0].startswith("@"):
+        return {
+            "subclass": "author-associated-social-content",
+            "confidence": "high",
+            "basis": "The Witter account path contains the canonical author's name and confirmed SEO/copywriter account handle.",
         }
     if host == "bioregistry.io" and "contributor" in segments:
         return {
@@ -1504,7 +1534,12 @@ def classify_candidate(candidate: dict[str, Any], context: dict[str, Any]) -> di
         context["arxiv_to_work"][item] for item in arxiv_ids
         if item in context["arxiv_to_work"]
     )
-    ownership = detect_source_ownership(candidate.get("source_url", ""), context)
+    ownership_content = " ".join(str(candidate.get(field) or "") for field in (
+        "title", "snippet", "serp_title", "serp_snippet"
+    ))
+    ownership = detect_source_ownership(
+        candidate.get("source_url", ""), context, ownership_content
+    )
 
     if authorship == "author-listed":
         return {
