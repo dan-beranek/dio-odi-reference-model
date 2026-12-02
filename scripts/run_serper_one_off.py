@@ -251,6 +251,10 @@ def run_audit(
         hl=hl,
         results_per_query=results_per_query,
     )
+    if stats["requests_succeeded"] == 0:
+        raise discovery.DiscoveryError(
+            "Serper did not return any successful search response"
+        )
     candidates = build_candidate_records(pages, profile=profile, context=context)
 
     categories = {
