@@ -84,5 +84,39 @@ class SerperReviewDeduplicationTests(unittest.TestCase):
         self.assertFalse(report["review_policy"]["semantic_change_feed_writes"])
 
 
+    def test_same_identity_key_is_grouped_separately_by_destination(self):
+        review = {
+            "candidates": [
+                {
+                    "candidate_id": "author-1",
+                    "title": "Canonical author copy",
+                    "source_url": "https://zenodo.org/records/123",
+                    "source_urls": ["https://zenodo.org/records/123"],
+                    "human_review_status": "accepted",
+                    "destination_classification": "author-corpus",
+                    "post_review_deduplication_key": "doi:10.5281/zenodo.123",
+                },
+                {
+                    "candidate_id": "external-1",
+                    "title": "External mention",
+                    "source_url": "https://example.org/citation",
+                    "source_urls": ["https://example.org/citation"],
+                    "human_review_status": "accepted",
+                    "destination_classification": "external-reception",
+                    "post_review_deduplication_key": "doi:10.5281/zenodo.123",
+                },
+            ]
+        }
+
+        report = build_deduplication_report(review)
+
+        self.assertEqual(report["counts"]["unique_identity_groups"], 2)
+        destinations = {
+            group["destination_classification"] for group in report["groups"]
+        }
+        self.assertEqual(destinations, {"author-corpus", "external-reception"})
+        self.assertTrue(report["review_policy"]["author_corpus_never_merged_with_external_reception"])
+
+
 if __name__ == "__main__":
     unittest.main()
