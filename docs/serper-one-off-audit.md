@@ -11,7 +11,7 @@ This reuses the already collected results, so it spends **zero additional
 Serper search credits**:
 
 ```powershell
-python scripts/run_serper_intake.py --input-report ".local\\serper-one-off-review.json"
+python scripts/run_serper_intake.py --input-report ".local\serper-one-off-review.json"
 ```
 
 The script fetches each unique normalized source URL at most once during
