@@ -306,6 +306,58 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 self.assertEqual(dois, [expected_doi])
                 self.assertEqual(arxiv_ids, [expected_arxiv] if expected_arxiv else [])
 
+    def test_arxiv_extraction_requires_an_explicit_arxiv_reference(self):
+        self.assertEqual(
+            discovery.extract_arxiv_ids(
+                "arXiv:2610.37407v2 and https://arxiv.org/abs/2609.12345"
+            ),
+            ["2609.12345", "2610.37407"],
+        )
+        self.assertEqual(
+            discovery.extract_arxiv_ids("10.48550/arXiv.2610.37407"),
+            ["2610.37407"],
+        )
+        self.assertEqual(
+            discovery.extract_arxiv_ids(
+                "10.1287/orsc.1050.0133; "
+                "10.1145/3589335.3651245; "
+                "10.1109/tkde.2022.3200644; "
+                "10.13140/rg.2.2.36724.72320"
+            ),
+            [],
+        )
+
+    def test_doi_extraction_removes_common_asset_file_suffixes(self):
+        self.assertEqual(
+            discovery.extract_dois(
+                "https://zenodo.org/records/24085589/files/10.5281/zenodo.24085589.svg"
+            ),
+            ["10.5281/zenodo.24085589"],
+        )
+
+    def test_result_doi_field_resolves_primary_arxiv_identifier(self):
+        result = discovery.resolve_result(
+            {
+                "title": "A paper profile",
+                "url": "https://example.org/paper-profile",
+                "doi": "10.48550/arXiv.2610.37407",
+            },
+            provider="OpenAlex",
+            query={"id": "q", "query": '"arXiv:2610.37407"', "group": "work-identifier"},
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertEqual(result["primary_arxiv_ids"], ["2610.37407"])
+        self.assertIn("known-arxiv-identifier", result["matched_signals"])
+
+    def test_arxiv_doi_landing_url_resolves_its_arxiv_identifier(self):
+        dois, arxiv_ids = discovery.identifiers_from_url(
+            "https://doi.org/10.48550/arXiv.2610.37407"
+        )
+        self.assertEqual(dois, ["10.48550/arxiv.2610.37407"])
+        self.assertEqual(arxiv_ids, ["2610.37407"])
+
     def test_ssrn_doi_and_abstract_page_deduplicate(self):
         shared = {
             "title": "Digital Identity Optimization: A Test Framework",
@@ -480,6 +532,20 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "https://example.com/Article?v=2",
         )
 
+    def test_normalise_url_preserves_ambiguous_ref_and_source_parameters(self):
+        self.assertEqual(
+            discovery.normalise_url(
+                "https://example.org/article?ref=chapter-2&source=archive&utm_source=google"
+            ),
+            "https://example.org/article?ref=chapter-2&source=archive",
+        )
+
+    def test_normalise_url_rejects_malformed_port_without_crashing(self):
+        self.assertEqual(
+            discovery.normalise_url("https://example.org:not-a-port/article"),
+            "",
+        )
+
     def test_query_profile_has_no_platform_allowlist(self):
         queries = discovery.build_search_queries(self.profile, self.works)
         self.assertEqual(queries[0]["query"], '"Digital Identity Optimization"')
@@ -582,7 +648,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
             for candidate in report["candidates"]
         ))
 
-    def test_author_identifier_without_identity_or_work_signal_is_not_enough(self):
+    def test_author_identifier_without_identity_or_work_signal_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
                 "title": "Daniel Beranek profile",
@@ -599,9 +665,11 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNone(result)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["match_class"], "weak-identity-signal")
+        self.assertEqual(result["relevance_score"], 50)
 
-    def test_ambiguous_core_phrase_without_identity_context_is_filtered(self):
+    def test_ambiguous_core_phrase_without_identity_context_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
                 "title": "Technology Management for Digital Identity Optimization",
@@ -618,7 +686,9 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNone(result)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["match_class"], "weak-identity-signal")
+        self.assertIn("core-identity-phrase", result["matched_signals"])
 
     def test_core_phrase_with_author_identity_is_a_candidate(self):
         result = discovery.resolve_result(
@@ -640,7 +710,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertIn("author-linked-identity", result["matched_signals"])
 
-    def test_concept_anchor_requires_identity_context(self):
+    def test_concept_anchor_without_identity_context_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
                 "title": "Semantic Connectome overview",
@@ -657,7 +727,8 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNone(result)
+        self.assertIsNotNone(result)
+        self.assertIn("distinctive-concept-anchor", result["matched_signals"])
 
     def test_concept_anchor_with_core_identity_is_a_candidate(self):
         result = discovery.resolve_result(

@@ -1,5 +1,5 @@
 {
-  "profile_version": "0.2.1",
+  "profile_version": "0.2.2",
   "purpose": "Discovery anchors for the DIO/ODI identity. Exact outbound query strings are explicitly configured so that phrase matching and operator use are deliberate. Search terms come from the canonical identity, work registry and keyword grammar; no publication platform or external registry is preferred.",
   "identity_phrases": [
     "Digital Identity Optimization",

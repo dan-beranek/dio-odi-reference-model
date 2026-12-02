@@ -36,9 +36,12 @@ OPENALEX_ENDPOINT = "https://api.openalex.org/works"
 CROSSREF_ENDPOINT = "https://api.crossref.org/works"
 USER_AGENT = "DIO-ODI-SCF-Discovery/0.1 (+https://vocab.danielberanek.cz/)"
 MAX_RESPONSE_BYTES = 12_000_000
-TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source"}
-DOI_RE = re.compile(r"10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
-ARXIV_RE = re.compile(r"(?:arxiv:)?(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
+TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid"}
+DOI_RE = re.compile(r"(?<![\w])10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
+ARXIV_ID_RE = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
+ARXIV_LABELLED_RE = re.compile(r"\barxiv\s*:\s*(\d{4}\.\d{4,5})(?:v\d+)?\b", re.IGNORECASE)
+ARXIV_URL_RE = re.compile(r"(?:https?://)?(?:www\.)?arxiv\.org/(?:abs|pdf|html|format)/(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
+ARXIV_DOI_RE = re.compile(r"\b10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?\b", re.IGNORECASE)
 
 
 class DiscoveryError(RuntimeError):
@@ -66,13 +69,20 @@ def normalise_text(value: str) -> str:
 def normalise_url(value: str) -> str:
     if not isinstance(value, str) or not value.strip():
         return ""
-    parsed = urlparse(value.strip())
-    if parsed.scheme.casefold() not in {"http", "https"} or not parsed.netloc:
+    try:
+        parsed = urlparse(value.strip())
+        if parsed.scheme.casefold() not in {"http", "https"} or not parsed.netloc:
+            return ""
+        host = (parsed.hostname or "").casefold()
+        port = parsed.port
+    except ValueError:
+        # Malformed ports and bracketed hosts are retained by the calling
+        # review queue as invalid URLs instead of aborting the whole run.
         return ""
-    host = (parsed.hostname or "").casefold()
+    if not host:
+        return ""
     if host.startswith("www."):
         host = host[4:]
-    port = parsed.port
     netloc = host if port is None or (parsed.scheme == "https" and port == 443) or (
         parsed.scheme == "http" and port == 80
     ) else f"{host}:{port}"
@@ -100,6 +110,7 @@ def identifiers_from_url(value: str) -> tuple[list[str], list[str]]:
     arxiv_ids: set[str] = set()
     if host in {"doi.org", "dx.doi.org"}:
         dois.update(extract_dois(path))
+        arxiv_ids.update(extract_arxiv_ids(path))
     elif host == "zenodo.org" or host.endswith(".zenodo.org"):
         match = re.search(r"/records/(\d+)(?:/|$)", path)
         if match:
@@ -117,9 +128,9 @@ def identifiers_from_url(value: str) -> tuple[list[str], list[str]]:
         if abstract_id and abstract_id.isdigit():
             dois.add(f"10.2139/ssrn.{abstract_id}")
     elif host == "arxiv.org" or host.endswith(".arxiv.org"):
-        matches = ARXIV_RE.findall(path)
-        if matches:
-            arxiv_id = matches[-1].casefold()
+        match = ARXIV_URL_RE.search(clean)
+        if match:
+            arxiv_id = match.group(1).casefold()
             arxiv_ids.add(arxiv_id)
             dois.add(f"10.48550/arxiv.{arxiv_id}")
     return sorted({item.casefold() for item in dois}), sorted(arxiv_ids)
@@ -155,7 +166,30 @@ def extract_dois(*values: Any) -> list[str]:
         if not isinstance(value, str):
             continue
         for match in DOI_RE.findall(value):
-            found.add(match.rstrip(".,;:)]}>").casefold())
+            doi = match.rstrip(".,;:)]}>").casefold()
+            doi = re.sub(
+                r"\.(?:svg|png|jpe?g|gif|webp|pdf|html?|json|xml|ttl|rdf|nt|nq)$",
+                "",
+                doi,
+                flags=re.IGNORECASE,
+            )
+            if doi:
+                found.add(doi)
+    return sorted(found)
+
+
+def extract_arxiv_ids(*values: Any) -> list[str]:
+    """Extract arXiv identifiers only from explicit arXiv labels, URLs, or DOI forms.
+
+    A naked YYYY.NNNNN substring is not sufficient: bibliographic DOI suffixes
+    frequently contain the same shape and must not be misclassified as arXiv IDs.
+    """
+    found: set[str] = set()
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        for pattern in (ARXIV_LABELLED_RE, ARXIV_URL_RE, ARXIV_DOI_RE):
+            found.update(match.group(1).casefold() for match in pattern.finditer(value))
     return sorted(found)
 
 
@@ -719,15 +753,37 @@ def build_search_queries(
 
         arxiv = work.get("arxiv")
         if isinstance(arxiv, dict) and isinstance(arxiv.get("id"), str):
-            arxiv_count += 1
-            add(
-                f"work-arxiv-{arxiv_count}",
-                f'"arXiv:{arxiv["id"]}"',
-                "work-identifier",
-            )
-
-        if identifier_count >= identifier_limit and arxiv_count:
-            break
+            arxiv_id = arxiv["id"].strip()
+            if ARXIV_ID_RE.fullmatch(arxiv_id):
+                arxiv_count += 1
+                add(
+                    f"work-arxiv-{arxiv_count}",
+                    f'"arXiv:{arxiv_id}"',
+                    "work-identifier",
+                )
+                # Search for the canonical URL as quoted text and as an explicit
+                # in-text reference. These target third-party mirrors, summaries,
+                # citations, and automated arXiv-processing pages across the web.
+                add(
+                    f"work-arxiv-abs-url-{arxiv_count}",
+                    f'"https://arxiv.org/abs/{arxiv_id}"',
+                    "work-identifier",
+                )
+                add(
+                    f"work-arxiv-abs-domain-{arxiv_count}",
+                    f'"arxiv.org/abs/{arxiv_id}"',
+                    "work-identifier",
+                )
+                add(
+                    f"work-arxiv-intext-{arxiv_count}",
+                    f'intext:"arxiv.org/abs/{arxiv_id}"',
+                    "work-identifier",
+                )
+                add(
+                    f"work-arxiv-inurl-{arxiv_count}",
+                    f"inurl:{arxiv_id}",
+                    "work-identifier",
+                )
 
     return queries
 
@@ -1153,15 +1209,17 @@ def resolve_result(
     primary_dois = set(extract_dois(result.get("doi")))
     url_dois, url_arxiv_ids = identifiers_from_url(clean_url)
     primary_dois.update(url_dois)
-    primary_arxiv_ids = {
-        match.casefold() for match in ARXIV_RE.findall(str(result.get("arxiv_id") or ""))
-    }
+    structured_arxiv_id = str(result.get("arxiv_id") or "").strip()
+    structured_arxiv_match = ARXIV_ID_RE.fullmatch(structured_arxiv_id)
+    primary_arxiv_ids = (
+        {structured_arxiv_match.group(1).casefold()}
+        if structured_arxiv_match else set()
+    )
     primary_arxiv_ids.update(url_arxiv_ids)
+    primary_arxiv_ids.update(extract_arxiv_ids(result.get("doi")))
     referenced_dois = set(extract_dois(title, content))
     referenced_dois.difference_update(primary_dois)
-    referenced_arxiv_ids = {
-        match.casefold() for match in ARXIV_RE.findall(" ".join((title, content)))
-    }
+    referenced_arxiv_ids = set(extract_arxiv_ids(title, content))
     referenced_arxiv_ids.difference_update(primary_arxiv_ids)
 
     work_ids: set[str] = set()
@@ -1233,15 +1291,11 @@ def resolve_result(
         elif authors_text.strip():
             authorship_status = "other-authors-listed"
 
-    strong = {
-        "distinctive-identity-phrase", "exact-known-work-title",
-        "similar-known-work-title", "known-doi", "known-doi-reference",
-        "known-arxiv-reference", "known-arxiv-identifier",
-        "author-linked-identity", "identity-linked-concept",
-    }
-    if not strong.intersection(matched_signals):
-        return None
-
+    # Discovery is intentionally high-recall. Signals and scores describe the
+    # strength of a possible DIO/ODI relation; they never decide whether a result
+    # enters the human review queue. In particular, a result returned for an
+    # explicit URL/identifier query must survive even when its page metadata has
+    # no canonical phrase, author name, DOI, or arXiv marker.
     if (
         "known-doi" in matched_signals
         or "exact-known-work-title" in matched_signals
@@ -1259,8 +1313,15 @@ def resolve_result(
         or "author-linked-identity" in matched_signals
     ):
         match_class, relevance = "identity-linked-identity", 90
-    else:
+    elif (
+        "identity-linked-concept" in matched_signals
+        or "distinctive-concept-anchor" in matched_signals
+    ):
         match_class, relevance = "identity-linked-concept", 75
+    elif matched_signals:
+        match_class, relevance = "weak-identity-signal", 50
+    else:
+        match_class, relevance = "unmatched-review-lead", 0
 
     published = (
         result.get("published_date") or result.get("publication_date")
