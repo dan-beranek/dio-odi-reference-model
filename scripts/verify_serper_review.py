@@ -166,9 +166,13 @@ def verify_candidate(
         status = "verified"
         reason = "Strukturované údaje potvrzují externí autorství a vazbu na známou práci."
         verified_destination = "external-reception"
-    elif category == "external-registry-or-application" and confidence in {"medium", "high"}:
+    elif (
+        category == "external-registry-or-application"
+        and confidence in {"medium", "high"}
+        and (signals or primary_ids or referenced_ids or relevance_score)
+    ):
         status = "verified"
-        reason = "Pravidla rozpoznala externí registr nebo aplikaci; nejde o automatické potvrzení External Reception."
+        reason = "Pravidla rozpoznala externí registr nebo aplikaci a existuje také signál vazby na DIO/ODI; nejde o automatické potvrzení External Reception."
         verified_destination = "registry-or-application"
     else:
         status = "needs-manual-review"
