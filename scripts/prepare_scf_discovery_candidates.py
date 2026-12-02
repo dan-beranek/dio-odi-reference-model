@@ -8,23 +8,29 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
+import ipaddress
 import json
 from email.utils import parsedate_to_datetime
 import os
 import re
+import socket
+import ssl
 import sys
 import time
 import unicodedata
 from datetime import date, datetime, timezone
+from html.parser import HTMLParser
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 TAVILY_ENDPOINT = "https://api.tavily.com/search"
+BRAVE_SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
 OPENALEX_ENDPOINT = "https://api.openalex.org/works"
 CROSSREF_ENDPOINT = "https://api.crossref.org/works"
 USER_AGENT = "DIO-ODI-SCF-Discovery/0.1 (+https://vocab.danielberanek.cz/)"
@@ -220,6 +226,330 @@ def fetch_json(
         return json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise DiscoveryError(f"Invalid JSON returned by {url}") from exc
+
+
+
+class PrimaryPageHTMLParser(HTMLParser):
+    """Extract metadata and visible text from an independently fetched source page."""
+
+    SKIP_TAGS = {"script", "style", "noscript", "svg", "canvas", "iframe", "template"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.meta: dict[str, list[str]] = {}
+        self.title_parts: list[str] = []
+        self.text_parts: list[str] = []
+        self.canonical_url = ""
+        self.in_title = False
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.casefold()
+        values = {key.casefold(): value or "" for key, value in attrs}
+        if self.skip_depth:
+            self.skip_depth += 1
+            return
+        if tag in self.SKIP_TAGS:
+            self.skip_depth = 1
+            return
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta":
+            key = (
+                values.get("property") or values.get("name")
+                or values.get("itemprop") or ""
+            ).strip().casefold()
+            value = values.get("content", "").strip()
+            if key and value:
+                self.meta.setdefault(key, []).append(value)
+        elif tag == "link" and "canonical" in values.get("rel", "").casefold().split():
+            self.canonical_url = values.get("href", "").strip()
+        elif tag in {"p", "div", "article", "section", "li", "h1", "h2", "h3", "br"}:
+            self.text_parts.append(" ")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.skip_depth:
+            self.skip_depth -= 1
+            return
+        if tag.casefold() == "title":
+            self.in_title = False
+        if tag.casefold() in {"p", "div", "article", "section", "li", "h1", "h2", "h3"}:
+            self.text_parts.append(" ")
+
+    def handle_data(self, data: str) -> None:
+        if self.skip_depth:
+            return
+        value = re.sub(r"\s+", " ", data).strip()
+        if not value:
+            return
+        if self.in_title:
+            self.title_parts.append(value)
+        else:
+            self.text_parts.append(value)
+
+
+SENSITIVE_URL_PARAMS = {
+    "access_token", "refresh_token", "token", "api_key", "apikey",
+    "authorization", "auth", "session", "sessionid", "sid",
+    "password", "passwd", "secret", "signature", "sig",
+}
+
+
+def validate_public_http_url(value: str) -> list[str]:
+    """Resolve and return only public IPs, rejecting credential-bearing URLs."""
+    try:
+        parsed = urlparse(value)
+        if (
+            parsed.scheme.casefold() not in {"http", "https"}
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+            raise DiscoveryError("Unsupported source URL")
+        if any(
+            key.casefold() in SENSITIVE_URL_PARAMS
+            for key, _ in parse_qsl(parsed.query, keep_blank_values=True)
+        ):
+            raise DiscoveryError("Source URL contains a sensitive query parameter")
+        host = parsed.hostname.rstrip(".")
+        port = parsed.port or (443 if parsed.scheme.casefold() == "https" else 80)
+        try:
+            addresses = {ipaddress.ip_address(host)}
+        except ValueError:
+            records = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+            addresses = {
+                ipaddress.ip_address(record[4][0].split("%", 1)[0])
+                for record in records
+            }
+        if not addresses or any(not address.is_global for address in addresses):
+            raise DiscoveryError("Source URL does not resolve exclusively to public addresses")
+        return sorted(address.compressed for address in addresses)
+    except DiscoveryError:
+        raise
+    except (OSError, ValueError) as exc:
+        raise DiscoveryError("Source URL could not be validated") from exc
+
+
+class PinnedHTTPConnection(http.client.HTTPConnection):
+    """Connect to the exact public IP validated before opening the HTTP request."""
+
+    def __init__(self, host: str, connect_ip: str, port: int, timeout: int) -> None:
+        super().__init__(host, port=port, timeout=timeout)
+        self.connect_ip = connect_ip
+
+    def connect(self) -> None:
+        self.sock = socket.create_connection((self.connect_ip, self.port), self.timeout)
+
+
+class PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """Pin TCP destination while retaining hostname validation and TLS SNI."""
+
+    def __init__(self, host: str, connect_ip: str, port: int, timeout: int) -> None:
+        super().__init__(
+            host, port=port, timeout=timeout, context=ssl.create_default_context()
+        )
+        self.connect_ip = connect_ip
+
+    def connect(self) -> None:
+        raw_socket = socket.create_connection((self.connect_ip, self.port), self.timeout)
+        try:
+            self.sock = self._context.wrap_socket(
+                raw_socket, server_hostname=self.host
+            )
+        except Exception:
+            raw_socket.close()
+            raise
+
+
+def _first_meta(parser: PrimaryPageHTMLParser, *keys: str) -> str:
+    for key in keys:
+        values = parser.meta.get(key.casefold(), [])
+        for value in values:
+            if value.strip():
+                return value.strip()
+    return ""
+
+
+def _limited_words(value: str, limit: int = 20) -> str:
+    return " ".join(value.split()[:limit])
+
+
+def parse_primary_page_html(
+    html: str, source_url: str, *, final_url: str | None = None
+) -> dict[str, Any]:
+    """Build a discovery observation solely from HTML fetched from the source URL."""
+    parser = PrimaryPageHTMLParser()
+    parser.feed(html)
+    parser.close()
+
+    title = _first_meta(
+        parser, "og:title", "twitter:title", "citation_title"
+    ) or " ".join(parser.title_parts).strip()
+    description = _first_meta(
+        parser, "og:description", "description", "twitter:description"
+    )
+    published = _first_meta(
+        parser, "article:published_time", "datepublished", "date",
+        "dc.date", "citation_publication_date", "datecreated"
+    )
+    body_text = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()[:30000]
+    content = " ".join(part for part in (description, body_text) if part).strip()
+    if not title and not content:
+        return {}
+
+    resolved_url = normalise_url(final_url or source_url)
+    source_host = (urlparse(resolved_url).hostname or "").casefold()
+    canonical = normalise_url(parser.canonical_url)
+    if canonical and (urlparse(canonical).hostname or "").casefold() == source_host:
+        resolved_url = canonical
+
+    return {
+        "title": title,
+        "url": resolved_url,
+        "published_date": parse_date(published),
+        "content": content,
+        "public_description": _limited_words(description, 20),
+    }
+
+
+def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | None:
+    """Fetch a public HTML source directly, pinning every validated redirect target."""
+    current_url = source_url
+    try:
+        for _ in range(6):
+            addresses = validate_public_http_url(current_url)
+            parsed = urlparse(current_url)
+            scheme = parsed.scheme.casefold()
+            host = parsed.hostname or ""
+            port = parsed.port or (443 if scheme == "https" else 80)
+            target = parsed.path or "/"
+            if parsed.query:
+                target += "?" + parsed.query
+            connection_type = PinnedHTTPSConnection if scheme == "https" else PinnedHTTPConnection
+            connection = connection_type(host, addresses[0], port, timeout)
+            try:
+                connection.request(
+                    "GET",
+                    target,
+                    headers={
+                        "Accept": "text/html,application/xhtml+xml;q=0.9",
+                        "User-Agent": USER_AGENT,
+                        "Accept-Encoding": "identity",
+                        "Connection": "close",
+                    },
+                )
+                response = connection.getresponse()
+                if response.status in {301, 302, 303, 307, 308}:
+                    location = response.getheader("Location")
+                    response.read(4096)
+                    connection.close()
+                    if not location:
+                        return None
+                    next_url = urljoin(current_url, location)
+                    if scheme == "https" and urlparse(next_url).scheme.casefold() != "https":
+                        return None
+                    current_url = next_url
+                    continue
+                if response.status < 200 or response.status >= 300:
+                    return None
+                content_type = response.getheader("Content-Type", "").split(";", 1)[0].strip().casefold()
+                if content_type not in {"text/html", "application/xhtml+xml"}:
+                    return None
+                content_length = response.getheader("Content-Length")
+                if content_length and content_length.isdigit() and int(content_length) > 2_000_000:
+                    return None
+                raw = response.read(2_000_001)
+                if len(raw) > 2_000_000:
+                    return None
+                charset_match = re.search(
+                    r"charset\s*=\s*['\"]?([^;'\"\s]+)",
+                    response.getheader("Content-Type", ""),
+                    re.IGNORECASE,
+                )
+                charset = charset_match.group(1) if charset_match else "utf-8"
+            finally:
+                connection.close()
+            try:
+                html = raw.decode(charset, errors="replace")
+            except LookupError:
+                html = raw.decode("utf-8", errors="replace")
+            page = parse_primary_page_html(html, source_url, final_url=current_url)
+            return page or None
+    except (DiscoveryError, http.client.HTTPException, ssl.SSLError,
+            URLError, TimeoutError, OSError, ValueError):
+        return None
+    return None
+
+
+def search_brave_private(
+    queries: list[dict[str, str]], api_key: str, max_results: int
+) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
+    """Use Brave URLs transiently as locators, then retain only source-page observations."""
+    observations: list[tuple[dict[str, Any], dict[str, str]]] = []
+    successful_requests = 0
+    failed_requests = 0
+    pages_not_retrieved = 0
+    result_limit = max(1, min(int(max_results), 3))
+
+    for query in queries:
+        try:
+            payload = fetch_json(
+                BRAVE_SEARCH_ENDPOINT,
+                method="POST",
+                headers={"X-Subscription-Token": api_key},
+                payload={
+                    "q": query["query"],
+                    "count": result_limit,
+                    "country": "ALL",
+                    "search_lang": "en",
+                    "spellcheck": False,
+                    "result_filter": "web",
+                },
+                timeout=15,
+            )
+            web_payload = payload.get("web") if isinstance(payload, dict) else None
+            if not isinstance(web_payload, dict):
+                raise DiscoveryError("Invalid Brave response")
+            results = web_payload.get("results", [])
+            if not isinstance(results, list):
+                raise DiscoveryError("Invalid Brave response")
+            successful_requests += 1
+        except DiscoveryError:
+            failed_requests += 1
+            continue
+
+        for result in results[:result_limit]:
+            if not isinstance(result, dict):
+                continue
+            locator = result.get("url")
+            if not isinstance(locator, str) or not locator:
+                continue
+            page = fetch_primary_page(locator)
+            if page:
+                observations.append((
+                    page,
+                    {"id": "", "query": "", "group": "private-discovery"},
+                ))
+            else:
+                pages_not_retrieved += 1
+            time.sleep(0.1)
+        time.sleep(0.2)
+
+    errors = ["One or more Brave Search requests failed"] if failed_requests else []
+    return observations, {
+        "provider": "Brave Search (private discovery)",
+        "enabled": True,
+        "queries_attempted": len(queries),
+        "requests_succeeded": successful_requests,
+        "primary_pages_fetched": len(observations),
+        "primary_pages_not_retrieved": pages_not_retrieved,
+        "errors": errors,
+        "complete": failed_requests == 0,
+    }
 
 
 def read_json(path: str) -> dict[str, Any]:
@@ -921,7 +1251,10 @@ def resolve_result(
         "primary_arxiv_ids": sorted(primary_arxiv_ids),
         "referenced_arxiv_ids": sorted(referenced_arxiv_ids),
         "published_date": published,
-        "snippet": content[:1200],
+        "snippet": (
+            str(result.get("public_description") or "")
+            if provider == "Primary source page" else content[:1200]
+        ),
         "provider_score": result.get("score"),
         "authorship_status": authorship_status,
         "matched_signals": sorted(set(matched_signals)),
@@ -993,12 +1326,13 @@ def merge_observations(observations: list[dict[str, Any]]) -> list[dict[str, Any
         current["existing_event_ids"] = sorted(
             set(current["existing_event_ids"]) | set(observation["existing_event_ids"])
         )
-        current["queries"].append({
-            "provider": observation["provider"],
-            "query_id": observation["query_id"],
-            "query": observation["query"],
-            "query_group": observation["query_group"],
-        })
+        if observation.get("query"):
+            current["queries"].append({
+                "provider": observation["provider"],
+                "query_id": observation["query_id"],
+                "query": observation["query"],
+                "query_group": observation["query_group"],
+            })
         current["observations"].append({
             "provider": observation["provider"],
             "url": observation["url"],
@@ -1328,6 +1662,7 @@ def build_report(
     feed: dict[str, Any],
     *,
     tavily_api_key: str | None = None,
+    brave_api_key: str | None = None,
     openalex_api_key: str | None = None,
     now: datetime | None = None,
     research_genealogy: dict[str, Any] | None = None,
@@ -1385,6 +1720,22 @@ def build_report(
             "complete": None,
         })
 
+    if brave_api_key:
+        found, check = search_brave_private(
+            queries, brave_api_key, int(profile.get("max_results_per_query", 5))
+        )
+        raw_observations.extend(
+            (item, query, "Primary source page") for item, query in found
+        )
+        provider_checks.append(check)
+    else:
+        provider_checks.append({
+            "provider": "Brave Search (private discovery)",
+            "enabled": False,
+            "reason": "BRAVE_SEARCH_API_KEY is not configured",
+            "complete": None,
+        })
+
     found, check = search_openalex(
         queries, int(profile.get("max_results_per_query", 5)),
         author.get("email"), openalex_api_key,
@@ -1424,11 +1775,15 @@ def build_report(
             "unattributed-or-ambiguous",
         )
     }
-    tavily_check = next(
-        check for check in provider_checks if check["provider"] == "Tavily Search"
-    )
-    web_configured = bool(tavily_api_key)
-    web_enabled = web_configured and tavily_check.get("complete") is True
+    web_checks = [
+        check for check in provider_checks
+        if check["provider"] in {"Tavily Search", "Brave Search (private discovery)"}
+    ]
+    web_configured = bool(tavily_api_key or brave_api_key)
+    completed_web = [
+        check["provider"] for check in web_checks if check.get("complete") is True
+    ]
+    web_enabled = bool(completed_web)
     scholarly_checks = [
         check for check in provider_checks
         if check["provider"] in {"OpenAlex", "Crossref"} and check.get("enabled")
@@ -1456,7 +1811,7 @@ def build_report(
 
     if web_configured and not web_enabled:
         coverage_limitation = (
-            "Tavily Search was configured but did not complete all queries. "
+            "The configured general-web provider(s) did not complete all queries. "
             "This run has no complete general-web coverage."
         )
     elif not web_configured and not scholarly_complete:
@@ -1466,19 +1821,20 @@ def build_report(
         )
     elif not web_configured:
         coverage_limitation = (
-            "General web search is disabled because TAVILY_API_KEY is not configured. "
-            "This run is limited to scholarly metadata indexes and is not a broad web scan."
+            "General web search is disabled because neither TAVILY_API_KEY nor "
+            "BRAVE_SEARCH_API_KEY is configured. This run is limited to scholarly "
+            "metadata indexes and is not a broad web scan."
         )
     elif not scholarly_complete:
         coverage_limitation = (
-            "Tavily completed the general-web scan, but neither scholarly metadata "
-            "provider completed successfully."
+            f"The general-web scan completed through {', '.join(completed_web)}, "
+            "but neither scholarly metadata provider completed successfully."
         )
     elif incomplete_providers:
         coverage_limitation = (
-            "The Tavily general-web scan completed and scholarly coverage is available "
-            f"through {', '.join(completed_scholarly)}. Supplemental provider gaps remain: "
-            f"{', '.join(incomplete_providers)}. See provider checks for details."
+            f"The general-web scan completed through {', '.join(completed_web)} and "
+            f"scholarly coverage is available through {', '.join(completed_scholarly)}. "
+            f"Provider gaps remain: {', '.join(incomplete_providers)}. See provider checks for details."
         )
     else:
         coverage_limitation = None
@@ -1506,6 +1862,7 @@ def build_report(
         "coverage": {
             "general_web_search_configured": web_configured,
             "general_web_search_enabled": web_enabled,
+            "general_web_search_providers_completed": completed_web,
             "scholarly_indexes_enabled": scholarly_enabled,
             "scholarly_indexes_complete": scholarly_complete,
             "coverage_level": coverage_level,
@@ -1516,6 +1873,9 @@ def build_report(
             "automatic_scf_writes": False,
             "automatic_registry_writes": False,
             "search_result_is_primary_evidence": False,
+            "brave_results_are_transient_url_locators_only": True,
+            "brave_search_metadata_is_not_published": True,
+            "primary_page_metadata_is_fetched_from_source": True,
             "author_name_alone_is_sufficient": False,
             "exact_url_and_identifier_matching": True,
             "provider_observations_are_deduplicated": True,
@@ -1641,7 +2001,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"- Source URLs observed: {', '.join(item.get('source_urls', [])) or item['source_url']}",
             f"- Observed by: {', '.join(item['observed_by'])}",
             f"- Existing SCF events: {', '.join(item['existing_event_ids']) or 'none found by exact URL'}",
-            f"- Queries: {', '.join(query['query_id'] for query in item['queries'])}",
+            f"- Queries: {', '.join(query['query_id'] for query in item['queries']) or 'not retained for private discovery'}",
             f"- Snippet: {item.get('snippet') or 'not supplied'}",
             "",
         ])
@@ -1684,6 +2044,7 @@ def main() -> int:
             application_mappings, feed,
             research_genealogy=research_genealogy,
             tavily_api_key=os.environ.get("TAVILY_API_KEY"),
+            brave_api_key=os.environ.get("BRAVE_SEARCH_API_KEY"),
             openalex_api_key=os.environ.get("OPENALEX_API_KEY"),
         )
     except DiscoveryError as exc:
@@ -1704,7 +2065,7 @@ def main() -> int:
     if not report["coverage"]["general_web_search_enabled"]:
         print(
             "Discovery scan completed in scholarly-only mode; "
-            "configure TAVILY_API_KEY for general web search.",
+            "configure TAVILY_API_KEY or BRAVE_SEARCH_API_KEY for general web search.",
             file=sys.stderr,
         )
     print(
