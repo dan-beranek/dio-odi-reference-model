@@ -1117,6 +1117,12 @@ def check_external_reception() -> dict[str, int]:
             "BARTOC must remain a KOS catalogue record targeting the Reference Vocabulary, not a prefix/resolver registration")
     require(set(bartoc.get("related_entry_ids", [])) == {"bioregistry-dio-odi-prefix", "semantic-farm-dio-odi-prefix"},
             "BARTOC must retain explicit links to the distinct BioRegistry and Semantic Farm integrations")
+    fairsharing = next((e for e in entries if e.get("id") == "fairsharing-dio-odi-reference-vocabulary"), None)
+    require(fairsharing is not None and fairsharing.get("category") == "registry-interoperability"
+            and fairsharing.get("content_kind") == "external-terminology-registry-record"
+            and fairsharing.get("target_work_ids") == ["reference-vocabulary"]
+            and fairsharing.get("review_status") == "link-only",
+            "FAIRsharing must remain a link-only external registry record targeting the Reference Vocabulary")
     mcptry = next((e for e in entries if e.get("id") == "mcptry-dio-odi-mcp-directory-listing"), None)
     require(mcptry is not None and mcptry.get("category") == "mcp-directory-discovery"
             and mcptry.get("content_kind") == "external-mcp-server-directory-record"
