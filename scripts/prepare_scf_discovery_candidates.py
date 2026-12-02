@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import ipaddress
 import json
 from email.utils import parsedate_to_datetime
 import os
 import re
 import socket
+import ssl
 import sys
 import time
 import unicodedata
@@ -24,7 +26,7 @@ from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
-from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 TAVILY_ENDPOINT = "https://api.tavily.com/search"
@@ -290,8 +292,15 @@ class PrimaryPageHTMLParser(HTMLParser):
             self.text_parts.append(value)
 
 
-def validate_public_http_url(value: str) -> None:
-    """Reject non-HTTP URLs and destinations resolving to non-public IP addresses."""
+SENSITIVE_URL_PARAMS = {
+    "access_token", "refresh_token", "token", "api_key", "apikey",
+    "authorization", "auth", "session", "sessionid", "sid",
+    "password", "passwd", "secret", "signature", "sig",
+}
+
+
+def validate_public_http_url(value: str) -> list[str]:
+    """Resolve and return only public IPs, rejecting credential-bearing URLs."""
     try:
         parsed = urlparse(value)
         if (
@@ -301,6 +310,11 @@ def validate_public_http_url(value: str) -> None:
             or parsed.password is not None
         ):
             raise DiscoveryError("Unsupported source URL")
+        if any(
+            key.casefold() in SENSITIVE_URL_PARAMS
+            for key, _ in parse_qsl(parsed.query, keep_blank_values=True)
+        ):
+            raise DiscoveryError("Source URL contains a sensitive query parameter")
         host = parsed.hostname.rstrip(".")
         port = parsed.port or (443 if parsed.scheme.casefold() == "https" else 80)
         try:
@@ -313,17 +327,42 @@ def validate_public_http_url(value: str) -> None:
             }
         if not addresses or any(not address.is_global for address in addresses):
             raise DiscoveryError("Source URL does not resolve exclusively to public addresses")
-    except (OSError, ValueError, socket.gaierror) as exc:
+        return sorted(address.compressed for address in addresses)
+    except DiscoveryError:
+        raise
+    except (OSError, ValueError) as exc:
         raise DiscoveryError("Source URL could not be validated") from exc
 
 
-class PublicRedirectHandler(HTTPRedirectHandler):
-    """Validate every redirect target before following it."""
+class PinnedHTTPConnection(http.client.HTTPConnection):
+    """Connect to the exact public IP validated before opening the HTTP request."""
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        destination = urljoin(req.full_url, newurl)
-        validate_public_http_url(destination)
-        return super().redirect_request(req, fp, code, msg, headers, destination)
+    def __init__(self, host: str, connect_ip: str, port: int, timeout: int) -> None:
+        super().__init__(host, port=port, timeout=timeout)
+        self.connect_ip = connect_ip
+
+    def connect(self) -> None:
+        self.sock = socket.create_connection((self.connect_ip, self.port), self.timeout)
+
+
+class PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """Pin TCP destination while retaining hostname validation and TLS SNI."""
+
+    def __init__(self, host: str, connect_ip: str, port: int, timeout: int) -> None:
+        super().__init__(
+            host, port=port, timeout=timeout, context=ssl.create_default_context()
+        )
+        self.connect_ip = connect_ip
+
+    def connect(self) -> None:
+        raw_socket = socket.create_connection((self.connect_ip, self.port), self.timeout)
+        try:
+            self.sock = self._context.wrap_socket(
+                raw_socket, server_hostname=self.host
+            )
+        except Exception:
+            raw_socket.close()
+            raise
 
 
 def _first_meta(parser: PrimaryPageHTMLParser, *keys: str) -> str:
@@ -377,38 +416,73 @@ def parse_primary_page_html(
     }
 
 
-def fetch_primary_page(source_url: str, timeout: int = 12) -> dict[str, Any] | None:
-    """Fetch a public HTML source directly; never return Search API response metadata."""
+def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | None:
+    """Fetch a public HTML source directly, pinning every validated redirect target."""
+    current_url = source_url
     try:
-        validate_public_http_url(source_url)
-        request = Request(
-            source_url,
-            headers={
-                "Accept": "text/html,application/xhtml+xml;q=0.9",
-                "User-Agent": USER_AGENT,
-                "Accept-Encoding": "identity",
-            },
-            method="GET",
-        )
-        opener = build_opener(PublicRedirectHandler())
-        with opener.open(request, timeout=timeout) as response:
-            final_url = response.geturl()
-            validate_public_http_url(final_url)
-            content_type = response.headers.get_content_type().casefold()
-            if content_type not in {"text/html", "application/xhtml+xml"}:
-                return None
-            raw = response.read(2_000_001)
-            if len(raw) > 2_000_000:
-                return None
-            charset = response.headers.get_content_charset() or "utf-8"
-        try:
-            html = raw.decode(charset, errors="replace")
-        except LookupError:
-            html = raw.decode("utf-8", errors="replace")
-        page = parse_primary_page_html(html, source_url, final_url=final_url)
-        return page or None
-    except (DiscoveryError, HTTPError, URLError, TimeoutError, OSError, ValueError):
+        for _ in range(6):
+            addresses = validate_public_http_url(current_url)
+            parsed = urlparse(current_url)
+            scheme = parsed.scheme.casefold()
+            host = parsed.hostname or ""
+            port = parsed.port or (443 if scheme == "https" else 80)
+            target = parsed.path or "/"
+            if parsed.query:
+                target += "?" + parsed.query
+            connection_type = PinnedHTTPSConnection if scheme == "https" else PinnedHTTPConnection
+            connection = connection_type(host, addresses[0], port, timeout)
+            try:
+                connection.request(
+                    "GET",
+                    target,
+                    headers={
+                        "Accept": "text/html,application/xhtml+xml;q=0.9",
+                        "User-Agent": USER_AGENT,
+                        "Accept-Encoding": "identity",
+                        "Connection": "close",
+                    },
+                )
+                response = connection.getresponse()
+                if response.status in {301, 302, 303, 307, 308}:
+                    location = response.getheader("Location")
+                    response.read(4096)
+                    connection.close()
+                    if not location:
+                        return None
+                    next_url = urljoin(current_url, location)
+                    if scheme == "https" and urlparse(next_url).scheme.casefold() != "https":
+                        return None
+                    current_url = next_url
+                    continue
+                if response.status < 200 or response.status >= 300:
+                    return None
+                content_type = response.getheader("Content-Type", "").split(";", 1)[0].strip().casefold()
+                if content_type not in {"text/html", "application/xhtml+xml"}:
+                    return None
+                content_length = response.getheader("Content-Length")
+                if content_length and content_length.isdigit() and int(content_length) > 2_000_000:
+                    return None
+                raw = response.read(2_000_001)
+                if len(raw) > 2_000_000:
+                    return None
+                charset_match = re.search(
+                    r"charset\s*=\s*['\"]?([^;'\"\s]+)",
+                    response.getheader("Content-Type", ""),
+                    re.IGNORECASE,
+                )
+                charset = charset_match.group(1) if charset_match else "utf-8"
+            finally:
+                connection.close()
+            try:
+                html = raw.decode(charset, errors="replace")
+            except LookupError:
+                html = raw.decode("utf-8", errors="replace")
+            page = parse_primary_page_html(html, source_url, final_url=current_url)
+            return page or None
+    except (DiscoveryError, http.client.HTTPException, ssl.SSLError,
+            URLError, TimeoutError, OSError, ValueError):
         return None
+    return None
 
 
 def search_brave_private(
