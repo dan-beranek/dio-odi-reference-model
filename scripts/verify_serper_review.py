@@ -102,6 +102,10 @@ def verify_candidate(
     observation = _candidate_observation(
         row, profile=profile, context=context, source_page=source_page
     )
+    if observation and observation.get("url"):
+        # Keep the canonical URL parsed from the primary page separately;
+        # the original SERP URL remains unchanged for occurrence provenance.
+        row["source_page_url"] = observation["url"]
 
     refreshed = deepcopy(row)
     if observation:
@@ -142,13 +146,28 @@ def verify_candidate(
 
     # A successfully fetched page with no identity, title, or identifier signal
     # is not silently discarded: it is returned for a human relevance decision.
+    relevance_signals = {
+        "core-identity-phrase",
+        "distinctive-identity-phrase",
+        "distinctive-concept-anchor",
+        "exact-known-work-title",
+        "similar-known-work-title",
+        "known-doi",
+        "known-doi-reference",
+        "known-arxiv-reference",
+        "known-arxiv-identifier",
+        "author-linked-identity",
+        "identity-linked-concept",
+        "identity-linked-identity",
+    }
+    has_identity_evidence = bool(
+        relevance_signals.intersection(signals)
+        or (observation and observation.get("related_work_ids"))
+    )
     no_relevance_evidence = (
         page_fetch_status == "fetched"
         and observation is not None
-        and not signals
-        and not primary_ids
-        and not referenced_ids
-        and not relevance_score
+        and not has_identity_evidence
     )
 
     if no_relevance_evidence:
@@ -162,13 +181,18 @@ def verify_candidate(
         status = "verified"
         reason = "Aktuální registr nebo důkaz vlastnictví potvrzuje autorský korpus."
         verified_destination = "author-corpus"
-    elif category == "independent-external-reception" and confidence == "high":
+    elif (
+        category == "independent-external-reception"
+        and confidence == "high"
+        and page_fetch_status == "fetched"
+    ):
         status = "verified"
         reason = "Strukturované údaje potvrzují externí autorství a vazbu na známou práci."
         verified_destination = "external-reception"
     elif (
         category == "external-registry-or-application"
         and confidence in {"medium", "high"}
+        and page_fetch_status == "fetched"
         and (signals or primary_ids or referenced_ids or relevance_score)
     ):
         status = "verified"
@@ -207,6 +231,14 @@ def verify_candidate(
         "discovery_subclass": classification["subcategory"],
         "confidence": confidence,
         "basis": classification["basis"],
+        "authorship_status": (
+            observation.get("authorship_status")
+            if observation else row.get("authorship_status", "not-provided")
+        ),
+        "detected_authors": (
+            observation.get("detected_authors", [])
+            if observation else row.get("detected_authors", [])
+        ),
         "match_class": observation.get("match_class") if observation else row.get("match_class"),
         "relevance_score": relevance_score,
         "matched_signals": signals,

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Deduplicate only Serper review rows explicitly accepted by a human reviewer.
+"""Group Serper intake rows without collapsing their source provenance.
 
-This local second-stage tool groups accepted rows by the prospective
-DOI/arXiv/URL key generated during discovery. It preserves every accepted
-source row inside its group and never writes to canonical registries or SCF.
+The tool groups rows that were explicitly included for further processing.
+Automated provisional routes are eligible for grouping only within their own
+destination class; they are not promoted to verified External Reception.
 """
 from __future__ import annotations
 
@@ -21,8 +21,19 @@ if str(ROOT) not in sys.path:
 from scripts.prepare_scf_discovery_candidates import stable_fingerprint  # noqa: E402
 
 
+GROUPABLE_VERIFICATION_STATUSES = {
+    "verified",
+    "human-approved",
+    "auto-routed-author-corpus-lead",
+    "auto-routed-external-reception-lead",
+    "auto-routed-registry-application-lead",
+    "auto-routed-unattributed-lead",
+    "auto-routed-unverified-source",
+}
+
+
 def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
-    """Group only rows explicitly marked accepted; retain all source evidence."""
+    """Group included rows by destination and stable key; retain every occurrence."""
     rows = review_report.get("candidates")
     if not isinstance(rows, list):
         raise ValueError("Input report must contain a candidates array")
@@ -52,7 +63,7 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
             review_report.get("report_type") == "serper-one-off-post-review-verification"
             and not (
                 isinstance(row.get("verification"), dict)
-                and row["verification"].get("status") in {"verified", "human-approved"}
+                and row["verification"].get("status") in GROUPABLE_VERIFICATION_STATUSES
             )
         ):
             pending += 1
@@ -97,23 +108,25 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
             "candidate_ids": candidate_ids,
             "source_urls": source_urls,
             # Keep full row-level provenance: query, rank, snippet, dates,
-            # page-fetch status, source metadata, and the human decision.
+            # fetch status, source metadata, verification and all decisions.
             "records": records,
         })
 
     grouped_rows = sum(group["candidate_count"] for group in output_groups)
     return {
-        "report_type": "serper-human-reviewed-deduplication",
-        "report_version": "1.0.0",
+        "report_type": "serper-intake-deduplication",
+        "report_version": "1.1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_report_generated_at": review_report.get("generated_at"),
         "source_report_type": review_report.get("report_type"),
         "review_policy": {
-            "only_rows_included_for_processing_are_deduplicated": True,
+            "only_rows_included_for_processing_are_grouped": True,
             "legacy_human_accepted_rows_supported": True,
+            "automatically_routed_provisional_rows_supported": True,
             "groups_separated_by_destination_classification": True,
             "pending_and_excluded_rows_excluded_from_groups": True,
             "all_row_provenance_preserved_inside_groups": True,
+            "grouping_is_not_confirmation_of_external_reception": True,
             "canonical_registry_writes": False,
             "semantic_change_feed_writes": False,
         },
@@ -137,7 +150,7 @@ def main() -> int:
         "--input",
         type=Path,
         default=ROOT / ".local" / "serper-one-off-review.json",
-        help="Human-reviewed input report",
+        help="Serper report to group",
     )
     parser.add_argument(
         "--output",
@@ -162,10 +175,10 @@ def main() -> int:
         return 1
 
     print(
-        "Human-reviewed deduplication complete: "
-        f"{report['counts']['accepted_rows']} accepted rows, "
+        "Serper intake grouping complete: "
+        f"{report['counts']['accepted_rows']} included rows, "
         f"{report['counts']['unique_identity_groups']} groups, "
-        f"{report['counts']['accepted_rows_without_deduplication_key']} unresolved."
+        f"{report['counts']['accepted_rows_without_deduplication_key']} without a grouping key."
     )
     print(f"Local report: {args.output}")
     return 0

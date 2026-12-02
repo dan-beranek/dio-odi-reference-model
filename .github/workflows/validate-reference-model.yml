@@ -28,6 +28,7 @@ jobs:
           python -m unittest discover -s tests -p "test_serper_one_off.py" -v
           python -m unittest discover -s tests -p "test_deduplicate_serper_review.py" -v
           python -m unittest discover -s tests -p "test_verify_serper_review.py" -v
+          python -m unittest discover -s tests -p "test_run_serper_intake.py" -v
 
       - name: Run SCF review-intake unit tests when present
         run: |
