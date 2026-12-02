@@ -501,6 +501,38 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertTrue(any(item["id"] == "external-reception" and item["group"] == "external-relationship" for item in expanded))
 
 
+    def test_canonical_query_profile_uses_explicit_terms_and_exclusions(self):
+        profile = discovery.read_json("discovery/query-profile.json")
+        works = discovery.read_json("metadata/works.json")
+        queries = [
+            item["query"]
+            for item in discovery.build_search_queries(profile, works)
+        ]
+
+        self.assertIn("Digital Identity Optimization (DIO)", queries)
+        self.assertIn("Ontology of Digital Identity (ODI)", queries)
+        self.assertIn("Beránek Digital Identity Optimization", queries)
+        self.assertIn('"DIO/ODI"', queries)
+        self.assertIn('"dio-odi"', queries)
+        self.assertIn('"Semantic Connectome"', queries)
+        self.assertIn('"Reconstruction Failure Modes"', queries)
+        self.assertNotIn('"Ontology of Digital Identity"', queries)
+        self.assertFalse(any("The Match Is Easy, the Merge Is Not" in q for q in queries))
+        self.assertFalse(any("Identity Collapse" in q for q in queries))
+        self.assertFalse(any("Semantic Fragmentation" in q for q in queries))
+        self.assertFalse(any("K6" in q for q in queries))
+        self.assertFalse(any('"Daniel Beránek"' in q for q in queries))
+
+    def test_brave_query_excludes_first_party_domain(self):
+        self.assertEqual(
+            discovery.brave_search_query('"DIO/ODI"'),
+            '"DIO/ODI" NOT site:danielberanek.cz',
+        )
+        self.assertEqual(
+            discovery.brave_search_query('example NOT site:danielberanek.cz'),
+            'example NOT site:danielberanek.cz',
+        )
+
     def test_author_identifier_without_identity_or_work_signal_is_not_enough(self):
         result = discovery.resolve_result(
             {
@@ -877,7 +909,11 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertNotIn("PRIVATE QUERY TEXT", serialized)
         self.assertNotIn("example.org/source-record", repr(check))
         payload = api_call.call_args.kwargs["payload"]
-        self.assertEqual(payload["q"], '"PRIVATE QUERY TEXT"')
+        self.assertEqual(
+            payload["q"],
+            '"PRIVATE QUERY TEXT" NOT site:danielberanek.cz',
+        )
+        self.assertTrue(payload["operators"])
         self.assertEqual(payload["count"], 3)
 
     def test_primary_page_html_parser_uses_source_metadata_not_search_metadata(self):
