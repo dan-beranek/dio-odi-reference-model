@@ -282,5 +282,41 @@ class AutomatedSerperIntakeTests(unittest.TestCase):
         self.assertEqual(classification["category"], "author-corpus")
 
 
+    def test_external_author_with_unrelated_doi_is_not_high_confidence_er(self):
+        page = {
+            "title": "Independent paper about a neighbouring topic",
+            "url": "https://example.org/study",
+            "content": "This page discusses the topic and cites 10.9999/unrelated.",
+            "authors": ["External Researcher"],
+            "published_date": None,
+        }
+        observation = discovery.resolve_result(
+            page,
+            provider="Primary source page",
+            query={"id": "test", "query": '"DIO/ODI"', "group": "identity"},
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertEqual(observation["authorship_status"], "other-authors-listed")
+        self.assertIn("10.9999/unrelated", observation["referenced_doi_values"])
+        candidate = {
+            "source_url": observation["url"],
+            "authorship_status": observation["authorship_status"],
+            "doi_values": observation["doi_values"],
+            "referenced_doi_values": observation["referenced_doi_values"],
+            "primary_arxiv_ids": observation["primary_arxiv_ids"],
+            "referenced_arxiv_ids": observation["referenced_arxiv_ids"],
+            "matched_signals": observation["matched_signals"],
+        }
+        classification = discovery.classify_candidate(candidate, self.context)
+        self.assertEqual(classification["category"], "independent-external-reception")
+        self.assertEqual(classification["confidence"], "medium")
+        self.assertEqual(
+            classification["subcategory"],
+            "externally-authored-identity-related-work",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
