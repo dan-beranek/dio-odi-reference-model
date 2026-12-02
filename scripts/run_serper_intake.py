@@ -30,22 +30,26 @@ from scripts.verify_serper_review import verify_review_report  # noqa: E402
 
 
 def _has_evidence(value: dict[str, Any]) -> bool:
-    """Return whether a candidate has a non-empty identity/relevance signal."""
-    list_fields = (
-        "matched_signals",
-        "doi_values",
-        "referenced_doi_values",
-        "primary_arxiv_ids",
-        "referenced_arxiv_ids",
-        "primary_doi_values",
-        "referenced_doi_values",
-    )
-    if any(isinstance(value.get(field), list) and value[field] for field in list_fields):
+    """Return whether a candidate has a signal tied to DIO/ODI, not just any DOI."""
+    relevance_signals = {
+        "core-identity-phrase",
+        "distinctive-identity-phrase",
+        "distinctive-concept-anchor",
+        "exact-known-work-title",
+        "similar-known-work-title",
+        "known-doi",
+        "known-doi-reference",
+        "known-arxiv-reference",
+        "known-arxiv-identifier",
+        "author-linked-identity",
+        "identity-linked-concept",
+        "identity-linked-identity",
+    }
+    signals = value.get("matched_signals", [])
+    if isinstance(signals, list) and relevance_signals.intersection(signals):
         return True
-    try:
-        return float(value.get("relevance_score") or 0) > 0
-    except (TypeError, ValueError):
-        return False
+    related_work_ids = value.get("related_work_ids", [])
+    return isinstance(related_work_ids, list) and bool(related_work_ids)
 
 
 def prepare_automatic_verification(report: dict[str, Any]) -> dict[str, Any]:
