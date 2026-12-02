@@ -28,7 +28,7 @@ jobs:
   discover-external-evidence:
     name: Discover public DIO ODI evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out canonical SCF repository
         uses: actions/checkout@v4
