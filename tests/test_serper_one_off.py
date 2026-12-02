@@ -207,7 +207,7 @@ class SerperOneOffTests(unittest.TestCase):
                     "query_group": "concept-anchor",
                     "position": 3,
                     "title": "A concept-only match",
-                    "snippet": "No DIO/ODI identity signal in the snippet.",
+                    "snippet": "An unrelated result about a different subject.",
                     "date": None,
                     "url": "https://example.org/unmatched",
                 },
