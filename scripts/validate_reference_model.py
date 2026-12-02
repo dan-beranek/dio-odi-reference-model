@@ -1117,6 +1117,20 @@ def check_external_reception() -> dict[str, int]:
             "BARTOC must remain a KOS catalogue record targeting the Reference Vocabulary, not a prefix/resolver registration")
     require(set(bartoc.get("related_entry_ids", [])) == {"bioregistry-dio-odi-prefix", "semantic-farm-dio-odi-prefix"},
             "BARTOC must retain explicit links to the distinct BioRegistry and Semantic Farm integrations")
+    fairsharing = next((e for e in entries if e.get("id") == "fairsharing-dio-odi-reference-vocabulary"), None)
+    require(fairsharing is not None and fairsharing.get("category") == "registry-interoperability"
+            and fairsharing.get("content_kind") == "external-terminology-registry-record"
+            and fairsharing.get("target_work_ids") == ["reference-vocabulary"]
+            and fairsharing.get("review_status") == "reviewed"
+            and fairsharing.get("source_record", {}).get("doi_status") == "awaiting-doi",
+            "FAIRsharing must remain a reviewed external registry record targeting the Reference Vocabulary, with no assigned record DOI")
+    require(set(fairsharing.get("related_entry_ids", [])) ==
+            {"bioregistry-dio-odi-prefix", "semantic-farm-dio-odi-prefix", "bartoc-dio-odi-vocabulary"},
+            "FAIRsharing must retain its cross-references to BioRegistry, Semantic Farm, and BARTOC")
+    require(any(source.get("doi") == "10.48550/ARXIV.2610.37407"
+                and source.get("relation") == "listed-under-publication-for-citation"
+                for source in fairsharing.get("cited_sources", [])),
+            "FAIRsharing's separately listed Commit Boundary publication DOI must be preserved as a publication reference")
     mcptry = next((e for e in entries if e.get("id") == "mcptry-dio-odi-mcp-directory-listing"), None)
     require(mcptry is not None and mcptry.get("category") == "mcp-directory-discovery"
             and mcptry.get("content_kind") == "external-mcp-server-directory-record"

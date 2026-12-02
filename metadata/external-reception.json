@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.7",
+  "registry_version": "0.1.8",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -1149,6 +1149,114 @@
         "review_date": "2026-12-02",
         "reviewed_by": "author-assisted-curation"
       }
+    },
+    {
+      "id": "fairsharing-dio-odi-reference-vocabulary",
+      "title": "DIO/ODI Reference Vocabulary — FAIRsharing record",
+      "url": "https://fairsharing.org/9470/",
+      "platform": "FAIRsharing",
+      "category": "registry-interoperability",
+      "content_kind": "external-terminology-registry-record",
+      "target_work_ids": [
+        "reference-vocabulary"
+      ],
+      "relation_to_work": "catalogued-as-terminology-artefact-in-standard-registry",
+      "citation_status": "FAIRsharing lists the Commit Boundary paper under Publication for citation; FAIRsharing record DOI status is Awaiting DOI",
+      "content_origin": "external-registry-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "FAIRsharing record #9470 lists the DIO/ODI Reference Vocabulary as a Terminology artefact in the Standard registry. Its description identifies a public, English-language SKOS concept scheme with 40 concepts, stable HTTP URIs, preferred labels, definitions, scope and historical notes, semantic relationships, and provenance links to research publications. The record links the human-readable vocabulary homepage and machine-accessible Turtle/RDF and JSON-LD distributions, and lists DIO/ODI MCP as a read-only reference-access tool. It identifies Daniel Beránek as lead maintainer, Czech Republic as the developing country, and CC BY 4.0 as the resource licence. The record cross-references BioRegistry, Semantic Farm, and BARTOC. Its own DOI status is Awaiting DOI; the separately listed Commit Boundary paper has DOI 10.48550/ARXIV.2610.37407.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [
+        {
+          "title": "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+          "url": "https://arxiv.org/abs/2610.37407",
+          "doi": "10.48550/ARXIV.2610.37407",
+          "relation": "listed-under-publication-for-citation"
+        }
+      ],
+      "provenance": {
+        "basis": "The FAIRsharing record content was reviewed from the record details supplied by the resource maintainer on 2 December 2026. The displayed page identifies record #9470, its resource classification, description, maintainer, access methods, associated MCP tool, licence, cross-references, record creation/update metadata, and the separate Commit Boundary publication reference. The record's own DOI field is explicitly shown as Awaiting DOI; the listed article DOI is not treated as a FAIRsharing record DOI.",
+        "review_date": "2026-12-02",
+        "reviewed_by": "author-assisted-curation"
+      },
+      "key_points": [
+        "FAIRsharing record ID 9470; record DOI status: Awaiting DOI",
+        "Registry classification: Standard; resource type: Terminology artefact",
+        "Public English-language SKOS ConceptScheme with 40 concepts and stable HTTP URIs",
+        "Preferred namespace prefix dio-odi and canonical namespace URI",
+        "Machine-accessible Turtle/RDF and JSON-LD distributions",
+        "DIO/ODI MCP listed as a read-only reference-access tool",
+        "Lead maintainer Daniel Beránek; developing country Czech Republic",
+        "Resource licence: CC BY 4.0",
+        "Cross-references BioRegistry, Semantic Farm, and BARTOC",
+        "Commit Boundary paper listed separately for citation with DOI 10.48550/ARXIV.2610.37407"
+      ],
+      "publication": {
+        "date": "2026-11-19",
+        "date_basis": "registry-record-created-date",
+        "language": "en"
+      },
+      "source_record": {
+        "record_id": "9470",
+        "doi_status": "awaiting-doi",
+        "record_created_date": "2026-11-19",
+        "record_updated_date": "2026-11-23",
+        "last_edited_display": "Monday, November 23rd 2026, 17:36",
+        "last_editor": "Lea.Girard",
+        "last_accessed_display": "Wednesday, December 2nd 2026, 13:15"
+      },
+      "resource_metadata": {
+        "resource_type": "Terminology artefact",
+        "registry_classification": "Standard",
+        "language": "English",
+        "year_of_creation": 2026,
+        "concept_count": 40,
+        "preferred_prefix": "dio-odi",
+        "canonical_namespace": "https://vocab.danielberanek.cz/dio-odi/#",
+        "homepage": "https://vocab.danielberanek.cz/dio-odi/",
+        "formats": [
+          "Turtle/RDF",
+          "JSON-LD"
+        ],
+        "licence": "CC-BY-4.0",
+        "maintainer": "Daniel Beránek",
+        "maintainer_orcid": "https://orcid.org/0009-0004-0050-0264",
+        "developing_country": "Czech Republic",
+        "access_methods": [
+          {
+            "name": "Browse DIO/ODI Reference Vocabulary",
+            "method": "User interface",
+            "documentation_url": "https://vocab.danielberanek.cz/dio-odi/"
+          },
+          {
+            "name": "Download SKOS/RDF (Turtle)",
+            "method": "Other machine-accessible method",
+            "documentation_url": "https://vocab.danielberanek.cz/dio-odi/"
+          },
+          {
+            "name": "Download JSON-LD",
+            "method": "Other machine-accessible method",
+            "documentation_url": "https://vocab.danielberanek.cz/dio-odi/"
+          },
+          {
+            "name": "DIO/ODI MCP – Read-only Reference Access",
+            "method": "Other machine-accessible method",
+            "documentation_url": "https://mcp.danielberanek.cz/"
+          }
+        ],
+        "associated_tools": [
+          {
+            "name": "DIO/ODI MCP",
+            "url": "https://mcp.danielberanek.cz/"
+          }
+        ]
+      },
+      "related_entry_ids": [
+        "bioregistry-dio-odi-prefix",
+        "semantic-farm-dio-odi-prefix",
+        "bartoc-dio-odi-vocabulary"
+      ]
     }
   ]
 }
