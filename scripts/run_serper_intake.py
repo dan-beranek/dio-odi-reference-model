@@ -328,6 +328,123 @@ def run_automated_intake(
     return routed, deduplicated, exceptions
 
 
+def combine_intake_reports(
+    reports: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Combine raw intake reports while preserving each result occurrence."""
+    if not reports:
+        raise ValueError("At least one intake report is required")
+    if len(reports) == 1:
+        return deepcopy(reports[0])
+
+    combined_rows: list[dict[str, Any]] = []
+    source_metadata: list[dict[str, Any]] = []
+    for report_index, report in enumerate(reports, start=1):
+        rows = report.get("candidates")
+        if not isinstance(rows, list):
+            raise ValueError(f"Intake report {report_index} has no candidates array")
+
+        source_metadata.append({
+            "report_index": report_index,
+            "report_type": report.get("report_type"),
+            "generated_at": report.get("generated_at"),
+            "query_count": report.get("query_count", 0),
+            "candidate_count": len(rows),
+            "provider_stats": deepcopy(report.get("provider_stats", {})),
+        })
+
+        for row_index, original in enumerate(rows, start=1):
+            if not isinstance(original, dict):
+                continue
+            row = deepcopy(original)
+            original_id = str(row.get("candidate_id") or f"row-{row_index}")
+            row["source_candidate_id"] = original_id
+            row["intake_source_report"] = {
+                "report_index": report_index,
+                "report_type": report.get("report_type"),
+                "generated_at": report.get("generated_at"),
+            }
+            unique_identity = {
+                "report_index": report_index,
+                "report_generated_at": report.get("generated_at"),
+                "row_index": row_index,
+                "source_candidate_id": original_id,
+            }
+            row["candidate_id"] = (
+                f"intake:{discovery.stable_fingerprint(unique_identity)[:20]}"
+            )
+            combined_rows.append(row)
+
+    classification_keys = (
+        "author-corpus",
+        "independent-external-reception",
+        "external-registry-or-application",
+        "unattributed-or-ambiguous",
+    )
+    classification_counts = {
+        key: sum(
+            1 for row in combined_rows
+            if row.get("discovery_class") == key
+        )
+        for key in classification_keys
+    }
+    request_fields = (
+        "requests_attempted",
+        "requests_succeeded",
+        "requests_failed",
+        "pages_with_results",
+        "organic_results_seen",
+        "source_pages_fetched",
+        "source_pages_not_retrieved",
+    )
+    provider_stats = {
+        key: sum(
+            int((item.get("provider_stats") or {}).get(key, 0) or 0)
+            for item in reports
+        )
+        for key in request_fields
+    }
+    normalized_urls = [
+        discovery.normalise_url(str(row.get("source_url") or ""))
+        for row in combined_rows
+    ]
+    unique_urls = {value for value in normalized_urls if value}
+    provider_stats.update({
+        "review_rows_retained": len(combined_rows),
+        "unique_source_urls": len(unique_urls),
+        "duplicate_url_occurrences_retained": (
+            sum(1 for value in normalized_urls if value) - len(unique_urls)
+        ),
+        "source_reports": source_metadata,
+    })
+
+    return {
+        "report_type": "serper-combined-intake-source",
+        "report_version": "1.0.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "search_provider": "Serper Google Search API",
+        "query_count": sum(int(report.get("query_count", 0) or 0) for report in reports),
+        "candidate_count": len(combined_rows),
+        "organic_result_count": sum(
+            int(report.get("organic_result_count", len(report.get("candidates", []))) or 0)
+            for report in reports
+        ),
+        "source_reports": source_metadata,
+        "provider_stats": provider_stats,
+        "classification_counts": classification_counts,
+        "review_policy": {
+            "source_reports_combined_before_verification": True,
+            "all_source_occurrences_preserved": True,
+            "candidate_ids_unique_across_source_reports": True,
+            "page_fetch_cache_shared_across_all_source_reports": True,
+            "no_pre_verification_occurrence_deduplication": True,
+            "canonical_registry_writes": False,
+            "semantic_change_feed_writes": False,
+        },
+        "candidates": combined_rows,
+    }
+
+
 def _read_report(path: Path) -> dict[str, Any]:
     try:
         report = json.loads(path.read_text(encoding="utf-8"))
@@ -347,6 +464,13 @@ def main() -> int:
         type=Path,
         help="Process an existing raw Serper report without spending new search credits",
     )
+    parser.add_argument(
+        "--include-report",
+        type=Path,
+        action="append",
+        default=[],
+        help="Include an existing raw report in a fresh search-and-verification pass; may be repeated",
+    )
     parser.add_argument("--output-dir", type=Path, default=ROOT / ".local")
     parser.add_argument("--run-id", default=None, help="Optional output filename suffix")
     parser.add_argument("--gl", default=None, help="Optional Serper country override")
@@ -362,6 +486,8 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        if args.input_report and args.include_report:
+            parser.error("--input-report cannot be combined with --include-report")
         if args.input_report:
             source_report = _read_report(args.input_report)
             source_mode = "existing-report"
@@ -371,7 +497,7 @@ def main() -> int:
                 api_key = getpass.getpass("Serper API key (hidden input): ").strip()
             if not api_key:
                 parser.error("No Serper API key supplied")
-            source_report = serper.run_audit(
+            fresh_report = serper.run_audit(
                 api_key,
                 gl=args.gl,
                 hl=args.hl,
@@ -379,7 +505,13 @@ def main() -> int:
                 max_pages_per_query=args.max_pages_per_query,
                 fetch_pages=False,
             )
-            source_mode = "new-serper-search"
+            if args.include_report:
+                previous_reports = [_read_report(path) for path in args.include_report]
+                source_report = combine_intake_reports(previous_reports + [fresh_report])
+                source_mode = "combined-prior-reports-and-new-serper-search"
+            else:
+                source_report = fresh_report
+                source_mode = "new-serper-search"
 
         profile, loaded = serper.load_canonical_context()
         fetch_page = (
