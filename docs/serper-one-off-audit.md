@@ -53,6 +53,26 @@ Normalization is used for fetch caching and as a potential later deduplication a
 
 Parameters named `ref` and `source` are preserved because they can identify meaningful source variants rather than tracking alone. The raw URL returned by Serper is retained in each review row.
 
+## Human review and second-stage deduplication
+
+The discovery report is intentionally not deduplicated. Review individual entries in the JSON file and edit only the `human_review_status` field:
+
+- `accepted` — relevant evidence; include it in the later grouping pass;
+- `rejected` — reviewed and irrelevant; exclude it from grouping;
+- `pending` — not reviewed yet; leave it out of grouping.
+
+Do not change the stored source URL, query, position, snippets, or provenance fields while making the decision.
+
+After saving the reviewed JSON, run:
+
+```powershell
+python scripts/deduplicate_serper_review.py
+```
+
+The script reads `.local/serper-one-off-review.json` and writes `.local/serper-one-off-deduplicated.json`. It groups only rows explicitly marked `accepted`, using the prospective DOI/arXiv/URL key. Every accepted source row remains inside its group, including its original query, rank, title, snippet, fetch status, and URL. Accepted rows without a usable key are listed separately rather than discarded. Pending and rejected rows are counted but are not added to groups.
+
+This is still a local review artefact. The deduplication script does not add or update entries in External Reception, Research Genealogy, application mappings, or the Semantic Change Feed. Grouping is not a decision that two sources are interchangeable; inspect the retained records before any canonical change.
+
 ## Run locally
 
 Requires Python 3.10+ and only the Python standard library. Run from the repository root:
