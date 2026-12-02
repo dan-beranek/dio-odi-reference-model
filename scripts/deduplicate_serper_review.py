@@ -30,7 +30,7 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
     accepted = 0
     rejected = 0
     pending = 0
-    groups: dict[str, list[dict[str, Any]]] = {}
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
     unresolved: list[dict[str, Any]] = []
 
     for row in rows:
@@ -49,10 +49,13 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(key, str) or not key.strip():
             unresolved.append(row)
             continue
-        groups.setdefault(key, []).append(row)
+        # Keep distinct processing destinations apart: an author's own
+        # publication/distribution must never be merged into External Reception.
+        destination = str(row.get("destination_classification") or "unspecified")
+        groups.setdefault((destination, key), []).append(row)
 
     output_groups: list[dict[str, Any]] = []
-    for key, records in sorted(groups.items()):
+    for (destination, key), records in sorted(groups.items()):
         source_urls = sorted({
             url
             for record in records
@@ -75,6 +78,7 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
         output_groups.append({
             "group_id": f"deduplicated:{stable_fingerprint(key)[:16]}",
             "deduplication_key": key,
+            "destination_classification": destination,
             "representative_title": representative.get("title", ""),
             "candidate_count": len(records),
             "candidate_ids": candidate_ids,
@@ -93,6 +97,8 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
         "source_report_type": review_report.get("report_type"),
         "review_policy": {
             "only_human_accepted_rows_deduplicated": True,
+            "deduplication_separated_by_processing_destination": True,
+            "author_corpus_never_merged_with_external_reception": True,
             "accepted_value": "accepted",
             "pending_and_rejected_rows_excluded_from_groups": True,
             "all_row_provenance_preserved_inside_groups": True,
