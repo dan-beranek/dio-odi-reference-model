@@ -446,6 +446,17 @@ def parse_primary_page_html(
         parser, "article:published_time", "datepublished", "date",
         "dc.date", "citation_publication_date", "datecreated"
     )
+    authors: list[str] = []
+    for key in (
+        "citation_author", "author", "article:author", "dc.creator",
+        "parsely-author",
+    ):
+        for value in parser.meta.get(key, []):
+            for raw_author in re.split(r"[;|]", value):
+                author = re.sub(r"\s+", " ", raw_author).strip()
+                if author and author not in authors:
+                    authors.append(author)
+
     body_text = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()[:30000]
     content = " ".join(part for part in (description, body_text) if part).strip()
     if not title and not content:
@@ -463,6 +474,7 @@ def parse_primary_page_html(
         "published_date": parse_date(published),
         "content": content,
         "public_description": _limited_words(description, 20),
+        "authors": authors,
     }
 
 
@@ -1298,13 +1310,46 @@ def resolve_result(
         matched_signals.append("identity-linked-concept")
 
     authorship_status = "not-provided"
+    detected_authors = result.get("authors", [])
+    if isinstance(detected_authors, str):
+        detected_authors = [detected_authors]
+    if not isinstance(detected_authors, list):
+        detected_authors = []
+    detected_authors = [
+        str(author).strip() for author in detected_authors
+        if isinstance(author, str) and author.strip()
+    ]
+
     if provider in {"OpenAlex", "Crossref"} and re.match(r"^authors\s*:", content, re.IGNORECASE):
         authors_text = content.split(":", 1)[1]
-        author_name = normalise_text(context.get("author_name", ""))
-        if author_name and author_name in normalise_text(authors_text):
+        canonical_authors = context.get("author_names", [])
+        author_names = [
+            normalise_text(name) for name in canonical_authors
+            if isinstance(name, str) and normalise_text(name)
+        ]
+        authors_normalized = normalise_text(authors_text)
+        if any(name in authors_normalized for name in author_names):
             authorship_status = "author-listed"
         elif authors_text.strip():
             authorship_status = "other-authors-listed"
+    elif provider == "Primary source page" and detected_authors:
+        canonical_authors = context.get("author_names", [])
+        author_names = [
+            normalise_text(name) for name in canonical_authors
+            if isinstance(name, str) and normalise_text(name)
+        ]
+        normalized_metadata_authors = [
+            normalise_text(author) for author in detected_authors
+        ]
+        author_is_listed = any(
+            re.search(rf"(?<!\\w){re.escape(name)}(?!\\w)", author)
+            for name in author_names
+            for author in normalized_metadata_authors
+            if name
+        )
+        authorship_status = (
+            "author-listed" if author_is_listed else "other-authors-listed"
+        )
 
     # Discovery is intentionally high-recall. Signals and scores describe the
     # strength of a possible DIO/ODI relation; they never decide whether a result
@@ -1383,6 +1428,7 @@ def resolve_result(
         ),
         "provider_score": result.get("score"),
         "authorship_status": authorship_status,
+        "detected_authors": detected_authors,
         "matched_signals": sorted(set(matched_signals)),
         "match_class": match_class,
         "relevance_score": relevance,
