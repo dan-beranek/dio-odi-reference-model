@@ -1293,7 +1293,7 @@ def resolve_result(
         matched_signals.append("author-orcid")
     if any(
         normalise_text(author_name) in folded
-        for author_name in context.get("author_names", [])
+        for author_name in context.get("author_names") or [context.get("author_name", "")]
         if normalise_text(author_name)
     ):
         matched_signals.append("author-name")
@@ -1333,7 +1333,7 @@ def resolve_result(
         elif authors_text.strip():
             authorship_status = "other-authors-listed"
     elif provider == "Primary source page" and detected_authors:
-        canonical_authors = context.get("author_names", [])
+        canonical_authors = context.get("author_names") or [context.get("author_name", "")]
         author_names = [
             normalise_text(name) for name in canonical_authors
             if isinstance(name, str) and normalise_text(name)
@@ -1342,7 +1342,7 @@ def resolve_result(
             normalise_text(author) for author in detected_authors
         ]
         author_is_listed = any(
-            re.search(rf"(?<!\\w){re.escape(name)}(?!\\w)", author)
+            re.search(rf"(?<!\w){re.escape(name)}(?!\w)", author)
             for name in author_names
             for author in normalized_metadata_authors
             if name
