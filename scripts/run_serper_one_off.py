@@ -84,7 +84,8 @@ def search_serper_private(
         if stop_all_queries:
             break
         queries_attempted += 1
-        query_pages = 0
+        query_pages_requested = 0
+        query_pages_with_results = 0
         query_results = 0
         stop_reason = "page-budget-reached"
 
@@ -123,7 +124,7 @@ def search_serper_private(
                     stop_reason = "invalid-organic-response"
                     break
                 requests_succeeded += 1
-                query_pages += 1
+                query_pages_requested += 1
             except discovery.DiscoveryError as exc:
                 requests_failed += 1
                 stop_reason = "request-error"
@@ -138,6 +139,7 @@ def search_serper_private(
                 stop_reason = "empty-page"
                 break
 
+            query_pages_with_results += 1
             for index, result in enumerate(organic, start=1):
                 if not isinstance(result, dict):
                     continue
@@ -217,7 +219,8 @@ def search_serper_private(
 
         per_query_stats.append({
             "query_id": query.get("id", ""),
-            "pages_requested": query_pages,
+            "pages_requested": query_pages_requested,
+            "pages_with_results": query_pages_with_results,
             "organic_results": query_results,
             "stop_reason": stop_reason,
         })
@@ -227,7 +230,7 @@ def search_serper_private(
         "requests_attempted": requests_attempted,
         "requests_succeeded": requests_succeeded,
         "requests_failed": requests_failed,
-        "pages_with_results": sum(item["pages_requested"] for item in per_query_stats),
+        "pages_with_results": sum(item["pages_with_results"] for item in per_query_stats),
         "organic_results_seen": organic_results_seen,
         "organic_results_without_url": organic_results_without_url,
         "organic_results_with_invalid_url": organic_results_with_invalid_url,
