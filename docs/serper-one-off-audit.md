@@ -39,6 +39,11 @@ The command writes timestamped files to `.local/`:
 
 ## Automated routing policy
 
+- Primary-page HTML author metadata (`citation_author`, `author`,
+  `article:author`, `dc.creator`, and `parsely-author`) is captured.
+  An externally listed author plus a reference to a known DIO/ODI work can
+  establish independent external reception; missing author metadata remains
+  unknown rather than being guessed.
 - Strong evidence is verified and routed to its supported destination.
 - Relevant but insufficiently attributed evidence is retained in a provisional
   destination such as `unattributed-or-ambiguous`,
