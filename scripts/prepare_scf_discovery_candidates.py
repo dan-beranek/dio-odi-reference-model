@@ -1067,7 +1067,7 @@ def detect_source_ownership(
     # ownership when the SERP metadata explicitly names the author's confirmed handle.
     if (
         host == "instagram.com" or host.endswith(".instagram.com")
-    ) and re.search(r"(?<![\\w.])@?danielberanek\\.cz(?![\\w])", content, re.IGNORECASE):
+    ) and re.search(r"(?<![\w.])@?danielberanek\.cz(?![\w])", content, re.IGNORECASE):
         return {
             "subclass": "author-associated-social-content",
             "confidence": "high",
