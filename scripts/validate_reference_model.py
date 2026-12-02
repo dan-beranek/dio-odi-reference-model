@@ -1137,6 +1137,38 @@ def check_external_reception() -> dict[str, int]:
             and mcptry.get("target_work_ids") == ["mcp-server"]
             and mcptry.get("review_status") == "link-only",
             "mcptry must remain a link-only external directory listing for the MCP server, not a vocabulary registry integration")
+    glama_server = next((e for e in entries if e.get("id") == "glama-dio-odi-mcp-server-listing"), None)
+    glama_connector = next((e for e in entries if e.get("id") == "glama-dio-odi-mcp-connector"), None)
+    lobehub = next((e for e in entries if e.get("id") == "lobehub-dio-odi-mcp-directory-listing"), None)
+    require(glama_server is not None and glama_server.get("category") == "mcp-directory-discovery"
+            and glama_server.get("content_kind") == "external-mcp-server-directory-record"
+            and glama_server.get("target_work_ids") == ["mcp-server"]
+            and glama_server.get("url") == "https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp"
+            and glama_server.get("related_entry_ids") == ["glama-dio-odi-mcp-connector"],
+            "Glama server directory listing must remain distinct and linked to its connector record")
+    require(glama_connector is not None and glama_connector.get("category") == "mcp-directory-discovery"
+            and glama_connector.get("content_kind") == "external-mcp-connector-record"
+            and glama_connector.get("target_work_ids") == ["mcp-server"]
+            and glama_connector.get("url") == "https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp"
+            and glama_connector.get("related_entry_ids") == ["glama-dio-odi-mcp-server-listing"]
+            and glama_connector.get("source_record", {}).get("ownership_status") == "verified"
+            and glama_connector.get("source_record", {}).get("health_status") == "Healthy"
+            and glama_connector.get("source_record", {}).get("tool_count") == 10,
+            "Glama connector record must preserve its separate URL and the reviewed platform observations")
+    require(lobehub is not None and lobehub.get("category") == "mcp-directory-discovery"
+            and lobehub.get("content_kind") == "external-mcp-server-directory-record"
+            and lobehub.get("target_work_ids") == ["mcp-server"]
+            and lobehub.get("url") == "https://lobehub.com/mcp/dan-beranek-dio-odi-mcp"
+            and lobehub.get("review_status") == "reviewed",
+            "LobeHub must remain a separately reviewed external MCP server-directory listing")
+    mcp_discovery_ids = {e.get("id") for e in entries if e.get("category") == "mcp-directory-discovery"}
+    require(mcp_discovery_ids == {
+                "mcptry-dio-odi-mcp-directory-listing",
+                "glama-dio-odi-mcp-server-listing",
+                "glama-dio-odi-mcp-connector",
+                "lobehub-dio-odi-mcp-directory-listing"
+            },
+            "MCP discovery category must retain the mcptry, Glama server, Glama connector, and LobeHub records as distinct entries")
     wren = next((e for e in entries if e.get("id") == "wren-castillo-entity-resolution-heterogeneous-sources"), None)
     require(wren is not None and wren.get("target_work_ids") == ["crisis-entity-resolution"],
             "Wren-Castillo must remain linked to Crisis of Entity Resolution")
