@@ -310,12 +310,56 @@ class AutomatedSerperIntakeTests(unittest.TestCase):
             "matched_signals": observation["matched_signals"],
         }
         classification = discovery.classify_candidate(candidate, self.context)
-        self.assertEqual(classification["category"], "independent-external-reception")
-        self.assertEqual(classification["confidence"], "medium")
+        self.assertEqual(classification["category"], "unattributed-or-ambiguous")
+        self.assertEqual(classification["confidence"], "low")
         self.assertEqual(
             classification["subcategory"],
-            "externally-authored-identity-related-work",
+            "author-attribution-or-relevance-unresolved",
         )
+
+
+    def test_unrelated_doi_does_not_prevent_low_evidence_auto_exclusion(self):
+        url = "https://example.org/unrelated"
+        page = {
+            "title": "Neighbouring topic",
+            "url": url,
+            "content": "This page cites 10.9999/unrelated but says nothing about DIO/ODI.",
+            "authors": ["External Researcher"],
+            "published_date": None,
+        }
+        candidate = {
+            "candidate_id": "unrelated-doi",
+            "source_url": url,
+            "source_urls": [url],
+            "title": "Neighbouring topic",
+            "serp_title": "Neighbouring topic",
+            "serp_snippet": "",
+            "search_observation": {
+                "query_id": "identity-dio",
+                "query": '"Digital Identity Optimization (DIO)"',
+                "query_group": "identity",
+            },
+            "matched_signals": [],
+            "doi_values": [],
+            "referenced_doi_values": [],
+            "primary_arxiv_ids": [],
+            "referenced_arxiv_ids": [],
+            "relevance_score": 0,
+        }
+        verified, grouped, exceptions = run_automated_intake(
+            {"candidates": [candidate]},
+            profile=self.profile,
+            context=self.context,
+            fetch_page=lambda _url: page,
+            page_fetch_delay=0,
+        )
+        row = verified["candidates"][0]
+        self.assertEqual(row["verification"]["status"], "auto-excluded-low-evidence")
+        self.assertEqual(row["processing_decision"], "exclude")
+        self.assertEqual(grouped["counts"]["unique_identity_groups"], 0)
+        self.assertEqual(exceptions["exception_count"], 0)
+        self.assertEqual(len(verified["candidates"]), 1)
+        self.assertIn("10.9999/unrelated", row["verification"]["referenced_doi_values"])
 
 
 if __name__ == "__main__":
