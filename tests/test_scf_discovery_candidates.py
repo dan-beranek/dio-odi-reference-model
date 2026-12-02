@@ -306,6 +306,27 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 self.assertEqual(dois, [expected_doi])
                 self.assertEqual(arxiv_ids, [expected_arxiv] if expected_arxiv else [])
 
+    def test_arxiv_extraction_requires_an_explicit_arxiv_reference(self):
+        self.assertEqual(
+            discovery.extract_arxiv_ids(
+                "arXiv:2610.37407v2 and https://arxiv.org/abs/2609.12345"
+            ),
+            ["2609.12345", "2610.37407"],
+        )
+        self.assertEqual(
+            discovery.extract_arxiv_ids("10.48550/arXiv.2610.37407"),
+            ["2610.37407"],
+        )
+        self.assertEqual(
+            discovery.extract_arxiv_ids(
+                "10.1287/orsc.1050.0133; "
+                "10.1145/3589335.3651245; "
+                "10.1109/tkde.2022.3200644; "
+                "10.13140/rg.2.2.36724.72320"
+            ),
+            [],
+        )
+
     def test_ssrn_doi_and_abstract_page_deduplicate(self):
         shared = {
             "title": "Digital Identity Optimization: A Test Framework",
@@ -582,7 +603,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
             for candidate in report["candidates"]
         ))
 
-    def test_author_identifier_without_identity_or_work_signal_is_not_enough(self):
+    def test_author_identifier_without_identity_or_work_signal_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
                 "title": "Daniel Beranek profile",
@@ -599,9 +620,11 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNone(result)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["match_class"], "weak-identity-signal")
+        self.assertEqual(result["relevance_score"], 50)
 
-    def test_ambiguous_core_phrase_without_identity_context_is_filtered(self):
+    def test_ambiguous_core_phrase_without_identity_context_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
                 "title": "Technology Management for Digital Identity Optimization",
@@ -618,7 +641,9 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNone(result)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["match_class"], "weak-identity-signal")
+        self.assertIn("core-identity-phrase", result["matched_signals"])
 
     def test_core_phrase_with_author_identity_is_a_candidate(self):
         result = discovery.resolve_result(
@@ -640,7 +665,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertIn("author-linked-identity", result["matched_signals"])
 
-    def test_concept_anchor_requires_identity_context(self):
+    def test_concept_anchor_without_identity_context_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
                 "title": "Semantic Connectome overview",
@@ -657,7 +682,8 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNone(result)
+        self.assertIsNotNone(result)
+        self.assertIn("distinctive-concept-anchor", result["matched_signals"])
 
     def test_concept_anchor_with_core_identity_is_a_candidate(self):
         result = discovery.resolve_result(
