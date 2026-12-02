@@ -77,7 +77,7 @@ class SerperPostReviewVerificationTests(unittest.TestCase):
                 "source_url": "https://example.org/registry/unrelated",
                 "title": "Unrelated result",
                 "serp_title": "Unrelated result",
-                "serp_snippet": "A general page without DIO/ODI references.",
+                "serp_snippet": "A general page about unrelated subject matter.",
                 "search_observation": {"query_id": "concept", "query": '"Semantic Connectome"', "query_group": "concept-anchor"},
                 "processing_decision": "include",
                 "human_review_status": "accepted",
