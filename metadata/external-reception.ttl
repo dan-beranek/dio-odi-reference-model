@@ -48,6 +48,15 @@
     schema:name "DIO/ODI Reference Vocabulary — BioRegistry prefix record"@en ;
     schema:url <https://bioregistry.io/registry/dio-odi> .
 
+<https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary> a schema:CreativeWork ;
+    cito:cites <https://arxiv.org/abs/2610.37407> ;
+    schema:about <https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary> ;
+    schema:datePublished "2026-11-19"^^xsd:date ;
+    schema:description "FAIRsharing record #9470 lists the DIO/ODI Reference Vocabulary as a Terminology artefact in the Standard registry. Its description identifies a public, English-language SKOS concept scheme with 40 concepts, stable HTTP URIs, preferred labels, definitions, scope and historical notes, semantic relationships, and provenance links to research publications. The record links the human-readable vocabulary homepage and machine-accessible Turtle/RDF and JSON-LD distributions, and lists DIO/ODI MCP as a read-only reference-access tool. It identifies Daniel Beránek as lead maintainer, Czech Republic as the developing country, and CC BY 4.0 as the resource licence. The record cross-references BioRegistry, Semantic Farm, and BARTOC. Its own DOI status is Awaiting DOI; the separately listed Commit Boundary paper has DOI 10.48550/ARXIV.2610.37407."@en ;
+    schema:genre "registry-interoperability" ;
+    schema:name "DIO/ODI Reference Vocabulary — FAIRsharing record"@en ;
+    schema:url <https://fairsharing.org/9470/> .
+
 <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "An external directory listing for the public DIO/ODI MCP server. The listing URL identifies the server using the published identifier io.github.dan-beranek/dio-odi-mcp. This record preserves mcptry as an external MCP discovery surface; it does not assert independent technical review, endorsement, or third-party adoption."@en ;
@@ -83,6 +92,7 @@
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
+        <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
         <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
