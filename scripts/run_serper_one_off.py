@@ -13,6 +13,7 @@ import argparse
 import getpass
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -47,6 +48,8 @@ def search_serper_private(
     fetch_json: Callable[..., Any] | None = None,
     fetch_page: Callable[..., Any] | None = None,
     fetch_pages: bool = False,
+    request_interval_seconds: float = 4.0,
+    max_consecutive_request_errors: int = 3,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Retain every organic result across a bounded, paginated Serper search.
 
@@ -60,6 +63,10 @@ def search_serper_private(
         raise ValueError("results_per_query must be between 1 and 100")
     if not 1 <= max_pages_per_query <= 100:
         raise ValueError("max_pages_per_query must be between 1 and 100")
+    if not 0 <= request_interval_seconds <= 60:
+        raise ValueError("request_interval_seconds must be between 0 and 60")
+    if not 1 <= max_consecutive_request_errors <= 10:
+        raise ValueError("max_consecutive_request_errors must be between 1 and 10")
 
     request_json = fetch_json or discovery.fetch_json
     fetch_source_page = fetch_page or discovery.fetch_primary_page
@@ -78,6 +85,9 @@ def search_serper_private(
     source_pages_fetched = 0
     source_pages_not_retrieved = 0
     per_query_stats: list[dict[str, Any]] = []
+    request_errors: list[dict[str, Any]] = []
+    consecutive_request_errors = 0
+    abort_reason: str | None = None
     stop_all_queries = False
 
     for query in queries:
@@ -88,6 +98,7 @@ def search_serper_private(
         query_pages_with_results = 0
         query_results = 0
         stop_reason = "page-budget-reached"
+        query_error: dict[str, Any] | None = None
 
         for page_number in range(1, max_pages_per_query + 1):
             payload: dict[str, Any] = {
@@ -102,6 +113,10 @@ def search_serper_private(
             if hl:
                 payload["hl"] = hl
 
+            # A synchronous request plus this pause enforces a minimum
+            # four-second idle interval between Serper API calls by default.
+            if requests_attempted and request_interval_seconds:
+                time.sleep(request_interval_seconds)
             requests_attempted += 1
             try:
                 response = request_json(
@@ -115,24 +130,82 @@ def search_serper_private(
                     timeout=120,
                 )
                 if not isinstance(response, dict) or response.get("error"):
+                    provider_error = response.get("error") if isinstance(response, dict) else "Non-object response"
+                    status_value = (
+                        response.get("status") or response.get("code")
+                        if isinstance(response, dict) else None
+                    )
+                    status_code = int(status_value) if str(status_value).isdigit() else None
+                    detail = str(provider_error)[:500]
                     requests_failed += 1
-                    stop_reason = "request-error"
+                    consecutive_request_errors += 1
+                    query_error = {
+                        "query_id": query.get("id", ""),
+                        "page": page_number,
+                        "http_status": status_code,
+                        "error_type": "provider-response-error",
+                        "message": detail,
+                    }
+                    request_errors.append(query_error)
+                    stop_reason = (
+                        "rate-limit" if status_code == 429 or "rate limit" in detail.casefold()
+                        else "provider-response-error"
+                    )
+                    if stop_reason == "rate-limit" or (status_code is not None and status_code >= 500):
+                        stop_all_queries = True
+                        abort_reason = stop_reason
+                    elif consecutive_request_errors >= max_consecutive_request_errors:
+                        stop_all_queries = True
+                        abort_reason = "consecutive-request-errors"
                     break
                 organic = response.get("organic", [])
                 if not isinstance(organic, list):
                     requests_failed += 1
+                    consecutive_request_errors += 1
+                    query_error = {
+                        "query_id": query.get("id", ""),
+                        "page": page_number,
+                        "http_status": None,
+                        "error_type": "invalid-organic-response",
+                        "message": "Provider response field 'organic' was not a list.",
+                    }
+                    request_errors.append(query_error)
                     stop_reason = "invalid-organic-response"
+                    if consecutive_request_errors >= max_consecutive_request_errors:
+                        stop_all_queries = True
+                        abort_reason = "consecutive-request-errors"
                     break
                 requests_succeeded += 1
+                consecutive_request_errors = 0
                 query_pages_requested += 1
             except discovery.DiscoveryError as exc:
                 requests_failed += 1
-                stop_reason = "request-error"
-                # Invalid credentials or rate limits are not helped by spending
-                # quota on more pages or identical subsequent queries.
                 detail = str(exc)
-                if any(code in detail for code in ("HTTP 401", "HTTP 403", "HTTP 429")):
+                status_match = re.search(r"\\bHTTP\\s+(\\d{3})\\b", detail, re.IGNORECASE)
+                status_code = int(status_match.group(1)) if status_match else None
+                error_type = "http-error" if status_code is not None else "transport-error"
+                query_error = {
+                    "query_id": query.get("id", ""),
+                    "page": page_number,
+                    "http_status": status_code,
+                    "error_type": error_type,
+                    "message": detail[:500],
+                }
+                request_errors.append(query_error)
+                consecutive_request_errors += 1
+                stop_reason = (
+                    "rate-limit" if status_code == 429
+                    else "server-error" if status_code is not None and status_code >= 500
+                    else "request-error"
+                )
+                # Global throttling/server errors stop the complete audit. Other
+                # errors are tolerated only up to the consecutive-failure cap.
+                if status_code == 429 or (status_code is not None and status_code >= 500):
                     stop_all_queries = True
+                    abort_reason = stop_reason
+                elif consecutive_request_errors >= max_consecutive_request_errors:
+                    stop_all_queries = True
+                    abort_reason = "consecutive-request-errors"
                 break
 
             if not organic:
@@ -215,7 +288,6 @@ def search_serper_private(
             # Serper's Search API exposes a page number but no reliable next-page
             # token. A short page is not treated as an end marker; continue until
             # a page is empty, the request fails, or the configured budget ends.
-            time.sleep(0.15)
 
         per_query_stats.append({
             "query_id": query.get("id", ""),
@@ -223,6 +295,7 @@ def search_serper_private(
             "pages_with_results": query_pages_with_results,
             "organic_results": query_results,
             "stop_reason": stop_reason,
+            "request_error": query_error,
         })
 
     stats = {
@@ -241,6 +314,10 @@ def search_serper_private(
         "source_page_fetch_requested": fetch_pages,
         "source_pages_fetched": source_pages_fetched,
         "source_pages_not_retrieved": source_pages_not_retrieved,
+        "request_interval_seconds": request_interval_seconds,
+        "max_consecutive_request_errors": max_consecutive_request_errors,
+        "request_errors": request_errors,
+        "abort_reason": abort_reason,
         "max_pages_per_query": max_pages_per_query,
         "per_query": per_query_stats,
     }
@@ -453,6 +530,7 @@ def run_audit(
     results_per_query: int = 100,
     max_pages_per_query: int = 10,
     fetch_pages: bool = False,
+    request_interval_seconds: float = 4.0,
 ) -> dict[str, Any]:
     """Run one Serper pass and return a source-page-only review report."""
     profile, loaded = load_canonical_context()
@@ -470,6 +548,7 @@ def run_audit(
         results_per_query=results_per_query,
         max_pages_per_query=max_pages_per_query,
         fetch_pages=fetch_pages,
+        request_interval_seconds=request_interval_seconds,
     )
     if stats["requests_succeeded"] == 0:
         raise discovery.DiscoveryError(
@@ -502,6 +581,7 @@ def run_audit(
         "query_count": len(queries),
         "results_per_query": results_per_query,
         "max_pages_per_query": max_pages_per_query,
+        "request_interval_seconds": request_interval_seconds,
         "primary_page_fetch_enabled": fetch_pages,
         "provider_stats": stats,
         "candidate_count": len(candidates),
@@ -567,6 +647,12 @@ def main() -> int:
         action="store_true",
         help="Also fetch each unique result URL; failures remain in the review queue",
     )
+    parser.add_argument(
+        "--request-interval-seconds",
+        type=float,
+        default=4.0,
+        help="Minimum pause between Serper API requests in seconds (default: 4)",
+    )
     args = parser.parse_args()
 
     api_key = os.environ.get("SERPER_API_KEY", "").strip()
@@ -583,6 +669,7 @@ def main() -> int:
             results_per_query=args.results_per_query,
             max_pages_per_query=args.max_pages_per_query,
             fetch_pages=args.fetch_pages,
+            request_interval_seconds=args.request_interval_seconds,
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(
