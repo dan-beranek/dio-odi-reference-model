@@ -7,6 +7,10 @@ from scripts import run_serper_one_off as serper
 
 
 class SerperOneOffTests(unittest.TestCase):
+    def test_load_canonical_context_accepts_short_form_of_canonical_term(self):
+        profile, _ = serper.load_canonical_context()
+        self.assertIn("Semantic Connectome", profile["concept_anchors"])
+
     def test_build_serper_query_preserves_query_and_excludes_first_party_domain(self):
         self.assertEqual(
             serper.build_serper_query('"DIO/ODI"'),
