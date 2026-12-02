@@ -74,7 +74,7 @@ class SerperPostReviewVerificationTests(unittest.TestCase):
         report = {
             "candidates": [{
                 "candidate_id": "possible-false-positive",
-                "source_url": "https://example.org/unrelated",
+                "source_url": "https://example.org/registry/unrelated",
                 "title": "Unrelated result",
                 "serp_title": "Unrelated result",
                 "serp_snippet": "A general page without DIO/ODI references.",
