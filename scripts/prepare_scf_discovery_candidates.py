@@ -47,6 +47,11 @@ ARXIV_DOI_RE = re.compile(r"\b10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?\b", re.
 class DiscoveryError(RuntimeError):
     """Raised when a configured discovery source cannot be read reliably."""
 
+    def __init__(self, message: str, *, status_code: int | None = None, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.retry_after = retry_after
+
 
 def stable_fingerprint(value: Any) -> str:
     encoded = json.dumps(
@@ -253,8 +258,18 @@ def fetch_json(
             if len(raw) > MAX_RESPONSE_BYTES:
                 raise DiscoveryError(f"Response too large for {url}")
     except HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:400]
-        raise DiscoveryError(f"HTTP {exc.code} for {url}: {detail}") from exc
+        retry_after = None
+        try:
+            raw_retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            if raw_retry_after:
+                retry_after = max(0.0, float(raw_retry_after))
+        except (TypeError, ValueError):
+            retry_after = None
+        raise DiscoveryError(
+            f"HTTP {exc.code} for {url}",
+            status_code=exc.code,
+            retry_after=retry_after,
+        ) from exc
     except (URLError, TimeoutError, OSError) as exc:
         raise DiscoveryError(f"Request failed for {url}: {exc}") from exc
     try:
