@@ -31,7 +31,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 TAVILY_ENDPOINT = "https://api.tavily.com/search"
 BRAVE_SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
-BRAVE_EXCLUDED_DOMAIN = "danielberanek.cz"
+FIRST_PARTY_DOMAIN = "danielberanek.cz"
 OPENALEX_ENDPOINT = "https://api.openalex.org/works"
 CROSSREF_ENDPOINT = "https://api.crossref.org/works"
 USER_AGENT = "DIO-ODI-SCF-Discovery/0.1 (+https://vocab.danielberanek.cz/)"
@@ -486,11 +486,20 @@ def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | No
     return None
 
 
+def is_first_party_url(value: str) -> bool:
+    """Match the first-party apex domain and every subdomain, not lookalikes."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    host = (urlparse(value.strip()).hostname or "").casefold().rstrip(".")
+    domain = FIRST_PARTY_DOMAIN.casefold().rstrip(".")
+    return host == domain or host.endswith(f".{domain}")
+
+
 def brave_search_query(query: str) -> str:
     """Apply the first-party domain exclusion to every Brave query."""
     if not isinstance(query, str) or not query.strip():
         raise DiscoveryError("Brave search query must be a non-empty string")
-    exclusion = f"NOT site:{BRAVE_EXCLUDED_DOMAIN}"
+    exclusion = f"NOT site:{FIRST_PARTY_DOMAIN}"
     if exclusion.casefold() in query.casefold():
         return query.strip()
     return f"{query.strip()} {exclusion}"
@@ -504,6 +513,7 @@ def search_brave_private(
     successful_requests = 0
     failed_requests = 0
     pages_not_retrieved = 0
+    first_party_urls_excluded = 0
     result_limit = max(1, min(int(max_results), 3))
 
     for query in queries:
@@ -540,6 +550,9 @@ def search_brave_private(
             locator = result.get("url")
             if not isinstance(locator, str) or not locator:
                 continue
+            if is_first_party_url(locator):
+                first_party_urls_excluded += 1
+                continue
             page = fetch_primary_page(locator)
             if page:
                 observations.append((
@@ -559,6 +572,7 @@ def search_brave_private(
         "requests_succeeded": successful_requests,
         "primary_pages_fetched": len(observations),
         "primary_pages_not_retrieved": pages_not_retrieved,
+        "first_party_urls_excluded": first_party_urls_excluded,
         "errors": errors,
         "complete": failed_requests == 0,
     }
@@ -1544,6 +1558,7 @@ def search_tavily(
                     "include_published_date": True,
                     "include_usage": True,
                     "language": "en",
+                    "exclude_domains": [FIRST_PARTY_DOMAIN],
                 },
             )
             calls += 1
@@ -1786,7 +1801,12 @@ def build_report(
     provider_checks.append(check)
 
     resolved: list[dict[str, Any]] = []
+    first_party_observations_excluded = 0
     for item, query, provider in raw_observations:
+        source_url = item.get("url") or item.get("source_url") or ""
+        if is_first_party_url(source_url):
+            first_party_observations_excluded += 1
+            continue
         candidate = resolve_result(
             item, provider=provider, query=query, context=context,
             identity_phrases=identity_phrases, concept_anchors=concept_anchors,
@@ -1905,6 +1925,8 @@ def build_report(
             "limitation": coverage_limitation,
         },
         "policy": {
+            "first_party_domain_excluded": FIRST_PARTY_DOMAIN,
+            "first_party_observations_excluded": first_party_observations_excluded,
             "review_required": True,
             "automatic_scf_writes": False,
             "automatic_registry_writes": False,
