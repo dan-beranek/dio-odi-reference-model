@@ -57,7 +57,7 @@ for unexpected states that the automated routes do not handle. The process
 does not write to External Reception, application mappings, Research Genealogy,
 or the Semantic Change Feed. Provisional grouping is not a registry decision.
 
-# High-recall Serper discovery and manual review
+## Legacy manual-review fallback
 
 This is a local, manually run discovery pass. It does not add Serper to the scheduled SCF workflow and does not send results to GitHub Actions.
 
@@ -201,4 +201,4 @@ The default output is:
 .local/serper-one-off-review.json
 ```
 
-The `.local/` directory is ignored by Git. The local report deliberately retains SERP titles, snippets, positions, query text, and query-to-result associations because the first review is performed by a human. It never contains the API key. Keep the report local until candidates have been reviewed.
+The `.local/` directory is ignored by Git. The local report retains SERP titles, snippets, positions, query text, and query-to-result associations for automated verification and audit. It never contains the API key. Keep it local; do not commit raw discovery reports.
