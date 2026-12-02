@@ -201,5 +201,86 @@ class AutomatedSerperIntakeTests(unittest.TestCase):
         )
 
 
+    def test_primary_page_parser_extracts_structured_authors(self):
+        html = """
+        <html>
+          <head>
+            <title>Independent paper</title>
+            <meta name="citation_author" content="Alex Researcher">
+            <meta name="citation_author" content="Morgan Scholar">
+            <meta name="author" content="Alex Researcher">
+          </head>
+          <body><p>Paper body.</p></body>
+        </html>
+        """
+        page = discovery.parse_primary_page_html(
+            html, "https://example.org/paper"
+        )
+        self.assertEqual(
+            page["authors"], ["Alex Researcher", "Morgan Scholar"]
+        )
+
+    def test_external_author_with_known_work_reference_is_classified_as_er(self):
+        page = {
+            "title": "Independent analysis",
+            "url": "https://example.org/study",
+            "content": "This study cites 10.5281/zenodo.1234567.",
+            "authors": ["External Researcher"],
+            "published_date": None,
+        }
+        observation = discovery.resolve_result(
+            page,
+            provider="Primary source page",
+            query={"id": "test", "query": '"DIO/ODI"', "group": "identity"},
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertEqual(observation["authorship_status"], "other-authors-listed")
+        candidate = {
+            "source_url": observation["url"],
+            "authorship_status": observation["authorship_status"],
+            "doi_values": observation["doi_values"],
+            "referenced_doi_values": observation["referenced_doi_values"],
+            "primary_arxiv_ids": observation["primary_arxiv_ids"],
+            "referenced_arxiv_ids": observation["referenced_arxiv_ids"],
+            "matched_signals": observation["matched_signals"],
+        }
+        classification = discovery.classify_candidate(candidate, self.context)
+        self.assertEqual(
+            classification["category"], "independent-external-reception"
+        )
+        self.assertEqual(classification["confidence"], "high")
+
+    def test_canonical_author_in_primary_page_metadata_routes_to_author_corpus(self):
+        page = {
+            "title": "DIO/ODI work",
+            "url": "https://example.org/work",
+            "content": "A page describing a known DIO/ODI work.",
+            "authors": ["Daniel Beránek"],
+            "published_date": None,
+        }
+        observation = discovery.resolve_result(
+            page,
+            provider="Primary source page",
+            query={"id": "test", "query": '"DIO/ODI"', "group": "identity"},
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertEqual(observation["authorship_status"], "author-listed")
+        classification = discovery.classify_candidate(
+            {
+                "source_url": observation["url"],
+                "authorship_status": observation["authorship_status"],
+                "doi_values": observation["doi_values"],
+                "primary_arxiv_ids": observation["primary_arxiv_ids"],
+                "matched_signals": observation["matched_signals"],
+            },
+            self.context,
+        )
+        self.assertEqual(classification["category"], "author-corpus")
+
+
 if __name__ == "__main__":
     unittest.main()
