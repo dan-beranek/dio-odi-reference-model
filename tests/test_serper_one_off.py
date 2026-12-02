@@ -201,7 +201,7 @@ class SerperOneOffTests(unittest.TestCase):
 
         with patch.object(
             discovery, "fetch_json", side_effect=fetch_json
-        ) as api_call, patch.object(serper.time, "sleep"):
+        ) as api_call, patch.object(serper.time, "sleep") as sleep_mock:
             rows, stats = serper.search_serper_private(
                 [{"id": "arxiv-url", "query": '"arxiv.org/abs/2610.37407"', "group": "work-identifier"}],
                 "test-key",
@@ -209,6 +209,8 @@ class SerperOneOffTests(unittest.TestCase):
                 max_pages_per_query=10,
             )
 
+        self.assertEqual(sleep_mock.call_args_list, [unittest.mock.call(4.0), unittest.mock.call(4.0)])
+        self.assertEqual(stats["request_interval_seconds"], 4.0)
         self.assertEqual(len(rows), 3)
         self.assertEqual(stats["requests_attempted"], 3)
         self.assertEqual(stats["requests_succeeded"], 3)
@@ -238,6 +240,54 @@ class SerperOneOffTests(unittest.TestCase):
         self.assertEqual(stats["requests_attempted"], 2)
         self.assertEqual(stats["per_query"][0]["stop_reason"], "page-budget-reached")
         self.assertEqual(stats["per_query"][0]["pages_requested"], 2)
+
+
+    def test_rate_limit_stops_all_queries_and_is_recorded(self):
+        queries = [
+            {"id": "q1", "query": "first", "group": "identity"},
+            {"id": "q2", "query": "second", "group": "identity"},
+            {"id": "q3", "query": "third", "group": "identity"},
+        ]
+        with patch.object(
+            discovery, "fetch_json", side_effect=discovery.DiscoveryError("HTTP 429 for https://google.serper.dev/search")
+        ) as api_call, patch.object(serper.time, "sleep") as sleep_mock:
+            rows, stats = serper.search_serper_private(
+                queries, "test-key", request_interval_seconds=4.0
+            )
+
+        self.assertEqual(rows, [])
+        self.assertEqual(api_call.call_count, 1)
+        self.assertEqual(stats["requests_failed"], 1)
+        self.assertEqual(stats["abort_reason"], "rate-limit")
+        self.assertEqual(stats["request_errors"][0]["http_status"], 429)
+        self.assertEqual(stats["per_query"][0]["stop_reason"], "rate-limit")
+        self.assertEqual(sleep_mock.call_count, 0)
+
+    def test_consecutive_request_errors_stop_the_audit_after_configured_limit(self):
+        queries = [
+            {"id": f"q{index}", "query": f"query {index}", "group": "identity"}
+            for index in range(1, 6)
+        ]
+        with patch.object(
+            discovery, "fetch_json", side_effect=discovery.DiscoveryError("Request failed: connection reset")
+        ) as api_call, patch.object(serper.time, "sleep") as sleep_mock:
+            rows, stats = serper.search_serper_private(
+                queries,
+                "test-key",
+                request_interval_seconds=4.0,
+                max_consecutive_request_errors=3,
+            )
+
+        self.assertEqual(rows, [])
+        self.assertEqual(api_call.call_count, 3)
+        self.assertEqual(sleep_mock.call_args_list, [
+            unittest.mock.call(4.0),
+            unittest.mock.call(4.0),
+        ])
+        self.assertEqual(stats["requests_failed"], 3)
+        self.assertEqual(stats["abort_reason"], "consecutive-request-errors")
+        self.assertEqual(len(stats["request_errors"]), 3)
+        self.assertTrue(all(item["error_type"] == "transport-error" for item in stats["request_errors"]))
 
     def test_primary_page_fetch_is_opt_in_and_failed_fetches_do_not_drop_results(self):
         response = {
