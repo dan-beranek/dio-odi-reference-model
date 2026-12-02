@@ -323,7 +323,7 @@ class AutomatedSerperIntakeTests(unittest.TestCase):
         page = {
             "title": "Neighbouring topic",
             "url": url,
-            "content": "This page cites 10.9999/unrelated but says nothing about DIO/ODI.",
+            "content": "This page concerns an unrelated topic and cites 10.9999/unrelated.",
             "authors": ["External Researcher"],
             "published_date": None,
         }
