@@ -8,8 +8,10 @@ on:
     paths:
       - "scripts/prepare_scf_discovery_candidates.py"
       - "scripts/run_serper_one_off.py"
+      - "scripts/deduplicate_serper_review.py"
       - "tests/test_scf_discovery_candidates.py"
       - "tests/test_serper_one_off.py"
+      - "tests/test_deduplicate_serper_review.py"
       - "discovery/query-profile.json"
       - ".github/workflows/scf-discovery-intake.yml"
       - "docs/scf-discovery-intake.md"
@@ -47,6 +49,9 @@ jobs:
 
       - name: Run local Serper audit unit tests
         run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
+
+      - name: Run post-review Serper deduplication unit tests
+        run: python -m unittest discover -s tests -p "test_deduplicate_serper_review.py" -v
 
       - name: Search web and scholarly metadata indexes
         if: github.event_name != 'pull_request'
