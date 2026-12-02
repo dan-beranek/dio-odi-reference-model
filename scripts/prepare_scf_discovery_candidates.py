@@ -166,7 +166,15 @@ def extract_dois(*values: Any) -> list[str]:
         if not isinstance(value, str):
             continue
         for match in DOI_RE.findall(value):
-            found.add(match.rstrip(".,;:)]}>").casefold())
+            doi = match.rstrip(".,;:)]}>").casefold()
+            doi = re.sub(
+                r"\\.(?:svg|png|jpe?g|gif|webp|pdf|html?|json|xml|ttl|rdf|nt|nq)$",
+                "",
+                doi,
+                flags=re.IGNORECASE,
+            )
+            if doi:
+                found.add(doi)
     return sorted(found)
 
 
@@ -1211,6 +1219,7 @@ def resolve_result(
         if structured_arxiv_match else set()
     )
     primary_arxiv_ids.update(url_arxiv_ids)
+    primary_arxiv_ids.update(extract_arxiv_ids(result.get("doi")))
     referenced_dois = set(extract_dois(title, content))
     referenced_dois.difference_update(primary_dois)
     referenced_arxiv_ids = set(extract_arxiv_ids(title, content))
