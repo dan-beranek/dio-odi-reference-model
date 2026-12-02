@@ -785,9 +785,6 @@ def build_search_queries(
                     "work-identifier",
                 )
 
-        if identifier_count >= identifier_limit and arxiv_count:
-            break
-
     return queries
 
 
