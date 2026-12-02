@@ -161,13 +161,18 @@ def verify_candidate(
         status = "verified"
         reason = "Aktuální registr nebo důkaz vlastnictví potvrzuje autorský korpus."
         verified_destination = "author-corpus"
-    elif category == "independent-external-reception" and confidence == "high":
+    elif (
+        category == "independent-external-reception"
+        and confidence == "high"
+        and page_fetch_status == "fetched"
+    ):
         status = "verified"
         reason = "Strukturované údaje potvrzují externí autorství a vazbu na známou práci."
         verified_destination = "external-reception"
     elif (
         category == "external-registry-or-application"
         and confidence in {"medium", "high"}
+        and page_fetch_status == "fetched"
         and (signals or primary_ids or referenced_ids or relevance_score)
     ):
         status = "verified"
