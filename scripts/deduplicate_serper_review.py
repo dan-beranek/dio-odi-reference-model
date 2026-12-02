@@ -48,6 +48,16 @@ def build_deduplication_report(review_report: dict[str, Any]) -> dict[str, Any]:
             pending += 1
             continue
 
+        if (
+            review_report.get("report_type") == "serper-one-off-post-review-verification"
+            and not (
+                isinstance(row.get("verification"), dict)
+                and row["verification"].get("status") in {"verified", "human-approved"}
+            )
+        ):
+            pending += 1
+            continue
+
         accepted += 1
         destination = str(row.get("destination_classification") or row.get("discovery_class") or "unresolved")
         key = row.get("post_review_deduplication_key")

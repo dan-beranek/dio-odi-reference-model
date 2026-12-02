@@ -127,16 +127,35 @@
   const fields = ["title", "source_url", "snippet", "search_query", "serp_title", "serp_snippet", "discovery_class", "discovery_subclass", "classification_basis"];
 
   function triage(candidate) {
-    const category = candidate.discovery_class || "";
-    const confidence = candidate.classification_confidence || "low";
+    const verification = candidate.verification || {};
+    const category = candidate.discovery_class || verification.discovery_class || "";
+    const confidence = candidate.classification_confidence || verification.confidence || "low";
 
+    if (candidate.processing_decision === "exclude" || verification.status === "human-excluded") {
+      return { mode: "auto-exclude", status: "rejected", reason: "Tento výsledek byl již vyřazen z dalšího zpracování." };
+    }
+    if (verification.status === "needs-manual-review" || candidate.processing_decision === "review") {
+      return {
+        mode: "manual",
+        status: "pending",
+        reason: verification.reason || "Dodatečná verifikace vyžaduje lidské rozhodnutí."
+      };
+    }
+    if (verification.status === "verified" || verification.status === "human-approved") {
+      return {
+        mode: "auto-include",
+        status: "accepted",
+        destination: candidate.destination_classification || verification.verified_destination_classification || "unresolved",
+        reason: verification.reason || "Výsledek prošel dodatečnou verifikací."
+      };
+    }
     if (category === "author-corpus" && confidence === "high") {
       return { mode: "auto-include", status: "accepted", destination: "author-corpus", reason: "Vlastní autorský korpus: není External Reception, ale zůstává v dalším zpracování." };
     }
     if (category === "independent-external-reception" && confidence === "high") {
       return { mode: "auto-include", status: "accepted", destination: "external-reception", reason: "Nezávislá External Reception: předat k ověření." };
     }
-    if (category === "external-registry-or-application" && confidence === "high") {
+    if (category === "external-registry-or-application" && ["medium", "high"].includes(confidence)) {
       return { mode: "auto-include", status: "accepted", destination: "registry-or-application", reason: "Externí registr nebo aplikace: zachovat pro příslušnou evidenci." };
     }
     return {
@@ -228,6 +247,12 @@
     addParagraph(reasonCell, classLine || "Nezařazeno", "status");
     addParagraph(reasonCell, "Jistota: " + (candidate.classification_confidence || "low"), "meta");
     addParagraph(reasonCell, triage(candidate).reason);
+    if (candidate.verification) {
+      addParagraph(reasonCell, "Dodatečná kontrola: " + candidate.verification.status, "meta");
+      if (candidate.verification.destination_corrected) {
+        addParagraph(reasonCell, "Opravena cílová klasifikace: " + candidate.verification.original_destination_classification + " → " + candidate.verification.verified_destination_classification, "meta");
+      }
+    }
     if (candidate.reference_status && candidate.reference_status !== "review-required") {
       addParagraph(reasonCell, "Existující evidence: " + candidate.reference_status + " " + (candidate.existing_event_ids || []).join(", "), "meta");
     }
@@ -302,6 +327,8 @@
         manualRows.push({ candidate, index });
       } else if (decision.mode === "auto-include") {
         autoInclude += 1;
+      } else if (decision.mode === "auto-exclude") {
+        autoExclude += 1;
       }
     });
 
@@ -367,13 +394,30 @@
       let status, source, reason, destination, processingDecision;
       if (decision.mode === "auto-include") {
         status = "accepted"; source = "automatic"; reason = decision.reason;
-        destination = decision.destination; processingDecision = "include"; autoInclude += 1;
+        destination = decision.destination || candidate.destination_classification || "unresolved";
+        processingDecision = "include"; autoInclude += 1;
+      } else if (decision.mode === "auto-exclude") {
+        status = "rejected"; source = candidate.review_decision_source || "previous-decision";
+        reason = candidate.review_decision_reason || decision.reason;
+        destination = "excluded"; processingDecision = "exclude"; autoExclude += 1;
       } else if (selected.has(index)) {
         status = "accepted"; source = "human"; reason = "Ručně přibráno pro další zpracování.";
-        destination = "unresolved"; processingDecision = "include"; manualInclude += 1;
+        destination = candidate.destination_classification || "unresolved";
+        processingDecision = "include"; manualInclude += 1;
+        if (candidate.verification?.status === "needs-manual-review") {
+          candidate.verification.status = "human-approved";
+          candidate.verification.human_decision = "include";
+          candidate.verification.human_decision_at = reviewedAt;
+          candidate.verification.reason = "Po dodatečné lidské kontrole schváleno pro další zpracování.";
+        }
       } else {
         status = "rejected"; source = "human"; reason = "Ručně vyřazeno z dalšího zpracování.";
         destination = "excluded"; processingDecision = "exclude"; manualExclude += 1;
+        if (candidate.verification?.status === "needs-manual-review") {
+          candidate.verification.status = "human-excluded";
+          candidate.verification.human_decision = "exclude";
+          candidate.verification.human_decision_at = reviewedAt;
+        }
       }
       candidate.processing_decision = processingDecision;
       candidate.destination_classification = destination;
@@ -390,7 +434,9 @@
       checkbox_semantics: "checked=include-for-further-processing; unchecked=exclude-from-further-processing",
       processing_decision_field: "processing_decision",
       destination_classification_field: "destination_classification",
-      algorithmic_deduplication: "after-human-review-and-within-destination-class",
+      post_review_verification: "scripts/verify_serper_review.py",
+      unresolved_verification_rows_return_to_this_interface: true,
+      algorithmic_deduplication: "after-human-review-and-verification-within-destination-class",
       human_review_status_field: "human_review_status",
       accepted_review_value: "accepted",
       author_corpus_is_preserved: true,

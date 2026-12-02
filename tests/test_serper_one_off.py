@@ -175,7 +175,8 @@ class SerperOneOffTests(unittest.TestCase):
 
         # The duplicate URL has its own row and query/rank context. A fetch cache
         # must not become a result filter.
-        self.assertEqual(rows[0]["discovered_url"], rows[2]["discovered_url"])
+        self.assertNotEqual(rows[0]["discovered_url"], rows[2]["discovered_url"])
+        self.assertEqual(rows[0]["normalized_url"], rows[2]["normalized_url"])
         self.assertEqual(rows[0]["page_fetch_status"], "fetched")
         self.assertEqual(rows[2]["page_fetch_status"], "fetched")
         self.assertEqual(rows[3]["page_fetch_status"], "invalid-or-missing-url")

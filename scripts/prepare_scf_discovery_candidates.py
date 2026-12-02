@@ -40,7 +40,7 @@ TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid"}
 DOI_RE = re.compile(r"(?<![\w])10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
 ARXIV_ID_RE = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
 ARXIV_LABELLED_RE = re.compile(r"\barxiv\s*:\s*(\d{4}\.\d{4,5})(?:v\d+)?\b", re.IGNORECASE)
-ARXIV_URL_RE = re.compile(r"(?:https?://)?(?:www\.)?arxiv\.org/(?:abs|pdf|html|format)/(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
+ARXIV_URL_RE = re.compile(r"(?:https?://)?(?:www\.)?arxiv\.org/(?:abs|pdf|html|format|audio)/(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
 ARXIV_DOI_RE = re.compile(r"\b10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?\b", re.IGNORECASE)
 
 

@@ -118,5 +118,32 @@ class SerperReviewDeduplicationTests(unittest.TestCase):
             {"author-corpus", "external-reception"},
         )
 
+
+    def test_verified_report_does_not_deduplicate_rows_requiring_manual_review(self):
+        review = {
+            "report_type": "serper-one-off-post-review-verification",
+            "candidates": [
+                {
+                    "candidate_id": "verified",
+                    "processing_decision": "include",
+                    "verification": {"status": "verified"},
+                    "destination_classification": "author-corpus",
+                    "post_review_deduplication_key": "doi:10.5281/zenodo.1234567",
+                },
+                {
+                    "candidate_id": "needs-review",
+                    "processing_decision": "include",
+                    "verification": {"status": "needs-manual-review"},
+                    "destination_classification": "unresolved",
+                    "post_review_deduplication_key": "doi:10.5281/zenodo.1234567",
+                },
+            ],
+        }
+        report = build_deduplication_report(review)
+        self.assertEqual(report["counts"]["accepted_rows"], 1)
+        self.assertEqual(report["counts"]["pending_or_unreviewed_rows"], 1)
+        self.assertEqual(report["counts"]["unique_identity_groups"], 1)
+        self.assertEqual(report["groups"][0]["candidate_ids"], ["verified"])
+
 if __name__ == "__main__":
     unittest.main()
