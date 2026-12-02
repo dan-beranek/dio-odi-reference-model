@@ -1,17 +1,57 @@
-# One-off Serper discovery audit
+# High-recall Serper discovery and manual review
 
-This is a local, manually run experiment. It does not add Serper to the scheduled SCF workflow and does not send results to GitHub Actions.
+This is a local, manually run discovery pass. It does not add Serper to the scheduled SCF workflow and does not send results to GitHub Actions.
 
-## What it does
+## Discovery scope
 
-1. Reads the current canonical discovery profile and registries from the repository checkout.
-2. Sends the profile's generated queries to the Serper Google Search API, appending `-site:danielberanek.cz` to each request.
-3. Reads only the `organic[].link` field from each Serper response. Serper titles, snippets, positions, rankings, and query-to-result associations are discarded.
-4. Fetches each public source page directly using the existing SSRF-safe primary-page fetcher.
-5. Applies the canonical DIO/ODI relevance and classification logic to the independently fetched page metadata.
-6. Writes a local JSON review file. It does not change the SCF feed, external-reception registry, or any other canonical file.
+The runner uses the canonical DIO/ODI query profile, then submits each query to the Serper Google Search API.
 
-The default profile currently produces 25 query requests. The default is five organic URLs per query, so at most 125 source URLs are considered before deduplication and first-party filtering. The run is a point-in-time discovery sample, not exhaustive Google coverage.
+- The default is **100 organic results per query**, the maximum accepted by the Serper Search request schema.
+- The runner does not inject `gl` or `hl`. No US market or English interface-language setting is imposed. Google still decides what it returns for each query; omitting locale parameters is not a guarantee of exhaustive coverage in every language or country.
+- It does not append `-site:danielberanek.cz`. First-party results and subdomains remain visible in the review queue.
+- It does not apply a relevance threshold. The resolver attaches identity signals and a score, but even a result with no detected DIO/ODI signal remains reviewable with `match_class: unmatched-review-lead` and score `0`.
+- Canonical arXiv works generate explicit searches for the `arXiv:` identifier, the quoted `https://arxiv.org/abs/…` URL, the quoted `arxiv.org/abs/…` host/path, an `intext:` variant, and an `inurl:` variant.
+
+The result ceiling is a request limit, not a promise that Google will return that many results. Serper may return fewer organic results for a query.
+
+## Review-first data model
+
+The report contains **one row per organic search result**, including repeated URLs returned by different queries or positions. Every row retains:
+
+- query ID, query text, query group, and result position;
+- the SERP title, snippet, date (when supplied), and original URL;
+- URL/identifier matches and non-binding relevance signals;
+- an optional primary-source fetch status and any parsed source metadata;
+- a `human_review_status` field initially set to `pending`;
+- a `post_review_deduplication_key` to support a later deduplication pass.
+
+No URL occurrences, DOI matches, or arXiv matches are merged before human review. Repeated URL occurrences remain separate rows. The deduplication key is a hint only; it does not merge or suppress records. The intended sequence is:
+
+1. inspect and mark the individual rows in the local JSON review file;
+2. only after that review, run a separate deduplication step against the rows accepted by the reviewer;
+3. manually verify the resulting identity groups before any canonical registry or SCF change.
+
+The collector never writes to the External Reception Registry, application mappings, Research Genealogy, or SCF.
+
+## Optional primary-page fetching
+
+By default, the runner does **not** fetch every result page. This avoids turning a broad search into thousands of sequential HTTP requests and prevents inaccessible pages from disappearing from the review queue.
+
+To fetch each unique valid URL once while retaining all result rows:
+
+```powershell
+python scripts/run_serper_one_off.py --fetch-pages
+```
+
+A fetch is cached by normalized URL only to avoid repeating the same network request. This cache does not collapse review rows. Failed fetches remain in the queue with `page_fetch_status: not-retrieved`.
+
+When fetching is enabled, the existing SSRF protections remain in force: HTTP(S) only, public IP validation, no credential-bearing URLs or sensitive URL parameters, HTTPS downgrade rejection, bounded redirects, HTML/XHTML content only, an 8-second timeout, and a 2 MB response limit. These are transport/security boundaries, not relevance filters. PDF, JavaScript-rendered, and other non-HTML pages can still be present in the queue even when the optional fetcher cannot parse them.
+
+## URL normalization
+
+Normalization is used for fetch caching and as a potential later deduplication aid. It does not remove review rows. It removes common tracking parameters (`utm_*`, `fbclid`, `gclid`, `mc_cid`, and `mc_eid`), normalizes host casing, `www.`, and default ports, and removes URL fragments.
+
+Parameters named `ref` and `source` are preserved because they can identify meaningful source variants rather than tracking alone. The raw URL returned by Serper is retained in each review row.
 
 ## Run locally
 
@@ -23,18 +63,17 @@ python scripts/run_serper_one_off.py
 
 The script asks for the API key using hidden terminal input. Alternatively, set `SERPER_API_KEY` in the current PowerShell session before running it. Do not put the key into a source file, command-line argument, issue, pull request, or chat.
 
-Default output:
+Optional explicit localization overrides:
+
+```powershell
+python scripts/run_serper_one_off.py --gl cz
+python scripts/run_serper_one_off.py --hl cs
+```
+
+The default output is:
 
 ```text
 .local/serper-one-off-review.json
 ```
 
-The `.local/` directory is ignored by Git. The report contains only metadata parsed from the original source pages, candidate classifications, source URLs, and aggregate request counts. It does not contain Serper response metadata, outbound query strings, query IDs, or query-to-candidate associations. Keep the report local until its candidates have been reviewed.
-
-The default market is `gl=us` and language is `hl=en`. Change them only deliberately, for example:
-
-```powershell
-python scripts/run_serper_one_off.py --gl cz --hl en
-```
-
-No automatic retries are performed, to avoid unnecessary credit consumption. A failed request is counted and the run continues unless Serper reports an authentication or rate-limit status. Each returned URL is fetched independently; the original SERP text is never used as evidence.
+The `.local/` directory is ignored by Git. The local report deliberately retains SERP titles, snippets, positions, query text, and query-to-result associations because the first review is performed by a human. It never contains the API key. Keep the report local until candidates have been reviewed.
