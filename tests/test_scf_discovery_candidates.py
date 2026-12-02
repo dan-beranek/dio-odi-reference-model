@@ -14,7 +14,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 "DIO/ODI",
             ],
             "concept_anchors": [
-                "K6 Semantic Connectome",
+                "Semantic Connectome",
                 "Reconstruction Failure Modes",
             ],
             "work_title_query_limit": 2,
@@ -51,7 +51,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
                         "ODI",
                     ]
                 },
-                "C4": {"terms": ["K6 Semantic Connectome"]},
+                "C4": {"terms": ["Semantic Connectome"]},
                 "C5": {"terms": ["Reconstruction Failure Modes"]},
             }
         }
@@ -594,14 +594,14 @@ class DiscoveryIntakeTests(unittest.TestCase):
     def test_concept_anchor_requires_identity_context(self):
         result = discovery.resolve_result(
             {
-                "title": "K6 Semantic Connectome overview",
-                "url": "https://example.org/k6",
-                "content": "A description of the K6 Semantic Connectome.",
+                "title": "Semantic Connectome overview",
+                "url": "https://example.org/semantic-connectome",
+                "content": "A description of the Semantic Connectome.",
             },
             provider="Tavily Search",
             query={
                 "id": "concept-1",
-                "query": '"K6 Semantic Connectome"',
+                "query": '"Semantic Connectome"',
                 "group": "concept-anchor",
             },
             context=self.context,
@@ -613,14 +613,14 @@ class DiscoveryIntakeTests(unittest.TestCase):
     def test_concept_anchor_with_core_identity_is_a_candidate(self):
         result = discovery.resolve_result(
             {
-                "title": "DIO/ODI and the K6 Semantic Connectome",
-                "url": "https://example.org/k6-dio",
-                "content": "Digital Identity Optimization and the K6 Semantic Connectome.",
+                "title": "DIO/ODI and the Semantic Connectome",
+                "url": "https://example.org/semantic-connectome-dio",
+                "content": "Digital Identity Optimization and the Semantic Connectome.",
             },
             provider="Tavily Search",
             query={
                 "id": "concept-1",
-                "query": '"K6 Semantic Connectome"',
+                "query": '"Semantic Connectome"',
                 "group": "concept-anchor",
             },
             context=self.context,
@@ -926,7 +926,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
           <link rel="canonical" href="https://example.org/source-record">
         </head><body>
           <main><h1>Digital Identity Optimization</h1>
-          <p>Ontology of Digital Identity and K6 Semantic Connectome.</p></main>
+          <p>Ontology of Digital Identity and Semantic Connectome.</p></main>
           <script>Search result title and ranking must not be parsed.</script>
         </body></html>
         """
