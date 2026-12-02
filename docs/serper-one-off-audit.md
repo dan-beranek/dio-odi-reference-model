@@ -7,12 +7,12 @@ This is a local, manually run discovery pass. It does not add Serper to the sche
 The runner uses the canonical DIO/ODI query profile, then submits each query to the Serper Google Search API.
 
 - The default is **100 organic results per query**, the maximum accepted by the Serper Search request schema.
-- The runner does not inject `gl` or `hl`. No US market or English interface-language setting is imposed. Google still decides what it returns for each query; omitting locale parameters is not a guarantee of exhaustive coverage in every language or country.
+- The runner does not explicitly inject `gl` or `hl`. Serper may still apply provider-side defaults when those fields are omitted; this change removes our hard-coded US/English overrides, but does not claim exhaustive coverage of every language or country.
 - It does not append `-site:danielberanek.cz`. First-party results and subdomains remain visible in the review queue.
 - It does not apply a relevance threshold. The resolver attaches identity signals and a score, but even a result with no detected DIO/ODI signal remains reviewable with `match_class: unmatched-review-lead` and score `0`.
 - Canonical arXiv works generate explicit searches for the `arXiv:` identifier, the quoted `https://arxiv.org/abs/…` URL, the quoted `arxiv.org/abs/…` host/path, an `intext:` variant, and an `inurl:` variant.
 
-The result ceiling is a request limit, not a promise that Google will return that many results. Serper may return fewer organic results for a query.
+The result ceiling is a request limit, not a promise that Google will return that many results. Serper may return fewer organic results for a query. This is the maximum result count for one request; the runner does not currently paginate beyond the 100-result response.
 
 ## Review-first data model
 
