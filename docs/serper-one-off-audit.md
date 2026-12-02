@@ -94,7 +94,25 @@ Copy the downloaded reviewed report into the local working directory and run the
 
 ```powershell
 Copy-Item "$HOME\Downloads\serper-one-off-reviewed.json" ".local\serper-one-off-reviewed.json" -Force
-python scripts/deduplicate_serper_review.py --input ".local\serper-one-off-reviewed.json"
+python scripts/verify_serper_review.py
+```
+
+## Post-review verification and correction
+
+After the first checkbox decision, run `scripts/verify_serper_review.py`. It re-fetches each included valid source URL once (using the existing public-HTTP/SSRF protections), checks the primary page against the current canonical DIO/ODI context, and keeps each original SERP occurrence as a separate row.
+
+- Strong evidence can correct the destination classification. For example, a primary DOI that maps to a registered author work is routed to `author-corpus`, not External Reception.
+- A high-confidence independent authored work that references a known DIO/ODI work can be routed to `external-reception`.
+- Recognized third-party registry/application leads remain in `registry-or-application`.
+- If a fetched page has no detectable DIO/ODI identity or identifier signal, or the evidence conflicts/is insufficient, the row is moved to `processing_decision: review` and returned to the same offline table. It is not silently discarded.
+- Original checkbox decision, source rows, and any prior verification result remain in the JSON audit trail. The verifier never writes to canonical registries or SCF.
+
+The verified report is saved as `.local/serper-one-off-verified.json`. Check `verification_summary.needs_manual_review`. When non-zero, open the same review table and load the verified report; it will show only unresolved verification exceptions. Check or uncheck those rows, export, copy the new reviewed JSON back to `.local/serper-one-off-reviewed.json`, and run the verifier again. A row explicitly approved or excluded in this second human pass is recorded as `human-approved` or `human-excluded`.
+
+Only after verification is complete, run deduplication against the verified report:
+
+```powershell
+python scripts/deduplicate_serper_review.py --input ".local\\serper-one-off-verified.json"
 ```
 
 The deduplication script groups rows whose `processing_decision` is `include` (and supports legacy `human_review_status: accepted` reports). It keeps groups separate by `destination_classification`, so author corpus cannot be merged into External Reception. It preserves every accepted source row inside its group, including original query, page, rank, title, snippet, fetch status, and URL. Accepted rows without a usable key are listed separately. Pending and rejected rows are not grouped.
