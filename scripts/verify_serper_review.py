@@ -278,7 +278,7 @@ def verify_review_report(
             continue
 
         existing_verification = row.get("verification")
-        if isinstance(existing_verification, dict) and existing_verification.get("status") == "human-approved":
+        if isinstance(existing_verification, dict) and existing_verification.get("status") in {"verified", "human-approved"}:
             output_rows.append(row)
             counts["verified"] += 1
             continue
