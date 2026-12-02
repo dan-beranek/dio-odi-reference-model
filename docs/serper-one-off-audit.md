@@ -9,7 +9,9 @@ The runner uses the canonical DIO/ODI query profile, but overrides the shared pr
 - The default is **100 organic results per page**, the maximum accepted by the Serper Search request schema.
 - The runner paginates with Serper's one-based `page` parameter. The default budget is **10 pages per query** (up to 1,000 organic result rows per query if Google supplies them). Use `--max-pages-per-query` to change this budget (1–100). Every page is a separate API request.
 - Serper does not provide a reliable next-page token. The runner continues after short pages and stops only when a page has no organic results, a request fails, or the per-query page budget is reached. The report records pages requested and the stop reason for each query.
-- The runner does not explicitly inject `gl` or `hl`. Serper may still apply provider-side defaults when those fields are omitted; this change removes our hard-coded US/English overrides, but does not claim exhaustive coverage of every language or country.
+- The runner does not explicitly inject `gl` or `hl`. Serper may still apply provider-side defaults when those fields are omitted; this removes our hard-coded US/English overrides, but does not claim exhaustive coverage of every language or country.
+- By default, the runner waits **4 seconds between Serper API requests**. Change this with `--request-interval-seconds` (0–60 seconds). The pause is applied before each request after the first; source-page fetching is a separate optional operation.
+- HTTP 429 and server-side 5xx failures stop the complete audit immediately. Other consecutive request failures stop the run after three by default. Error status, type, message, query, and page are recorded in the local report, without storing the API key.
 - It does not append `-site:danielberanek.cz`. First-party results and subdomains remain visible in the review queue.
 - It does not apply a relevance threshold. The resolver attaches identity signals and a score, but even a result with no detected DIO/ODI signal remains reviewable with `match_class: unmatched-review-lead` and score `0`.
 - Canonical arXiv works generate explicit searches for the `arXiv:` identifier, the quoted `https://arxiv.org/abs/…` URL, the quoted `arxiv.org/abs/…` host/path, an `intext:` variant, and an `inurl:` variant.
@@ -45,11 +47,13 @@ To fetch each unique valid URL once while retaining all result rows:
 python scripts/run_serper_one_off.py --fetch-pages
 ```
 
-Increase the result-page budget explicitly when a broader and more expensive pass is appropriate:
+Increase the result-page budget explicitly when a broader and more expensive pass is appropriate. The default request interval is four seconds:
 
 ```powershell
-python scripts/run_serper_one_off.py --max-pages-per-query 20
+python scripts/run_serper_one_off.py --max-pages-per-query 20 --request-interval-seconds 4
 ```
+
+With 51 queries and 20 pages per query, the theoretical ceiling is 1,020 API requests. A four-second minimum gap alone can add about 68 minutes at that ceiling, excluding provider response time. Actual runs usually stop earlier when a query returns an empty page or the runner aborts on persistent errors.
 
 The upper bound is the report's actual `query_count` multiplied by `max_pages_per_query`. Because all eligible work titles and DOI identifiers are included, the query count is derived from the current canonical registry and can change when that registry changes. The report's `provider_stats.requests_attempted` and `per_query` records show the actual request count and where each query stopped.
 
@@ -81,9 +85,11 @@ In the browser:
 4. Export the reviewed report. The browser downloads `serper-one-off-reviewed.json`.
 
 The review table applies conservative automatic triage:
-- High-confidence `author-corpus` rows are excluded from the External Reception intake.
-- High-confidence `independent-external-reception` rows are included automatically for the next verification stage.
-- All other rows remain in the manual queue. This includes low/medium confidence classifications, third-party registry/application leads, unresolved authorship, and already-registered/cited rows whose exact External Reception status may need checking.
+- High-confidence `author-corpus` rows are automatically **preserved for author-corpus/distribution processing**. They are not External Reception, but they are not discarded.
+- High-confidence `independent-external-reception` rows are automatically included for the External Reception verification stage.
+- All other rows remain in the manual queue. This includes low/medium confidence classifications, third-party registry/application leads, unresolved authorship, and already-registered/cited rows whose exact destination may need checking.
+- The checkbox means only **include/exclude from further processing**. It does not confirm that an item belongs to External Reception. Manually accepted rows carry `destination_classification: requires-destination-review`.
+- Post-review deduplication separates `author-corpus`, `external-reception`, and unresolved destination groups, so one type cannot be merged into another.
 - A missing relevance signal is **not** an automatic rejection. The result remains reviewable because SERP snippets and metadata can be incomplete.
 
 The original discovery JSON is not modified. The reviewed export retains every original result occurrence and provenance row. No URL, DOI, or arXiv deduplication happens before this human decision.
@@ -95,7 +101,7 @@ Copy-Item "$HOME\Downloads\serper-one-off-reviewed.json" ".local\serper-one-off-
 python scripts/deduplicate_serper_review.py --input ".local\serper-one-off-reviewed.json"
 ```
 
-The deduplication script groups only rows whose `human_review_status` is `accepted`. It preserves every accepted source row inside its group, including original query, page, rank, title, snippet, fetch status, and URL. Accepted rows without a usable key are listed separately. Pending and rejected rows are not grouped.
+The deduplication script groups only rows whose `human_review_status` is `accepted`. It preserves every accepted source row inside its group, including original query, page, rank, title, snippet, fetch status, and URL. Groups are partitioned by `destination_classification`; an author-corpus item cannot be merged into an External Reception group. Accepted rows without a usable key are listed separately. Pending and rejected rows are not grouped.
 
 This remains a local review artefact. Neither the review table nor the deduplication script writes to External Reception, Research Genealogy, application mappings, or the Semantic Change Feed. Grouping does not itself establish that two sources are interchangeable; inspect the retained evidence before any canonical change.
 
