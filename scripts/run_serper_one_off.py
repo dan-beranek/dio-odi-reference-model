@@ -148,7 +148,7 @@ def search_serper_private(
                     }
                     request_errors.append(query_error)
                     stop_reason = (
-                        "rate-limit" if status_code == 429 or "rate limit" in detail.casefold()
+                        "rate-limit" if status_code == 429 or any(term in detail.casefold() for term in ("rate limit", "too many requests", "quota exceeded"))
                         else "provider-response-error"
                     )
                     if stop_reason == "rate-limit" or (status_code is not None and status_code >= 500):
@@ -181,7 +181,7 @@ def search_serper_private(
             except discovery.DiscoveryError as exc:
                 requests_failed += 1
                 detail = str(exc)
-                status_match = re.search(r"\\bHTTP\\s+(\\d{3})\\b", detail, re.IGNORECASE)
+                status_match = re.search(r"\bHTTP\s+(\d{3})\b", detail, re.IGNORECASE)
                 status_code = int(status_match.group(1)) if status_match else None
                 error_type = "http-error" if status_code is not None else "transport-error"
                 query_error = {
