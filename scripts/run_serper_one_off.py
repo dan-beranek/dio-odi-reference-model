@@ -205,7 +205,10 @@ def load_canonical_context() -> tuple[dict[str, Any], dict[str, Any]]:
     }
     invalid_anchors = [
         anchor for anchor in profile.get("concept_anchors", [])
-        if discovery.normalise_text(anchor) not in canonical_terms
+        if not any(
+            f" {discovery.normalise_text(anchor)} " in f" {term} "
+            for term in canonical_terms
+        )
     ]
     if invalid_anchors:
         raise discovery.DiscoveryError(
