@@ -246,6 +246,29 @@ def search_serper_private(
     }
     return review_rows, stats
 
+def build_serper_queries(
+    profile: dict[str, Any], works: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Build the full canonical title/identifier query set for the Serper audit.
+
+    The shared discovery profile keeps conservative query caps for other
+    providers. This manual Serper pass deliberately overrides only those caps
+    so every eligible canonical work title and every registered work DOI is
+    searched, while preserving explicit exclusions and exact query syntax.
+    """
+    work_records = [
+        item for item in works.get("works", [])
+        if isinstance(item, dict)
+    ]
+    serper_profile = dict(profile)
+    serper_profile["work_title_query_limit"] = len(work_records)
+    serper_profile["identifier_query_limit"] = sum(
+        len(discovery.work_doi_identifiers(item))
+        for item in work_records
+    )
+    return discovery.build_search_queries(serper_profile, works)
+
+
 def build_candidate_records(
     review_rows: list[dict[str, Any]],
     *,
@@ -435,7 +458,7 @@ def run_audit(
     profile, loaded = load_canonical_context()
     works = loaded["works"]
     context = loaded["context"]
-    queries = discovery.build_search_queries(profile, works)
+    queries = build_serper_queries(profile, works)
     if not queries:
         raise discovery.DiscoveryError("The canonical query profile produced no queries")
 
