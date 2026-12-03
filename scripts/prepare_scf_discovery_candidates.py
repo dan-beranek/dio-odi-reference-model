@@ -87,7 +87,8 @@ def noncanonical_concept_anchors(
     aliases = {"semantic connectome": "k6 semantic connectome"}
     return [
         anchor for anchor in concept_anchors
-        if aliases.get(normalise_text(anchor), normalise_text(anchor)) not in canonical_terms
+        if normalise_text(anchor) not in canonical_terms
+        and aliases.get(normalise_text(anchor), normalise_text(anchor)) not in canonical_terms
     ]
 
 
@@ -1886,7 +1887,6 @@ def build_report(
     identity_phrases = profile.get("identity_phrases", [])
     if not isinstance(identity_phrases, list):
         raise DiscoveryError("identity_phrases must be an array")
-    chunks = keywords.get("chunks", {})
     concept_anchors = profile.get("concept_anchors", [])
     invalid_anchors = noncanonical_concept_anchors(concept_anchors, keywords)
     if invalid_anchors:
