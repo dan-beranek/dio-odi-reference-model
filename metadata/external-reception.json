@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.9",
+  "registry_version": "0.1.10",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-02",
+  "generated_on": "2026-12-03",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
   "maintainer": {
@@ -1373,6 +1373,84 @@
         "semantic-farm-dio-odi-prefix",
         "bartoc-dio-odi-vocabulary"
       ]
+    },
+    {
+      "id": "foorilla-commit-boundary-paper-profile",
+      "title": "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+      "url": "https://foorilla.com/research/papers/constraining-the-commit-boundary-a-dioodi-informed-authorization-guardrail-for-agentic-entity-resolution-391257/",
+      "platform": "Foorilla Research",
+      "category": "research-discovery",
+      "content_kind": "research-paper-profile",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "Daniel Beranek",
+          "kind": "named-author"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A Foorilla Research page presents a paper profile for the Commit Boundary work. Available page metadata identifies Daniel Beranek as author and gives a publication date of 27 October 2026. The record is treated as an external discovery/profile surface, not as evidence of independent analysis, citation, adoption, or implementation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "date": "2026-10-27",
+        "date_basis": "page-publication-date",
+        "language": "en"
+      },
+      "provenance": {
+        "basis": "Foorilla page metadata was reviewed. The page title, author metadata, date, canonical URL, and description were available; full page body content was not exposed in the extraction, so no additional page-level analysis or citation claim is asserted.",
+        "review_date": "2026-12-03",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "arxivdaily-commit-boundary-ai-summary",
+      "title": "Constraining the Commit Boundary — arXivDaily Chinese AI summary",
+      "url": "https://www.arxivdaily.com/papers/2610.37407",
+      "platform": "arXivDaily",
+      "category": "ai-summary",
+      "content_kind": "localized-ai-paper-summary",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "summarizes",
+      "citation_status": "explicit-source-link-to-arxiv",
+      "content_origin": "platform-generated",
+      "authors": [
+        {
+          "name": "arXivDaily",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "An arXivDaily page presents a Chinese-language AI-generated summary and localized abstract for the Commit Boundary paper, alongside the original English abstract and links to the arXiv record. The page explicitly warns that its generated institutional details, summary, and Chinese abstract may contain errors and directs readers to the paper itself. The page identifies arXiv:2610.37407 but does not pin a specific version.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [
+        {
+          "title": "arXiv:2610.37407",
+          "url": "https://arxiv.org/abs/2610.37407",
+          "relation": "explicit-source-link"
+        }
+      ],
+      "publication": {
+        "version_scope": "Identifies arXiv:2610.37407; the page does not pin a specific version",
+        "language": "zh"
+      },
+      "key_points": [
+        "Chinese-language AI-generated summary",
+        "Chinese localized abstract alongside the original English abstract",
+        "Explicit platform warning that generated content may contain errors"
+      ],
+      "provenance": {
+        "basis": "The complete page text was reviewed. It displays the arXiv identifier, paper title, Chinese AI summary, Chinese and English abstracts, and a visible statement that the institutional information, summary, and Chinese abstract are AI generated and may contain errors. The page links to the arXiv record but does not identify a version-specific URL.",
+        "review_date": "2026-12-03",
+        "reviewed_by": "author-assisted-curation"
+      }
     }
   ]
 }
