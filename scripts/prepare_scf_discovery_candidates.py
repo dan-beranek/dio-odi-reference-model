@@ -71,6 +71,26 @@ def normalise_text(value: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^\w]+", " ", decomposed)).strip()
 
 
+def noncanonical_concept_anchors(
+    concept_anchors: list[str], keywords: dict[str, Any]
+) -> list[str]:
+    """Find anchors absent from the canonical grammar and its explicit short forms."""
+    canonical_terms = {
+        normalise_text(term)
+        for chunk in keywords.get("chunks", {}).values()
+        if isinstance(chunk, dict)
+        for term in chunk.get("terms", [])
+        if isinstance(term, str)
+    }
+    # The canonical keyword block retains its K6 geometry label; discovery uses
+    # the shorter human-facing name "Semantic Connectome".
+    aliases = {"semantic connectome": "k6 semantic connectome"}
+    return [
+        anchor for anchor in concept_anchors
+        if aliases.get(normalise_text(anchor), normalise_text(anchor)) not in canonical_terms
+    ]
+
+
 def normalise_url(value: str) -> str:
     if not isinstance(value, str) or not value.strip():
         return ""
@@ -1867,19 +1887,8 @@ def build_report(
     if not isinstance(identity_phrases, list):
         raise DiscoveryError("identity_phrases must be an array")
     chunks = keywords.get("chunks", {})
-    canonical_concepts = [
-        term
-        for chunk in chunks.values()
-        if isinstance(chunk, dict)
-        for term in chunk.get("terms", [])
-        if isinstance(term, str)
-    ]
-    canonical_set = {normalise_text(term) for term in canonical_concepts}
     concept_anchors = profile.get("concept_anchors", [])
-    invalid_anchors = [
-        anchor for anchor in concept_anchors
-        if normalise_text(anchor) not in canonical_set
-    ]
+    invalid_anchors = noncanonical_concept_anchors(concept_anchors, keywords)
     if invalid_anchors:
         raise DiscoveryError(
             "Concept anchors are not present in canonical keyword grammar: "
