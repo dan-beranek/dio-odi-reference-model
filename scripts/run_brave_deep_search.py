@@ -234,14 +234,7 @@ def load_context() -> tuple[dict[str, Any], list[str], list[str]]:
     if not isinstance(concept_anchors, list) or not all(isinstance(item, str) for item in concept_anchors):
         raise discovery.DiscoveryError("concept_anchors must be an array of strings")
 
-    canonical_concepts = {
-        discovery.normalise_text(term)
-        for chunk in keywords.get("chunks", {}).values()
-        if isinstance(chunk, dict)
-        for term in chunk.get("terms", [])
-        if isinstance(term, str)
-    }
-    invalid_anchors = [item for item in concept_anchors if discovery.normalise_text(item) not in canonical_concepts]
+    invalid_anchors = discovery.noncanonical_concept_anchors(concept_anchors, keywords)
     if invalid_anchors:
         raise discovery.DiscoveryError("Non-canonical concept anchors: " + ", ".join(invalid_anchors))
 
