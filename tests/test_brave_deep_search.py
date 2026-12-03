@@ -6,7 +6,7 @@ from unittest.mock import patch
 from scripts import run_brave_deep_search as deep_search
 
 
-def observation_from_page(page):
+def observation_from_page(page, **_kwargs):
     return {
         "provider": "Primary source page",
         "query_id": "",
