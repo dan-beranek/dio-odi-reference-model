@@ -8,9 +8,11 @@
         <https://vocab.danielberanek.cz/external-reception/#aichronos-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aimodels-fyi-commit-boundary-index>,
+        <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
+        <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
@@ -108,12 +110,14 @@
     schema:hasPart <https://vocab.danielberanek.cz/external-reception/#aichronos-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aimodels-fyi-commit-boundary-index>,
+        <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
+        <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
@@ -157,6 +161,14 @@
     schema:name "Constraining the Commit Boundary — paper index record"@en ;
     schema:url <https://www.aimodels.fyi/papers/arxiv/constraining-commit-boundary-dioodi-informed-authorization-guardrail> .
 
+<https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary> a schema:CreativeWork ;
+    cito:cites <https://arxiv.org/abs/2610.37407> ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "An arXivDaily page presents a Chinese-language AI-generated summary and localized abstract for the Commit Boundary paper, alongside the original English abstract and links to the arXiv record. The page explicitly warns that its generated institutional details, summary, and Chinese abstract may contain errors and directs readers to the paper itself. The page identifies arXiv:2610.37407 but does not pin a specific version."@en ;
+    schema:genre "ai-summary" ;
+    schema:name "Constraining the Commit Boundary — arXivDaily Chinese AI summary"@en ;
+    schema:url <https://www.arxivdaily.com/papers/2610.37407> .
+
 <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
     schema:description "A paper-discovery profile with an AI-analysis section. Its displayed metadata appears potentially older than the current arXiv v2 manuscript."@en ;
@@ -178,6 +190,14 @@
     schema:genre "research-discovery" ;
     schema:name "Constraining the Commit Boundary — DOU paper profile (v1)"@en ;
     schema:url <https://paper.dou.ac/p/2610.37407v1> .
+
+<https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile> a schema:CreativeWork ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:datePublished "2026-10-27"^^xsd:date ;
+    schema:description "A Foorilla Research page presents a paper profile for the Commit Boundary work. Available page metadata identifies Daniel Beranek as author and gives a publication date of 27 October 2026. The record is treated as an external discovery/profile surface, not as evidence of independent analysis, citation, adoption, or implementation."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution"@en ;
+    schema:url <https://foorilla.com/research/papers/constraining-the-commit-boundary-a-dioodi-informed-authorization-guardrail-for-agentic-entity-resolution-391257/> .
 
 <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
