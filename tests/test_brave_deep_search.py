@@ -34,6 +34,26 @@ def observation_from_page(page, **_kwargs):
 
 
 class BraveDeepSearchTests(unittest.TestCase):
+    def test_short_semantic_connectome_anchor_maps_to_canonical_k6_term(self):
+        keywords = {
+            "chunks": {
+                "C4_k6": {"terms": ["K6 Semantic Connectome"]},
+                "C5_failures": {"terms": ["Reconstruction Failure Modes"]},
+            }
+        }
+        self.assertEqual(
+            deep_search.discovery.noncanonical_concept_anchors(
+                ["Semantic Connectome", "Reconstruction Failure Modes"], keywords
+            ),
+            [],
+        )
+        self.assertEqual(
+            deep_search.discovery.noncanonical_concept_anchors(
+                ["Semantic Connectome", "Unknown anchor"], keywords
+            ),
+            ["Unknown anchor"],
+        )
+
     def test_paginates_until_brave_says_no_more_results_and_discards_serp_metadata(self):
         api_pages = [
             {
