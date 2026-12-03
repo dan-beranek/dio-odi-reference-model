@@ -30,6 +30,9 @@ jobs:
           python -m unittest discover -s tests -p "test_verify_serper_review.py" -v
           python -m unittest discover -s tests -p "test_run_serper_intake.py" -v
 
+      - name: Run manual Brave deep-search tests
+        run: python -m unittest discover -s tests -p "test_brave_deep_search.py" -v
+
       - name: Run SCF review-intake unit tests when present
         run: |
           if [ -f scripts/prepare_scf_review_candidates.py ]; then
