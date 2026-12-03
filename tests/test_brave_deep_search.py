@@ -53,6 +53,13 @@ class BraveDeepSearchTests(unittest.TestCase):
             ),
             ["Unknown anchor"],
         )
+        self.assertEqual(
+            deep_search.discovery.noncanonical_concept_anchors(
+                ["Semantic Connectome"],
+                {"chunks": {"C4": {"terms": ["Semantic Connectome"]}}},
+            ),
+            [],
+        )
 
     def test_paginates_until_brave_says_no_more_results_and_discards_serp_metadata(self):
         api_pages = [
