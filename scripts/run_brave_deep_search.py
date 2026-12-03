@@ -220,7 +220,6 @@ def run_deep_search(
 def load_context() -> tuple[dict[str, Any], list[str], list[str]]:
     profile = discovery.read_json("discovery/query-profile.json")
     works = discovery.read_json("metadata/works.json")
-    keywords = discovery.read_json("metadata/keywords.json")
     distributions = discovery.read_json("metadata/distributions.json")
     external_reception = discovery.read_json("metadata/external-reception.json")
     application_mappings = discovery.read_json("metadata/application-mappings.json")
@@ -233,10 +232,6 @@ def load_context() -> tuple[dict[str, Any], list[str], list[str]]:
         raise discovery.DiscoveryError("identity_phrases must be an array of strings")
     if not isinstance(concept_anchors, list) or not all(isinstance(item, str) for item in concept_anchors):
         raise discovery.DiscoveryError("concept_anchors must be an array of strings")
-
-    invalid_anchors = discovery.noncanonical_concept_anchors(concept_anchors, keywords)
-    if invalid_anchors:
-        raise discovery.DiscoveryError("Non-canonical concept anchors: " + ", ".join(invalid_anchors))
 
     author = works.get("author", {}) if isinstance(works.get("author"), dict) else {}
     context = discovery.build_known_context(

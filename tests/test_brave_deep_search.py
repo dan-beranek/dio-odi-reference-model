@@ -61,6 +61,38 @@ class BraveDeepSearchTests(unittest.TestCase):
             [],
         )
 
+    def test_load_context_accepts_discovery_anchors_independent_of_exported_keywords(self):
+        documents = {
+            "discovery/query-profile.json": {
+                "identity_phrases": ["Digital Identity Optimization", "Ontology of Digital Identity"],
+                "concept_anchors": ["Semantic Connectome", "Reconstruction Failure Modes"],
+            },
+            "metadata/works.json": {
+                "author": {"name": "Daniel Beranek", "orcid": "0009-0004-0050-0264"}
+            },
+            "metadata/distributions.json": {},
+            "metadata/external-reception.json": {},
+            "metadata/application-mappings.json": {},
+            "metadata/research-genealogy.json": {},
+            "semantic-change-feed/events.json": {},
+        }
+
+        with patch.object(
+            deep_search.discovery, "read_json",
+            side_effect=lambda path: documents[path],
+        ), patch.object(
+            deep_search.discovery, "build_known_context", return_value={}
+        ), patch.object(
+            deep_search.discovery, "noncanonical_concept_anchors",
+            side_effect=AssertionError("Discovery anchors must not be gated by export keywords"),
+        ):
+            context, identity_phrases, concept_anchors = deep_search.load_context()
+
+        self.assertEqual(identity_phrases, documents["discovery/query-profile.json"]["identity_phrases"])
+        self.assertEqual(concept_anchors, ["Semantic Connectome", "Reconstruction Failure Modes"])
+        self.assertEqual(context["author_names"], ["Daniel Beranek"])
+        self.assertEqual(context["orcid_values"], ["0009-0004-0050-0264"])
+
     def test_paginates_until_brave_says_no_more_results_and_discards_serp_metadata(self):
         api_pages = [
             {
