@@ -15,7 +15,7 @@ The query profile in discovery/query-profile.json supplies an explicit set of ou
 
 The identity phrases used later for candidate relevance matching remain distinct from the literal outbound query strings. The query builder preserves punctuation and quotation marks so that DIO/ODI and dio-odi remain separate forms. A small, explicit relationship-query set supplements those anchors with queries for third-party registry/vocabulary records, implementation/application traces, and independent citations or reviews. These are relationship intents, not preferred platforms.
 
-The profile can be extended when the identity vocabulary changes. Work-title queries are derived from the work registry rather than duplicated as another manually maintained publication inventory. A small number of distinctive concept anchors are selected deliberately; the engine does not send every generic keyword to a search provider.
+The profile can be extended when the identity vocabulary changes. Work-title queries are derived from the work registry rather than duplicated as another manually maintained publication inventory. A small number of distinctive concept anchors are selected deliberately; the engine does not send every generic keyword to a search provider. Provider-specific extensions can be kept separate from the shared query set: `brave_only_queries` is appended only to Brave Search requests and is never passed to Tavily, OpenAlex, or Crossref.
 
 ## Search providers
 
