@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "scripts/benchmark_serpapi_search_index.py"
+      - "scripts/benchmark_serpapi_search_index_followup.py"
       - ".github/workflows/serpapi-search-index-benchmark.yml"
   workflow_dispatch:
 
@@ -14,9 +15,9 @@ permissions:
 
 jobs:
   benchmark:
-    name: Test SerpApi's first-party web index
+    name: Test SerpApi Search Index coverage and operators
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,22 +30,24 @@ jobs:
           python-version: "3.12"
 
       - name: Validate benchmark script syntax
-        run: python -m py_compile scripts/benchmark_serpapi_search_index.py
+        run: |
+          python -m py_compile scripts/benchmark_serpapi_search_index.py
+          python -m py_compile scripts/benchmark_serpapi_search_index_followup.py
 
-      - name: Run bounded Search Index benchmark
+      - name: Run exact phrase, Boolean and publication corpus benchmark
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
-        run: python scripts/benchmark_serpapi_search_index.py
+        run: python scripts/benchmark_serpapi_search_index_followup.py
 
       - name: Upload source-page review report
-        if: always() && hashFiles('serpapi-search-index-output/serpapi-search-index-benchmark.json') != ''
+        if: always() && hashFiles('serpapi-search-index-followup/serpapi-search-index-followup.json') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: serpapi-search-index-benchmark-${{ github.run_id }}
-          path: serpapi-search-index-output/
+          name: serpapi-search-index-followup-${{ github.run_id }}
+          path: serpapi-search-index-followup/
           if-no-files-found: warn
           retention-days: 14
 
       - name: Add benchmark report to workflow summary
-        if: always() && hashFiles('serpapi-search-index-output/serpapi-search-index-benchmark.md') != ''
-        run: cat serpapi-search-index-output/serpapi-search-index-benchmark.md >> "$GITHUB_STEP_SUMMARY"
+        if: always() && hashFiles('serpapi-search-index-followup/serpapi-search-index-followup.md') != ''
+        run: cat serpapi-search-index-followup/serpapi-search-index-followup.md >> "$GITHUB_STEP_SUMMARY"
