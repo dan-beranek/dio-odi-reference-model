@@ -25,7 +25,7 @@ from scripts import prepare_scf_discovery_candidates as discovery
 
 ENDPOINT = "https://serpapi.com/search"
 RESULTS_PER_QUERY = 20
-MAX_SOURCE_PAGES = 60
+MAX_SOURCE_PAGES = 120
 REQUEST_TIMEOUT = 35
 
 # Fixed, bounded benchmark set. Query text is never written to the report.
