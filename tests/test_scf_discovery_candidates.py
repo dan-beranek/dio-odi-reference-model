@@ -589,6 +589,60 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertFalse(any("K6" in q for q in queries))
         self.assertFalse(any('"Daniel Beránek"' in q for q in queries))
 
+    def test_brave_only_query_is_not_part_of_the_shared_provider_query_set(self):
+        profile = discovery.read_json("discovery/query-profile.json")
+        works = discovery.read_json("metadata/works.json")
+        shared = discovery.build_search_queries(profile, works)
+        brave_only = discovery.build_brave_only_queries(profile, shared)
+
+        self.assertEqual(
+            [item["query"] for item in brave_only], ['"DIO/ODI MCP"']
+        )
+        self.assertEqual(brave_only[0]["group"], "brave-only")
+        self.assertFalse(any(item["query"] == '"DIO/ODI MCP"' for item in shared))
+
+    def test_brave_only_query_is_sent_to_brave_and_no_other_provider(self):
+        profile = dict(self.profile)
+        profile["brave_only_queries"] = [
+            {"id": "brave-dio-odi-mcp", "query": '"DIO/ODI MCP"'}
+        ]
+        tavily_check = {
+            "provider": "Tavily Search", "enabled": True,
+            "queries_attempted": 1, "requests_succeeded": 1,
+            "raw_results": 0, "errors": [], "complete": True,
+        }
+        brave_check = {
+            "provider": "Brave Search (private discovery)", "enabled": True,
+            "queries_attempted": 1, "requests_succeeded": 1,
+            "primary_pages_fetched": 0, "primary_pages_not_retrieved": 0,
+            "first_party_urls_excluded": 0, "errors": [], "complete": True,
+        }
+        openalex_check = {
+            "provider": "OpenAlex", "enabled": True,
+            "queries_attempted": 1, "raw_results": 0,
+            "errors": [], "complete": True,
+        }
+        crossref_check = {
+            "provider": "Crossref", "enabled": True,
+            "queries_attempted": 1, "raw_results": 0,
+            "errors": [], "complete": True,
+        }
+        with patch.object(discovery, "search_tavily", return_value=([], tavily_check)) as tavily, \\
+             patch.object(discovery, "search_brave_private", return_value=([], brave_check)) as brave, \\
+             patch.object(discovery, "search_openalex", return_value=([], openalex_check)) as openalex, \\
+             patch.object(discovery, "search_crossref", return_value=([], crossref_check)) as crossref:
+            discovery.build_report(
+                profile, self.works, self.keywords, {}, {}, {}, {"events": []},
+                tavily_api_key="tavily-test-key",
+                brave_api_key="brave-test-key",
+                openalex_api_key="openalex-test-key",
+            )
+
+        self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in tavily.call_args.args[0]])
+        self.assertIn('"DIO/ODI MCP"', [item["query"] for item in brave.call_args.args[0]])
+        self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in openalex.call_args.args[0]])
+        self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in crossref.call_args.args[0]])
+
     def test_brave_query_excludes_first_party_domain(self):
         self.assertEqual(
             discovery.brave_search_query('"DIO/ODI"'),
