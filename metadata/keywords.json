@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.11.2",
+  "registry_version": "2.11.1",
   "status": "canonical-approved",
-  "approved_on": "2026-12-04",
+  "approved_on": "2026-11-28",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
   "principles": [
     "Keywords are an ordered metadata grammar, not an unordered bag of tags.",
@@ -695,7 +695,6 @@
           "artificial intelligence"
         ],
         "C2_work_positioning": [
-          "DIO/ODI MCP",
           "Model Context Protocol",
           "read-only MCP server",
           "Cloudflare Workers",
@@ -721,7 +720,6 @@
         "digital identity",
         "identity reconstruction",
         "artificial intelligence",
-        "DIO/ODI MCP",
         "Model Context Protocol",
         "read-only MCP server",
         "Cloudflare Workers",
@@ -3299,7 +3297,6 @@
         "C0_identity_invariant": "all",
         "C1_reconstruction_environments": [],
         "C2_work_positioning": [
-          "DIO/ODI MCP",
           "read-only Model Context Protocol service",
           "canonical DIO/ODI reference interface",
           "Agentic ER integration reference"
@@ -3320,8 +3317,7 @@
         "Agentic ER integration reference": "The page explicitly documents bounded Agentic ER diagnostic and commit-boundary reference material for integrating applications.",
         "Reconstruction Failure Modes": "The landing page exposes a read-only tool that returns the four-domain Reconstruction Failure taxonomy and its eight failure modes.",
         "SKOS": "The service landing page links the canonical SKOS Reference Vocabulary and presents it as a distinct canonical resource layer.",
-        "provenance": "The service page explicitly describes source and version provenance returned alongside reference material.",
-        "DIO/ODI MCP": "The landing page identifies the public service by its canonical product name, DIO/ODI MCP."
+        "provenance": "The service page explicitly describes source and version provenance returned alongside reference material."
       }
     }
   }
