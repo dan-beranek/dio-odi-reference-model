@@ -12,6 +12,7 @@ import json
 import os
 import sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -226,46 +227,55 @@ def main() -> int:
     page_text_by_url: dict[str, str] = {}
     page_failures = 0
 
-    for source_url in selected_urls:
-        page = discovery.fetch_primary_page(source_url)
-        if not page:
-            page_failures += 1
-            continue
-        resolved_url = discovery.normalise_url(page.get("url") or source_url)
-        if not resolved_url or discovery.is_first_party_url(resolved_url):
-            page_failures += 1
-            continue
-        title = page.get("title") or ""
-        content = page.get("content") or ""
-        joined = f"{title} {content}"
-        page_text_by_url[source_url] = joined
-        folded = discovery.normalise_text(joined)
-        signals = [
-            phrase for phrase in [
-                "Digital Identity Optimization",
-                "Ontology of Digital Identity",
-                "DIO/ODI",
-                "DIO/ODI MCP",
-                "DIO/ODI Reference Model",
-                "Semantic Connectome",
-                "Reconstruction Failure Modes",
-                "Entity Resolution Crisis",
-                "Constraining the Commit Boundary",
-                "The Match Is Easy",
+    def fetch_one(source_url: str):
+        return source_url, discovery.fetch_primary_page(source_url, timeout=6)
+
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        futures = {executor.submit(fetch_one, source_url): source_url for source_url in selected_urls}
+        for future in as_completed(futures):
+            source_url = futures[future]
+            try:
+                _, page = future.result()
+            except Exception:
+                page = None
+            if not page:
+                page_failures += 1
+                continue
+            resolved_url = discovery.normalise_url(page.get("url") or source_url)
+            if not resolved_url or discovery.is_first_party_url(resolved_url):
+                page_failures += 1
+                continue
+            title = page.get("title") or ""
+            content = page.get("content") or ""
+            joined = f"{title} {content}"
+            page_text_by_url[source_url] = joined
+            folded = discovery.normalise_text(joined)
+            signals = [
+                phrase for phrase in [
+                    "Digital Identity Optimization",
+                    "Ontology of Digital Identity",
+                    "DIO/ODI",
+                    "DIO/ODI MCP",
+                    "DIO/ODI Reference Model",
+                    "Semantic Connectome",
+                    "Reconstruction Failure Modes",
+                    "Entity Resolution Crisis",
+                    "Constraining the Commit Boundary",
+                    "The Match Is Easy",
+                ]
+                if discovery.normalise_text(phrase) in folded
             ]
-            if discovery.normalise_text(phrase) in folded
-        ]
-        host = (urlparse(resolved_url).hostname or "").casefold()
-        candidates.append({
-            "title": title,
-            "url": resolved_url,
-            "domain": host,
-            "published_date": page.get("published_date"),
-            "authors": page.get("authors") or [],
-            "description": page.get("public_description") or "",
-            "relevance_signals": signals,
-            "publication_candidate": source_url in publication_urls,
-        })
+            host = (urlparse(resolved_url).hostname or "").casefold()
+            candidates.append({
+                "title": title,
+                "url": resolved_url,
+                "domain": host,
+                "published_date": page.get("published_date"),
+                "authors": page.get("authors") or [],
+                "description": page.get("public_description") or "",
+                "relevance_signals": signals,
+                "publication_candidate": source_url in publication_urls,
+            })
 
     boolean_metrics = {}
     for operator, entries in operator_checks.items():
