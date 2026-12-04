@@ -660,6 +660,36 @@ def search_brave_private(
     }
 
 
+def build_brave_only_queries(
+    profile: dict[str, Any], shared_queries: list[dict[str, str]]
+) -> list[dict[str, str]]:
+    """Return explicitly configured queries that are sent to Brave only."""
+    configured = profile.get("brave_only_queries", [])
+    if not isinstance(configured, list):
+        raise DiscoveryError("brave_only_queries must be an array")
+
+    seen = {
+        re.sub(r"\\s+", " ", item.get("query", "")).strip().casefold()
+        for item in shared_queries if isinstance(item, dict)
+    }
+    queries: list[dict[str, str]] = []
+    for item in configured:
+        if not isinstance(item, dict):
+            raise DiscoveryError("Each Brave-only query must be an object")
+        query_id = item.get("id")
+        query = item.get("query")
+        if not isinstance(query_id, str) or not query_id.strip():
+            raise DiscoveryError("Each Brave-only query needs a non-empty id")
+        if not isinstance(query, str) or not query.strip():
+            raise DiscoveryError("Each Brave-only query needs a non-empty query")
+        key = re.sub(r"\\s+", " ", query).strip().casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        queries.append({"id": query_id.strip(), "query": query.strip(), "group": "brave-only"})
+    return queries
+
+
 def read_json(path: str) -> dict[str, Any]:
     try:
         value = json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -1921,8 +1951,9 @@ def build_report(
         })
 
     if brave_api_key:
+        brave_queries = queries + build_brave_only_queries(profile, queries)
         found, check = search_brave_private(
-            queries, brave_api_key, int(profile.get("max_results_per_query", 5))
+            brave_queries, brave_api_key, int(profile.get("max_results_per_query", 5))
         )
         raw_observations.extend(
             (item, query, "Primary source page") for item, query in found
