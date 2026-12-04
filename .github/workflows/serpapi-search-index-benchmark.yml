@@ -1,0 +1,50 @@
+name: SerpApi Search Index benchmark
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/benchmark_serpapi_search_index.py"
+      - ".github/workflows/serpapi-search-index-benchmark.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Test SerpApi's first-party web index
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate benchmark script syntax
+        run: python -m py_compile scripts/benchmark_serpapi_search_index.py
+
+      - name: Run bounded Search Index benchmark
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: python scripts/benchmark_serpapi_search_index.py
+
+      - name: Upload source-page review report
+        if: always() && hashFiles('serpapi-search-index-output/serpapi-search-index-benchmark.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: serpapi-search-index-benchmark-${{ github.run_id }}
+          path: serpapi-search-index-output/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Add benchmark report to workflow summary
+        if: always() && hashFiles('serpapi-search-index-output/serpapi-search-index-benchmark.md') != ''
+        run: cat serpapi-search-index-output/serpapi-search-index-benchmark.md >> "$GITHUB_STEP_SUMMARY"
