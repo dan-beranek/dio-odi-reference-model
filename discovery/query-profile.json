@@ -1,5 +1,5 @@
 {
-  "profile_version": "0.2.2",
+  "profile_version": "0.2.3",
   "purpose": "Discovery anchors for the DIO/ODI identity. Exact outbound query strings are explicitly configured so that phrase matching and operator use are deliberate. Search terms come from the canonical identity, work registry and keyword grammar; no publication platform or external registry is preferred.",
   "identity_phrases": [
     "Digital Identity Optimization",
@@ -60,6 +60,12 @@
     {
       "id": "external-reception",
       "query": "\"DIO/ODI\" citation cited-by reference independent review"
+    }
+  ],
+  "brave_only_queries": [
+    {
+      "id": "brave-dio-odi-mcp",
+      "query": "\"DIO/ODI MCP\""
     }
   ]
 }
