@@ -65,11 +65,11 @@ QUERY_GROUPS = {
     ],
     "mcp_catalogue_discovery": [
         {"q": 'site:mcpservers.org "DIO/ODI MCP"',
-         "checks": {"all": ["DIO/ODI MCP"]}},
+         "checks": {"all": ["DIO/ODI MCP"]}, "expected_host": "mcpservers.org"},
         {"q": 'site:glama.ai "DIO/ODI MCP"',
-         "checks": {"all": ["DIO/ODI MCP"]}},
+         "checks": {"all": ["DIO/ODI MCP"]}, "expected_host": "glama.ai"},
         {"q": 'site:lobehub.com "DIO/ODI MCP"',
-         "checks": {"all": ["DIO/ODI MCP"]}},
+         "checks": {"all": ["DIO/ODI MCP"]}, "expected_host": "lobehub.com"},
         {"q": '"dan-beranek-dio-odi-mcp"',
          "checks": {"all": ["dan-beranek-dio-odi-mcp"]}},
         {"q": '"mcp.danielberanek.cz"',
@@ -163,6 +163,12 @@ def main() -> int:
     locators: dict[str, list[dict]] = defaultdict(list)
     group_metrics: dict[str, dict] = {}
     operator_checks: dict[str, list[tuple[str, dict]]] = defaultdict(list)
+    operator_result_checks: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"results_observed": 0, "title_snippet_matching_expected_terms": 0}
+    )
+    site_filter_checks: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"requests": 0, "results_observed": 0, "results_on_expected_domain": 0}
+    )
     errors: list[dict[str, str]] = []
 
     for group, query_specs in QUERY_GROUPS.items():
@@ -176,8 +182,25 @@ def main() -> int:
                 continue
             succeeded += 1
             raw_count += len(results)
+            if spec.get("expected_host"):
+                host_key = spec["expected_host"]
+                site_filter_checks[host_key]["requests"] += 1
             for item in results:
                 url = result_url(item)
+                if spec.get("expected_host"):
+                    host_key = spec["expected_host"]
+                    site_filter_checks[host_key]["results_observed"] += 1
+                    result_host = (urlparse(url).hostname or "").casefold() if url else ""
+                    if result_host == host_key or result_host.endswith("." + host_key):
+                        site_filter_checks[host_key]["results_on_expected_domain"] += 1
+                if spec.get("operator"):
+                    op = spec["operator"]
+                    operator_result_checks[op]["results_observed"] += 1
+                    snippet = " ".join(
+                        str(item.get(key) or "") for key in ("title", "snippet")
+                    )
+                    if evaluate_check(snippet, spec["checks"]):
+                        operator_result_checks[op]["title_snippet_matching_expected_terms"] += 1
                 if not url or discovery.is_first_party_url(url):
                     continue
                 urls_seen.add(url)
@@ -193,6 +216,7 @@ def main() -> int:
 
     publication_attempted = publication_succeeded = publication_count = 0
     publication_with_authors = publication_with_cited_by = 0
+    publication_field_presence: dict[str, int] = defaultdict(int)
     publication_urls: set[str] = set()
     for query in PUBLICATION_QUERIES:
         publication_attempted += 1
@@ -203,7 +227,20 @@ def main() -> int:
         publication_succeeded += 1
         publication_count += len(results)
         for item in results:
+            for field in ("result_id", "publication_info", "resources", "inline_links"):
+                if field in item:
+                    publication_field_presence[field] += 1
             info = item.get("publication_info")
+            if isinstance(info, dict):
+                publication_field_presence["publication_info.summary"] += int(bool(info.get("summary")))
+                publication_field_presence["publication_info.authors"] += int(
+                    isinstance(info.get("authors"), list) and bool(info.get("authors"))
+                )
+            inline = item.get("inline_links")
+            if isinstance(inline, dict):
+                publication_field_presence["inline_links.cited_by"] += int(
+                    isinstance(inline.get("cited_by"), dict)
+                )
             info = info if isinstance(info, dict) else {}
             authors = info.get("authors")
             if isinstance(authors, list) and authors:
@@ -317,9 +354,12 @@ def main() -> int:
             "results_observed_transient": publication_count,
             "results_with_structured_authors_transient": publication_with_authors,
             "results_with_cited_by_metadata_transient": publication_with_cited_by,
+            "field_presence_transient": dict(publication_field_presence),
             "unique_source_urls": len(publication_urls),
         },
         "boolean_operator_page_content_checks": boolean_metrics,
+        "boolean_operator_result_snippet_checks": dict(operator_result_checks),
+        "site_filter_domain_checks": dict(site_filter_checks),
         "unique_source_urls_observed": len(all_urls),
         "source_page_fetch_limit": MAX_SOURCE_PAGES,
         "source_page_fetch_limit_reached": truncated,
@@ -363,6 +403,7 @@ def main() -> int:
         f"- Results with structured authors (transient): **{publication_with_authors}**",
         f"- Results with cited-by metadata (transient): **{publication_with_cited_by}**",
         f"- Unique source URLs: **{len(publication_urls)}**",
+        f"- Structured publication fields present (transient): **{dict(publication_field_presence)}**",
         "",
         "## Boolean-operator check",
         "",
@@ -377,6 +418,30 @@ def main() -> int:
         lines.append(
             f"| {operator} | {metrics['source_pages_evaluable']} | "
             f"{metrics['source_pages_matching_expected_terms']} |"
+        )
+    lines.extend([
+        "",
+        "Result-title/snippet checks (transient):",
+        "",
+        "| Operator | Results examined | Results matching expected conditions |",
+        "|---|---:|---:|",
+    ])
+    for operator, metrics in operator_result_checks.items():
+        lines.append(
+            f"| {operator} | {metrics['results_observed']} | "
+            f"{metrics['title_snippet_matching_expected_terms']} |"
+        )
+    lines.extend([
+        "",
+        "Site-filter domain checks (transient):",
+        "",
+        "| Expected host | Requests | Results | Results on expected host |",
+        "|---|---:|---:|---:|",
+    ])
+    for host, metrics in site_filter_checks.items():
+        lines.append(
+            f"| {host} | {metrics['requests']} | {metrics['results_observed']} | "
+            f"{metrics['results_on_expected_domain']} |"
         )
     lines.extend([
         "",
