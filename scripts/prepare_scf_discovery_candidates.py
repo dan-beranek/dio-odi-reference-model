@@ -669,7 +669,7 @@ def build_brave_only_queries(
         raise DiscoveryError("brave_only_queries must be an array")
 
     seen = {
-        re.sub(r"\\s+", " ", item.get("query", "")).strip().casefold()
+        re.sub(r"\s+", " ", item.get("query", "")).strip().casefold()
         for item in shared_queries if isinstance(item, dict)
     }
     queries: list[dict[str, str]] = []
@@ -682,7 +682,7 @@ def build_brave_only_queries(
             raise DiscoveryError("Each Brave-only query needs a non-empty id")
         if not isinstance(query, str) or not query.strip():
             raise DiscoveryError("Each Brave-only query needs a non-empty query")
-        key = re.sub(r"\\s+", " ", query).strip().casefold()
+        key = re.sub(r"\s+", " ", query).strip().casefold()
         if key in seen:
             continue
         seen.add(key)
