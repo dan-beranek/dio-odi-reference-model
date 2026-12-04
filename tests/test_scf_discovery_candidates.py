@@ -627,10 +627,12 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "queries_attempted": 1, "raw_results": 0,
             "errors": [], "complete": True,
         }
-        with patch.object(discovery, "search_tavily", return_value=([], tavily_check)) as tavily, \\
-             patch.object(discovery, "search_brave_private", return_value=([], brave_check)) as brave, \\
-             patch.object(discovery, "search_openalex", return_value=([], openalex_check)) as openalex, \\
-             patch.object(discovery, "search_crossref", return_value=([], crossref_check)) as crossref:
+        with (
+            patch.object(discovery, "search_tavily", return_value=([], tavily_check)) as tavily,
+            patch.object(discovery, "search_brave_private", return_value=([], brave_check)) as brave,
+            patch.object(discovery, "search_openalex", return_value=([], openalex_check)) as openalex,
+            patch.object(discovery, "search_crossref", return_value=([], crossref_check)) as crossref,
+        ):
             discovery.build_report(
                 profile, self.works, self.keywords, {}, {}, {}, {"events": []},
                 tavily_api_key="tavily-test-key",
