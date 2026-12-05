@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.11",
+  "registry_version": "0.1.12",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -102,6 +102,11 @@
       "id": "mcp-directory-discovery",
       "label": "MCP server directories and discovery",
       "description": "External MCP server-directory listings and connector-catalogue records that make the DIO/ODI MCP service discoverable and connectable. Records distinguish server-directory entries from connector records; inclusion documents an external discovery or integration surface and does not by itself establish endorsement, adoption, or independent technical validation."
+    },
+    {
+      "id": "project-topic-indexing",
+      "label": "Project topic indexing and discovery",
+      "description": "External platform topic indexes and project-tag pages that surface groups of DIO/ODI-related public repositories or tools. Inclusion records an external discovery surface; maintainer-assigned tags do not establish independent adoption, endorsement, citation, or technical validation."
     }
   ],
   "entries": [
@@ -1534,6 +1539,44 @@
       },
       "provenance": {
         "basis": "The public Hugging Face Papers page was fetched and reviewed on 5 December 2026. It identifies arXiv:2610.37407, displays the canonical title and abstract, names Daniel Beránek as author, and links to the arXiv abstract and PDF. The Models, Datasets, and Spaces citing panels each displayed zero entries. No citation, model integration, dataset integration, or adoption is inferred.",
+        "review_date": "2026-12-05",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "github-digital-identity-optimization-topic-index",
+      "title": "Digital Identity Optimization — GitHub topic index",
+      "url": "https://github.com/topics/digital-identity-optimization",
+      "platform": "GitHub Topics",
+      "category": "project-topic-indexing",
+      "content_kind": "public-project-topic-index",
+      "target_work_ids": [
+        "reference-model"
+      ],
+      "relation_to_work": "indexes-dio-odi-related-public-projects-under-topic",
+      "citation_status": "platform-topic-index; no scholarly citation asserted",
+      "content_origin": "platform-generated-index-of-maintainer-tagged-repositories",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "GitHub's public digital-identity-optimization topic page displayed seven public repositories on 5 December 2026. Six repositories were under dan-beranek and one under dan-beranek-apps. The visible projects included the DIO/ODI Reference Model, DIO-to-DIO research portfolio, Digital Identity Optimization for Open Source Projects, DIO/ODI authorial concept, DIO terminology paradox, mapping of digital optimization in AI-mediated environments, and the Agentic Entity Resolution Guardrail Planner. The page is an external topic-indexing surface for a group of DIO-related projects; topic assignment is maintainer-controlled and does not establish independent adoption, endorsement, citation, or technical validation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Public GitHub topic index for digital-identity-optimization",
+        "Seven public repositories displayed at review time",
+        "Six repositories under dan-beranek and one under dan-beranek-apps",
+        "Includes the Reference Model and Agentic Entity Resolution Guardrail Planner",
+        "Topic indexing records discoverability, not independent adoption or endorsement"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-05",
+        "repository_count_display": 7,
+        "dan_beranek_repository_count": 6,
+        "dan_beranek_apps_repository_count": 1,
+        "topic": "digital-identity-optimization"
+      },
+      "provenance": {
+        "basis": "The public GitHub topic page was fetched and reviewed on 5 December 2026. It displayed seven repositories matching the topic, six under dan-beranek and one under dan-beranek-apps. The record documents platform indexing only; GitHub topic tags are maintainer-controlled and are not treated as independent adoption, endorsement, citation, or technical validation.",
         "review_date": "2026-12-05",
         "reviewed_by": "author-assisted-curation"
       }
