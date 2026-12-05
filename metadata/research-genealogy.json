@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.5.2",
+  "registry_version": "0.5.3",
   "schema_version": "0.4.0",
   "uri": "https://vocab.danielberanek.cz/metadata/research-genealogy.json",
   "generated_on": "2026-12-05",
@@ -823,7 +823,7 @@
         "ai-related-professional-writing",
         "eeat-digital-identity-assessment-subject"
       ],
-      "summary": "A broad, creative, and non-linear period of experimentation with AI systems and output environments. The supplied record includes E-E-A-T analyses and meta-analyses, digital-identity readings, shared conversations, Deep Research sessions, public artifacts, generated web pages, deployed applications, and presentation forms. The author did not operate one fixed research protocol across all items. Archive timestamps establish observation points for particular public representations; they do not establish creation dates or the complete beginning and end of the activity. The curated SlideShare set now also includes a DeepSeek text-only E-E-A-T/semiotic interpretation of the professional ethnography and a Qwen interdisciplinary synthesis that treats the ethnography as the source for articulating DIO. These remain separate model-specific outputs. The reviewed SlideShare subset also includes a Kimi-generated ten-analogy essay connecting DIO/ODI with Einstein's legacy and a Qwen-generated engineering interpretation that explicitly documents its own divergences from the author's framework.",
+      "summary": "A broad, creative, and non-linear period of experimentation with AI systems and output environments. The supplied record includes E-E-A-T analyses and meta-analyses, digital-identity readings, shared conversations, Deep Research sessions, public artifacts, generated web pages, deployed applications, and presentation forms. The author did not operate one fixed research protocol across all items. Archive timestamps establish observation points for particular public representations; they do not establish creation dates or the complete beginning and end of the activity. The curated SlideShare set now also includes a DeepSeek text-only E-E-A-T/semiotic interpretation of the professional ethnography and a Qwen interdisciplinary synthesis that treats the ethnography as the source for articulating DIO. These remain separate model-specific outputs. The reviewed SlideShare subset also includes a Kimi-generated ten-analogy essay connecting DIO/ODI with Einstein's legacy and a Qwen-generated engineering interpretation that explicitly documents its own divergences from the author's framework. A ChatGPT Thinking SlideShare analysis of the professional ethnography is also now identified as a separate model-specific output combining E-E-A-T with semiotic, discursive and poststructuralist interpretation.",
       "process_characteristics": [
         "creative and exploratory rather than governed by one pre-specified protocol",
         "cross-platform experimentation with different AI systems and creation environments",
@@ -3431,6 +3431,40 @@
         "cross-platform-ai-exploration-cluster"
       ],
       "curation_note": "Keep separate from the Kimi-assisted Structural Isomorphisms work: this is a distinct ten-analogy conceptual essay. Its analogies and metaphors are model-generated interpretations and should not be treated as author-endorsed formal equivalences."
+    },
+    {
+      "id": "slideshare-chatgpt-thinking-professional-ethnography",
+      "title": "Profesní etnografie jako značka, důkaz a performativní expertíza (ChatGPT Thinking)",
+      "url": "https://www.slideshare.net/slideshow/profesni-etnografie-jako-znacka-dukaz-a-performativni-expertiza-chatgpt-thinking/287838353",
+      "platform": "SlideShare",
+      "source_collection_id": "slideshare-danielberanek",
+      "artefact_type": "model-generated-professional-ethnography-analysis",
+      "content_origin": "ChatGPT Thinking model-generated analysis curated and published as a SlideShare presentation; uploader attribution not independently confirmed in the accessible extraction",
+      "model_attribution": {
+        "system": "ChatGPT",
+        "model": "Thinking",
+        "version": "exact model/version not stated"
+      },
+      "research_object_ids": [
+        "professional-ethnography"
+      ],
+      "process_ids": [
+        "cross-platform-ai-exploration",
+        "eeat-multimodel-assessment-and-meta-analysis"
+      ],
+      "related_work_ids": [],
+      "research_role": "A model-specific secondary interpretation of the professional-ethnography source object. It combines E-E-A-T with semiotic, discursive and poststructuralist readings of the source. It is not a canonical DIO/ODI publication; the relevance to the DIO/ODI genealogy is through the professional-ethnography object that later became a source for the framework.",
+      "summary": "The indexed SlideShare content describes the source as a non-linear, layered and iterative construction of professional identity rather than a conventional linear biography. It examines the page's metainformation as an evidential node, its nodal points and brand statement, and the way semiotic and discourse-theoretical material shapes the interpretation of professional identity.",
+      "provenance": {
+        "basis": "SlideShare indexed content retrieved through the Portuguese-language SlideShare page variant for the same item ID 287838353. The title, first-slide content, analytic sections and model attribution are visible in the indexed extraction; uploader attribution and slide count were not independently confirmed.",
+        "source_description_url": "https://pt.slideshare.net/slideshow/profesni-etnografie-jako-znacka-dukaz-a-performativni-expertiza-chatgpt-thinking/287838353"
+      },
+      "review_status": "alternate-locale-indexed-page-content-and-model-attribution-reviewed;uploader-and-slide-count-unconfirmed",
+      "research_cluster_ids": [
+        "cross-platform-ai-exploration-cluster",
+        "eeat-analysis-meta-analysis-cluster"
+      ],
+      "curation_note": "Separate ChatGPT Thinking analysis of the professional ethnography. Do not merge it with other E-E-A-T reports or infer that the analysis itself is an independent DIO/ODI publication."
     }
   ],
   "inventory_leads": [
@@ -3496,18 +3530,6 @@
       "discovery_status": "profile-listing-reviewed; direct-presentation-URL-and-project-attribution-unresolved",
       "summary": "The current author profile lists a four-slide presentation titled Propagace presahy005. The thumbnail identifies it as Internetová propagace festivalu and displays EU regional-development funding marks. It is retained as a project-communication lead; its inclusion in the SlideShare collection does not by itself make it a DIO/ODI research output.",
       "platform": "SlideShare"
-    },
-    {
-      "title": "ChatGPT Thinking — professional ethnography analysis",
-      "url": "https://www.slideshare.net/slideshow/profesni-etnografie-jako-znacka-dukaz-a-performativni-expertiza-chatgpt-thinking/287838353",
-      "platform": "SlideShare",
-      "source_collection_id": "slideshare-danielberanek",
-      "artefact_type": "unreviewed-ai-analysis-lead",
-      "discovery_status": "direct-page-access-unavailable; content-review-pending",
-      "summary": "A SlideShare locator whose title suggests a ChatGPT Thinking analysis of the professional ethnography. The page content could not be directly reviewed; no model/version or exact output identity is inferred from the slug.",
-      "candidate_related_object_ids": [
-        "professional-ethnography"
-      ]
     },
     {
       "title": "Přesahy 005 — Internetová propagace festivalu",
@@ -3988,6 +4010,11 @@
           "artefact_id": "slideshare-ten-touchpoints-dio-einstein-kimi",
           "relationship": "Distinct Kimi-generated conceptual essay mapping ten analogies between DIO/ODI and Einstein-related physics",
           "status": "indexed-content-and-model-attribution-reviewed;direct-page-retrieval-limited;critical-review-pending"
+        },
+        {
+          "artefact_id": "slideshare-chatgpt-thinking-professional-ethnography",
+          "relationship": "distinct ChatGPT Thinking interpretation of the professional-ethnography source object",
+          "status": "alternate-locale-indexed-page-content-and-model-attribution-reviewed;uploader-and-slide-count-unconfirmed"
         }
       ]
     },
@@ -4177,6 +4204,11 @@
           "artefact_id": "slideshare-manus-eeat-meta-analysis-pdf",
           "relationship": "separate-Manus-labelled-meta-analysis-output;relationship-to-Manus-web-output-unresolved",
           "status": "slide-content-reviewed;cross-format-relationship-pending"
+        },
+        {
+          "artefact_id": "slideshare-chatgpt-thinking-professional-ethnography",
+          "relationship": "distinct model-specific analysis of professional ethnography using E-E-A-T and semiotic/discourse-theoretical interpretation",
+          "status": "alternate-locale-indexed-page-content-reviewed"
         }
       ]
     }
