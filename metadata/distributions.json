@@ -1,9 +1,41 @@
 {
-  "registry_version": "1.3.12",
+  "registry_version": "1.3.13",
   "status": "operational",
   "semantics": "External distribution and supplementary representations of canonical DIO/ODI works. Existing relation types observed on Zenodo are evidence of prior metadata choices, not automatically authoritative semantic classifications.",
   "relation_rule": "Treat existing Zenodo Related Works relation types as observed metadata until independently verified. IsIdenticalTo requires the exact same research output in two locations. IsSupplementedBy requires the related resource to be a genuine supplement, not merely another distribution copy. Where exact equivalence is not established, keep the relation under semantic review.",
   "works": [
+    {
+      "work": "manifest-v1",
+      "audit_status": "canonical Zenodo record identified; Hugging Face secondary-distribution notice source-verified; Kaggle listing observed with direct content review pending",
+      "representations": [
+        {
+          "id": "distribution:manifest-v1:huggingface",
+          "platform": "Hugging Face Datasets",
+          "identifier_type": "url",
+          "identifier": "https://huggingface.co/datasets/danielberanek/manifest-digital-identity-optimization",
+          "url": "https://huggingface.co/datasets/danielberanek/manifest-digital-identity-optimization",
+          "resource_type": "dataset-distribution",
+          "language": "multilingual",
+          "license": "CC-BY-4.0",
+          "semantic_status": "source-verified-secondary-distribution",
+          "approved_for_zenodo": false,
+          "evidence": "The dataset card explicitly states that the files accompany the canonical multilingual archival edition of the DIO/ODI Manifest, identifies Zenodo DOI 10.5281/zenodo.21610934 as the canonical archival and citation record, and says that third-party copies including Hugging Face are a secondary distribution layer rather than a new canonical publication. The page exposes a 435-row text dataset and CC BY 4.0 metadata.",
+          "verification_basis": "Direct Hugging Face dataset card, redistribution notice, licence, and dataset viewer reviewed on 2026-12-05."
+        },
+        {
+          "id": "distribution:manifest-v1:kaggle",
+          "platform": "Kaggle",
+          "identifier_type": "url",
+          "identifier": "https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest",
+          "url": "https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest",
+          "resource_type": "dataset-distribution",
+          "semantic_status": "listing-metadata-observed;direct-content-and-identity-review-pending",
+          "approved_for_zenodo": false,
+          "evidence": "The alternative-engine pilot returned a public Kaggle dataset listing with the title 'Digital Identity Optimization (DIO) Manifest' and a description identifying it as the DIO/ODI Manifest. The direct Kaggle page did not expose readable content during this review; file-level identity, licence, and its exact relation to the canonical Zenodo record have not been independently checked.",
+          "verification_basis": "Search-index listing and URL observed in the SerpApi Yandex pilot on 2026-12-05; direct page content unavailable."
+        }
+      ]
+    },
     {
       "work": "dio-conceptual-framework",
       "audit_status": "verified-by-author-current-version",
@@ -299,7 +331,7 @@
     },
     {
       "work": "crisis-entity-resolution",
-      "audit_status": "primary-metadata-reviewed; relation review pending",
+      "audit_status": "primary-metadata-reviewed; LinkedIn reference source-verified; English and Czech SlideShare presentation layers source-verified; canonical relation types intentionally left unasserted",
       "representations": [
         {
           "id": "distribution:crisis-entity-resolution:ssrn",
@@ -342,6 +374,36 @@
           "approved_for_zenodo": false,
           "evidence": "Daniel Beránek's LinkedIn post uses Identity Collapse as a DIO case and links to the SSRN record for The Crisis of Entity Resolution (DOI 10.2139/ssrn.7396398).",
           "verification_basis": "Public LinkedIn post content, author attribution, displayed publication date, and outbound SSRN link reviewed on 2026-12-05."
+        },
+        {
+          "id": "distribution:crisis-entity-resolution:slideshare-en",
+          "platform": "SlideShare",
+          "identifier_type": "url",
+          "identifier": "https://www.slideshare.net/slideshow/the-crisis-of-entity-resolution-in-heterogeneous-ai-environments-data-financial-and-semantic-dimensions/289325700",
+          "url": "https://www.slideshare.net/slideshow/the-crisis-of-entity-resolution-in-heterogeneous-ai-environments-data-financial-and-semantic-dimensions/289325700",
+          "resource_type": "public-presentation-layer",
+          "language": "en",
+          "document_date": "2026-08-17",
+          "document_date_basis": "Date printed on the presentation title slide",
+          "semantic_status": "source-verified-presentation-layer;canonical-relation-not-asserted",
+          "approved_for_zenodo": false,
+          "evidence": "The SlideShare page explicitly describes itself as a public presentation layer of The Crisis of Entity Resolution. It identifies the canonical Zenodo record (10.5281/zenodo.22257504), SSRN (10.2139/ssrn.7396398), Figshare (10.6084/m9.figshare.33420025), and ResearchGate records, and links to the Czech-language edition. The deck is a presentation manifestation, not the canonical academic text.",
+          "verification_basis": "Direct SlideShare page description, canonical-record links, title-slide content, and uploader attribution reviewed on 2026-12-05."
+        },
+        {
+          "id": "distribution:crisis-entity-resolution:slideshare-cs",
+          "platform": "SlideShare",
+          "identifier_type": "url",
+          "identifier": "https://www.slideshare.net/slideshow/krize-identifikace-entit-v-heterogennim-prostredi-ai-datove-financni-a-semanticke-dimenze/289325363",
+          "url": "https://www.slideshare.net/slideshow/krize-identifikace-entit-v-heterogennim-prostredi-ai-datove-financni-a-semanticke-dimenze/289325363",
+          "resource_type": "translated-presentation-layer",
+          "language": "cs",
+          "document_date": "2026-08-17",
+          "document_date_basis": "Date printed on the presentation title slide",
+          "semantic_status": "source-verified-language-edition;canonical-relation-not-asserted",
+          "approved_for_zenodo": false,
+          "evidence": "The Czech SlideShare page identifies itself as the Czech-language version and explicitly links the English edition. Both pages identify Daniel Beránek as author/uploader and share the 17 August 2026 document date, title-level subject, abstract, four-anomaly structure, and concluding DIO/ODI discussion. The Czech deck is a language manifestation of the same underlying research work, not a separate work.",
+          "verification_basis": "Direct Czech and English SlideShare page descriptions, language-version link, title-slide content, and uploader attribution reviewed on 2026-12-05."
         }
       ]
     },
