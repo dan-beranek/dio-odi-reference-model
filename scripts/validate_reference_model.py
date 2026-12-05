@@ -1184,6 +1184,13 @@ def check_external_reception() -> dict[str, int]:
             and huggingface.get("url") == "https://huggingface.co/papers/2610.37407"
             and huggingface.get("review_status") == "reviewed",
             "Hugging Face Papers must remain a separately reviewed discovery profile for the Commit Boundary paper")
+    github_topic = next((e for e in entries if e.get("id") == "github-digital-identity-optimization-topic-index"), None)
+    require(github_topic is not None and github_topic.get("category") == "project-topic-indexing"
+            and github_topic.get("content_kind") == "public-project-topic-index"
+            and github_topic.get("target_work_ids") == ["reference-model"]
+            and github_topic.get("url") == "https://github.com/topics/digital-identity-optimization"
+            and github_topic.get("source_record", {}).get("repository_count_display") == 7,
+            "GitHub topic index must remain a distinct project-discovery record without implying adoption")
     wren = next((e for e in entries if e.get("id") == "wren-castillo-entity-resolution-heterogeneous-sources"), None)
     require(wren is not None and wren.get("target_work_ids") == ["crisis-entity-resolution"],
             "Wren-Castillo must remain linked to Crisis of Entity Resolution")
