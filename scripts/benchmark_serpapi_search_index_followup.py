@@ -28,7 +28,7 @@ from scripts import prepare_scf_discovery_candidates as discovery  # noqa: E402
 
 ENDPOINT = "https://serpapi.com/search"
 RESULTS_PER_QUERY = 10
-MAX_SOURCE_PAGES = 140
+MAX_SOURCE_PAGES = 240
 REQUEST_TIMEOUT = 35
 
 QUERY_GROUPS = {
