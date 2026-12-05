@@ -1480,15 +1480,14 @@
       "content_origin": "external-directory-record",
       "authors": [],
       "review_status": "reviewed",
-      "summary": "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository. This records an external discovery surface only; it does not imply endorsement, independent technical validation, or third-party adoption.",
+      "summary": "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "key_points": [
         "Public DIO/ODI MCP directory page on mcpservers.org",
         "Identifies the remotely hosted read-only Streamable HTTP server",
         "Provides an npx add-mcp installation command and remote client configuration",
-        "Links to the live MCP endpoint and technical documentation",
-        "Directory inclusion is not treated as endorsement or independent technical validation"
+        "Links to the live MCP endpoint and technical documentation"
       ],
       "source_record": {
         "observed_on": "2026-12-05",
@@ -1498,7 +1497,7 @@
         "endpoint": "https://mcp.danielberanek.cz/mcp"
       },
       "provenance": {
-        "basis": "The public MCP Servers directory page was fetched and reviewed on 5 December 2026. The page identifies DIO/ODI MCP, describes its read-only Streamable HTTP interface, provides installation and remote-client configuration examples, and links to the service endpoint and technical source material. No endorsement, independent validation, or adoption is inferred.",
+        "basis": "The public MCP Servers directory page was fetched and reviewed on 5 December 2026. It identifies DIO/ODI MCP, describes its read-only Streamable HTTP interface, provides installation and remote-client configuration examples, and links to the service endpoint and technical source material.",
         "review_date": "2026-12-05",
         "reviewed_by": "author-assisted-curation"
       }
@@ -1523,15 +1522,14 @@
         }
       ],
       "review_status": "reviewed",
-      "summary": "Hugging Face Papers maintains a public profile for arXiv:2610.37407. The page displays the Commit Boundary paper title, author Daniel Beránek, abstract, publication label, and links to the arXiv abstract and PDF. Its Models, Datasets, and Spaces citation panels each displayed zero linked items at the time of review, so this record documents indexing and discussion availability rather than citation or downstream adoption.",
+      "summary": "Hugging Face Papers maintains a public profile for arXiv:2610.37407. The page displays the Commit Boundary paper title, author Daniel Beránek, abstract, publication label, and links to the arXiv abstract and PDF. Its Models, Datasets, and Spaces panels each displayed zero linked items at the time of review.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "key_points": [
         "Public Hugging Face Papers profile for arXiv:2610.37407",
         "Displays the canonical paper title, author, abstract, and links to arXiv",
         "Provides a community discussion and upvote surface",
-        "Models, Datasets, and Spaces citing panels displayed zero linked items on 5 December 2026",
-        "Indexing does not establish citation, implementation, or adoption"
+        "Models, Datasets, and Spaces panels displayed zero linked items on 5 December 2026"
       ],
       "publication": {
         "version_scope": "Identifies arXiv:2610.37407; the profile does not pin a version suffix",
@@ -1546,7 +1544,7 @@
         "spaces_citing_display": 0
       },
       "provenance": {
-        "basis": "The public Hugging Face Papers page was fetched and reviewed on 5 December 2026. It identifies arXiv:2610.37407, displays the canonical title and abstract, names Daniel Beránek as author, and links to the arXiv abstract and PDF. The Models, Datasets, and Spaces citing panels each displayed zero entries. No citation, model integration, dataset integration, or adoption is inferred.",
+        "basis": "The public Hugging Face Papers page was fetched and reviewed on 5 December 2026. It identifies arXiv:2610.37407, displays the canonical title and abstract, names Daniel Beránek as author, and links to the arXiv abstract and PDF. The Models, Datasets, and Spaces panels each displayed zero entries.",
         "review_date": "2026-12-05",
         "reviewed_by": "author-assisted-curation"
       }
@@ -1566,15 +1564,14 @@
       "content_origin": "platform-generated-index-of-maintainer-tagged-repositories",
       "authors": [],
       "review_status": "reviewed",
-      "summary": "GitHub's public digital-identity-optimization topic page displayed seven public repositories on 5 December 2026. Six repositories were under dan-beranek and one under dan-beranek-apps. The visible projects included the DIO/ODI Reference Model, DIO-to-DIO research portfolio, Digital Identity Optimization for Open Source Projects, DIO/ODI authorial concept, DIO terminology paradox, mapping of digital optimization in AI-mediated environments, and the Agentic Entity Resolution Guardrail Planner. The page is an external topic-indexing surface for a group of DIO-related projects; topic assignment is maintainer-controlled and does not establish independent adoption, endorsement, citation, or technical validation.",
+      "summary": "GitHub's public digital-identity-optimization topic page displayed seven public repositories on 5 December 2026. Six repositories were under dan-beranek and one under dan-beranek-apps. The visible projects included the DIO/ODI Reference Model, DIO-to-DIO research portfolio, Digital Identity Optimization for Open Source Projects, DIO/ODI authorial concept, DIO terminology paradox, mapping of digital optimization in AI-mediated environments, and the Agentic Entity Resolution Guardrail Planner.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "key_points": [
         "Public GitHub topic index for digital-identity-optimization",
         "Seven public repositories displayed at review time",
         "Six repositories under dan-beranek and one under dan-beranek-apps",
-        "Includes the Reference Model and Agentic Entity Resolution Guardrail Planner",
-        "Topic indexing records discoverability, not independent adoption or endorsement"
+        "Includes the Reference Model and Agentic Entity Resolution Guardrail Planner"
       ],
       "source_record": {
         "observed_on": "2026-12-05",
@@ -1584,7 +1581,7 @@
         "topic": "digital-identity-optimization"
       },
       "provenance": {
-        "basis": "The public GitHub topic page was fetched and reviewed on 5 December 2026. It displayed seven repositories matching the topic, six under dan-beranek and one under dan-beranek-apps. The record documents platform indexing only; GitHub topic tags are maintainer-controlled and are not treated as independent adoption, endorsement, citation, or technical validation.",
+        "basis": "The public GitHub topic page was fetched and reviewed on 5 December 2026. It displayed seven repositories matching the topic, six under dan-beranek and one under dan-beranek-apps.",
         "review_date": "2026-12-05",
         "reviewed_by": "author-assisted-curation"
       }
