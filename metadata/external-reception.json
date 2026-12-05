@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.10",
+  "registry_version": "0.1.11",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-03",
+  "generated_on": "2026-12-05",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
   "maintainer": {
@@ -1449,6 +1449,92 @@
       "provenance": {
         "basis": "The complete page text was reviewed. It displays the arXiv identifier, paper title, Chinese AI summary, Chinese and English abstracts, and a visible statement that the institutional information, summary, and Chinese abstract are AI generated and may contain errors. The page links to the arXiv record but does not identify a version-specific URL.",
         "review_date": "2026-12-03",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "mcpservers-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — MCP Servers directory listing",
+      "url": "https://mcpservers.org/servers/mcp-danielberanek-cz",
+      "platform": "MCP Servers (mcpservers.org)",
+      "category": "mcp-directory-discovery",
+      "content_kind": "external-mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-external-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "external-directory-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository. This records an external discovery surface only; it does not imply endorsement, independent technical validation, or third-party adoption.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Public DIO/ODI MCP directory page on mcpservers.org",
+        "Identifies the remotely hosted read-only Streamable HTTP server",
+        "Provides an npx add-mcp installation command and remote client configuration",
+        "Links to the live MCP endpoint and technical documentation",
+        "Directory inclusion is not treated as endorsement or independent technical validation"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-05",
+        "directory_record_title": "DIO ODI MCP Server | Awesome MCP Servers",
+        "transport_display": "Streamable HTTP",
+        "access_display": "Read-only",
+        "endpoint": "https://mcp.danielberanek.cz/mcp"
+      },
+      "provenance": {
+        "basis": "The public MCP Servers directory page was fetched and reviewed on 5 December 2026. The page identifies DIO/ODI MCP, describes its read-only Streamable HTTP interface, provides installation and remote-client configuration examples, and links to the service endpoint and technical source material. No endorsement, independent validation, or adoption is inferred.",
+        "review_date": "2026-12-05",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "huggingface-commit-boundary-paper-profile",
+      "title": "Constraining the Commit Boundary — Hugging Face Papers profile",
+      "url": "https://huggingface.co/papers/2610.37407",
+      "platform": "Hugging Face Papers",
+      "category": "research-discovery",
+      "content_kind": "paper-index-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "Hugging Face",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Hugging Face Papers maintains a public profile for arXiv:2610.37407. The page displays the Commit Boundary paper title, author Daniel Beránek, abstract, publication label, and links to the arXiv abstract and PDF. Its Models, Datasets, and Spaces citation panels each displayed zero linked items at the time of review, so this record documents indexing and discussion availability rather than citation or downstream adoption.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Public Hugging Face Papers profile for arXiv:2610.37407",
+        "Displays the canonical paper title, author, abstract, and links to arXiv",
+        "Provides a community discussion and upvote surface",
+        "Models, Datasets, and Spaces citing panels displayed zero linked items on 5 December 2026",
+        "Indexing does not establish citation, implementation, or adoption"
+      ],
+      "publication": {
+        "version_scope": "Identifies arXiv:2610.37407; the profile does not pin a version suffix",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-05",
+        "arxiv_id": "2610.37407",
+        "author_display": "Daniel Beránek",
+        "models_citing_display": 0,
+        "datasets_citing_display": 0,
+        "spaces_citing_display": 0
+      },
+      "provenance": {
+        "basis": "The public Hugging Face Papers page was fetched and reviewed on 5 December 2026. It identifies arXiv:2610.37407, displays the canonical title and abstract, names Daniel Beránek as author, and links to the arXiv abstract and PDF. The Models, Datasets, and Spaces citing panels each displayed zero entries. No citation, model integration, dataset integration, or adoption is inferred.",
+        "review_date": "2026-12-05",
         "reviewed_by": "author-assisted-curation"
       }
     }
