@@ -37,6 +37,14 @@
       "version": "1.1.0"
     },
     {
+      "id": "reference-model",
+      "title": "DIO/ODI Reference Model",
+      "url": "https://github.com/dan-beranek/dio-odi-reference-model",
+      "version": "0.9.0",
+      "parent_work_id": "reference-model",
+      "note": "The machine-readable Reference Model repository and its archived release history; distinct from the Reference Vocabulary SKOS ConceptScheme component."
+    },
+    {
       "id": "reference-vocabulary",
       "title": "DIO/ODI Reference Vocabulary (SKOS ConceptScheme)",
       "url": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
