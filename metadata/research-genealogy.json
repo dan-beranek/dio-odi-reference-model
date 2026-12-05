@@ -1040,13 +1040,13 @@
       "url": "https://www.slideshare.net/danielberanek",
       "profile_display_name": "SEO specialista a copywriter Daniel Beránek",
       "collection_role": "exploratory-research-archive-and-publication-distribution-surface",
-      "content_scope": "A mixed collection containing AI-assisted readings, model-generated conceptual explorations, comparative AI materials, research presentations, and publication-distribution items. On 24 November 2026 the author supplied a profile export containing 49 unique SlideShare URLs. Each locator has been reconciled as a registered output, a nested publication representation, a distribution-only lead, an unresolved lead, or an out-of-scope collection item. Only works with a direct research or evidential role in the DIO/ODI lineage are included as research artefacts; unrelated technical material, other academic work, and customer-facing presentations are not promoted into that lineage. The 49-item profile total is not treated as a count of DIO/ODI research outputs.",
+      "content_scope": "A mixed collection containing AI-assisted readings, model-generated conceptual explorations, comparative AI materials, research presentations, and publication-distribution items. On 24 November 2026 the author supplied a profile export containing 49 unique SlideShare URLs. A 5 December 2026 reconciliation restored three previously omitted locators to structured records: an out-of-scope OpenLiteSpeed technical presentation, an 11-slide positive-psychology project presentation linked to its existing thesis lineage, and the 126-slide SlideShare document distribution of the successfully defended thesis version. The 86-slide distribution copy of the 2011 ideology/hegemony thesis is now recorded under that research object; its seven-slide condensed presentation remains an explicit review lead. Only works with a direct research or evidential role in the DIO/ODI lineage are included as research artefacts; unrelated technical material, other academic work, and customer-facing presentations are not promoted into that lineage. The profile total is not treated as a count of DIO/ODI research outputs.",
       "attribution": {
         "status": "author-confirmed",
         "person_uri": "https://danielberanek.cz/#person",
         "basis": "The author identifies this profile as their own. The public profile and reviewed item pages display the uploader name SEO specialista a copywriter Daniel Beránek."
       },
-      "curation_status": "profile-url-inventory-reviewed-49-unique-items-curated-research-subset"
+      "curation_status": "author-supplied-49-url-profile-inventory-reconciled; three-omitted-locators-restored-2026-12-05; content-review-open-for-designated-leads"
     },
     {
       "id": "ai-related-professional-writing-directories",
