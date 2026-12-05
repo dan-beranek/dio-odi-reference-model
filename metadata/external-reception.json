@@ -114,7 +114,7 @@
     {
       "id": "project-topic-indexing",
       "label": "Project topic indexing and discovery",
-      "description": "External platform topic indexes and project-tag pages that surface groups of DIO/ODI-related public repositories or tools. Inclusion records an external discovery surface; maintainer-assigned tags do not establish independent adoption, endorsement, citation, or technical validation."
+      "description": "External platform topic indexes and project-tag pages that group public repositories or tools under DIO/ODI-related topics."
     }
   ],
   "entries": [
