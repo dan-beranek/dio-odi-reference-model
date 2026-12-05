@@ -1140,6 +1140,8 @@ def check_external_reception() -> dict[str, int]:
     glama_server = next((e for e in entries if e.get("id") == "glama-dio-odi-mcp-server-listing"), None)
     glama_connector = next((e for e in entries if e.get("id") == "glama-dio-odi-mcp-connector"), None)
     lobehub = next((e for e in entries if e.get("id") == "lobehub-dio-odi-mcp-directory-listing"), None)
+    mcpservers = next((e for e in entries if e.get("id") == "mcpservers-dio-odi-mcp-directory-listing"), None)
+    huggingface = next((e for e in entries if e.get("id") == "huggingface-commit-boundary-paper-profile"), None)
     require(glama_server is not None and glama_server.get("category") == "mcp-directory-discovery"
             and glama_server.get("content_kind") == "external-mcp-server-directory-record"
             and glama_server.get("target_work_ids") == ["mcp-server"]
@@ -1161,14 +1163,27 @@ def check_external_reception() -> dict[str, int]:
             and lobehub.get("url") == "https://lobehub.com/mcp/dan-beranek-dio-odi-mcp"
             and lobehub.get("review_status") == "reviewed",
             "LobeHub must remain a separately reviewed external MCP server-directory listing")
+    require(mcpservers is not None and mcpservers.get("category") == "mcp-directory-discovery"
+            and mcpservers.get("content_kind") == "external-mcp-server-directory-record"
+            and mcpservers.get("target_work_ids") == ["mcp-server"]
+            and mcpservers.get("url") == "https://mcpservers.org/servers/mcp-danielberanek-cz"
+            and mcpservers.get("review_status") == "reviewed",
+            "MCP Servers must remain a separately reviewed external MCP server-directory listing")
     mcp_discovery_ids = {e.get("id") for e in entries if e.get("category") == "mcp-directory-discovery"}
     require(mcp_discovery_ids == {
                 "mcptry-dio-odi-mcp-directory-listing",
                 "glama-dio-odi-mcp-server-listing",
                 "glama-dio-odi-mcp-connector",
-                "lobehub-dio-odi-mcp-directory-listing"
+                "lobehub-dio-odi-mcp-directory-listing",
+                "mcpservers-dio-odi-mcp-directory-listing"
             },
-            "MCP discovery category must retain the mcptry, Glama server, Glama connector, and LobeHub records as distinct entries")
+            "MCP discovery category must retain mcptry, Glama server, Glama connector, LobeHub, and MCP Servers records as distinct entries")
+    require(huggingface is not None and huggingface.get("category") == "research-discovery"
+            and huggingface.get("content_kind") == "paper-index-record"
+            and huggingface.get("target_work_ids") == ["commit-boundary-paper"]
+            and huggingface.get("url") == "https://huggingface.co/papers/2610.37407"
+            and huggingface.get("review_status") == "reviewed",
+            "Hugging Face Papers must remain a separately reviewed discovery profile for the Commit Boundary paper")
     wren = next((e for e in entries if e.get("id") == "wren-castillo-entity-resolution-heterogeneous-sources"), None)
     require(wren is not None and wren.get("target_work_ids") == ["crisis-entity-resolution"],
             "Wren-Castillo must remain linked to Crisis of Entity Resolution")
