@@ -1,0 +1,51 @@
+name: SerpApi alternative search engines pilot
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/benchmark_serpapi_alternative_engines.py"
+      - "scripts/prepare_scf_discovery_candidates.py"
+      - ".github/workflows/serpapi-alternative-engines-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    name: Compare Bing, Yandex, Baidu and Naver discovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate pilot script syntax
+        run: python -m py_compile scripts/benchmark_serpapi_alternative_engines.py scripts/prepare_scf_discovery_candidates.py
+
+      - name: Run bounded alternative-engine pilot
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: python scripts/benchmark_serpapi_alternative_engines.py
+
+      - name: Upload source-page review report
+        if: always() && hashFiles('serpapi-alternative-engines-pilot/serpapi-alternative-engines-pilot.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: serpapi-alternative-engines-pilot-${{ github.run_id }}
+          path: serpapi-alternative-engines-pilot/
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: Add pilot report to workflow summary
+        if: always() && hashFiles('serpapi-alternative-engines-pilot/serpapi-alternative-engines-pilot.md') != ''
+        run: cat serpapi-alternative-engines-pilot/serpapi-alternative-engines-pilot.md >> "$GITHUB_STEP_SUMMARY"
