@@ -14,6 +14,7 @@
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-neo-konsi-permission-escalation>,
@@ -80,6 +81,13 @@
     schema:name "DIO/ODI MCP — LobeHub server directory listing"@en ;
     schema:url <https://lobehub.com/mcp/dan-beranek-dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository. This records an external discovery surface only; it does not imply endorsement, independent technical validation, or third-party adoption."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — MCP Servers directory listing"@en ;
+    schema:url <https://mcpservers.org/servers/mcp-danielberanek-cz> .
+
 <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "An external directory listing for the public DIO/ODI MCP server. The listing URL identifies the server using the published identifier io.github.dan-beranek/dio-odi-mcp. This record preserves mcptry as an external MCP discovery surface; it does not assert independent technical review, endorsement, or third-party adoption."@en ;
@@ -121,7 +129,9 @@
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
@@ -206,6 +216,13 @@
     schema:genre "research-editorial" ;
     schema:name "Franklin AI — editorial research profile for Commit Boundary"@en ;
     schema:url <https://franklineh.com/learn/research/editorial-research-b952aa6eca85093b383b4ed956e3c141> .
+
+<https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile> a schema:CreativeWork ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "Hugging Face Papers maintains a public profile for arXiv:2610.37407. The page displays the Commit Boundary paper title, author Daniel Beránek, abstract, publication label, and links to the arXiv abstract and PDF. Its Models, Datasets, and Spaces citation panels each displayed zero linked items at the time of review, so this record documents indexing and discussion availability rather than citation or downstream adoption."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Constraining the Commit Boundary — Hugging Face Papers profile"@en ;
+    schema:url <https://huggingface.co/papers/2610.37407> .
 
 <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access> a schema:CreativeWork ;
     cito:cites <https://arxiv.org/abs/2610.37407> ;
