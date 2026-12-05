@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.5.3",
+  "registry_version": "1.5.4",
   "relation_semantics": "Directed edges are expressed from subject to object using Zenodo/DataCite-style relation names where possible. Only edges with approved_for_zenodo=true should be projected automatically into .zenodo.json or historical Zenodo records.",
   "relations": [
     {
@@ -207,6 +207,102 @@
       "object": "confident-entity-match-not-permission-to-merge",
       "approved_for_zenodo": false,
       "note": "Complementary treatment of the same entity-resolution problem: engineering deep dive and architectural overview. Distinct works; neither is a copy, version, or derivative of the other."
+    },
+    {
+      "subject": "dio-to-dio-research-portfolio",
+      "relation": "references",
+      "object": "reference-model",
+      "approved_for_zenodo": false,
+      "note": "The portfolio directs readers to the archived DIO/ODI Reference Model as the canonical source for terminology and machine-readable reference state."
+    },
+    {
+      "subject": "dio-open-source-projects",
+      "relation": "references",
+      "object": "reference-model",
+      "approved_for_zenodo": false,
+      "note": "The project repository identifies the Reference Model and Reference Vocabulary as canonical DIO/ODI reference infrastructure."
+    },
+    {
+      "subject": "dio-open-source-projects",
+      "relation": "references",
+      "object": "manifest-v1",
+      "approved_for_zenodo": false,
+      "note": "The repository lists the canonical multilingual Manifest as a canonical source."
+    },
+    {
+      "subject": "dio-open-source-projects",
+      "relation": "references",
+      "object": "dio-conceptual-framework",
+      "approved_for_zenodo": false,
+      "note": "The repository lists the DIO Conceptual Framework as a canonical source."
+    },
+    {
+      "subject": "dio-open-source-projects",
+      "relation": "references",
+      "object": "crisis-entity-resolution",
+      "approved_for_zenodo": false,
+      "note": "The repository lists The Crisis of Entity Resolution as a canonical source."
+    },
+    {
+      "subject": "dio-terminology-paradox",
+      "relation": "references",
+      "object": "reference-model",
+      "approved_for_zenodo": false,
+      "note": "The case study directs readers to the canonical DIO/ODI Reference Vocabulary, which is maintained as a component of the Reference Model."
+    },
+    {
+      "subject": "dio-terminology-paradox",
+      "relation": "references",
+      "object": "dio-to-dio-research-portfolio",
+      "approved_for_zenodo": false,
+      "note": "The case study explicitly identifies DIO to DIO as the broader research portfolio examining model reconstructions of the DIO/ODI ecosystem."
+    },
+    {
+      "subject": "mapping-digital-optimizations-ai-mediated-environments",
+      "relation": "references",
+      "object": "manifest-v1",
+      "approved_for_zenodo": false,
+      "note": "The presentation lists the canonical multilingual Manifest among its authoritative archival sources."
+    },
+    {
+      "subject": "mapping-digital-optimizations-ai-mediated-environments",
+      "relation": "references",
+      "object": "dio-conceptual-framework",
+      "approved_for_zenodo": false,
+      "note": "The presentation lists the DIO Conceptual Framework among its authoritative archival sources."
+    },
+    {
+      "subject": "mapping-digital-optimizations-ai-mediated-environments",
+      "relation": "references",
+      "object": "crisis-entity-resolution",
+      "approved_for_zenodo": false,
+      "note": "The presentation lists The Crisis of Entity Resolution among its authoritative archival sources."
+    },
+    {
+      "subject": "dio-conceptual-framework",
+      "relation": "isReferencedBy",
+      "object": "distribution:dio-conceptual-framework:linkedin-framework-post",
+      "approved_for_zenodo": false,
+      "relation_class": "social-media-reference",
+      "status": "source-verified",
+      "note": "The author-authored LinkedIn post presents the DIO Conceptual Framework and links directly to the v1 archival record and its other publication representations."
+    },
+    {
+      "subject": "crisis-entity-resolution",
+      "relation": "isReferencedBy",
+      "object": "distribution:crisis-entity-resolution:linkedin-identity-collapse-post",
+      "approved_for_zenodo": false,
+      "relation_class": "social-media-reference",
+      "status": "source-verified",
+      "note": "The author-authored LinkedIn post discusses Identity Collapse in a DIO context and links to the SSRN representation of The Crisis of Entity Resolution."
+    },
+    {
+      "subject": "dio-conceptual-framework",
+      "relation": "isRelatedTo",
+      "object": "external:digital-identity-optimization-college-professors-2025",
+      "approved_for_zenodo": false,
+      "status": "terminological-overlap-reviewed",
+      "note": "The article uses the same phrase in an adjacent academic-identity-management context. The terminology overlaps, while the article's subject, theoretical framing, and research object are distinct from the DIO/ODI framework."
     }
   ]
 }

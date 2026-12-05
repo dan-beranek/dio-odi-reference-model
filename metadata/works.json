@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.8.23",
+  "registry_version": "1.8.24",
   "status": "operational-metadata-registry",
   "scope": "DIO/ODI corpus and DIO/ODI Reference Model publication metadata",
   "authority_note": "This registry is an operational source of truth for publication metadata and inter-work relations. It does not modify the canonical DIO/ODI Reference Vocabulary.",
@@ -318,6 +318,48 @@
       "status": "published",
       "license": "all-rights-reserved",
       "note": "Architectural overview of the distinction between confident entity matching and permission to merge. This is a separate work from the engineering deep dive 'The Match Is Easy, the Merge Is Not'."
+    },
+    {
+      "id": "dio-to-dio-research-portfolio",
+      "title": "DIO to DIO — Author-led LLM research portfolio",
+      "type": "research-portfolio",
+      "canonical_url": "https://dan-beranek.github.io/dio-to-dio/",
+      "repository": "https://github.com/dan-beranek/dio-to-dio",
+      "status": "published",
+      "content_role": "reflexive-research-portfolio",
+      "note": "One research portfolio containing 11 model-specific analytical reports examining how large language models reconstruct DIO/ODI when the framework is applied to its own distributed ecosystem. The common assignment leaves each report's graph model, analytical emphasis, and conclusions distinct."
+    },
+    {
+      "id": "dio-open-source-projects",
+      "title": "Digital Identity Optimization for Open-Source Projects",
+      "type": "web-publication",
+      "canonical_url": "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/",
+      "repository": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
+      "publication_date": "2026-08-12",
+      "status": "published",
+      "license": "CC-BY-4.0",
+      "content_role": "applied-dio-presentation",
+      "note": "Applies DIO to open-source projects as distributed digital entities represented across repositories, packages, releases, documentation, contributors, governance, trust, and AI-mediated reconstruction."
+    },
+    {
+      "id": "dio-terminology-paradox",
+      "title": "The DIO Terminology Paradox",
+      "type": "web-publication",
+      "canonical_url": "https://dan-beranek.github.io/dio-terminology-paradox/",
+      "repository": "https://github.com/dan-beranek/dio-terminology-paradox",
+      "status": "published",
+      "content_role": "self-referential-case-study",
+      "note": "A self-referential case study examining how overlapping terminology across distinct DIO/ODI ontological planes can create naming ambiguity, ontology-governance problems, and AI hesitation."
+    },
+    {
+      "id": "mapping-digital-optimizations-ai-mediated-environments",
+      "title": "Mapping Digital Optimizations in AI-Mediated Environments",
+      "type": "web-publication",
+      "canonical_url": "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/",
+      "repository": "https://github.com/dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments",
+      "status": "published",
+      "content_role": "secondary-analytical-map",
+      "note": "A curated secondary analytical presentation mapping SEO, AEO, GEO, LLMO, AIO, Entity SEO, and DIO. The page identifies itself as a revised synthesis derived from an AI-assisted Qwen Studio draft and distinguishes this interpretation from the primary DIO/ODI publication corpus."
     }
   ]
 }

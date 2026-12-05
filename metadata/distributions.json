@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.3.11",
+  "registry_version": "1.3.12",
   "status": "operational",
   "semantics": "External distribution and supplementary representations of canonical DIO/ODI works. Existing relation types observed on Zenodo are evidence of prior metadata choices, not automatically authoritative semantic classifications.",
   "relation_rule": "Treat existing Zenodo Related Works relation types as observed metadata until independently verified. IsIdenticalTo requires the exact same research output in two locations. IsSupplementedBy requires the related resource to be a genuine supplement, not merely another distribution copy. Where exact equivalence is not established, keep the relation under semantic review.",
@@ -61,6 +61,21 @@
           "semantic_status": "verified-by-author",
           "approved_for_zenodo": true,
           "verification_basis": "Author confirmation of the current v1.1.0 relation semantics."
+        },
+        {
+          "id": "distribution:dio-conceptual-framework:linkedin-framework-post",
+          "platform": "LinkedIn",
+          "identifier_type": "url",
+          "identifier": "https://www.linkedin.com/posts/danielberanek_digital-identity-optimization-dio-a-conceptual-activity-7494066278958022657-Lrob",
+          "url": "https://www.linkedin.com/posts/danielberanek_digital-identity-optimization-dio-a-conceptual-activity-7494066278958022657-Lrob",
+          "resource_type": "social-media-post",
+          "publication_date": "2026-08-14",
+          "applies_to_version_doi": "10.5281/zenodo.21839423",
+          "canonical_relation": "isReferencedBy",
+          "semantic_status": "source-verified",
+          "approved_for_zenodo": false,
+          "evidence": "Daniel Beránek's LinkedIn post presents the DIO conceptual framework and links to its SSRN, Figshare, Zenodo v1, and ResearchGate records. The Zenodo link identifies the first archived version, DOI 10.5281/zenodo.21839423.",
+          "verification_basis": "Public LinkedIn post content, author attribution, displayed publication date, and outbound research links reviewed on 2026-12-05."
         }
       ]
     },
@@ -313,6 +328,20 @@
           "semantic_status": "pending-author-confirmation",
           "evidence": "Figshare metadata identifies the same work and author, states that the item distributes the same preprint as the canonical Zenodo record, and explicitly maps Figshare version 1.0.3 to Zenodo version 1.0.0 (10.5281/zenodo.22257504). It also identifies SSRN 7396398 as a companion version.",
           "verification_basis": "Figshare metadata surfaced through the public record and search index, plus the author-maintained Manifest hub, checked on 2026-11-27. The version relation is source-declared; file-level equivalence was not independently hash-verified."
+        },
+        {
+          "id": "distribution:crisis-entity-resolution:linkedin-identity-collapse-post",
+          "platform": "LinkedIn",
+          "identifier_type": "url",
+          "identifier": "https://www.linkedin.com/posts/danielberanek_identitycollapse-digitalidentityoptimization-activity-7497372205241167872-TM2t",
+          "url": "https://www.linkedin.com/posts/danielberanek_identitycollapse-digitalidentityoptimization-activity-7497372205241167872-TM2t",
+          "resource_type": "social-media-post",
+          "publication_date": "2026-08-23",
+          "canonical_relation": "isReferencedBy",
+          "semantic_status": "source-verified",
+          "approved_for_zenodo": false,
+          "evidence": "Daniel Beránek's LinkedIn post uses Identity Collapse as a DIO case and links to the SSRN record for The Crisis of Entity Resolution (DOI 10.2139/ssrn.7396398).",
+          "verification_basis": "Public LinkedIn post content, author attribution, displayed publication date, and outbound SSRN link reviewed on 2026-12-05."
         }
       ]
     },
