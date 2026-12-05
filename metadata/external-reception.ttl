@@ -60,6 +60,13 @@
     schema:name "DIO/ODI Reference Vocabulary — FAIRsharing record"@en ;
     schema:url <https://fairsharing.org/9470/> .
 
+<https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index> a schema:CreativeWork ;
+    schema:about <https://github.com/dan-beranek/dio-odi-reference-model> ;
+    schema:description "GitHub's public digital-identity-optimization topic page displayed seven public repositories on 5 December 2026. Six repositories were under dan-beranek and one under dan-beranek-apps. The visible projects included the DIO/ODI Reference Model, DIO-to-DIO research portfolio, Digital Identity Optimization for Open Source Projects, DIO/ODI authorial concept, DIO terminology paradox, mapping of digital optimization in AI-mediated environments, and the Agentic Entity Resolution Guardrail Planner. The page is an external topic-indexing surface for a group of DIO-related projects; topic assignment is maintainer-controlled and does not establish independent adoption, endorsement, citation, or technical validation."@en ;
+    schema:genre "project-topic-indexing" ;
+    schema:name "Digital Identity Optimization — GitHub topic index"@en ;
+    schema:url <https://github.com/topics/digital-identity-optimization> .
+
 <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "Glama maintains a separate connector record for the remotely hosted DIO/ODI MCP service. At the 2 December 2026 observation, Glama displayed verified ownership, Healthy status, 100.0% uptime over the preceding 24 hours, Streamable HTTP transport using MCP revision 2025-11-25, and 10 available tools. Its tool-description quality score was displayed as A4.1/5.0. These are platform-reported observations, not a continuing availability guarantee or an authorization/endorsement claim."@en ;
@@ -127,6 +134,7 @@
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
         <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile>,
