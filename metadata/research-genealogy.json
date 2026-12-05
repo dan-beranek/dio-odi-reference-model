@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.5.3",
+  "registry_version": "0.5.4",
   "schema_version": "0.4.0",
   "uri": "https://vocab.danielberanek.cz/metadata/research-genealogy.json",
   "generated_on": "2026-12-05",
@@ -327,6 +327,14 @@
           "title": "ResearchGate — full-text publication page",
           "url": "https://www.researchgate.net/publication/256483582_Reartikulace_konceptu_ideologie_a_hegemonie_v_ramci_medialnich_studii",
           "role": "public-full-text-page-and-DOI-display"
+        },
+        {
+          "record_type": "SlideShare thesis distribution",
+          "title": "Reartikulace konceptů ideologie a hegemonie — 86-slide SlideShare copy",
+          "url": "https://www.slideshare.net/slideshow/reartikulace-koncept-ideologie-a-hegemonie/75199856",
+          "role": "An 86-slide SlideShare distribution copy of the registered 2011 thesis. The existing inventory review matched the document and thesis relationship; it is a distribution locator, not a separate research output.",
+          "relationship_status": "same-underlying-thesis-confirmed-by-existing-content-and-thesis-record-review",
+          "content_review_status": "direct-page-and-thesis-relationship-reviewed"
         }
       ],
       "identifiers": [
@@ -577,6 +585,14 @@
           "title": "ResearchGate — Aktualizace východisek a možností pozitivní psychologie",
           "url": "https://www.researchgate.net/publication/256483471_Aktualizace_vychodisek_a_moznosti_pozitivni_psychologie",
           "role": "full-text PDF and DOI page for the second version"
+        },
+        {
+          "record_type": "SlideShare full-text document distribution",
+          "title": "Aktualizace východisek a možností pozitivní psychologie — SlideShare document",
+          "url": "https://www.slideshare.net/slideshow/aktualizace-vchodisek-a-monost-pozitivn-psychologie/75199762",
+          "role": "A public SlideShare document distribution of the successfully defended second thesis submission. The page title, author/uploader, visible title-page text, and 126-slide count match the second-version thesis. File-level identity with the institutional or ResearchGate copy has not been independently verified by checksum.",
+          "relationship_status": "title-author-and-title-page-match-with-second-submission; exact-file-equivalence-not-hash-verified",
+          "content_review_status": "direct-page-title-description-uploader-title-slide-and-126-slide-count-reviewed"
         }
       ],
       "identifiers": [
@@ -3465,6 +3481,28 @@
         "eeat-analysis-meta-analysis-cluster"
       ],
       "curation_note": "Separate ChatGPT Thinking analysis of the professional ethnography. Do not merge it with other E-E-A-T reports or infer that the analysis itself is an independent DIO/ODI publication."
+    },
+    {
+      "id": "slideshare-positive-psychology-evaluation-presentation",
+      "title": "Evaluce pozitivní psychologie perspektivou Castanedova učení",
+      "url": "https://www.slideshare.net/slideshow/evaluce-pp/13978386",
+      "platform": "SlideShare",
+      "source_collection_id": "slideshare-danielberanek",
+      "artefact_type": "author-authored-academic-project-presentation",
+      "content_origin": "author-authored-academic-research-presentation",
+      "uploader_attribution": "SEO specialista a copywriter Daniel Beránek",
+      "research_object_ids": [
+        "positive-psychology-and-spiritual-streams-thesis"
+      ],
+      "process_ids": [],
+      "related_work_ids": [],
+      "research_role": "An 11-slide project-stage presentation associated with the positive-psychology thesis-development lineage. It preserves the early research framing, including the research objective, Gregory Bateson's influence, comparative and theoretical-critical analysis, and the binocular-vision principle. It is a historical academic presentation, not a separate thesis submission or a DIO/ODI publication.",
+      "summary": "The public page identifies Daniel Beránek as uploader and shows 11 slides. Its opening slides name the thesis supervisor, set positive psychology as the subject and updating its foundations and possibilities as the objective, and identify Gregory Bateson's thinking, comparative analysis, theoretical-critical analysis, qualitative evaluation, and binocular vision as methodological influences. The exact thesis attempt or presentation date is not established by the page.",
+      "provenance": {
+        "basis": "Direct SlideShare page title, displayed uploader, slide count, and rendered slide text, including the thesis subject, research objective, named methodological influences, and binocular-vision principle.",
+        "source_description_url": "https://www.slideshare.net/slideshow/evaluce-pp/13978386"
+      },
+      "review_status": "direct-page-title-uploader-slide-count-and-project-context-reviewed"
     }
   ],
   "inventory_leads": [
@@ -3511,19 +3549,6 @@
       "url": "https://www.slideshare.net/slideshow/model-mocensk-situace/257179651"
     },
     {
-      "title": "SlideShare distribution copies of Reartikulace konceptů ideologie a hegemonie",
-      "source_collection_id": "slideshare-danielberanek",
-      "artefact_type": "academic-thesis-distribution-locators",
-      "discovery_status": "direct-page-and-thesis-relationship-reviewed; distribution-only; not-counted-as-separate-research-output",
-      "summary": "The 86-slide SlideShare document matches the registered 2011 thesis. A seven-slide condensed presentation is available at https://www.slideshare.net/slideshow/dp-reartikulace-ideologie/13978383. Both URLs are retained as distribution copies of the single research object; neither is counted as a separate DIO/ODI analysis.",
-      "platform": "SlideShare",
-      "related_uri": "https://is.muni.cz/th/ajfb6/",
-      "candidate_related_object_ids": [
-        "rearticulation-ideology-hegemony-thesis"
-      ],
-      "url": "https://www.slideshare.net/slideshow/reartikulace-koncept-ideologie-a-hegemonie/75199856"
-    },
-    {
       "title": "Přesahy 005 — Internetová propagace festivalu — SlideShare profile item",
       "source_collection_id": "slideshare-danielberanek",
       "artefact_type": "author-associated-project-presentation",
@@ -3566,6 +3591,27 @@
       "artefact_type": "out-of-scope-profile-item",
       "discovery_status": "profile-locator-reviewed; excluded-from-DIO-ODI-research-scope",
       "summary": "A profile item retained in the full SlideShare inventory but excluded from the curated Research Genealogy because it is unrelated commercial/personal distribution material."
+    },
+    {
+      "title": "Reartikulace konceptů ideologie a hegemonie — seven-slide condensed SlideShare presentation",
+      "source_collection_id": "slideshare-danielberanek",
+      "artefact_type": "academic-thesis-condensed-presentation",
+      "discovery_status": "profile-inventory-locator-and-slide-thumbnail-confirmed; direct-page-content-review-pending",
+      "summary": "A seven-slide condensed presentation associated with the registered 2011 thesis. Its SlideShare thumbnail displays the thesis title and Daniel Beránek attribution, and the URL is retained in the historical profile inventory. The direct presentation page could not be inspected in the current review, so detailed content identity is not asserted. It is retained as a related presentation lead, not as a separate thesis output.",
+      "url": "https://www.slideshare.net/slideshow/dp-reartikulace-ideologie/13978383",
+      "platform": "SlideShare",
+      "candidate_related_object_ids": [
+        "rearticulation-ideology-hegemony-thesis"
+      ]
+    },
+    {
+      "title": "Studie webserveru OpenLiteSpeed a LiteSpeed Enterprise — SlideShare profile item",
+      "source_collection_id": "slideshare-danielberanek",
+      "artefact_type": "out-of-scope-professional-technical-presentation",
+      "discovery_status": "direct-page-title-description-uploader-content-and-eight-slide-count-reviewed; out-of-scope-for-DIO-ODI-research-genealogy",
+      "summary": "An eight-slide technical comparison of OpenLiteSpeed and LiteSpeed Enterprise. The public SlideShare page identifies Daniel Beránek as uploader, provides a description of the comparison, and links to the author's related technical study at https://danielberanek.cz/studie-webserveru-openlitespeed-vs-litespeed-enterprise/. It is part of the mixed professional profile inventory but has no evidenced DIO/ODI research role and is excluded from the DIO/ODI artefact count.",
+      "url": "https://www.slideshare.net/slideshow/studie-webserveru-openlitespeed-a-litespeed-enterprise/277555372",
+      "platform": "SlideShare"
     }
   ],
   "relations": [
