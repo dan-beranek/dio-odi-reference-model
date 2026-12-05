@@ -62,7 +62,7 @@
 
 <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index> a schema:CreativeWork ;
     schema:about <https://github.com/dan-beranek/dio-odi-reference-model> ;
-    schema:description "GitHub's public digital-identity-optimization topic page displayed seven public repositories on 5 December 2026. Six repositories were under dan-beranek and one under dan-beranek-apps. The visible projects included the DIO/ODI Reference Model, DIO-to-DIO research portfolio, Digital Identity Optimization for Open Source Projects, DIO/ODI authorial concept, DIO terminology paradox, mapping of digital optimization in AI-mediated environments, and the Agentic Entity Resolution Guardrail Planner. The page is an external topic-indexing surface for a group of DIO-related projects; topic assignment is maintainer-controlled and does not establish independent adoption, endorsement, citation, or technical validation."@en ;
+    schema:description "GitHub's public digital-identity-optimization topic page displayed seven public repositories on 5 December 2026. Six repositories were under dan-beranek and one under dan-beranek-apps. The visible projects included the DIO/ODI Reference Model, DIO-to-DIO research portfolio, Digital Identity Optimization for Open Source Projects, DIO/ODI authorial concept, DIO terminology paradox, mapping of digital optimization in AI-mediated environments, and the Agentic Entity Resolution Guardrail Planner."@en ;
     schema:genre "project-topic-indexing" ;
     schema:name "Digital Identity Optimization — GitHub topic index"@en ;
     schema:url <https://github.com/topics/digital-identity-optimization> .
@@ -90,7 +90,7 @@
 
 <https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
-    schema:description "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository. This records an external discovery surface only; it does not imply endorsement, independent technical validation, or third-party adoption."@en ;
+    schema:description "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository."@en ;
     schema:genre "mcp-directory-discovery" ;
     schema:name "DIO/ODI MCP — MCP Servers directory listing"@en ;
     schema:url <https://mcpservers.org/servers/mcp-danielberanek-cz> .
@@ -227,7 +227,7 @@
 
 <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
-    schema:description "Hugging Face Papers maintains a public profile for arXiv:2610.37407. The page displays the Commit Boundary paper title, author Daniel Beránek, abstract, publication label, and links to the arXiv abstract and PDF. Its Models, Datasets, and Spaces citation panels each displayed zero linked items at the time of review, so this record documents indexing and discussion availability rather than citation or downstream adoption."@en ;
+    schema:description "Hugging Face Papers maintains a public profile for arXiv:2610.37407. The page displays the Commit Boundary paper title, author Daniel Beránek, abstract, publication label, and links to the arXiv abstract and PDF. Its Models, Datasets, and Spaces panels each displayed zero linked items at the time of review."@en ;
     schema:genre "research-discovery" ;
     schema:name "Constraining the Commit Boundary — Hugging Face Papers profile"@en ;
     schema:url <https://huggingface.co/papers/2610.37407> .
