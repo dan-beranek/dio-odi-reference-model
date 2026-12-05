@@ -264,6 +264,7 @@ def main() -> int:
     candidates: list[dict] = []
     page_text_by_url: dict[str, str] = {}
     page_failures = 0
+    failed_source_urls: list[str] = []
 
     def fetch_one(source_url: str):
         # Retry transient timeouts, connection resets, and temporary upstream errors.
@@ -294,10 +295,12 @@ def main() -> int:
             fetch_retries += max(0, attempts - 1)
             if not page:
                 page_failures += 1
+                failed_source_urls.append(source_url)
                 continue
             resolved_url = discovery.normalise_url(page.get("url") or source_url)
             if not resolved_url or discovery.is_first_party_url(resolved_url):
                 page_failures += 1
+                failed_source_urls.append(source_url)
                 continue
             title = page.get("title") or ""
             content = page.get("content") or ""
@@ -385,6 +388,8 @@ def main() -> int:
         "source_page_fetch_retries": fetch_retries,
         "source_pages_retrieved": len(candidates),
         "source_page_fetch_failures": page_failures,
+        # Short-lived operational locators for alternate retrieval; no SERP metadata or query provenance.
+        "failed_source_urls_transient": sorted(set(failed_source_urls)),
         "errors": errors,
         "candidates": candidates,
     }

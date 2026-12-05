@@ -46,7 +46,7 @@ jobs:
           name: serpapi-search-index-followup-${{ github.run_id }}
           path: serpapi-search-index-followup/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
 
       - name: Add benchmark report to workflow summary
         if: always() && hashFiles('serpapi-search-index-followup/serpapi-search-index-followup.md') != ''
