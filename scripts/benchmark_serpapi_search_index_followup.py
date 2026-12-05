@@ -14,6 +14,7 @@ import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
@@ -265,16 +266,32 @@ def main() -> int:
     page_failures = 0
 
     def fetch_one(source_url: str):
-        return source_url, discovery.fetch_primary_page(source_url, timeout=6)
+        # Retry transient timeouts, connection resets, and temporary upstream errors.
+        # Only the final page observation is retained; individual attempts are aggregate-only.
+        attempts = 0
+        for attempt in range(1, 4):
+            attempts = attempt
+            try:
+                page = discovery.fetch_primary_page(source_url, timeout=8)
+            except Exception:
+                page = None
+            if page:
+                return source_url, page, attempts
+            if attempt < 3:
+                time.sleep(1.25 * attempt)
+        return source_url, None, attempts
 
+    fetch_attempts_total = fetch_retries = 0
     with ThreadPoolExecutor(max_workers=12) as executor:
         futures = {executor.submit(fetch_one, source_url): source_url for source_url in selected_urls}
         for future in as_completed(futures):
             source_url = futures[future]
             try:
-                _, page = future.result()
+                _, page, attempts = future.result()
             except Exception:
-                page = None
+                page, attempts = None, 1
+            fetch_attempts_total += attempts
+            fetch_retries += max(0, attempts - 1)
             if not page:
                 page_failures += 1
                 continue
@@ -364,6 +381,8 @@ def main() -> int:
         "source_page_fetch_limit": MAX_SOURCE_PAGES,
         "source_page_fetch_limit_reached": truncated,
         "source_pages_attempted": len(selected_urls),
+        "source_page_fetch_attempts_total": fetch_attempts_total,
+        "source_page_fetch_retries": fetch_retries,
         "source_pages_retrieved": len(candidates),
         "source_page_fetch_failures": page_failures,
         "errors": errors,
@@ -449,7 +468,9 @@ def main() -> int:
         "",
         f"- Unique source URLs: **{len(all_urls)}**",
         f"- Retrieved original pages: **{len(candidates)}/{len(selected_urls)}**",
-        f"- Failed page fetches: **{page_failures}**",
+        f"- HTTP fetch attempts including retries: **{fetch_attempts_total}**",
+        f"- Retries after an initial failure: **{fetch_retries}**",
+        f"- Failed page fetches after retries: **{page_failures}**",
         f"- Fetch limit reached: **{'yes' if truncated else 'no'}**",
         "",
         "## Retrieved source pages",
