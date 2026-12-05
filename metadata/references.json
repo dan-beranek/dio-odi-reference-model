@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.3.4",
+  "registry_version": "1.3.5",
   "references": [
     {
       "id": "manifest-v1",
@@ -96,26 +96,6 @@
       "concept_doi": "10.5281/zenodo.24123228",
       "version": "0.1.1",
       "repository": "https://github.com/dan-beranek/dio-odi-mcp"
-    },
-    {
-      "id": "digital-identity-optimization-college-professors-2025",
-      "scope": "external",
-      "citation": "Martínez-Huamán, E. L., Gutiérrez, J. S., Gutiérrez-Pérez, B. N., & Plata, C. E. G. R. (2025). Technology Management for Digital Identity Optimization among College Professors. Journal of Cultural Analysis and Social Change, 10(2), 1921–1929. https://doi.org/10.64753/jcasc.v10i2.1889",
-      "doi": "10.64753/jcasc.v10i2.1889",
-      "url": "https://jcasc.com/index.php/jcasc/article/view/1889",
-      "publication_date": "2025-11-25",
-      "classification": "adjacent-literature-terminological-overlap",
-      "note": "Uses the phrase digital identity optimization for technology management, training, academic networks, and visibility among university faculty. Its research framing is distinct from Beránek's DIO/ODI framework.",
-      "authors": [
-        "Edgar L. Martínez-Huamán",
-        "Juan Solano Gutiérrez",
-        "Blanca N. Gutiérrez-Pérez",
-        "Cecilia Edith García Rivas Plata"
-      ],
-      "journal": "Journal of Cultural Analysis and Social Change",
-      "volume": "10",
-      "issue": "2",
-      "pages": "1921–1929"
     }
   ]
 }

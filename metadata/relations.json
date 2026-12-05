@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.5.4",
+  "registry_version": "1.5.5",
   "relation_semantics": "Directed edges are expressed from subject to object using Zenodo/DataCite-style relation names where possible. Only edges with approved_for_zenodo=true should be projected automatically into .zenodo.json or historical Zenodo records.",
   "relations": [
     {
@@ -295,14 +295,6 @@
       "relation_class": "social-media-reference",
       "status": "source-verified",
       "note": "The author-authored LinkedIn post discusses Identity Collapse in a DIO context and links to the SSRN representation of The Crisis of Entity Resolution."
-    },
-    {
-      "subject": "dio-conceptual-framework",
-      "relation": "isRelatedTo",
-      "object": "external:digital-identity-optimization-college-professors-2025",
-      "approved_for_zenodo": false,
-      "status": "terminological-overlap-reviewed",
-      "note": "The article uses the same phrase in an adjacent academic-identity-management context. The terminology overlaps, while the article's subject, theoretical framing, and research object are distinct from the DIO/ODI framework."
     }
   ]
 }
