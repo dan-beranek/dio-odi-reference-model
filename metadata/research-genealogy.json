@@ -1,8 +1,8 @@
 {
-  "registry_version": "0.5.1",
+  "registry_version": "0.5.2",
   "schema_version": "0.4.0",
   "uri": "https://vocab.danielberanek.cz/metadata/research-genealogy.json",
-  "generated_on": "2026-11-25",
+  "generated_on": "2026-12-05",
   "title": "DIO/ODI Research Genealogy Registry",
   "description": "A source-linked reconstruction of the DIO/ODI research objects and processes, related professional AI practice, intermediate outputs, alternative publication manifestations, and archive observations. The registry distinguishes thematic relatedness from confirmed same-output identity.",
   "maintainer": {
@@ -823,7 +823,7 @@
         "ai-related-professional-writing",
         "eeat-digital-identity-assessment-subject"
       ],
-      "summary": "A broad, creative, and non-linear period of experimentation with AI systems and output environments. The supplied record includes E-E-A-T analyses and meta-analyses, digital-identity readings, shared conversations, Deep Research sessions, public artifacts, generated web pages, deployed applications, and presentation forms. The author did not operate one fixed research protocol across all items. Archive timestamps establish observation points for particular public representations; they do not establish creation dates or the complete beginning and end of the activity. The curated SlideShare set now also includes a DeepSeek text-only E-E-A-T/semiotic interpretation of the professional ethnography and a Qwen interdisciplinary synthesis that treats the ethnography as the source for articulating DIO. These remain separate model-specific outputs.",
+      "summary": "A broad, creative, and non-linear period of experimentation with AI systems and output environments. The supplied record includes E-E-A-T analyses and meta-analyses, digital-identity readings, shared conversations, Deep Research sessions, public artifacts, generated web pages, deployed applications, and presentation forms. The author did not operate one fixed research protocol across all items. Archive timestamps establish observation points for particular public representations; they do not establish creation dates or the complete beginning and end of the activity. The curated SlideShare set now also includes a DeepSeek text-only E-E-A-T/semiotic interpretation of the professional ethnography and a Qwen interdisciplinary synthesis that treats the ethnography as the source for articulating DIO. These remain separate model-specific outputs. The reviewed SlideShare subset also includes a Kimi-generated ten-analogy essay connecting DIO/ODI with Einstein's legacy and a Qwen-generated engineering interpretation that explicitly documents its own divergences from the author's framework.",
       "process_characteristics": [
         "creative and exploratory rather than governed by one pre-specified protocol",
         "cross-platform experimentation with different AI systems and creation environments",
@@ -3370,6 +3370,67 @@
       },
       "review_status": "slide-content-reviewed;cross-format-relationship-to-manus-web-output-pending",
       "curation_note": "Retain as a separate underlying output from the Manus-hosted web page until a direct comparison establishes whether this PDF supplied the website's content, was exported from it, or represents a separate analysis."
+    },
+    {
+      "id": "slideshare-engineering-interpretation-qwen",
+      "title": "Engineering Interpretation: A Unified Theory of Digital Visibility Through Digital Identity Optimization",
+      "url": "https://www.slideshare.net/slideshow/engineering-interpretation-a-unified-theory-of-digital-visibility-through-digital-identity-optimization/288421835",
+      "platform": "SlideShare",
+      "source_collection_id": "slideshare-danielberanek",
+      "artefact_type": "model-generated-dio-secondary-interpretation",
+      "content_origin": "qwen-generated-secondary-interpretation-curated-and-published-by-author",
+      "model_attribution": {
+        "system": "Qwen",
+        "provider": "Alibaba",
+        "model": "exact model/version not stated"
+      },
+      "uploader_attribution": "SEO specialista a copywriter Daniel Beránek",
+      "research_object_ids": [],
+      "process_ids": [
+        "cross-platform-ai-exploration"
+      ],
+      "related_work_ids": [],
+      "research_role": "A Qwen-generated secondary interpretive experiment based on an author-provided corpus. It connects DIO/ODI with semiotics, SEO, knowledge graphs, and AI-mediated visibility, while explicitly identifying places where the interpretation departs from the author's definitions. It is not a canonical DIO/ODI publication or an authoritative definition.",
+      "summary": "A 32-slide interpretive presentation. Its opening provenance section identifies Qwen as the generator and explicitly lists seven areas of divergence: the entity concept; denotation and invariant; the DIO/ODI relationship; interpretation; residual realism; normativity; and technical reductionism. It states that canonical authority remains with the versioned, author-approved primary work.",
+      "provenance": {
+        "basis": "Direct SlideShare page title, rendered description and presentation content, uploader attribution, Qwen attribution, interpretive-status statement, and explicit divergence list reviewed.",
+        "source_description_url": "https://www.slideshare.net/slideshow/engineering-interpretation-a-unified-theory-of-digital-visibility-through-digital-identity-optimization/288421835"
+      },
+      "review_status": "direct-page-content-uploader-model-attribution-and-framework-divergences-reviewed",
+      "research_cluster_ids": [
+        "cross-platform-ai-exploration-cluster"
+      ],
+      "curation_note": "Treat as a model-specific interpretive experiment. Preserve the presentation's own distinction between its AI-generated interpretation and the author's canonical, versioned DIO/ODI definitions; do not import the divergences as author-endorsed propositions."
+    },
+    {
+      "id": "slideshare-ten-touchpoints-dio-einstein-kimi",
+      "title": "Ten Touchpoints between Digital Identity Optimization and Einstein's Legacy in Physics",
+      "url": "https://www.slideshare.net/slideshow/ten-touchpoints-between-digital-identity-optimization-and-einstein-s-legacy-in-physics/288327998",
+      "platform": "SlideShare",
+      "source_collection_id": "slideshare-danielberanek",
+      "artefact_type": "model-generated-interdisciplinary-conceptual-essay",
+      "content_origin": "kimi-generated-conceptual-essay-curated-and-published-by-author",
+      "model_attribution": {
+        "system": "Kimi",
+        "model": "exact model/version not stated"
+      },
+      "uploader_attribution": "SEO specialista a copywriter Daniel Beránek",
+      "research_object_ids": [],
+      "process_ids": [
+        "cross-platform-ai-exploration"
+      ],
+      "related_work_ids": [],
+      "research_role": "A Kimi-generated conceptual essay exploring ten analogies between selected ideas associated with Einstein and DIO/ODI. It is a model-specific interpretive output, not a canonical DIO/ODI work or a formal derivation of physical theory from the framework.",
+      "summary": "The indexed presentation content describes analogies involving relativity and simultaneous readability, spacetime curvature and a latent semantic field, mass-energy equivalence and entity–representation duality, Brownian motion, invariance, EPR correlations, and entropy. The visible title-slide text dates the essay to July 2026 and identifies it as generated by Kimi from public DIO/ODI materials.",
+      "provenance": {
+        "basis": "SlideShare indexed page metadata and extracted presentation text, explicit Kimi-generation attribution, July 2026 title-slide date, and author-profile collection context reviewed. Direct rendered page retrieval was unavailable during this review.",
+        "source_description_url": "https://www.slideshare.net/slideshow/ten-touchpoints-between-digital-identity-optimization-and-einstein-s-legacy-in-physics/288327998"
+      },
+      "review_status": "indexed-page-content-model-attribution-and-july-2026-date-reviewed;direct-page-access-unavailable;critical-interpretation-review-pending",
+      "research_cluster_ids": [
+        "cross-platform-ai-exploration-cluster"
+      ],
+      "curation_note": "Keep separate from the Kimi-assisted Structural Isomorphisms work: this is a distinct ten-analogy conceptual essay. Its analogies and metaphors are model-generated interpretations and should not be treated as author-endorsed formal equivalences."
     }
   ],
   "inventory_leads": [
@@ -3444,30 +3505,6 @@
       "artefact_type": "unreviewed-ai-analysis-lead",
       "discovery_status": "direct-page-access-unavailable; content-review-pending",
       "summary": "A SlideShare locator whose title suggests a ChatGPT Thinking analysis of the professional ethnography. The page content could not be directly reviewed; no model/version or exact output identity is inferred from the slug.",
-      "candidate_related_object_ids": [
-        "professional-ethnography"
-      ]
-    },
-    {
-      "title": "Engineering Interpretation — unified theory of digital visibility through DIO",
-      "url": "https://www.slideshare.net/slideshow/engineering-interpretation-a-unified-theory-of-digital-visibility-through-digital-identity-optimization/288421835",
-      "platform": "SlideShare",
-      "source_collection_id": "slideshare-danielberanek",
-      "artefact_type": "unreviewed-dio-conceptual-output-lead",
-      "discovery_status": "linked-from-author-post; SlideShare-content-review-pending",
-      "summary": "An author LinkedIn post links this SlideShare PDF and describes a DIO-based unified theory of digital visibility. The direct presentation content and its relationship to existing DIO papers remain to be reviewed.",
-      "candidate_related_object_ids": [
-        "professional-ethnography"
-      ]
-    },
-    {
-      "title": "Ten Touchpoints between DIO and Einstein's Legacy in Physics",
-      "url": "https://www.slideshare.net/slideshow/ten-touchpoints-between-digital-identity-optimization-and-einstein-s-legacy-in-physics/288327998",
-      "platform": "SlideShare",
-      "source_collection_id": "slideshare-danielberanek",
-      "artefact_type": "unreviewed-interdisciplinary-analysis-lead",
-      "discovery_status": "direct-page-access-unavailable; content-review-pending",
-      "summary": "A SlideShare title indicates an analysis connecting DIO with Einstein's legacy in physics. It is adjacent in subject to the Kimi-assisted structural-isomorphisms analysis, but no identity or derivation relationship is asserted without content review.",
       "candidate_related_object_ids": [
         "professional-ethnography"
       ]
@@ -3941,6 +3978,16 @@
           "artefact_id": "slideshare-manus-eeat-meta-analysis-pdf",
           "relationship": "separate-Manus-labelled-meta-analysis-output;relationship-to-Manus-web-output-unresolved",
           "status": "slide-content-reviewed;cross-format-relationship-pending"
+        },
+        {
+          "artefact_id": "slideshare-engineering-interpretation-qwen",
+          "relationship": "Qwen-generated secondary DIO/ODI interpretation with an explicit divergence and provenance statement; not a canonical work",
+          "status": "direct-page-content-and-model-provenance-reviewed"
+        },
+        {
+          "artefact_id": "slideshare-ten-touchpoints-dio-einstein-kimi",
+          "relationship": "Distinct Kimi-generated conceptual essay mapping ten analogies between DIO/ODI and Einstein-related physics",
+          "status": "indexed-content-and-model-attribution-reviewed;direct-page-retrieval-limited;critical-review-pending"
         }
       ]
     },
