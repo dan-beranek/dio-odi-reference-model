@@ -1,11 +1,11 @@
 {
-  "registry_version": "0.1.15",
+  "registry_version": "0.1.16",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-06",
+  "generated_on": "2026-12-07",
   "title": "DIO/ODI External Reception Registry",
-  "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
+  "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
   "maintainer": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -125,6 +125,11 @@
       "id": "project-topic-indexing",
       "label": "Project topic indexing and discovery",
       "description": "External platform topic indexes and project-tag pages that group public repositories or tools under DIO/ODI-related topics."
+    },
+    {
+      "id": "runtime-monitoring",
+      "label": "Runtime monitoring and availability",
+      "description": "External MCP runtime probes, tool-discovery observations, availability and latency measurements, and time-bounded change histories for deployed servers."
     }
   ],
   "entries": [
@@ -2018,6 +2023,286 @@
       "provenance": {
         "basis": "The full public AI.tn page was fetched and reviewed on 6 December 2026. Its feature descriptions, endpoint links, inventory, README-derived content statement, weekly refresh statement, and stale v0.1.1 citation block were compared with the project README and package metadata. The README correction was then committed to the source repository.",
         "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "franklin-ai-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — Franklin AI server directory listing",
+      "url": "https://franklineh.com/mcps/mcp-18206fc9ba52fc719853e5eb",
+      "platform": "Franklin AI",
+      "category": "mcp-directory-discovery",
+      "content_kind": "external-mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-external-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "external-directory-record",
+      "authors": [
+        {
+          "name": "Franklin AI",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Franklin AI publishes a public DIO/ODI MCP server profile describing the service as a read-only reference server for entity-resolution diagnostic profiles, vocabulary concepts, and illustrative guardrail mappings. The page identifies the remote Streamable HTTP endpoint and explains the separation between reference material and application-owned authorization or production graph operations.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "date": "2026-12-05",
+        "date_basis": "page-publication-date",
+        "language": "en"
+      },
+      "key_points": [
+        "Public MCP server profile with the canonical DIO/ODI service description",
+        "Identifies the remote endpoint https://mcp.danielberanek.cz/mcp",
+        "Describes mutation-specific diagnostic profiles and derived constraint mappings",
+        "Explains that application authorization and production graph operations remain application-owned"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-07",
+        "page_published_at": "2026-12-05T11:33:14.760Z",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "transport_display": "Streamable HTTP",
+        "access_display": "Read-only"
+      },
+      "provenance": {
+        "basis": "The complete public Franklin AI MCP profile was fetched and reviewed on 7 December 2026. Page metadata identifies the page title, publisher, publication timestamp, description, canonical URL, and endpoint; the page body was reviewed for the service scope and architectural boundaries.",
+        "review_date": "2026-12-07",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "mcp-marketplace-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — MCP Marketplace directory listing",
+      "url": "https://mcp-marketplace.io/server/io-github-dan-beranek-dio-odi-mcp",
+      "platform": "MCP Marketplace",
+      "category": "mcp-directory-discovery",
+      "content_kind": "official-mcp-registry-derived-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server-in-registry-derived-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "official-registry-derived-directory",
+      "authors": [
+        {
+          "name": "MCP Marketplace",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "MCP Marketplace publishes a remote-server listing sourced from the Official MCP Registry. The record identifies the Streamable HTTP endpoint, lists all 10 server tools, and provides client configuration examples. Its security section reports an automated source-code scan, open access, 10 tools verified, and no findings at the observation point.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Directory listing sourced from the Official MCP Registry",
+        "Identifies the hosted Streamable HTTP endpoint",
+        "Lists 10 tools and setup instructions for multiple MCP clients",
+        "Reports an automated security scan with open access and no findings at observation time"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-07",
+        "source_registry": "Official Model Context Protocol Registry",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "transport": "Streamable HTTP",
+        "distribution": "hosted remote endpoint",
+        "tool_count_display": 10,
+        "security_report_display": "Valid MCP server; 10 tools verified; Open access; Nothing found",
+        "scan_basis": "Linked source-code scan and automated validity signals",
+        "security_assessment_scope": "Point-in-time automated marketplace scan; not a certification"
+      },
+      "notes": "The page explicitly describes security scores as indicators rather than guarantees. The recorded security result is the marketplace's displayed automated scan output, not an assurance of runtime behavior or a formal security certification.",
+      "evidence_sources": [
+        {
+          "title": "MCP Marketplace — listing methodology and security-score explanation",
+          "url": "https://mcp-marketplace.io/about",
+          "role": "platform-methodology-and-security-score-boundaries"
+        }
+      ],
+      "provenance": {
+        "basis": "The complete public MCP Marketplace listing and its security section were fetched and reviewed on 7 December 2026. The page identifies its server data as sourced from the Official MCP Registry, displays the remote endpoint and 10 tools, and describes the automated source-code scan and its limits.",
+        "review_date": "2026-12-07",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "skills-hub-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — Skills Hub server directory listing",
+      "url": "https://skills-hub.ai/mcp-servers/io-github-dan-beranek-dio-odi-mcp",
+      "platform": "Skills Hub",
+      "category": "mcp-directory-discovery",
+      "content_kind": "official-mcp-registry-mirror-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-registry-mirror",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "official-registry-mirror",
+      "authors": [
+        {
+          "name": "Skills Hub",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Skills Hub publishes a daily-refreshed mirror of the official MCP Registry record for DIO/ODI MCP. The listing identifies version 0.1.5, the remote HTTP endpoint, and a copy-ready Claude Code installation command. It states that the server has been listed in the official registry since 3 December 2026 and that the mirror was last checked on 6 December.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Official MCP Registry mirror, refreshed daily according to the listing",
+        "Displays DIO/ODI MCP version 0.1.5",
+        "Identifies the remote HTTP endpoint and provides a copy-ready client configuration",
+        "States registry inclusion since 3 December 2026 and last check on 6 December 2026"
+      ],
+      "publication": {
+        "date": "2026-12-03",
+        "date_basis": "page-publication-date",
+        "language": "en",
+        "version_scope": "Displays software version 0.1.5"
+      },
+      "source_record": {
+        "observed_on": "2026-12-07",
+        "page_published_at": "2026-12-03T01:33:05.303Z",
+        "displayed_version": "0.1.5",
+        "registry_listed_since": "2026-12-03",
+        "source_registry": "Official Model Context Protocol Registry",
+        "refresh_policy_display": "daily",
+        "last_checked_display": "2026-12-06",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "transport_display": "remote HTTP"
+      },
+      "provenance": {
+        "basis": "The full public Skills Hub MCP server page was fetched and reviewed on 7 December 2026. Its software version, publication metadata, official-registry source, registry listing date, daily mirror statement, last-checked date, endpoint, and installation example were recorded.",
+        "review_date": "2026-12-07",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "mcpbeat-dio-odi-mcp-runtime-monitoring",
+      "title": "DIO/ODI MCP — MCPBeat runtime monitoring record",
+      "url": "https://mcpbeat.com/mcp-servers/dan-beranek/dio-odi-mcp/",
+      "platform": "MCPBeat",
+      "category": "runtime-monitoring",
+      "content_kind": "external-mcp-runtime-monitoring-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "monitors-runtime-availability-and-tool-discovery",
+      "citation_status": "runtime-monitoring-record; no scholarly citation asserted",
+      "content_origin": "independent-platform-monitoring",
+      "authors": [
+        {
+          "name": "MCPBeat",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "MCPBeat maintains a live operational profile for DIO/ODI MCP. It reports scheduled anonymous MCP handshakes, reads the tool inventory directly through tools/list, and publishes time-bounded availability, response-latency, endpoint, and server-change observations. At the 7 December 2026 page observation it displayed 91 successful checks out of 91 over 24 hours, 100.0% uptime, a 173 ms average response time, and 10 tools.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Live operational profile for the hosted DIO/ODI MCP endpoint",
+        "91 of 91 successful checks and 100.0% displayed uptime over 24 hours",
+        "173 ms displayed average response time over 24 hours",
+        "10 tools read from the live server through tools/list",
+        "MCP handshake checks are described as running every 15 minutes",
+        "The page records 16 tool or server changes since 2 December 2026"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-07",
+        "status_display": "answering",
+        "last_checked_display": "6 minutes before page observation",
+        "uptime_history_days": 5,
+        "uptime_24h_display": "100.0%",
+        "successful_checks_24h": 91,
+        "total_checks_24h": 91,
+        "average_response_time_24h_ms": 173,
+        "latest_endpoint_latency_display": "83 ms",
+        "tool_count": 10,
+        "check_frequency_display": "every 15 minutes",
+        "change_count_display": 16,
+        "change_history_since": "2026-12-02",
+        "last_commit_display": "2026-12-06",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "transport": "Streamable HTTP"
+      },
+      "notes": "Availability, latency, tool inventory, and change counts are time-stamped platform observations and can change on subsequent checks. The page describes MCPBeat as an independent MCP ecosystem monitoring service.",
+      "provenance": {
+        "basis": "The public MCPBeat monitoring page was fetched and reviewed on 7 December 2026. Its uptime and latency summary, direct tools/list description, endpoint table, stated 15-minute handshake interval, change history, and last-commit display were inspected.",
+        "review_date": "2026-12-07",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "searcharxiv-commit-boundary-index-record",
+      "title": "Constraining the Commit Boundary — Search arXiv index record",
+      "url": "https://searcharxiv.org/abs/2610.37407",
+      "platform": "Search arXiv (Indiciae)",
+      "category": "research-discovery",
+      "content_kind": "independent-arxiv-discovery-index-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "independent-discovery-service",
+      "authors": [
+        {
+          "name": "Search arXiv (Indiciae)",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Search arXiv maintains an independent discovery record for arXiv:2610.37407. The page reproduces the paper abstract, assigns the subject areas cs.AI, cs.CR, and cs.DB, and provides bibliographic export options. It identifies arXiv as the original archive and describes Search arXiv as an independent discovery service using arXiv metadata.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "date": "2026-11-05",
+        "date_basis": "source-page-publication-date",
+        "language": "en",
+        "version_scope": "Identifies arXiv:2610.37407 without a version suffix; the page does not explicitly pin v1 or v2"
+      },
+      "key_points": [
+        "Independent discovery record for arXiv:2610.37407",
+        "Reproduces the Commit Boundary paper abstract",
+        "Subject areas displayed: cs.AI, cs.CR, and cs.DB",
+        "Provides BibTeX and RIS export options",
+        "Identifies arXiv as the original archive and links discovery metadata to the source record"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-07",
+        "arxiv_id": "2610.37407",
+        "original_archive": "arXiv",
+        "original_archive_url": "https://arxiv.org/abs/2610.37407",
+        "subject_areas_display": [
+          "cs.AI",
+          "cs.CR",
+          "cs.DB"
+        ],
+        "bibliographic_exports_display": [
+          "BibTeX",
+          "RIS"
+        ],
+        "service_affiliation_statement": "Independent discovery service; not affiliated with or endorsed by arXiv"
+      },
+      "notes": "The Search arXiv profile URL and displayed arXiv identifier are not version-pinned. The record is therefore associated with the paper as an index/discovery surface, without assigning it specifically to the v2 manuscript.",
+      "evidence_sources": [
+        {
+          "title": "Search arXiv — service homepage and source description",
+          "url": "https://searcharxiv.org/",
+          "role": "discovery-service-methodology-and-arxiv-source-description"
+        },
+        {
+          "title": "arXiv — original Commit Boundary record",
+          "url": "https://arxiv.org/abs/2610.37407",
+          "role": "original-paper-record"
+        }
+      ],
+      "provenance": {
+        "basis": "The complete public Search arXiv paper record and service homepage were reviewed on 7 December 2026. The paper title, abstract, author/date metadata, subject areas, bibliography export options, canonical locator, original archive reference, and service-affiliation statement were inspected.",
+        "review_date": "2026-12-07",
         "reviewed_by": "author-assisted-curation"
       }
     }
