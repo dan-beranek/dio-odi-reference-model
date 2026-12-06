@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.16",
+  "registry_version": "0.1.17",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -2302,6 +2302,68 @@
       ],
       "provenance": {
         "basis": "The complete public Search arXiv paper record and service homepage were reviewed on 7 December 2026. The paper title, abstract, author/date metadata, subject areas, bibliography export options, canonical locator, original archive reference, and service-affiliation statement were inspected.",
+        "review_date": "2026-12-07",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "ecosystems-science-dio-odi-reference-model-index",
+      "title": "DIO/ODI Reference Model — ecosyste.ms: Science project profile",
+      "url": "https://science.ecosyste.ms/projects/1667772",
+      "platform": "Ecosyste.ms: Science",
+      "category": "research-discovery",
+      "content_kind": "scientific-software-catalogue-profile",
+      "target_work_ids": [
+        "reference-model"
+      ],
+      "relation_to_work": "indexes-as-scientific-software-project",
+      "citation_status": "software-catalogue-entry; no scholarly citation asserted",
+      "content_origin": "platform-indexed-project-profile",
+      "authors": [
+        {
+          "name": "Ecosyste.ms: Science",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "partially-reviewed",
+      "summary": "Ecosyste.ms: Science includes a project profile for the DIO/ODI Reference Model in its catalogue of open-source scientific software. The indexed listing identifies the machine-readable SKOS/RDF vocabulary, stable concept URIs, provenance and JSON-LD, and displays a platform Rank of 0.7 and Science score of 51%. These figures are the catalogue's own classification outputs.",
+      "implementation_status": "project-repository-indexed; no external implementation claim",
+      "cited_sources": [],
+      "key_points": [
+        "Project profile in Ecosyste.ms: Science, a discovery and classification catalogue for open-source scientific software",
+        "Indexed description identifies the SKOS/RDF vocabulary, stable concept URIs, provenance and JSON-LD",
+        "Displayed platform metrics: Rank 0.7 and Science 51%",
+        "The platform combines repository, package and scholarly metadata and classifies projects across scientific fields",
+        "The Science score is a platform-generated classification metric, not a peer-review result or independent assessment of DIO/ODI validity"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-07",
+        "project_id": 1667772,
+        "displayed_rank": 0.7,
+        "displayed_science_score_percent": 51,
+        "listing_description_basis": "Search-indexed project listing",
+        "catalogue_scope": "Open-source scientific software discovery and classification"
+      },
+      "notes": "The detail page returned the Anubis anti-bot challenge during review. The project identity and displayed metrics were taken from the search-indexed catalogue listing; the platform's official project documentation was reviewed for methodology. Treat the displayed score as a platform-specific classification output.",
+      "evidence_sources": [
+        {
+          "title": "Ecosyste.ms: Science — project and classification system",
+          "url": "https://github.com/ecosyste-ms/science",
+          "role": "official-platform-description-and-scoring-methodology"
+        },
+        {
+          "title": "Ecosyste.ms: Science — REST API documentation",
+          "url": "https://science.ecosyste.ms/docs",
+          "role": "official-api-and-project-data-documentation"
+        },
+        {
+          "title": "DIO/ODI Reference Model — canonical repository",
+          "url": "https://github.com/dan-beranek/dio-odi-reference-model",
+          "role": "indexed-project-source"
+        }
+      ],
+      "provenance": {
+        "basis": "The indexed catalogue listing identified the DIO/ODI Reference Model and displayed Rank 0.7, Science 51%, and a description mentioning the SKOS/RDF vocabulary, stable concept URIs, provenance and JSON-LD. The official Ecosyste.ms: Science repository and API documentation were reviewed on 7 December 2026. Direct detail-page extraction was blocked by the site's Anubis challenge, so this record remains partially reviewed.",
         "review_date": "2026-12-07",
         "reviewed_by": "author-assisted-curation"
       }
