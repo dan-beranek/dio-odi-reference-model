@@ -1163,12 +1163,12 @@
       "citation_status": "directory-listing; no scholarly citation asserted",
       "content_origin": "external-directory-record",
       "authors": [],
-      "review_status": "reviewed",
+      "review_status": "link-only",
       "summary": "MCPTry publishes a public DIO/ODI MCP server profile with browser-based tool invocation, a client setup command, and the last observed tool list. The page displays the maintainer account @dan-beranek as verified and reports that its tool list last changed on 2 December 2026. MCPTry proxies browser requests to the remote MCP endpoint; it states that supplied header values are sent to the server for that request and are not stored or logged by MCPTry. This is a directory and interactive discovery surface, not a security audit or an independent behavioral verification of every tool.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "provenance": {
-        "basis": "The public MCPTry listing was fetched and its maintainer badge, browser invocation explanation, tool-list metadata, setup command, and request-header handling statement were reviewed on 6 December 2026.",
+        "basis": "The public MCPTry listing was fetched on 6 December 2026 to confirm the locator and inspect its displayed metadata. The entry remains link-only because the Reference Model's explicit validation policy does not permit upgrading this directory record to reviewed based on the platform's own verified badge or browser tool-list presentation.",
         "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
       },
@@ -1189,7 +1189,7 @@
         "endpoint": "https://mcp.danielberanek.cz/mcp",
         "transport": "Streamable HTTP"
       },
-      "notes": "The platform's verified badge is preserved as a platform-displayed status, not treated as an independent identity proof or endorsement. Browser invocation routes requests through MCPTry; the page states that supplied header values are sent to the server for that request only and are not stored or logged by MCPTry."
+      "notes": "The record is intentionally retained as link-only under the Reference Model validation policy. The platform's verified badge is preserved as a platform-displayed status, not treated as an independent identity proof or endorsement. The page exposes browser-proxied invocation and tool metadata; these observations do not constitute an independent audit or behavioral verification of the server."
     },
     {
       "id": "glama-dio-odi-mcp-server-listing",

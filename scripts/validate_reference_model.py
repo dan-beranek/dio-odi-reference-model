@@ -1169,7 +1169,34 @@ def check_external_reception() -> dict[str, int]:
             and mcpservers.get("url") == "https://mcpservers.org/servers/mcp-danielberanek-cz"
             and mcpservers.get("review_status") == "reviewed",
             "MCP Servers must remain a separately reviewed external MCP server-directory listing")
+    getmcpindex = next((e for e in entries if e.get("id") == "getmcpindex-dio-odi-mcp-directory-listing"), None)
+    cosmic = next((e for e in entries if e.get("id") == "cosmic-mcp-dio-odi-mcp-directory-listing"), None)
+    aitn = next((e for e in entries if e.get("id") == "aitn-dio-odi-mcp-directory-listing"), None)
     aipowered = next((e for e in entries if e.get("id") == "aipowered-dio-odi-mcp-directory-listing"), None)
+    require(getmcpindex is not None and getmcpindex.get("category") == "mcp-directory-discovery"
+            and getmcpindex.get("content_kind") == "official-mcp-registry-derived-directory-record"
+            and getmcpindex.get("target_work_ids") == ["mcp-server"]
+            and getmcpindex.get("url") == "https://getmcpindex.com/s/io-github-dan-beranek-dio-odi-mcp"
+            and getmcpindex.get("review_status") == "reviewed"
+            and getmcpindex.get("source_record", {}).get("source_registry") == "official Model Context Protocol Registry"
+            and "does not run the server" in getmcpindex.get("summary", ""),
+            "GetMCPIndex must preserve its registry-derived listing and non-execution boundary")
+    require(cosmic is not None and cosmic.get("category") == "mcp-directory-discovery"
+            and cosmic.get("content_kind") == "community-mcp-server-directory-record"
+            and cosmic.get("target_work_ids") == ["mcp-server"]
+            and cosmic.get("url") == "https://cosmic-mcp.app/servers/gh-dan-beranek-dio-odi-mcp"
+            and cosmic.get("review_status") == "reviewed"
+            and cosmic.get("source_record", {}).get("listing_type") == "Community"
+            and "not installed or verified" in cosmic.get("summary", ""),
+            "Cosmic MCP must preserve its community-listing status and explicit non-verification boundary")
+    require(aitn is not None and aitn.get("category") == "mcp-directory-discovery"
+            and aitn.get("content_kind") == "README-derived-mcp-server-directory-profile"
+            and aitn.get("target_work_ids") == ["mcp-server"]
+            and aitn.get("url") == "https://ai.tn/mcp/io-github-dan-beranek--dio-odi-mcp"
+            and aitn.get("review_status") == "reviewed"
+            and aitn.get("source_record", {}).get("corrected_source_version") == "0.1.5"
+            and aitn.get("source_record", {}).get("corrected_source_version_doi") == "10.5281/zenodo.24883911",
+            "AI.tn must preserve its README-derived origin and distinguish the corrected source citation from its stale captured copy")
     require(aipowered is not None and aipowered.get("category") == "mcp-directory-discovery"
             and aipowered.get("content_kind") == "external-mcp-server-directory-record"
             and aipowered.get("target_work_ids") == ["mcp-server"]
@@ -1185,9 +1212,12 @@ def check_external_reception() -> dict[str, int]:
                 "glama-dio-odi-mcp-connector",
                 "lobehub-dio-odi-mcp-directory-listing",
                 "mcpservers-dio-odi-mcp-directory-listing",
-                "aipowered-dio-odi-mcp-directory-listing"
+                "aipowered-dio-odi-mcp-directory-listing",
+                "getmcpindex-dio-odi-mcp-directory-listing",
+                "cosmic-mcp-dio-odi-mcp-directory-listing",
+                "aitn-dio-odi-mcp-directory-listing"
             },
-            "MCP discovery category must retain mcptry, Glama server, Glama connector, LobeHub, MCP Servers, and AI-Powered as distinct entries")
+            "MCP discovery category must retain every separately curated server-directory and connector listing")
     require(huggingface is not None and huggingface.get("category") == "research-discovery"
             and huggingface.get("content_kind") == "paper-index-record"
             and huggingface.get("target_work_ids") == ["commit-boundary-paper"]
