@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.12",
+  "registry_version": "0.1.13",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-05",
+  "generated_on": "2026-12-06",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
   "maintainer": {
@@ -85,6 +85,11 @@
       "id": "ai-summary",
       "label": "AI-generated and localized summaries",
       "description": "Platform-generated summaries and localized paper profiles of the linked research works."
+    },
+    {
+      "id": "ai-explanation",
+      "label": "AI-generated explanations and technical summaries",
+      "description": "Platform-generated plain-language explanations and technical secondary interpretations of research works, with original-source attribution and the limits of the generated explanation kept explicit."
     },
     {
       "id": "research-discovery",
@@ -1583,6 +1588,191 @@
       "provenance": {
         "basis": "The public GitHub topic page was fetched and reviewed on 5 December 2026. It displayed seven repositories matching the topic, six under dan-beranek and one under dan-beranek-apps.",
         "review_date": "2026-12-05",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "deeppaper-commit-boundary-v2-profile",
+      "title": "Constraining the Commit Boundary — DeepPaper arXiv v2 profile",
+      "url": "https://arxiv.deeppaper.ai/papers/2610.37407v2",
+      "platform": "DeepPaper (arxiv.deeppaper.ai)",
+      "category": "ai-summary",
+      "content_kind": "platform-generated-paper-profile-and-summary",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "summarizes-and-indexes",
+      "citation_status": "explicit-arXiv-v2-source-link; formal scholarly citation not asserted",
+      "content_origin": "platform-generated",
+      "authors": [
+        {
+          "name": "DeepPaper",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "A platform-generated profile explicitly identifying arXiv v2. Alongside the paper abstract, it presents Key Contributions and Summary sections, subject classification (cs.AI, cs.CR, cs.DB), and domain tags including Agent, Knowledge Representation, and Entity Resolution. It provides a direct link to the v2 arXiv record. This is an AI-assisted secondary profile and discovery surface, not an independent technical review.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [
+        {
+          "title": "Constraining the Commit Boundary (arXiv v2)",
+          "url": "https://arxiv.org/abs/2610.37407v2",
+          "relation": "explicit-source-link"
+        }
+      ],
+      "publication": {
+        "version_scope": "Explicitly identifies arXiv v2",
+        "language": "en"
+      },
+      "key_points": [
+        "Explicit arXiv v2 identification",
+        "Abstract accompanied by platform-generated Key Contributions and Summary sections",
+        "Subject classification: cs.AI, cs.CR, and cs.DB",
+        "Domain tags include Agent, Knowledge Representation, and Entity Resolution",
+        "Platform profile and discovery metadata, not independent scholarly validation"
+      ],
+      "provenance": {
+        "basis": "Full page content, displayed classifications, and outbound arXiv v2 link were reviewed.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "pytorchkr-commit-boundary-paper-index",
+      "title": "Constraining the Commit Boundary — PyTorchKR Papers index profile",
+      "url": "https://papers.pytorch.kr/papers/2610.37407",
+      "platform": "PyTorchKR Papers",
+      "category": "research-discovery",
+      "content_kind": "localized-paper-index-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes-and-localizes",
+      "citation_status": "target-identification-only; page links to arXiv v1",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "PyTorchKR Papers",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "A Korean-language platform catalogue entry for the paper. The page presents bibliographic metadata and the original English abstract within a Korean interface. Its related-papers notice explicitly states that associations are based on shared tags, not actual citations or paper quality; no related papers or forum posts were displayed in the reviewed page. The profile URL does not pin a version, and the outbound arXiv link observed on the page points to v1 rather than v2.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "date": "2026-10-27",
+        "date_basis": "platform-displayed-date",
+        "version_scope": "The profile URL is not version-pinned; the reviewed outbound arXiv link points to v1.",
+        "language": "ko"
+      },
+      "key_points": [
+        "Korean-language catalogue interface with the original English abstract",
+        "Paper metadata and source identification",
+        "Related-paper links are explicitly based on shared tags, not citation relations or quality judgments",
+        "No related papers or forum posts were displayed in the reviewed snapshot",
+        "Observed outbound arXiv link identifies v1; the profile is not a v2-specific record"
+      ],
+      "evidence_sources": [
+        {
+          "title": "Linked arXiv v1 record",
+          "url": "https://arxiv.org/abs/2610.37407v1",
+          "role": "linked-original-paper-version"
+        },
+        {
+          "title": "PyTorchKR Papers — source and licensing information",
+          "url": "https://papers.pytorch.kr/about",
+          "role": "platform-localization-and-data-provenance"
+        }
+      ],
+      "provenance": {
+        "basis": "Page content, platform metadata, the related-paper qualification, and outbound links were reviewed; the platform's source and licensing page was also checked.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "gist-science-commit-boundary-explanation",
+      "title": "Constraining the Commit Boundary — Gist.Science plain-language explanation",
+      "url": "https://gist.science/paper/2610.37407",
+      "platform": "Gist.Science",
+      "category": "ai-explanation",
+      "content_kind": "ai-generated-plain-language-explanation-and-technical-summary",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "explains-and-summarizes",
+      "citation_status": "explicit-arXiv-source-link; formal scholarly citation not asserted",
+      "content_origin": "platform-generated",
+      "authors": [
+        {
+          "name": "Gist.Science",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "An AI-generated plain-language explanation accompanied by a separate technical summary. It uses analogies and an illustrative entity-resolution scenario to explain the reasoning/commit boundary, then summarizes the diagnostic failure-path mapping, MVDIO Supervisor, evidence states and claim-specific promotion, two-phase authorization, commit conditions, and limitations. The explanation adds accessible framing and examples beyond the source paper; these are secondary interpretation, not empirical results or independent scholarly validation. Gist.Science describes its explanation pipeline as AI-powered; no page-specific author-review status was established in this review.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [
+        {
+          "title": "Constraining the Commit Boundary (arXiv)",
+          "url": "https://arxiv.org/abs/2610.37407",
+          "relation": "explicit-source-link"
+        }
+      ],
+      "publication": {
+        "date": "2026-10-28",
+        "date_basis": "page-publication-date",
+        "version_scope": "Links to the unversioned arXiv record; the page does not explicitly pin v1 or v2.",
+        "language": "en"
+      },
+      "key_points": [
+        "Plain-language explanation for a general audience, including an analogy for the commit boundary",
+        "Separate technical summary of the diagnostic mapping, MVDIO Supervisor, evidence states, promotion contract, and commit invariants",
+        "Includes an illustrative corporate-entity scenario; it is not presented as an empirical evaluation",
+        "States that the proposal is conceptual, has no empirical results, and does not prevent hypothesis-conditioned retrieval",
+        "Gist.Science identifies its explanation system as an AI pipeline; author review is a separate status and was not established for this page"
+      ],
+      "evidence_sources": [
+        {
+          "title": "Gist.Science — About and AI provenance",
+          "url": "https://gist.science/about",
+          "role": "platform-ai-generation-provenance"
+        }
+      ],
+      "notes": "The page metadata displays Daniel Beránek as the paper author. Gist.Science describes the explanatory content as AI-generated; the page is therefore catalogued as a platform-generated secondary explanation, not as an author-written paper or an author-reviewed commentary.",
+      "provenance": {
+        "basis": "The full explanation and technical summary were reviewed, together with the linked arXiv record and Gist.Science's public AI-provenance description.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "paperreading-commit-boundary-candidate",
+      "title": "PaperReading — candidate profile for the Commit Boundary paper",
+      "url": "https://paperreading.club/page?id=459434",
+      "platform": "PaperReading.club",
+      "category": "research-discovery",
+      "content_kind": "unverified-paper-index-candidate",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "candidate-index-record",
+      "citation_status": "not-assessed-source-unavailable",
+      "content_origin": "unknown",
+      "authors": [],
+      "review_status": "pending-verification",
+      "summary": "A user-supplied candidate URL for the Commit Boundary paper. The page could not be fetched during the 6 December 2026 review (target_unreachable), so its title, contents, paper linkage, version scope, and publication metadata remain unverified. This entry preserves the locator for follow-up verification only.",
+      "implementation_status": "not-assessed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "Not verified",
+        "language": "unknown"
+      },
+      "notes": "Pending verification. Do not treat this record as a confirmed PaperReading profile or as evidence of citation, analysis, or adoption.",
+      "provenance": {
+        "basis": "URL supplied by the user as a candidate source; fetch attempt on 2026-12-06 returned target_unreachable, and no page content could be inspected.",
+        "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
       }
     }
