@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.13",
+  "registry_version": "0.1.14",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -1772,6 +1772,76 @@
       "notes": "Pending verification. Do not treat this record as a confirmed PaperReading profile or as evidence of citation, analysis, or adoption.",
       "provenance": {
         "basis": "URL supplied by the user as a candidate source; fetch attempt on 2026-12-06 returned target_unreachable, and no page content could be inspected.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "aipowered-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — AI-Powered MCP server directory listing",
+      "url": "https://ai-powered.com/mcp/dio-odi-mcp",
+      "platform": "AI-Powered",
+      "category": "mcp-directory-discovery",
+      "content_kind": "external-mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-external-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "external-directory-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "AI-Powered publishes a detailed public directory profile for DIO/ODI MCP, identifying its hosted remote endpoint, Streamable HTTP transport, open-source status, setup examples for multiple MCP clients, and 10 listed tools. The platform states that its description is based on the project README and official MCP Registry entry. AIPoweredBot checks hosted servers through an MCP initialize handshake and tools/list without credentials and without invoking any tool. The listing's read-only label and tool annotations are explicitly server-reported and are not behaviorally verified by the directory; its automated check is therefore an availability/tool-list observation, not a security audit or independent validation of tool behavior.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Public directory listing for the hosted DIO/ODI MCP server",
+        "Identifies the remote Streamable HTTP endpoint https://mcp.danielberanek.cz/mcp",
+        "Displays version 0.1.5 and 10 tools; version 0.1.5 matches the project package metadata",
+        "Provides setup instructions for Claude Code, Claude Desktop, Cursor, VS Code, ChatGPT, Codex, Gemini CLI, Cline, Zed, JetBrains, Kiro, and other MCP clients",
+        "AIPoweredBot checks the MCP initialize handshake and tools/list without credentials and without calling tools",
+        "The directory explicitly states that read-only labels and tool annotations are supplied by the server and are not independently verified"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-06",
+        "directory_record_title": "DIO/ODI MCP: 10 tools and setup | AI-Powered",
+        "page_published_at": "2026-12-02T01:23:47.871Z",
+        "page_modified_at": "2026-12-03T06:06:15.827Z",
+        "listing_updated_display": "2 days ago",
+        "listing_updated_observed_on": "2026-12-06",
+        "version_display": "0.1.5",
+        "version_cross_check": "0.1.5 in the project's package.json",
+        "tool_count_display": 10,
+        "transport_display": "Streamable HTTP",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "access_display": "Read-only (server-reported)",
+        "automated_checker": "AIPoweredBot",
+        "automated_check_date": "2026-12-04",
+        "automated_check_method": "MCP initialize handshake and tools/list; no credentials; no tool invocation",
+        "tool_annotations_verification": "Server-reported; not independently verified by AI-Powered",
+        "directory_category": "Data quality",
+        "listing_source_basis": "Description based on the project README and official MCP Registry entry; MCP listings are synced from the official MCP Registry."
+      },
+      "evidence_sources": [
+        {
+          "title": "AI-Powered — AIPoweredBot checks and boundaries",
+          "url": "https://ai-powered.com/bot",
+          "role": "automated-check-method-and-verification-limits"
+        },
+        {
+          "title": "AI-Powered — About and listing methodology",
+          "url": "https://ai-powered.com/about",
+          "role": "directory-data-sources-and-publication-methodology"
+        },
+        {
+          "title": "DIO/ODI MCP package metadata",
+          "url": "https://github.com/dan-beranek/dio-odi-mcp/blob/main/package.json",
+          "role": "version-and-license-cross-check"
+        }
+      ],
+      "notes": "The page displays an 'updated 2 days ago' label at the 6 December 2026 observation. Its article metadata reports publication on 2 December and last modification on 3 December. These are retained as separate platform-reported dates. Automated tool-list discovery does not demonstrate that every tool behaves read-only or that the service has undergone a security assessment.",
+      "provenance": {
+        "basis": "The full public listing, AI-Powered's AIPoweredBot documentation and listing methodology, and the DIO/ODI MCP package.json were reviewed on 6 December 2026. The listing reports an automatic MCP initialize/tools-list check on 4 December 2026.",
         "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
       }
