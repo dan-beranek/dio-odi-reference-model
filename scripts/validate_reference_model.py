@@ -1215,9 +1215,18 @@ def check_external_reception() -> dict[str, int]:
                 "aipowered-dio-odi-mcp-directory-listing",
                 "getmcpindex-dio-odi-mcp-directory-listing",
                 "cosmic-mcp-dio-odi-mcp-directory-listing",
-                "aitn-dio-odi-mcp-directory-listing"
+                "aitn-dio-odi-mcp-directory-listing",
+                "franklin-ai-dio-odi-mcp-directory-listing",
+                "mcp-marketplace-dio-odi-mcp-directory-listing",
+                "skills-hub-dio-odi-mcp-directory-listing"
             },
             "MCP discovery category must retain every separately curated server-directory and connector listing")
+    runtime_monitoring = [e for e in entries if e.get("category") == "runtime-monitoring"]
+    require(len(runtime_monitoring) == 1
+            and runtime_monitoring[0].get("id") == "mcpbeat-dio-odi-mcp-runtime-monitoring"
+            and runtime_monitoring[0].get("target_work_ids") == ["mcp-server"]
+            and runtime_monitoring[0].get("review_status") == "reviewed",
+            "MCPBeat must remain a separately classified runtime-monitoring record")
     require(huggingface is not None and huggingface.get("category") == "research-discovery"
             and huggingface.get("content_kind") == "paper-index-record"
             and huggingface.get("target_work_ids") == ["commit-boundary-paper"]
