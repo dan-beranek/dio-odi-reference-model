@@ -82,6 +82,16 @@
     schema:name "DIO/ODI MCP — Cosmic MCP community directory listing"@en ;
     schema:url <https://cosmic-mcp.app/servers/gh-dan-beranek-dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#ecosystems-science-dio-odi-reference-model-index> a schema:CreativeWork ;
+    dcterms:source <https://github.com/dan-beranek/dio-odi-reference-model>,
+        <https://github.com/ecosyste-ms/science>,
+        <https://science.ecosyste.ms/docs> ;
+    schema:about <https://github.com/dan-beranek/dio-odi-reference-model> ;
+    schema:description "Ecosyste.ms: Science includes a project profile for the DIO/ODI Reference Model in its catalogue of open-source scientific software. The indexed listing identifies the machine-readable SKOS/RDF vocabulary, stable concept URIs, provenance and JSON-LD, and displays a platform Rank of 0.7 and Science score of 51%. These figures are the catalogue's own classification outputs."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "DIO/ODI Reference Model — ecosyste.ms: Science project profile"@en ;
+    schema:url <https://science.ecosyste.ms/projects/1667772> .
+
 <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary> a schema:CreativeWork ;
     cito:cites <https://arxiv.org/abs/2610.37407> ;
     schema:about <https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary> ;
@@ -206,6 +216,7 @@
         <https://vocab.danielberanek.cz/external-reception/#cosmic-mcp-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
+        <https://vocab.danielberanek.cz/external-reception/#ecosystems-science-dio-odi-reference-model-index>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
