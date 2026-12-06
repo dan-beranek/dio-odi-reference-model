@@ -213,9 +213,9 @@
   },
   "mcp_server": {
     "title": "DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings",
-    "version": "0.1.1",
-    "version_doi": "10.5281/zenodo.24123229",
-    "version_doi_url": "https://doi.org/10.5281/zenodo.24123229",
+    "version": "0.1.5",
+    "version_doi": "10.5281/zenodo.24883911",
+    "version_doi_url": "https://doi.org/10.5281/zenodo.24883911",
     "concept_doi": "10.5281/zenodo.24123228",
     "concept_doi_url": "https://doi.org/10.5281/zenodo.24123228",
     "repository": "https://github.com/dan-beranek/dio-odi-mcp",
@@ -225,7 +225,7 @@
     "license": "MIT",
     "embedded_content_license": "CC-BY-4.0",
     "relation": "derived-read-only-distribution",
-    "note": "Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state."
+    "note": "Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state."
   },
   "research_genealogy_frontend": "https://vocab.danielberanek.cz/research-genealogy/"
 }

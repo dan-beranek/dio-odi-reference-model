@@ -40,6 +40,15 @@
     schema:name "DIO/ODI MCP — AI-Powered MCP server directory listing"@en ;
     schema:url <https://ai-powered.com/mcp/dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#aitn-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    dcterms:source <https://github.com/dan-beranek/dio-odi-mcp/blob/main/README.md>,
+        <https://github.com/dan-beranek/dio-odi-mcp/blob/main/package.json> ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "AI.tn publishes a detailed project profile derived from the DIO/ODI MCP README. It exposes the service endpoint, API Catalog, machine-readable contract, documentation, architecture boundaries, tool inventory, resource inventory, licensing, and setup examples. The page states that its documentation is refreshed weekly. At the 6 December 2026 observation, its copied citation section still identified v0.1.1 as the latest archived release; that claim was stale and the source README was corrected on the same date to identify v0.1.5 and its version DOI. AI.tn is a documentation/discovery surface, not an independent technical validation."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — AI.tn MCP server directory listing"@en ;
+    schema:url <https://ai.tn/mcp/io-github-dan-beranek--dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary> a schema:CreativeWork ;
     dcterms:source <https://bartoc.org/api/data?uri=http%3A%2F%2Fbartoc.org%2Fen%2Fnode%2F21188>,
         <https://bartoc.org/en/node/21188>,
@@ -65,6 +74,13 @@
     schema:name "DIO/ODI Reference Vocabulary — BioRegistry prefix record"@en ;
     schema:url <https://bioregistry.io/registry/dio-odi> .
 
+<https://vocab.danielberanek.cz/external-reception/#cosmic-mcp-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "Cosmic MCP publishes a community listing for DIO/ODI MCP, identifying its official MCP Registry name, GitHub repository, public website, remote Streamable HTTP endpoint, and setup snippets for Claude Code, Cursor, and VS Code. Cosmic MCP explicitly marks the record as a community listing and states that it has not installed or verified the server."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Cosmic MCP community directory listing"@en ;
+    schema:url <https://cosmic-mcp.app/servers/gh-dan-beranek-dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary> a schema:CreativeWork ;
     cito:cites <https://arxiv.org/abs/2610.37407> ;
     schema:about <https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary> ;
@@ -73,6 +89,15 @@
     schema:genre "registry-interoperability" ;
     schema:name "DIO/ODI Reference Vocabulary — FAIRsharing record"@en ;
     schema:url <https://fairsharing.org/9470/> .
+
+<https://vocab.danielberanek.cz/external-reception/#getmcpindex-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    dcterms:source <https://github.com/dan-beranek/dio-odi-mcp>,
+        <https://registry.modelcontextprotocol.io/v0/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest> ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "GetMCPIndex publishes a directory profile for DIO/ODI MCP based on the official Model Context Protocol Registry. The page identifies the server as a remote, hosted Streamable HTTP service, displays version 0.1.5, provides installation/configuration examples for several MCP clients, and links the publisher's endpoint and repository. Its freshness-derived health indicator reflects registry-update recency; GetMCPIndex explicitly says it does not run the server or independently test availability, authentication, client compatibility, or tool behavior."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — GetMCPIndex server directory listing"@en ;
+    schema:url <https://getmcpindex.com/s/io-github-dan-beranek-dio-odi-mcp> .
 
 <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index> a schema:CreativeWork ;
     schema:about <https://github.com/dan-beranek/dio-odi-reference-model> ;
@@ -111,7 +136,7 @@
 
 <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
-    schema:description "An external directory listing for the public DIO/ODI MCP server. The listing URL identifies the server using the published identifier io.github.dan-beranek/dio-odi-mcp. This record preserves mcptry as an external MCP discovery surface; it does not assert independent technical review, endorsement, or third-party adoption."@en ;
+    schema:description "MCPTry publishes a public DIO/ODI MCP server profile with browser-based tool invocation, a client setup command, and the last observed tool list. The page displays the maintainer account @dan-beranek as verified and reports that its tool list last changed on 2 December 2026. MCPTry proxies browser requests to the remote MCP endpoint; it states that supplied header values are sent to the server for that request and are not stored or logged by MCPTry. This is a directory and interactive discovery surface, not a security audit or an independent behavioral verification of every tool."@en ;
     schema:genre "mcp-directory-discovery" ;
     schema:name "DIO/ODI MCP — mcptry server directory listing"@en ;
     schema:url <https://mcptry.com/servers/io.github.dan-beranek/dio-odi-mcp> .
@@ -140,16 +165,19 @@
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aimodels-fyi-commit-boundary-index>,
         <https://vocab.danielberanek.cz/external-reception/#aipowered-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#aitn-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
+        <https://vocab.danielberanek.cz/external-reception/#cosmic-mcp-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#getmcpindex-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#gist-science-commit-boundary-explanation>,
         <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,

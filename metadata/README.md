@@ -28,7 +28,7 @@ It is deliberately separate from the canonical DIO/ODI Reference Vocabulary. Upd
 
 ## DIO/ODI MCP software distribution
 
-The read-only MCP server is registered as the separate work `mcp-server` in `works.json`. Its v0.1.1 version DOI is `10.5281/zenodo.24123229`; its Concept DOI is `10.5281/zenodo.24123228`. The server's recorded scope is: Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state. Its registered relation is `derived-read-only-distribution`. Its implementation is licensed under MIT; embedded DIO/ODI reference content remains CC-BY-4.0.
+The read-only MCP server is registered as the separate work `mcp-server` in `works.json`. Its v0.1.5 version DOI is `10.5281/zenodo.24883911`; its Concept DOI is `10.5281/zenodo.24123228`. The server's recorded scope is: Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state. Its registered relation is `derived-read-only-distribution`. Its implementation is licensed under MIT; embedded DIO/ODI reference content remains CC-BY-4.0.
 
 ## Reference Vocabulary identity and parent Reference Model DOI
 
