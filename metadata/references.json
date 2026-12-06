@@ -91,6 +91,15 @@
     {
       "id": "mcp-server",
       "scope": "internal",
+      "citation": "Beránek, D. (2026). DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings (Version 0.1.5) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24883911. Concept DOI: https://doi.org/10.5281/zenodo.24123228",
+      "doi": "10.5281/zenodo.24883911",
+      "concept_doi": "10.5281/zenodo.24123228",
+      "version": "0.1.5",
+      "repository": "https://github.com/dan-beranek/dio-odi-mcp"
+    },
+    {
+      "id": "mcp-server-v0.1.1",
+      "scope": "internal",
       "citation": "Beránek, D. (2026). DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings (Version 0.1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24123229. Concept DOI: https://doi.org/10.5281/zenodo.24123228",
       "doi": "10.5281/zenodo.24123229",
       "concept_doi": "10.5281/zenodo.24123228",

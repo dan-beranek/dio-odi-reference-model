@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.14",
+  "registry_version": "0.1.15",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -57,7 +57,12 @@
     {
       "id": "mcp-server",
       "title": "DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings",
-      "url": "https://mcp.danielberanek.cz/"
+      "url": "https://mcp.danielberanek.cz/",
+      "version": "0.1.5",
+      "version_doi": "https://doi.org/10.5281/zenodo.24883911",
+      "concept_doi": "https://doi.org/10.5281/zenodo.24123228",
+      "previous_version": "0.1.1",
+      "previous_version_doi": "https://doi.org/10.5281/zenodo.24123229"
     }
   ],
   "categories": [
@@ -1158,15 +1163,33 @@
       "citation_status": "directory-listing; no scholarly citation asserted",
       "content_origin": "external-directory-record",
       "authors": [],
-      "review_status": "link-only",
-      "summary": "An external directory listing for the public DIO/ODI MCP server. The listing URL identifies the server using the published identifier io.github.dan-beranek/dio-odi-mcp. This record preserves mcptry as an external MCP discovery surface; it does not assert independent technical review, endorsement, or third-party adoption.",
+      "review_status": "reviewed",
+      "summary": "MCPTry publishes a public DIO/ODI MCP server profile with browser-based tool invocation, a client setup command, and the last observed tool list. The page displays the maintainer account @dan-beranek as verified and reports that its tool list last changed on 2 December 2026. MCPTry proxies browser requests to the remote MCP endpoint; it states that supplied header values are sent to the server for that request and are not stored or logged by MCPTry. This is a directory and interactive discovery surface, not a security audit or an independent behavioral verification of every tool.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "provenance": {
-        "basis": "The public mcptry server-directory URL was supplied by the service maintainer and recorded as an external discovery listing. The entry is intentionally classified as link-only; no independent technical review or endorsement is inferred.",
-        "review_date": "2026-12-02",
+        "basis": "The public MCPTry listing was fetched and its maintainer badge, browser invocation explanation, tool-list metadata, setup command, and request-header handling statement were reviewed on 6 December 2026.",
+        "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
-      }
+      },
+      "key_points": [
+        "Public DIO/ODI MCP server listing at MCPTry",
+        "Browser-based invocation of server tools without a local installation",
+        "Maintainer @dan-beranek displayed with a verified badge",
+        "Tool list last changed 2 December 2026",
+        "MCPTry describes request-header handling and its proxy role; it does not claim a security audit"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-06",
+        "maintainer_display": "@dan-beranek",
+        "maintainer_badge": "verified",
+        "browser_tool_invocation": true,
+        "tool_count_display": 10,
+        "tool_list_last_changed": "2026-12-02",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "transport": "Streamable HTTP"
+      },
+      "notes": "The platform's verified badge is preserved as a platform-displayed status, not treated as an independent identity proof or endorsement. Browser invocation routes requests through MCPTry; the page states that supplied header values are sent to the server for that request only and are not stored or logged by MCPTry."
     },
     {
       "id": "glama-dio-odi-mcp-server-listing",
@@ -1842,6 +1865,158 @@
       "notes": "The page displays an 'updated 2 days ago' label at the 6 December 2026 observation. Its article metadata reports publication on 2 December and last modification on 3 December. These are retained as separate platform-reported dates. Automated tool-list discovery does not demonstrate that every tool behaves read-only or that the service has undergone a security assessment.",
       "provenance": {
         "basis": "The full public listing, AI-Powered's AIPoweredBot documentation and listing methodology, and the DIO/ODI MCP package.json were reviewed on 6 December 2026. The listing reports an automatic MCP initialize/tools-list check on 4 December 2026.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "getmcpindex-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — GetMCPIndex server directory listing",
+      "url": "https://getmcpindex.com/s/io-github-dan-beranek-dio-odi-mcp",
+      "platform": "GetMCPIndex",
+      "category": "mcp-directory-discovery",
+      "content_kind": "official-mcp-registry-derived-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server-in-registry-derived-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "official-registry-derived-directory",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "GetMCPIndex publishes a directory profile for DIO/ODI MCP based on the official Model Context Protocol Registry. The page identifies the server as a remote, hosted Streamable HTTP service, displays version 0.1.5, provides installation/configuration examples for several MCP clients, and links the publisher's endpoint and repository. Its freshness-derived health indicator reflects registry-update recency; GetMCPIndex explicitly says it does not run the server or independently test availability, authentication, client compatibility, or tool behavior.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Directory profile sourced from the official MCP Registry",
+        "Displays server version 0.1.5 and Streamable HTTP transport",
+        "Provides client setup examples for Claude Code, Cursor, Gemini CLI, Codex, OpenCode, and ChatGPT",
+        "Health indicator is freshness-derived from registry timestamps, not a live runtime probe",
+        "Tool, prompt, and resource inventory is not independently reconstructed by the index"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-06",
+        "page_published_date": "2026-12-03",
+        "page_updated_date": "2026-12-03",
+        "displayed_version": "0.1.5",
+        "source_registry": "official Model Context Protocol Registry",
+        "transport": "Remote HTTP / Streamable HTTP",
+        "distribution": "hosted",
+        "freshness_label": "Registry updated within 30 days",
+        "health_method": "freshness-derived; server not executed by GetMCPIndex",
+        "github_last_read_date": "2026-12-02"
+      },
+      "notes": "The page states that its description is generated from the official MCP Registry and that the index does not run the server. Its freshness and health labels must not be interpreted as a live availability check or a behavioral/security assessment.",
+      "evidence_sources": [
+        {
+          "title": "Official MCP Registry source record",
+          "url": "https://registry.modelcontextprotocol.io/v0/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+          "role": "listed-registry-source"
+        },
+        {
+          "title": "DIO/ODI MCP source repository",
+          "url": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "publisher-source-repository"
+        }
+      ],
+      "provenance": {
+        "basis": "The full public GetMCPIndex record was fetched and reviewed on 6 December 2026. Its displayed publication/update dates, version, client configuration examples, source registry, freshness labels, and explicit non-execution limits were recorded.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "cosmic-mcp-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — Cosmic MCP community directory listing",
+      "url": "https://cosmic-mcp.app/servers/gh-dan-beranek-dio-odi-mcp",
+      "platform": "Cosmic MCP",
+      "category": "mcp-directory-discovery",
+      "content_kind": "community-mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-public-mcp-server-in-community-directory",
+      "citation_status": "community-directory-listing; no scholarly citation asserted",
+      "content_origin": "community-directory-record",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "Cosmic MCP publishes a community listing for DIO/ODI MCP, identifying its official MCP Registry name, GitHub repository, public website, remote Streamable HTTP endpoint, and setup snippets for Claude Code, Cursor, and VS Code. Cosmic MCP explicitly marks the record as a community listing and states that it has not installed or verified the server.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Community directory profile for io.github.dan-beranek/dio-odi-mcp",
+        "Identifies the remote Streamable HTTP endpoint and source repository",
+        "Includes configuration examples for Claude Code, Cursor, and VS Code",
+        "Cosmic MCP explicitly states that it has not installed or verified the server"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-06",
+        "listing_type": "Community",
+        "page_published_display": "2026-12-03 01:33 UTC",
+        "listed_by_platform_display": "2026-12-06 04:27 UTC",
+        "transport": "streamable-http",
+        "registry_identifier": "io.github.dan-beranek/dio-odi-mcp",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "version_display": "0.1.5"
+      },
+      "notes": "The listing is generated from the registry entry. Cosmic MCP explicitly disclaims installation and verification; its presence documents discoverability only, not validation, endorsement, or adoption.",
+      "provenance": {
+        "basis": "The public Cosmic MCP listing was fetched and reviewed on 6 December 2026. Its community status, publication/listing timestamps, registry identifier, endpoint, repository, setup snippets, and non-verification disclaimer were inspected.",
+        "review_date": "2026-12-06",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "aitn-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — AI.tn MCP server directory listing",
+      "url": "https://ai.tn/mcp/io-github-dan-beranek--dio-odi-mcp",
+      "platform": "AI.tn",
+      "category": "mcp-directory-discovery",
+      "content_kind": "README-derived-mcp-server-directory-profile",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-and-described-in-external-mcp-directory",
+      "citation_status": "directory-listing; no scholarly citation asserted",
+      "content_origin": "README-derived-directory-profile",
+      "authors": [],
+      "review_status": "reviewed",
+      "summary": "AI.tn publishes a detailed project profile derived from the DIO/ODI MCP README. It exposes the service endpoint, API Catalog, machine-readable contract, documentation, architecture boundaries, tool inventory, resource inventory, licensing, and setup examples. The page states that its documentation is refreshed weekly. At the 6 December 2026 observation, its copied citation section still identified v0.1.1 as the latest archived release; that claim was stale and the source README was corrected on the same date to identify v0.1.5 and its version DOI. AI.tn is a documentation/discovery surface, not an independent technical validation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "README-derived technical profile with architecture and tool documentation",
+        "Includes endpoint, RFC 9727 API Catalog, health endpoint, MCP contract, privacy policy, and setup examples",
+        "Describes 10 tools, seven resources, and one integration-planning prompt",
+        "States that documentation is refreshed weekly",
+        "The captured copy contained obsolete v0.1.1 citation metadata; the authoritative README was corrected on 6 December 2026"
+      ],
+      "source_record": {
+        "observed_on": "2026-12-06",
+        "content_basis": "Project README on GitHub",
+        "refresh_policy_display": "weekly",
+        "tool_count_display": 10,
+        "resource_count_display": 7,
+        "prompt_count_display": 1,
+        "copied_citation_version_at_observation": "0.1.1",
+        "corrected_source_version": "0.1.5",
+        "corrected_source_version_doi": "10.5281/zenodo.24883911"
+      },
+      "notes": "AI.tn describes its documentation as weekly-refreshed. The 6 December snapshot retained pre-correction README citation text despite the newly archived v0.1.5 release. Recheck after the platform's next refresh; do not treat the page's stale citation block as current release metadata.",
+      "evidence_sources": [
+        {
+          "title": "DIO/ODI MCP README — corrected release citation",
+          "url": "https://github.com/dan-beranek/dio-odi-mcp/blob/main/README.md",
+          "role": "authoritative-project-documentation"
+        },
+        {
+          "title": "DIO/ODI MCP package metadata",
+          "url": "https://github.com/dan-beranek/dio-odi-mcp/blob/main/package.json",
+          "role": "software-version-cross-check"
+        }
+      ],
+      "provenance": {
+        "basis": "The full public AI.tn page was fetched and reviewed on 6 December 2026. Its feature descriptions, endpoint links, inventory, README-derived content statement, weekly refresh statement, and stale v0.1.1 citation block were compared with the project README and package metadata. The README correction was then committed to the source repository.",
         "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
       }
