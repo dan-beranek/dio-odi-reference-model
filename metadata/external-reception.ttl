@@ -26,6 +26,7 @@
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
         <https://vocab.danielberanek.cz/external-reception/#pytorchkr-commit-boundary-paper-index>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
+        <https://vocab.danielberanek.cz/external-reception/#searcharxiv-commit-boundary-index-record>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
         <https://vocab.danielberanek.cz/external-reception/#weekinpapers-commit-boundary-v1> .
@@ -90,6 +91,14 @@
     schema:name "DIO/ODI Reference Vocabulary — FAIRsharing record"@en ;
     schema:url <https://fairsharing.org/9470/> .
 
+<https://vocab.danielberanek.cz/external-reception/#franklin-ai-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:datePublished "2026-12-05"^^xsd:date ;
+    schema:description "Franklin AI publishes a public DIO/ODI MCP server profile describing the service as a read-only reference server for entity-resolution diagnostic profiles, vocabulary concepts, and illustrative guardrail mappings. The page identifies the remote Streamable HTTP endpoint and explains the separation between reference material and application-owned authorization or production graph operations."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Franklin AI server directory listing"@en ;
+    schema:url <https://franklineh.com/mcps/mcp-18206fc9ba52fc719853e5eb> .
+
 <https://vocab.danielberanek.cz/external-reception/#getmcpindex-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     dcterms:source <https://github.com/dan-beranek/dio-odi-mcp>,
         <https://registry.modelcontextprotocol.io/v0/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest> ;
@@ -127,6 +136,21 @@
     schema:name "DIO/ODI MCP — LobeHub server directory listing"@en ;
     schema:url <https://lobehub.com/mcp/dan-beranek-dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#mcp-marketplace-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    dcterms:source <https://mcp-marketplace.io/about> ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "MCP Marketplace publishes a remote-server listing sourced from the Official MCP Registry. The record identifies the Streamable HTTP endpoint, lists all 10 server tools, and provides client configuration examples. Its security section reports an automated source-code scan, open access, 10 tools verified, and no findings at the observation point."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — MCP Marketplace directory listing"@en ;
+    schema:url <https://mcp-marketplace.io/server/io-github-dan-beranek-dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#mcpbeat-dio-odi-mcp-runtime-monitoring> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "MCPBeat maintains a live operational profile for DIO/ODI MCP. It reports scheduled anonymous MCP handshakes, reads the tool inventory directly through tools/list, and publishes time-bounded availability, response-latency, endpoint, and server-change observations. At the 7 December 2026 page observation it displayed 91 successful checks out of 91 over 24 hours, 100.0% uptime, a 173 ms average response time, and 10 tools."@en ;
+    schema:genre "runtime-monitoring" ;
+    schema:name "DIO/ODI MCP — MCPBeat runtime monitoring record"@en ;
+    schema:url <https://mcpbeat.com/mcp-servers/dan-beranek/dio-odi-mcp/> .
+
 <https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository."@en ;
@@ -150,6 +174,14 @@
     schema:genre "registry-interoperability" ;
     schema:name "DIO/ODI Reference Vocabulary — Semantic Farm registry record"@en ;
     schema:url <https://semantic.farm/registry/dio-odi> .
+
+<https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:datePublished "2026-12-03"^^xsd:date ;
+    schema:description "Skills Hub publishes a daily-refreshed mirror of the official MCP Registry record for DIO/ODI MCP. The listing identifies version 0.1.5, the remote HTTP endpoint, and a copy-ready Claude Code installation command. It states that the server has been listed in the official registry since 3 December 2026 and that the mirror was last checked on 6 December."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Skills Hub server directory listing"@en ;
+    schema:url <https://skills-hub.ai/mcp-servers/io-github-dan-beranek-dio-odi-mcp> .
 
 <https://vocab.danielberanek.cz/external-reception/#wren-castillo-entity-resolution-heterogeneous-sources> a schema:CreativeWork ;
     cito:cites <https://doi.org/10.5281/zenodo.22416026> ;
@@ -177,6 +209,7 @@
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#franklin-ai-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#getmcpindex-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#gist-science-commit-boundary-explanation>,
         <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index>,
@@ -184,6 +217,8 @@
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
         <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#mcp-marketplace-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#mcpbeat-dio-odi-mcp-runtime-monitoring>,
         <https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
@@ -195,7 +230,9 @@
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
         <https://vocab.danielberanek.cz/external-reception/#pytorchkr-commit-boundary-paper-index>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
+        <https://vocab.danielberanek.cz/external-reception/#searcharxiv-commit-boundary-index-record>,
         <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix>,
+        <https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
         <https://vocab.danielberanek.cz/external-reception/#weekinpapers-commit-boundary-v1>,
@@ -366,6 +403,16 @@
     schema:genre "ai-presentation" ;
     schema:name "Constraining the Commit Boundary — ScienceCast presentation"@en ;
     schema:url <https://sciencecast.org/casts/zmse3kphl4fj> .
+
+<https://vocab.danielberanek.cz/external-reception/#searcharxiv-commit-boundary-index-record> a schema:CreativeWork ;
+    dcterms:source <https://arxiv.org/abs/2610.37407>,
+        <https://searcharxiv.org/> ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:datePublished "2026-11-05"^^xsd:date ;
+    schema:description "Search arXiv maintains an independent discovery record for arXiv:2610.37407. The page reproduces the paper abstract, assigns the subject areas cs.AI, cs.CR, and cs.DB, and provides bibliographic export options. It identifies arXiv as the original archive and describes Search arXiv as an independent discovery service using arXiv metadata."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Constraining the Commit Boundary — Search arXiv index record"@en ;
+    schema:url <https://searcharxiv.org/abs/2610.37407> .
 
 <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
