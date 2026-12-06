@@ -1169,15 +1169,25 @@ def check_external_reception() -> dict[str, int]:
             and mcpservers.get("url") == "https://mcpservers.org/servers/mcp-danielberanek-cz"
             and mcpservers.get("review_status") == "reviewed",
             "MCP Servers must remain a separately reviewed external MCP server-directory listing")
+    aipowered = next((e for e in entries if e.get("id") == "aipowered-dio-odi-mcp-directory-listing"), None)
+    require(aipowered is not None and aipowered.get("category") == "mcp-directory-discovery"
+            and aipowered.get("content_kind") == "external-mcp-server-directory-record"
+            and aipowered.get("target_work_ids") == ["mcp-server"]
+            and aipowered.get("url") == "https://ai-powered.com/mcp/dio-odi-mcp"
+            and aipowered.get("review_status") == "reviewed"
+            and aipowered.get("source_record", {}).get("automated_check_method", "").startswith("MCP initialize handshake and tools/list")
+            and aipowered.get("source_record", {}).get("tool_annotations_verification") == "Server-reported; not independently verified by AI-Powered",
+            "AI-Powered must remain a reviewed MCP directory record with its automated-check boundaries preserved")
     mcp_discovery_ids = {e.get("id") for e in entries if e.get("category") == "mcp-directory-discovery"}
     require(mcp_discovery_ids == {
                 "mcptry-dio-odi-mcp-directory-listing",
                 "glama-dio-odi-mcp-server-listing",
                 "glama-dio-odi-mcp-connector",
                 "lobehub-dio-odi-mcp-directory-listing",
-                "mcpservers-dio-odi-mcp-directory-listing"
+                "mcpservers-dio-odi-mcp-directory-listing",
+                "aipowered-dio-odi-mcp-directory-listing"
             },
-            "MCP discovery category must retain mcptry, Glama server, Glama connector, LobeHub, and MCP Servers records as distinct entries")
+            "MCP discovery category must retain mcptry, Glama server, Glama connector, LobeHub, MCP Servers, and AI-Powered as distinct entries")
     require(huggingface is not None and huggingface.get("category") == "research-discovery"
             and huggingface.get("content_kind") == "paper-index-record"
             and huggingface.get("target_work_ids") == ["commit-boundary-paper"]
