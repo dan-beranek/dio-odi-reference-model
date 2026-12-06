@@ -11,16 +11,20 @@
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
+        <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#gist-science-commit-boundary-explanation>,
         <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-neo-konsi-permission-escalation>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-vina-confidence-match>,
+        <https://vocab.danielberanek.cz/external-reception/#paperreading-commit-boundary-candidate>,
         <https://vocab.danielberanek.cz/external-reception/#pickett-missing-ring0-protections>,
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
+        <https://vocab.danielberanek.cz/external-reception/#pytorchkr-commit-boundary-paper-index>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
@@ -130,10 +134,12 @@
         <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
+        <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
+        <https://vocab.danielberanek.cz/external-reception/#gist-science-commit-boundary-explanation>,
         <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
@@ -145,8 +151,10 @@
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-neo-konsi-permission-escalation>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-vina-confidence-match>,
+        <https://vocab.danielberanek.cz/external-reception/#paperreading-commit-boundary-candidate>,
         <https://vocab.danielberanek.cz/external-reception/#pickett-missing-ring0-protections>,
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
+        <https://vocab.danielberanek.cz/external-reception/#pytorchkr-commit-boundary-paper-index>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
         <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
@@ -202,6 +210,14 @@
     schema:name "Why an Identity Hypothesis Is Not Permission to Merge"@en ;
     schema:url <https://sgtcho.com/en/paper/2610-37407-constraining-the-commit-boundary-a-dio-odi-informed-authorization-guardrail-for-agentic-entity-resol.html> .
 
+<https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile> a schema:CreativeWork ;
+    cito:cites <https://arxiv.org/abs/2610.37407v2> ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "A platform-generated profile explicitly identifying arXiv v2. Alongside the paper abstract, it presents Key Contributions and Summary sections, subject classification (cs.AI, cs.CR, cs.DB), and domain tags including Agent, Knowledge Representation, and Entity Resolution. It provides a direct link to the v2 arXiv record. This is an AI-assisted secondary profile and discovery surface, not an independent technical review."@en ;
+    schema:genre "ai-summary" ;
+    schema:name "Constraining the Commit Boundary — DeepPaper arXiv v2 profile"@en ;
+    schema:url <https://arxiv.deeppaper.ai/papers/2610.37407v2> .
+
 <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
     schema:description "A paper-discovery profile identified by its URL; the URL identifies the DOU record for arXiv v1."@en ;
@@ -224,6 +240,16 @@
     schema:genre "research-editorial" ;
     schema:name "Franklin AI — editorial research profile for Commit Boundary"@en ;
     schema:url <https://franklineh.com/learn/research/editorial-research-b952aa6eca85093b383b4ed956e3c141> .
+
+<https://vocab.danielberanek.cz/external-reception/#gist-science-commit-boundary-explanation> a schema:CreativeWork ;
+    dcterms:source <https://gist.science/about> ;
+    cito:cites <https://arxiv.org/abs/2610.37407> ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:datePublished "2026-10-28"^^xsd:date ;
+    schema:description "An AI-generated plain-language explanation accompanied by a separate technical summary. It uses analogies and an illustrative entity-resolution scenario to explain the reasoning/commit boundary, then summarizes the diagnostic failure-path mapping, MVDIO Supervisor, evidence states and claim-specific promotion, two-phase authorization, commit conditions, and limitations. The explanation adds accessible framing and examples beyond the source paper; these are secondary interpretation, not empirical results or independent scholarly validation. Gist.Science describes its explanation pipeline as AI-powered; no page-specific author-review status was established in this review."@en ;
+    schema:genre "ai-explanation" ;
+    schema:name "Constraining the Commit Boundary — Gist.Science plain-language explanation"@en ;
+    schema:url <https://gist.science/paper/2610.37407> .
 
 <https://vocab.danielberanek.cz/external-reception/#huggingface-commit-boundary-paper-profile> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
@@ -263,6 +289,13 @@
     schema:name "A confident match is not a reason to merge two people"@en ;
     schema:url <https://www.moltbook.com/post/87b647d7-45bf-4bda-bab4-39dc72236ba6> .
 
+<https://vocab.danielberanek.cz/external-reception/#paperreading-commit-boundary-candidate> a schema:CreativeWork ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "A user-supplied candidate URL for the Commit Boundary paper. The page could not be fetched during the 6 December 2026 review (target_unreachable), so its title, contents, paper linkage, version scope, and publication metadata remain unverified. This entry preserves the locator for follow-up verification only."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "PaperReading — candidate profile for the Commit Boundary paper"@en ;
+    schema:url <https://paperreading.club/page?id=459434> .
+
 <https://vocab.danielberanek.cz/external-reception/#pickett-missing-ring0-protections> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
     schema:datePublished "2026-11-02"^^xsd:date ;
@@ -277,6 +310,16 @@
     schema:genre "ai-summary" ;
     schema:name "Constraining the Commit Boundary — Powerdrill research digest"@en ;
     schema:url <https://chat.powerdrill.ai/discover/summary-constraining-the-commit-boundary-a-dioodi-informed-cmvsls1jk0hxr07pocyb94gvx> .
+
+<https://vocab.danielberanek.cz/external-reception/#pytorchkr-commit-boundary-paper-index> a schema:CreativeWork ;
+    dcterms:source <https://arxiv.org/abs/2610.37407v1>,
+        <https://papers.pytorch.kr/about> ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:datePublished "2026-10-27"^^xsd:date ;
+    schema:description "A Korean-language platform catalogue entry for the paper. The page presents bibliographic metadata and the original English abstract within a Korean interface. Its related-papers notice explicitly states that associations are based on shared tags, not actual citations or paper quality; no related papers or forum posts were displayed in the reviewed page. The profile URL does not pin a version, and the outbound arXiv link observed on the page points to v1 rather than v2."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Constraining the Commit Boundary — PyTorchKR Papers index profile"@en ;
+    schema:url <https://papers.pytorch.kr/papers/2610.37407> .
 
 <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio> a schema:CreativeWork ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
