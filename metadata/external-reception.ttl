@@ -30,6 +30,16 @@
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
         <https://vocab.danielberanek.cz/external-reception/#weekinpapers-commit-boundary-v1> .
 
+<https://vocab.danielberanek.cz/external-reception/#aipowered-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    dcterms:source <https://ai-powered.com/about>,
+        <https://ai-powered.com/bot>,
+        <https://github.com/dan-beranek/dio-odi-mcp/blob/main/package.json> ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "AI-Powered publishes a detailed public directory profile for DIO/ODI MCP, identifying its hosted remote endpoint, Streamable HTTP transport, open-source status, setup examples for multiple MCP clients, and 10 listed tools. The platform states that its description is based on the project README and official MCP Registry entry. AIPoweredBot checks hosted servers through an MCP initialize handshake and tools/list without credentials and without invoking any tool. The listing's read-only label and tool annotations are explicitly server-reported and are not behaviorally verified by the directory; its automated check is therefore an availability/tool-list observation, not a security audit or independent validation of tool behavior."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — AI-Powered MCP server directory listing"@en ;
+    schema:url <https://ai-powered.com/mcp/dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary> a schema:CreativeWork ;
     dcterms:source <https://bartoc.org/api/data?uri=http%3A%2F%2Fbartoc.org%2Fen%2Fnode%2F21188>,
         <https://bartoc.org/en/node/21188>,
@@ -129,6 +139,7 @@
     schema:hasPart <https://vocab.danielberanek.cz/external-reception/#aichronos-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aimodels-fyi-commit-boundary-index>,
+        <https://vocab.danielberanek.cz/external-reception/#aipowered-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary>,
