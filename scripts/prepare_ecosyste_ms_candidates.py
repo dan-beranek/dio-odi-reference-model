@@ -339,9 +339,39 @@ def collect_science(client: ApiClient, config: dict[str, Any], works: dict[str, 
                 break
             page += 1
 
+    for project_id, item in list(matched.items()):
+        if "context" not in item:
+            try:
+                context = client.get(f"projects/{project_id}/search_context")
+                if isinstance(context, dict):
+                    item["context"] = {
+                        "updated_at": context.get("updated_at"),
+                        "last_synced_at": context.get("last_synced_at"),
+                        "dependencies_indexed_at": context.get("dependencies_indexed_at"),
+                        "languages": context.get("languages", [])[:10] if isinstance(context.get("languages"), list) else [],
+                        "package_count": len(context.get("packages", [])) if isinstance(context.get("packages"), list) else None,
+                        "direct_dependency_count": len(context.get("direct_dependencies", [])) if isinstance(context.get("direct_dependencies"), list) else None,
+                    }
+            except ApiError as exc:
+                errors.append(f"Science project context {project_id}: {exc}")
+        for endpoint, key in (
+            (f"projects/{project_id}/external_identifiers", "external_identifiers"),
+            (f"projects/{project_id}/swhids", "software_heritage"),
+        ):
+            if key in item:
+                continue
+            try:
+                extra = client.get(endpoint, {"page": 1, "per_page": 50} if key == "external_identifiers" else None)
+                if extra is not None:
+                    item[key] = extra[:50] if isinstance(extra, list) else extra
+            except ApiError as exc:
+                errors.append(f"Science {key} for project {project_id}: {exc}")
+
     for project_id, evidence in seed_matches.items():
         matched[project_id]["matching_search_seeds"] = evidence[:20]
-        matched[project_id].setdefault("discovery_sources", []).append("search_seeds_identity_match")
+        sources = matched[project_id].setdefault("discovery_sources", [])
+        if "search_seeds_identity_match" not in sources:
+            sources.append("search_seeds_identity_match")
 
     return {
         "status": "complete" if not errors else "partial",
