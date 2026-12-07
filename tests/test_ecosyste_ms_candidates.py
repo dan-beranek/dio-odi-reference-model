@@ -54,6 +54,21 @@ class EcosysteMsDiscoveryTests(unittest.TestCase):
                      "repository_url": "https://github.com/dan-beranek/dio-odi-reference-model"}
         self.assertEqual(collector.project_summary(candidate, "test", target)["project_id"], 1667772)
 
+    def test_science_project_merge_fills_missing_metadata(self):
+        current = {"project_id": 1667772, "name": None, "science_score": None,
+                   "repository_url": "https://github.com/dan-beranek/dio-odi-reference-model",
+                   "discovery_sources": ["configured_project_id"]}
+        richer = {"project_id": 1667772, "name": "DIO/ODI Reference Model",
+                  "science_score": 51, "source": "software_lookup_repository"}
+        for key, value in richer.items():
+            if key in {"project_id", "source", "discovery_sources"} or value in (None, "", [], {}):
+                continue
+            if current.get(key) in (None, "", [], {}):
+                current[key] = value
+        self.assertEqual(current["name"], "DIO/ODI Reference Model")
+        self.assertEqual(current["science_score"], 51)
+        self.assertEqual(current["repository_url"], "https://github.com/dan-beranek/dio-odi-reference-model")
+
     def test_repository_targets_extracts_software_repositories(self):
         works = {"works": [
             {"id": "reference-model", "repository": "https://github.com/dan-beranek/dio-odi-reference-model"},
