@@ -1,0 +1,71 @@
+name: Ecosyste.ms Science and Papers discovery
+
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+    inputs:
+      all_seeds:
+        description: "Run the full live Science Search Seeds pagination (may take several minutes)"
+        required: false
+        default: false
+        type: boolean
+  pull_request:
+    paths:
+      - "scripts/prepare_ecosyste_ms_candidates.py"
+      - "tests/test_ecosyste_ms_candidates.py"
+      - "discovery/ecosyste-ms-profile.json"
+      - ".github/workflows/ecosyste-ms-discovery.yml"
+      - "docs/ecosyste-ms-discovery.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecosyste-ms-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Query Science and Papers read-only APIs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Ecosyste.ms adapter tests
+        run: python -m unittest discover -s tests -p "test_ecosyste_ms_candidates.py" -v
+
+      - name: Run read-only Ecosyste.ms discovery
+        if: github.event_name != 'pull_request'
+        env:
+          ALL_SEEDS: \${{ inputs.all_seeds }}
+        run: |
+          ARGS=()
+          if [ "$ALL_SEEDS" = "true" ]; then
+            ARGS+=(--all-seeds)
+          fi
+          python scripts/prepare_ecosyste_ms_candidates.py \
+            --output-dir ecosyste-ms-output \
+            "\${ARGS[@]}"
+
+      - name: Upload identity-relevant review artifact
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecosyste-ms-discovery-\${{ github.run_id }}
+          path: ecosyste-ms-output/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Add report to workflow summary
+        if: always() && github.event_name != 'pull_request' && hashFiles('ecosyste-ms-output/ecosyste-ms-candidates.md') != ''
+        run: cat ecosyste-ms-output/ecosyste-ms-candidates.md >> "$GITHUB_STEP_SUMMARY"
