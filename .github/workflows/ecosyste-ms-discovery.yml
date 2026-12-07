@@ -3,6 +3,16 @@ name: Ecosyste.ms Science and Papers discovery
 on:
   schedule:
     - cron: "41 7 * * *"
+    - cron: "13 3 * * 0"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/prepare_ecosyste_ms_candidates.py"
+      - "tests/test_ecosyste_ms_candidates.py"
+      - "discovery/ecosyste-ms-profile.json"
+      - ".github/workflows/ecosyste-ms-discovery.yml"
+      - "docs/ecosyste-ms-discovery.md"
   workflow_dispatch:
     inputs:
       all_seeds:
