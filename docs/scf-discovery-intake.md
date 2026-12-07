@@ -38,6 +38,17 @@ When Tavily is configured, a fully completed Tavily scan is the workflow's accep
 
 When Tavily is not configured, the run remains scholarly-only and requires at least one scholarly metadata provider to complete. If no enabled provider completes, the workflow fails rather than presenting an empty or partial run as a successful scan.
 
+## Ecosyste.ms structured software discovery
+
+The separate [Ecosyste.ms integration](ecosyste-ms-discovery.md) adds two structured-data services to the broader discovery process:
+
+- Science supplies software identity lookup by canonical repository URL and DOI, plus project context, external identifiers, Software Heritage archive observations, and provenance-bearing search seeds.
+- Papers supplies the reverse relation between software projects and papers that mention them, as well as software mentions found in canonical DIO/ODI papers. These two directions are reported separately.
+
+The daily adapter uses bounded Science lookups and Papers checks. A weekly run paginates the broader Science Search Seeds catalogue and retains only strong DIO/ODI identity matches. The source's local MCP server is available for interactive research; scheduled automation uses the REST APIs directly.
+
+Ecosyste.ms records are discovery evidence, not automatically External Reception entries. The adapter creates review-only artifacts and does not update canonical registries or SCF. The platform's Science Score is retained as platform metadata, not treated as peer review or validation.
+
 ## Candidate classification
 
 Each deduplicated candidate receives a separate discovery class. This is a triage aid, not a finding that the item constitutes reception or adoption:
