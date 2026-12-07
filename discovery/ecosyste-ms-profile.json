@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "title": "Ecosyste.ms discovery integration",
+  "attribution": {
+    "platform": "Ecosyste.ms",
+    "data_license": "CC-BY-SA-4.0",
+    "policy": "Retain only identity-relevant observations and source provenance in short-lived review artifacts. Do not copy raw result sets or complete seed exports into canonical DIO/ODI registries."
+  },
+  "services": {
+    "science": {
+      "api_base": "https://science.ecosyste.ms/api/v1",
+      "docs": "https://science.ecosyste.ms/docs",
+      "project_ids": [
+        {
+          "project_id": 1667772,
+          "target_work_id": "reference-model",
+          "expected_repository_url": "https://github.com/dan-beranek/dio-odi-reference-model"
+        }
+      ]
+    },
+    "papers": {
+      "api_base": "https://papers.ecosyste.ms/api/v1",
+      "docs": "https://papers.ecosyste.ms/docs"
+    },
+    "mcp": {
+      "repository": "https://github.com/ecosyste-ms/science-mcp",
+      "transport": "stdio",
+      "installation": "uvx --from git+https://github.com/ecosyste-ms/science-mcp science-mcp",
+      "use": "Interactive local MCP client; GitHub Actions use REST APIs directly."
+    }
+  },
+  "identity_policy": {
+    "strong_terms": [
+      "DIO/ODI",
+      "dio-odi",
+      "Digital Identity Optimization",
+      "Ontology of Digital Identity",
+      "dan-beranek/dio-odi-reference-model",
+      "dan-beranek/dio-odi-mcp"
+    ],
+    "acronym_only_is_match": false,
+    "scores_are_platform_metadata_not_research_validation": true
+  },
+  "limits": {
+    "timeout_seconds": 25,
+    "retries": 3,
+    "max_response_bytes": 12000000,
+    "full_seed_scan": "Opt-in pagination of the live /projects/search_seeds endpoint; only exact DIO/ODI identity matches are retained."
+  }
+}
