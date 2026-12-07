@@ -236,6 +236,12 @@ def collect_science(client: ApiClient, config: dict[str, Any], works: dict[str, 
         item = project_summary(project, source, repo_set)
         if item and item.get("project_id") is not None:
             current = matched.setdefault(item["project_id"], item)
+            for key, value in item.items():
+                if key in {"project_id", "source", "discovery_sources"} or value in (None, "", [], {}):
+                    continue
+                existing = current.get(key)
+                if existing in (None, "", [], {}):
+                    current[key] = value
             sources = current.setdefault("discovery_sources", [])
             if source not in sources:
                 sources.append(source)
