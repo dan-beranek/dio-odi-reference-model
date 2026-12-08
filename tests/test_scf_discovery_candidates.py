@@ -15,7 +15,6 @@ class DiscoveryIntakeTests(unittest.TestCase):
             ],
             "concept_anchors": [
                 "Semantic Connectome",
-                "Reconstruction Failure Modes",
             ],
             "work_title_query_limit": 2,
             "max_results_per_query": 5,
@@ -581,7 +580,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertIn('"DIO/ODI"', queries)
         self.assertIn('"dio-odi"', queries)
         self.assertIn('"Semantic Connectome"', queries)
-        self.assertIn('"Reconstruction Failure Modes"', queries)
+        self.assertNotIn('"Reconstruction Failure Modes"', queries)
         self.assertNotIn('"Ontology of Digital Identity"', queries)
         self.assertFalse(any("The Match Is Easy, the Merge Is Not" in q for q in queries))
         self.assertFalse(any("Identity Collapse" in q for q in queries))
@@ -601,7 +600,8 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertEqual(brave_only[0]["group"], "brave-only")
         self.assertFalse(any(item["query"] == '"DIO/ODI MCP"' for item in shared))
 
-    def test_brave_only_query_is_sent_to_brave_and_no_other_provider(self):
+
+    def test_brave_only_query_is_sent_only_to_brave_not_bibliographic_indexes(self):
         profile = dict(self.profile)
         profile["brave_only_queries"] = [
             {"id": "brave-dio-odi-mcp", "query": '"DIO/ODI MCP"'}
@@ -617,34 +617,24 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "primary_pages_fetched": 0, "primary_pages_not_retrieved": 0,
             "first_party_urls_excluded": 0, "errors": [], "complete": True,
         }
-        openalex_check = {
-            "provider": "OpenAlex", "enabled": True,
-            "queries_attempted": 1, "raw_results": 0,
-            "errors": [], "complete": True,
-        }
-        crossref_check = {
-            "provider": "Crossref", "enabled": True,
-            "queries_attempted": 1, "raw_results": 0,
-            "errors": [], "complete": True,
-        }
         with (
             patch.object(discovery, "search_tavily", return_value=([], tavily_check)) as tavily,
             patch.object(discovery, "search_brave_private", return_value=([], brave_check)) as brave,
-            patch.object(discovery, "search_openalex", return_value=([], openalex_check)) as openalex,
-            patch.object(discovery, "search_crossref", return_value=([], crossref_check)) as crossref,
+            patch.object(discovery, "search_openalex") as openalex,
+            patch.object(discovery, "search_crossref") as crossref,
         ):
-            discovery.build_report(
+            report = discovery.build_report(
                 profile, self.works, self.keywords, {}, {}, {}, {"events": []},
                 tavily_api_key="tavily-test-key",
                 brave_api_key="brave-test-key",
-                openalex_api_key="openalex-test-key",
             )
 
         self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in tavily.call_args.args[0]])
         self.assertIn('"DIO/ODI MCP"', [item["query"] for item in brave.call_args.args[0]])
-        self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in openalex.call_args.args[0]])
-        self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in crossref.call_args.args[0]])
-
+        openalex.assert_not_called()
+        crossref.assert_not_called()
+        self.assertFalse(report["coverage"]["scholarly_indexes_enabled"])
+        self.assertFalse(report["policy"]["openalex_crossref_direct_discovery"])
     def test_brave_query_excludes_first_party_domain(self):
         self.assertEqual(
             discovery.brave_search_query('"DIO/ODI"'),
@@ -655,7 +645,8 @@ class DiscoveryIntakeTests(unittest.TestCase):
             'example NOT site:danielberanek.cz',
         )
 
-    def test_build_report_filters_first_party_urls_from_every_provider(self):
+
+    def test_build_report_filters_first_party_urls_from_web_providers(self):
         first_party = {
             "title": "Own-site copy of the DIO/ODI work",
             "url": "https://vocab.danielberanek.cz/dio-odi/",
@@ -672,7 +663,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
         query = {"id": "identity-1", "query": '"Digital Identity Optimization"', "group": "identity"}
         with patch.object(
             discovery, "search_tavily",
-            return_value=([ (first_party, query), (external, query) ], {
+            return_value=([(first_party, query), (external, query)], {
                 "provider": "Tavily Search", "enabled": True,
                 "queries_attempted": 1, "requests_succeeded": 1,
                 "raw_results": 2, "errors": [], "complete": True,
@@ -682,28 +673,17 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 "provider": "Brave Search (private discovery)", "enabled": False,
                 "complete": None,
             })
-        ), patch.object(
-            discovery, "search_openalex", return_value=([ (first_party, query) ], {
-                "provider": "OpenAlex", "enabled": True, "queries_attempted": 1,
-                "raw_results": 1, "errors": [], "complete": True,
-            })
-        ), patch.object(
-            discovery, "search_crossref", return_value=([], {
-                "provider": "Crossref", "enabled": True, "queries_attempted": 0,
-                "raw_results": 0, "errors": [], "complete": True,
-            })
         ):
             report = discovery.build_report(
                 self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
                 tavily_api_key="configured-test-key",
             )
         self.assertEqual(report["stats"]["unique_candidates"], 1)
-        self.assertEqual(report["policy"]["first_party_observations_excluded"], 2)
+        self.assertEqual(report["policy"]["first_party_observations_excluded"], 1)
         self.assertTrue(all(
             "danielberanek.cz" not in candidate["source_url"]
             for candidate in report["candidates"]
         ))
-
     def test_author_identifier_without_identity_or_work_signal_is_still_reviewable(self):
         result = discovery.resolve_result(
             {
@@ -766,7 +746,8 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertIn("author-linked-identity", result["matched_signals"])
 
-    def test_concept_anchor_without_identity_context_is_still_reviewable(self):
+
+    def test_concept_anchor_without_identity_context_is_rejected(self):
         result = discovery.resolve_result(
             {
                 "title": "Semantic Connectome overview",
@@ -783,9 +764,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
             identity_phrases=self.profile["identity_phrases"],
             concept_anchors=self.profile["concept_anchors"],
         )
-        self.assertIsNotNone(result)
-        self.assertIn("distinctive-concept-anchor", result["matched_signals"])
-
+        self.assertIsNone(result)
     def test_concept_anchor_with_core_identity_is_a_candidate(self):
         result = discovery.resolve_result(
             {
@@ -931,6 +910,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertEqual(len(candidates), 1)
         self.assertEqual(set(candidates[0]["observed_by"]), {"OpenAlex", "Crossref"})
 
+
     def test_tavily_failure_does_not_claim_general_web_coverage(self):
         with patch.object(
             discovery, "search_tavily",
@@ -940,18 +920,6 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 "raw_results": 0, "errors": ["identity-3: timeout"],
                 "complete": False,
             }),
-        ), patch.object(
-            discovery, "search_openalex",
-            return_value=([], {
-                "provider": "OpenAlex", "enabled": True, "queries_attempted": 1,
-                "raw_results": 0, "errors": [], "complete": True,
-            }),
-        ), patch.object(
-            discovery, "search_crossref",
-            return_value=([], {
-                "provider": "Crossref", "enabled": True, "queries_attempted": 1,
-                "raw_results": 0, "errors": [], "complete": True,
-            }),
         ):
             report = discovery.build_report(
                 self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
@@ -960,10 +928,11 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertFalse(report["scan_complete"])
         self.assertTrue(report["coverage"]["general_web_search_configured"])
         self.assertFalse(report["coverage"]["general_web_search_enabled"])
-        self.assertEqual(report["coverage"]["coverage_level"], "scholarly-only")
+        self.assertEqual(report["coverage"]["coverage_level"], "no-complete-provider")
         self.assertIn("did not complete all queries", report["coverage"]["limitation"])
+        self.assertFalse(report["coverage"]["scholarly_indexes_enabled"])
 
-    def test_openalex_failure_does_not_fail_complete_tavily_scan(self):
+    def test_bibliographic_indexes_are_not_invoked_by_direct_discovery(self):
         observation = (
             {
                 "title": "An independently indexed DIO/ODI note",
@@ -986,71 +955,40 @@ class DiscoveryIntakeTests(unittest.TestCase):
                 "raw_results": 1, "errors": [], "complete": True,
             }),
         ), patch.object(
-            discovery, "search_openalex",
-            return_value=([], {
-                "provider": "OpenAlex", "enabled": True, "queries_attempted": 13,
-                "raw_results": 0, "errors": ["HTTP 429"], "complete": False,
-            }),
-        ), patch.object(
-            discovery, "search_crossref",
-            return_value=([], {
-                "provider": "Crossref", "enabled": True, "queries_attempted": 13,
-                "raw_results": 0, "errors": [], "complete": True,
-            }),
-        ):
+            discovery, "search_openalex", side_effect=AssertionError("OpenAlex must not be queried")
+        ) as openalex, patch.object(
+            discovery, "search_crossref", side_effect=AssertionError("Crossref must not be queried")
+        ) as crossref:
             report = discovery.build_report(
                 self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
                 tavily_api_key="configured-test-key",
             )
+
+        openalex.assert_not_called()
+        crossref.assert_not_called()
         self.assertTrue(report["scan_complete"])
-        self.assertEqual(report["scan_status"], "complete-with-provider-gaps")
+        self.assertEqual(report["scan_status"], "complete")
         self.assertTrue(report["coverage"]["general_web_search_enabled"])
-        self.assertTrue(report["coverage"]["scholarly_indexes_complete"])
-        self.assertEqual(report["coverage"]["coverage_level"], "web-and-scholarly")
-        self.assertEqual(report["errors"][0]["source"], "OpenAlex")
-        self.assertIn("OpenAlex", report["coverage"]["limitation"])
+        self.assertFalse(report["coverage"]["scholarly_indexes_enabled"])
+        self.assertFalse(report["coverage"]["scholarly_indexes_complete"])
+        self.assertEqual(report["coverage"]["coverage_level"], "general-web-only")
+        self.assertEqual(report["errors"], [])
 
     def test_build_report_marks_unconfigured_general_search_as_limited(self):
-        observation = (
-            {
-                "title": "Digital Identity Optimization external analysis",
-                "url": "https://example.org/dio-analysis",
-                "content": "Daniel Beránek discusses Digital Identity Optimization in a new paper.",
-                "published_date": "2026-11-22",
-                "score": 0.91,
-            },
-            {
-                "id": "identity-1",
-                "query": '"Digital Identity Optimization"',
-                "group": "identity",
-            },
+        report = discovery.build_report(
+            self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
+            now=__import__("datetime").datetime(
+                2026, 11, 23, tzinfo=__import__("datetime").timezone.utc
+            ),
         )
-        with patch.object(
-            discovery, "search_openalex",
-            return_value=([observation], {
-                "provider": "OpenAlex", "enabled": True, "queries_attempted": 1,
-                "raw_results": 1, "errors": [], "complete": True,
-            }),
-        ), patch.object(
-            discovery, "search_crossref",
-            return_value=([], {
-                "provider": "Crossref", "enabled": True, "queries_attempted": 1,
-                "raw_results": 0, "errors": [], "complete": True,
-            }),
-        ):
-            report = discovery.build_report(
-                self.profile, self.works, self.keywords, {}, {}, {}, {"events": []},
-                now=__import__("datetime").datetime(
-                    2026, 11, 23, tzinfo=__import__("datetime").timezone.utc
-                ),
-            )
-        self.assertTrue(report["scan_complete"])
-        self.assertEqual(report["coverage"]["coverage_level"], "scholarly-only")
-        self.assertEqual(report["stats"]["unique_candidates"], 1)
-        self.assertIn("not a broad web scan", report["coverage"]["limitation"])
-
-
-
+        self.assertFalse(report["scan_complete"])
+        self.assertEqual(report["coverage"]["coverage_level"], "no-complete-provider")
+        self.assertEqual(report["stats"]["unique_candidates"], 0)
+        self.assertIn("OpenAlex and Crossref are intentionally excluded", report["coverage"]["limitation"])
+        self.assertEqual(
+            [check["provider"] for check in report["provider_checks"] if check["provider"] in {"OpenAlex", "Crossref"}],
+            ["OpenAlex", "Crossref"],
+        )
     def test_brave_results_are_transient_locators_and_never_candidate_metadata(self):
         api_result = {
             "title": "API-only result title must not be retained",
