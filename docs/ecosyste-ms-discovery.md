@@ -5,7 +5,7 @@ Ecosyste.ms is integrated as a separate structured-data source for DIO/ODI disco
 ## Source surfaces
 
 - Science API: software lookup by exact name, DOI, repository URL, homepage URL, and PURL; substring search over software names; scientific-project metadata; external identifiers; Software Heritage observations; and structured search seeds.
-- Science Search Seeds: project/package names and identifiers with source provenance and typed relations. The normal scheduled run uses bounded identifier lookups. A separate opt-in full scan paginates the live seed catalogue and retains only DIO/ODI identity matches; it does not save the full catalogue.
+- Science Search Seeds: project/package names and identifiers with source provenance and typed relations. The normal daily run uses bounded identifier lookups. The weekly or manually requested scan paginates the live seed catalogue and retains only strong DIO/ODI identity matches; it never stores the full catalogue.
 - Papers API: maps paper DOIs to software projects mentioned in those papers and software projects to papers that mention them. This provides two directions: software context in canonical DIO/ODI papers, and potential external papers that mention the DIO/ODI software repositories.
 - Science MCP: 15 local, read-only MCP tools for interactive lookups, project context, identifiers, archive evidence, packages, dependencies, and research-organization relationships. It communicates over stdio; GitHub Actions therefore call the REST APIs directly.
 
@@ -13,7 +13,9 @@ Ecosyste.ms is integrated as a separate structured-data source for DIO/ODI disco
 
 The daily workflow is .github/workflows/ecosyste-ms-discovery.yml. It produces a short-lived GitHub Actions artifact and workflow summary. It does not write to the External Reception Registry, metadata/works.json, metadata/distributions.json, or the SCF event feed.
 
-The optional full seed scan is available through the workflow dispatch input. It walks the live /projects/search_seeds pages (100 projects per page) and keeps only records matching a strong DIO/ODI identity signal or a canonical repository URL. The live catalogue can change during pagination; it is not a frozen snapshot.
+The full seed scan is available through workflow dispatch and the weekly schedule. It walks the live `/projects/search_seeds` endpoint in pages of 100 projects. Each run has a configurable page budget (1–5000 pages; default 1200). The script records pages requested and completed, rows seen, the next page, a stop reason, and whether the catalogue was actually exhausted. Reaching the page budget is reported as a partial scan, never as a complete catalogue scan.
+
+A bounded checkpoint is written every 25 completed pages and at the end of the run. It contains only progress metadata and identity-matched projects/seeds—not raw catalogue rows or full seed exports. A later manual run can resume from a prior run's checkpoint by supplying its GitHub Actions run ID. The resumed scan begins at the recorded next page and carries forward prior identity matches. Because the API exposes a live catalogue rather than a frozen snapshot, changes between the original and resumed runs can still shift page boundaries; treat resumed pagination as an operational continuation, not a transactionally consistent snapshot. The workflow timeout is 180 minutes so larger page budgets can be requested without silently truncating the scan.
 
 The output has three distinct views:
 

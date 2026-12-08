@@ -53,12 +53,11 @@ jobs:
       - name: Run post-review Serper deduplication unit tests
         run: python -m unittest discover -s tests -p "test_deduplicate_serper_review.py" -v
 
-      - name: Search web and scholarly metadata indexes
+      - name: Search general web indexes
         if: github.event_name != 'pull_request'
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           python scripts/prepare_scf_discovery_candidates.py \
             --output-dir scf-discovery-output

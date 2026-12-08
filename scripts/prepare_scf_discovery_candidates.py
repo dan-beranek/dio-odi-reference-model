@@ -1322,8 +1322,9 @@ def resolve_result(
         for phrase in matched_identity_phrases
     ):
         matched_signals.append("distinctive-identity-phrase")
-    if any(normalise_text(anchor) in folded for anchor in concept_anchors):
-        matched_signals.append("distinctive-concept-anchor")
+    concept_anchor_matched = any(
+        normalise_text(anchor) in folded for anchor in concept_anchors
+    )
 
     matched_work_id, title_similarity = resolve_work_title(title, context["title_to_work"])
     if matched_work_id:
@@ -1348,6 +1349,29 @@ def resolve_result(
         if normalise_text(author_name)
     ):
         matched_signals.append("author-name")
+
+    concept_identity_context = {
+        "core-identity-phrase",
+        "author-orcid",
+        "known-doi",
+        "known-doi-reference",
+        "known-arxiv-reference",
+        "known-arxiv-identifier",
+        "exact-known-work-title",
+        "similar-known-work-title",
+    }
+    if concept_anchor_matched and concept_identity_context.intersection(matched_signals):
+        matched_signals.append("distinctive-concept-anchor")
+
+    # Concept-anchor queries are deliberately gated: a generic topical mention
+    # cannot enter the review queue unless it is also connected to canonical
+    # DIO/ODI identity, a known work/identifier, or the author's ORCID.
+    if (
+        query.get("group") in {"concept-anchor", "private-discovery"}
+        and concept_anchor_matched
+        and "distinctive-concept-anchor" not in matched_signals
+    ):
+        return None
 
     if (
         "core-identity-phrase" in matched_signals
@@ -1905,7 +1929,6 @@ def build_report(
     *,
     tavily_api_key: str | None = None,
     brave_api_key: str | None = None,
-    openalex_api_key: str | None = None,
     now: datetime | None = None,
     research_genealogy: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -1967,18 +1990,18 @@ def build_report(
             "complete": None,
         })
 
-    found, check = search_openalex(
-        queries, int(profile.get("max_results_per_query", 5)),
-        author.get("email"), openalex_api_key,
-    )
-    raw_observations.extend((item, query, "OpenAlex") for item, query in found)
-    provider_checks.append(check)
-
-    found, check = search_crossref(
-        queries, int(profile.get("max_results_per_query", 5)), author.get("email")
-    )
-    raw_observations.extend((item, query, "Crossref") for item, query in found)
-    provider_checks.append(check)
+    # OpenAlex and Crossref are intentionally excluded from direct discovery.
+    # Their bibliographic metadata may be used in a separate downstream enrichment
+    # step after a candidate has been found and its identity has been reviewed.
+    for provider in ("OpenAlex", "Crossref"):
+        provider_checks.append({
+            "provider": provider,
+            "enabled": False,
+            "queries_attempted": 0,
+            "raw_results": 0,
+            "reason": "Excluded from direct discovery; reserved for downstream bibliographic enrichment",
+            "complete": None,
+        })
 
     resolved: list[dict[str, Any]] = []
     first_party_observations_excluded = 0
@@ -2020,57 +2043,32 @@ def build_report(
         check["provider"] for check in web_checks if check.get("complete") is True
     ]
     web_enabled = bool(completed_web)
-    scholarly_checks = [
-        check for check in provider_checks
-        if check["provider"] in {"OpenAlex", "Crossref"} and check.get("enabled")
-    ]
-    scholarly_enabled = bool(scholarly_checks)
-    scholarly_complete = any(
-        check.get("complete") is True for check in scholarly_checks
-    )
-    completed_scholarly = [
-        check["provider"] for check in scholarly_checks
-        if check.get("complete") is True
-    ]
+    # Bibliographic indexes are not direct discovery providers in this collector.
+    scholarly_enabled = False
+    scholarly_complete = False
+    completed_scholarly: list[str] = []
     incomplete_providers = [
         check["provider"] for check in provider_checks
         if check.get("enabled") and check.get("complete") is False
     ]
-    if web_enabled and scholarly_complete:
-        coverage_level = "web-and-scholarly"
-    elif web_enabled:
-        coverage_level = "general-web-only"
-    elif scholarly_complete:
-        coverage_level = "scholarly-only"
-    else:
-        coverage_level = "no-complete-provider"
+    coverage_level = "general-web-only" if web_enabled else "no-complete-provider"
 
     if web_configured and not web_enabled:
         coverage_limitation = (
             "The configured general-web provider(s) did not complete all queries. "
             "This run has no complete general-web coverage."
         )
-    elif not web_configured and not scholarly_complete:
-        coverage_limitation = (
-            "General web search is disabled and no scholarly metadata provider "
-            "completed successfully. This run has no complete search coverage."
-        )
     elif not web_configured:
         coverage_limitation = (
-            "General web search is disabled because neither TAVILY_API_KEY nor "
-            "BRAVE_SEARCH_API_KEY is configured. This run is limited to scholarly "
-            "metadata indexes and is not a broad web scan."
-        )
-    elif not scholarly_complete:
-        coverage_limitation = (
-            f"The general-web scan completed through {', '.join(completed_web)}, "
-            "but neither scholarly metadata provider completed successfully."
+            "No general-web provider is configured. OpenAlex and Crossref are "
+            "intentionally excluded from direct discovery and are reserved for "
+            "downstream bibliographic enrichment after candidate identification."
         )
     elif incomplete_providers:
         coverage_limitation = (
-            f"The general-web scan completed through {', '.join(completed_web)} and "
-            f"scholarly coverage is available through {', '.join(completed_scholarly)}. "
-            f"Provider gaps remain: {', '.join(incomplete_providers)}. See provider checks for details."
+            f"General-web coverage completed through {', '.join(completed_web)}, "
+            f"but provider gaps remain: {', '.join(incomplete_providers)}. "
+            "See provider checks for details."
         )
     else:
         coverage_limitation = None
@@ -2079,11 +2077,9 @@ def build_report(
         {"source": check["provider"], "error": error}
         for check in provider_checks for error in check.get("errors", [])
     ]
-    # When Tavily is configured, its full completion is the acceptance criterion:
-    # scholarly providers are supplementary and must report their own gaps without
-    # turning a successful general-web scan into a failed workflow. In scholarly-only
-    # mode, at least one scholarly index must complete.
-    scan_complete = web_enabled if web_configured else scholarly_complete
+    # This collector is for general-web discovery only. Bibliographic indexes
+    # cannot substitute for an incomplete or unconfigured web search.
+    scan_complete = web_enabled
     scan_status = (
         "complete" if scan_complete and not errors
         else "complete-with-provider-gaps" if scan_complete
@@ -2118,6 +2114,9 @@ def build_report(
             "exact_url_and_identifier_matching": True,
             "provider_observations_are_deduplicated": True,
             "source_platforms_are_not_preselected": True,
+            "direct_discovery_providers": ["Tavily Search", "Brave Search (private discovery)"],
+            "openalex_crossref_direct_discovery": False,
+            "openalex_crossref_role": "downstream bibliographic enrichment only",
         },
         "classification_summary": classification_counts,
         "work_groups": work_groups,
@@ -2247,7 +2246,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         "## Editorial and provenance boundary",
         "",
         "- Search rankings and snippets are discovery signals only; inspect the primary source before assessing relevance.",
-        "- A match to an author name or a generic acronym is not sufficient by itself.",
+        "- A match to an author name, generic acronym, or unlinked concept anchor is not sufficient by itself.",
+        "- OpenAlex and Crossref are not queried for discovery; they are reserved for downstream bibliographic enrichment.",
         "- Exact DOI, canonical URL, or title matches are used for deduplication and existing-record lookup; topical similarity is not treated as identity.",
         "- A search result does not establish citation, independent review, endorsement, uptake, implementation, or a material semantic change.",
         "- Publication dates supplied by an index remain provisional until checked against the primary record.",
@@ -2283,7 +2283,6 @@ def main() -> int:
             research_genealogy=research_genealogy,
             tavily_api_key=os.environ.get("TAVILY_API_KEY"),
             brave_api_key=os.environ.get("BRAVE_SEARCH_API_KEY"),
-            openalex_api_key=os.environ.get("OPENALEX_API_KEY"),
         )
     except DiscoveryError as exc:
         print(str(exc), file=sys.stderr)
@@ -2302,8 +2301,8 @@ def main() -> int:
         return 1
     if not report["coverage"]["general_web_search_enabled"]:
         print(
-            "Discovery scan completed in scholarly-only mode; "
-            "configure TAVILY_API_KEY or BRAVE_SEARCH_API_KEY for general web search.",
+            "No complete general-web scan is available; configure "
+            "TAVILY_API_KEY or BRAVE_SEARCH_API_KEY.",
             file=sys.stderr,
         )
     print(

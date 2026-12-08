@@ -23,6 +23,10 @@ STRONG_TERMS = (
     "ontology of digital identity", "dan-beranek/dio-odi-reference-model",
     "dan-beranek/dio-odi-mcp",
 )
+SEED_PAGE_SIZE = 100
+DEFAULT_MAX_SEED_PAGES = 1200
+DEFAULT_CHECKPOINT_EVERY = 25
+SEED_CHECKPOINT_VERSION = "0.1.0"
 
 
 class ApiError(RuntimeError):
@@ -226,11 +230,135 @@ def project_summary(project: dict[str, Any], source: str, target_repositories: s
     }
 
 
-def collect_science(client: ApiClient, config: dict[str, Any], works: dict[str, Any], repos: dict[str, str], all_seeds: bool) -> dict[str, Any]:
+def write_seed_checkpoint(
+    path: Path,
+    seed_scan: dict[str, Any],
+    matched: dict[int | str, dict[str, Any]],
+    seed_matches: dict[int | str, list[dict[str, Any]]],
+) -> None:
+    """Atomically persist progress and identity matches, never the raw seed catalogue."""
+    checkpoint = {
+        "checkpoint_version": SEED_CHECKPOINT_VERSION,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "seed_scan": dict(seed_scan),
+        "identity_matched_projects": list(matched.values()),
+        "matching_search_seeds": {
+            str(project_id): evidence[:20]
+            for project_id, evidence in seed_matches.items()
+        },
+        "policy": {
+            "raw_catalogue_rows_retained": False,
+            "only_identity_relevant_seed_matches_retained": True,
+        },
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(checkpoint, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
+def restore_seed_checkpoint(value: dict[str, Any]) -> tuple[int, int, dict[int | str, dict[str, Any]], dict[int | str, list[dict[str, Any]]]]:
+    """Restore only the bounded identity-matched state from a prior checkpoint."""
+    if value.get("checkpoint_version") != SEED_CHECKPOINT_VERSION:
+        raise ApiError("local", "Unsupported or missing seed checkpoint version")
+    previous = value.get("seed_scan")
+    if not isinstance(previous, dict) or previous.get("catalog_exhausted") is True:
+        raise ApiError("local", "Seed checkpoint is not resumable")
+    next_page = previous.get("next_page")
+    pages_completed = previous.get("pages_completed_total")
+    records_seen = previous.get("records_seen_total")
+    if not isinstance(next_page, int) or next_page < 1:
+        raise ApiError("local", "Seed checkpoint has no valid next_page")
+    if not isinstance(pages_completed, int) or pages_completed < 0:
+        raise ApiError("local", "Seed checkpoint has no valid pages_completed_total")
+    if not isinstance(records_seen, int) or records_seen < 0:
+        raise ApiError("local", "Seed checkpoint has no valid records_seen_total")
+
+    matched: dict[int | str, dict[str, Any]] = {}
+    for item in value.get("identity_matched_projects", []):
+        if not isinstance(item, dict) or item.get("project_id") is None:
+            continue
+        matched[item["project_id"]] = item
+
+    seed_matches: dict[int | str, list[dict[str, Any]]] = {}
+    raw_matches = value.get("matching_search_seeds", {})
+    if isinstance(raw_matches, dict):
+        for raw_project_id, evidence in raw_matches.items():
+            project_id: int | str = (
+                int(raw_project_id) if str(raw_project_id).isdigit() else str(raw_project_id)
+            )
+            if isinstance(evidence, list):
+                seed_matches[project_id] = [
+                    item for item in evidence if isinstance(item, dict)
+                ][:20]
+    return next_page, pages_completed, matched, seed_matches
+
+
+def collect_science(
+    client: ApiClient,
+    config: dict[str, Any],
+    works: dict[str, Any],
+    repos: dict[str, str],
+    all_seeds: bool,
+    *,
+    max_seed_pages: int = DEFAULT_MAX_SEED_PAGES,
+    checkpoint_every: int = DEFAULT_CHECKPOINT_EVERY,
+    checkpoint_path: Path | None = None,
+    resume_state: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     repo_set = set(repos)
     matched: dict[int | str, dict[str, Any]] = {}
     seed_matches: dict[int | str, list[dict[str, Any]]] = {}
     errors: list[str] = []
+    seed_start_page = 1
+    pages_completed_before_run = 0
+    records_seen_before_run = 0
+
+    if not 1 <= max_seed_pages <= 5000:
+        raise ApiError("local", "max_seed_pages must be between 1 and 5000")
+    if checkpoint_every < 1:
+        raise ApiError("local", "checkpoint_every must be at least 1")
+
+    seed_scan: dict[str, Any] = {
+        "enabled": all_seeds,
+        "page_size": SEED_PAGE_SIZE,
+        "max_pages_this_run": max_seed_pages if all_seeds else 0,
+        "pages_requested_this_run": 0,
+        "pages_completed_this_run": 0,
+        "pages_completed_total": 0,
+        "records_seen_this_run": 0,
+        "records_seen_total": 0,
+        "start_page": 1,
+        "last_page": None,
+        "next_page": None if not all_seeds else 1,
+        "stop_reason": "not_requested" if not all_seeds else "not_started",
+        "catalog_exhausted": None if not all_seeds else False,
+        "limit_reached": False,
+        "resumed": False,
+        "checkpoint_file": str(checkpoint_path.name) if checkpoint_path else None,
+    }
+
+    if resume_state is not None:
+        if not all_seeds:
+            raise ApiError("local", "--resume-checkpoint requires --all-seeds")
+        seed_start_page, pages_completed_before_run, matched, seed_matches = restore_seed_checkpoint(resume_state)
+        previous_scan = resume_state["seed_scan"]
+        records_seen_before_run = int(previous_scan["records_seen_total"])
+        seed_scan.update({
+            "start_page": seed_start_page,
+            "next_page": seed_start_page,
+            "pages_completed_total": pages_completed_before_run,
+            "records_seen_total": records_seen_before_run,
+            "resumed": True,
+            "resumed_from_pages": pages_completed_before_run,
+        })
+
+    def checkpoint() -> None:
+        if checkpoint_path is not None and all_seeds:
+            write_seed_checkpoint(checkpoint_path, seed_scan, matched, seed_matches)
 
     def add(project: dict[str, Any], source: str) -> None:
         item = project_summary(project, source, repo_set)
@@ -312,15 +440,44 @@ def collect_science(client: ApiClient, config: dict[str, Any], works: dict[str, 
             errors.append(f"Science software search: {exc}")
 
     if all_seeds:
-        page = 1
-        while page <= 1200:
+        page = seed_start_page
+        seed_scan["stop_reason"] = "page_budget_reached"
+        while seed_scan["pages_requested_this_run"] < max_seed_pages:
+            seed_scan["pages_requested_this_run"] += 1
             try:
-                rows = client.get("projects/search_seeds", {"page": page, "per_page": 100})
+                rows = client.get(
+                    "projects/search_seeds",
+                    {"page": page, "per_page": SEED_PAGE_SIZE},
+                )
             except ApiError as exc:
                 errors.append(f"Science search-seeds page {page}: {exc}")
+                seed_scan["stop_reason"] = "request_error"
+                seed_scan["next_page"] = page
                 break
-            if not isinstance(rows, list) or not rows:
+
+            seed_scan["pages_completed_this_run"] += 1
+            seed_scan["pages_completed_total"] = (
+                pages_completed_before_run + seed_scan["pages_completed_this_run"]
+            )
+            seed_scan["last_page"] = page
+
+            if not isinstance(rows, list):
+                errors.append(f"Science search-seeds page {page}: invalid response shape (expected an array)")
+                seed_scan["stop_reason"] = "invalid_response"
+                seed_scan["next_page"] = page
                 break
+
+            if not rows:
+                seed_scan["stop_reason"] = "empty_page"
+                seed_scan["catalog_exhausted"] = True
+                seed_scan["next_page"] = None
+                break
+
+            seed_scan["records_seen_this_run"] += len(rows)
+            seed_scan["records_seen_total"] = (
+                records_seen_before_run + seed_scan["records_seen_this_run"]
+            )
+
             for row in rows:
                 if not isinstance(row, dict):
                     continue
@@ -341,9 +498,41 @@ def collect_science(client: ApiClient, config: dict[str, Any], works: dict[str, 
                         "science_score": row.get("science_score"),
                         "source": "search_seeds_identity_match",
                     })
-            if len(rows) < 100:
+
+            if len(rows) < SEED_PAGE_SIZE:
+                seed_scan["stop_reason"] = "short_page"
+                seed_scan["catalog_exhausted"] = True
+                seed_scan["next_page"] = None
                 break
+
             page += 1
+            seed_scan["next_page"] = page
+            if seed_scan["pages_completed_this_run"] % checkpoint_every == 0:
+                checkpoint()
+                print(
+                    "Science Search Seeds checkpoint: "
+                    f"pages={seed_scan['pages_completed_total']} "
+                    f"records={seed_scan['records_seen_total']} "
+                    f"next_page={seed_scan['next_page']} "
+                    f"identity_projects={len(seed_matches)}",
+                    flush=True,
+                )
+        else:
+            seed_scan["stop_reason"] = "page_budget_reached"
+            seed_scan["limit_reached"] = True
+            seed_scan["catalog_exhausted"] = False
+
+        if seed_scan["catalog_exhausted"] is None:
+            seed_scan["catalog_exhausted"] = False
+        checkpoint()
+        print(
+            "Science Search Seeds stopped: "
+            f"reason={seed_scan['stop_reason']} "
+            f"pages={seed_scan['pages_completed_total']} "
+            f"records={seed_scan['records_seen_total']} "
+            f"next_page={seed_scan['next_page']}",
+            flush=True,
+        )
 
     for project_id, item in list(matched.items()):
         if "context" not in item:
@@ -379,13 +568,18 @@ def collect_science(client: ApiClient, config: dict[str, Any], works: dict[str, 
         if "search_seeds_identity_match" not in sources:
             sources.append("search_seeds_identity_match")
 
+    scan_complete = (
+        not all_seeds or seed_scan.get("catalog_exhausted") is True
+    )
+    status = "complete" if not errors and scan_complete else "partial"
     return {
-        "status": "complete" if not errors else "partial",
+        "status": status,
         "request_count": client.requests,
         "not_found_count": client.not_found,
         "identity_matched_projects": sorted(matched.values(), key=lambda item: str(item.get("project_id"))),
         "full_seed_scan": all_seeds,
         "seed_projects_with_identity_matches": len(seed_matches),
+        "seed_scan": seed_scan,
         "errors": errors,
     }
 
@@ -519,8 +713,21 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Science API: **{report['science']['status']}** ({report['science']['request_count']} requests)",
         f"- Papers API: **{report['papers']['status']}** ({report['papers']['request_count']} requests)",
         f"- Full Science search-seed scan: **{'enabled' if report['science']['full_seed_scan'] else 'not run'}**", "",
-        "## Science identity matches", "",
     ]
+    seed_scan = report["science"].get("seed_scan", {})
+    if seed_scan.get("enabled"):
+        lines.extend([
+            f"- Seed-scan status: **{'catalog exhausted' if seed_scan.get('catalog_exhausted') else 'partial / checkpointed'}**",
+            f"- Pages completed: **{seed_scan.get('pages_completed_total', 0)}** (this run: {seed_scan.get('pages_completed_this_run', 0)})",
+            f"- Records seen: **{seed_scan.get('records_seen_total', 0)}**",
+            f"- Stop reason: **{seed_scan.get('stop_reason', 'unknown')}**",
+            f"- Next page: **{seed_scan.get('next_page') if seed_scan.get('next_page') is not None else 'none'}**",
+            f"- Checkpoint: **{seed_scan.get('checkpoint_file') or 'not written'}**",
+            "",
+        ])
+    lines.extend([
+        "## Science identity matches", "",
+    ])
     projects = report["science"]["identity_matched_projects"]
     if not projects:
         lines.append("No DIO/ODI identity-matched project was returned by this run.")
@@ -568,11 +775,23 @@ def render_markdown(report: dict[str, Any]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="ecosyste-ms-output")
-    parser.add_argument("--all-seeds", action="store_true", help="Paginate all live Science Search Seeds and retain only strong DIO/ODI identity matches.")
+    parser.add_argument("--all-seeds", action="store_true", help="Paginate the live Science Search Seeds catalogue and retain only strong DIO/ODI identity matches.")
+    parser.add_argument("--max-seed-pages", type=int, default=DEFAULT_MAX_SEED_PAGES,
+                        help="Maximum number of seed pages to request in this run (1-5000).")
+    parser.add_argument("--checkpoint-every", type=int, default=DEFAULT_CHECKPOINT_EVERY,
+                        help="Write a resumable checkpoint every N completed pages.")
+    parser.add_argument("--resume-checkpoint", type=Path,
+                        help="Resume a seed scan from a prior seed-scan-checkpoint.json file.")
     parser.add_argument("--max-canonical-papers", type=int, default=30)
     args = parser.parse_args()
     if not 1 <= args.max_canonical_papers <= 30:
         parser.error("--max-canonical-papers must be between 1 and 30")
+    if not 1 <= args.max_seed_pages <= 5000:
+        parser.error("--max-seed-pages must be between 1 and 5000")
+    if args.checkpoint_every < 1:
+        parser.error("--checkpoint-every must be at least 1")
+    if args.resume_checkpoint and not args.all_seeds:
+        parser.error("--resume-checkpoint requires --all-seeds")
 
     config = read_json(CONFIG_PATH)
     works = read_json(ROOT / "metadata" / "works.json")
@@ -580,12 +799,30 @@ def main() -> int:
     science_client = ApiClient("Science", config["services"]["science"]["api_base"])
     papers_client = ApiClient("Papers", config["services"]["papers"]["api_base"])
 
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     try:
-        science = collect_science(science_client, config, works, repos, args.all_seeds)
+        resume_state = (
+            read_json(args.resume_checkpoint)
+            if args.resume_checkpoint else None
+        )
+        science = collect_science(
+            science_client, config, works, repos, args.all_seeds,
+            max_seed_pages=args.max_seed_pages,
+            checkpoint_every=args.checkpoint_every,
+            checkpoint_path=output_dir / "seed-scan-checkpoint.json",
+            resume_state=resume_state,
+        )
     except ApiError as exc:
         science = {"status": "failed", "request_count": science_client.requests,
                    "not_found_count": science_client.not_found, "identity_matched_projects": [],
                    "full_seed_scan": args.all_seeds, "seed_projects_with_identity_matches": 0,
+                   "seed_scan": {
+                       "enabled": args.all_seeds, "stop_reason": "fatal_error",
+                       "catalog_exhausted": False, "next_page": None,
+                       "pages_completed_total": 0, "pages_completed_this_run": 0,
+                       "records_seen_total": 0, "records_seen_this_run": 0,
+                   },
                    "errors": [str(exc)]}
     try:
         papers = collect_papers(papers_client, works, repos, args.max_canonical_papers)
@@ -608,8 +845,6 @@ def main() -> int:
         "science": science, "papers": papers,
     }
 
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "ecosyste-ms-candidates.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output_dir / "ecosyste-ms-candidates.md").write_text(render_markdown(report), encoding="utf-8")
     print(json.dumps({
@@ -617,7 +852,9 @@ def main() -> int:
         "science_identity_matches": len(science["identity_matched_projects"]),
         "papers_mentioning_software": len(papers["papers_mentioning_dio_odi_software"]),
         "canonical_papers_with_software_mentions": len(papers["canonical_work_software_context"]),
-        "full_seed_scan": args.all_seeds, "output_dir": str(output_dir),
+        "full_seed_scan": args.all_seeds,
+        "seed_scan": science.get("seed_scan", {}),
+        "output_dir": str(output_dir),
     }, ensure_ascii=False))
     return 0
 
