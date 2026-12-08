@@ -79,5 +79,118 @@ class EcosysteMsDiscoveryTests(unittest.TestCase):
         self.assertEqual(result["https://github.com/dan-beranek/dio-odi-mcp"], "mcp-server")
 
 
+    def test_seed_scan_page_budget_is_explicit_and_checkpointed(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        repository = "https://github.com/dan-beranek/dio-odi-reference-model"
+
+        class FakeClient:
+            def __init__(self):
+                self.requests = 0
+                self.not_found = 0
+
+            def get(self, path="", params=None):
+                self.requests += 1
+                if path == "projects/search_seeds":
+                    page = params["page"]
+                    return [{"project_id": page * 100 + i, "seeds": []} for i in range(100)]
+                return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint_path = Path(tmp) / "seed-scan-checkpoint.json"
+            report = collector.collect_science(
+                FakeClient(),
+                {"services": {"science": {"project_ids": []}}},
+                {"works": []},
+                {repository: "reference-model"},
+                True,
+                max_seed_pages=2,
+                checkpoint_every=1,
+                checkpoint_path=checkpoint_path,
+            )
+
+            scan = report["seed_scan"]
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(scan["pages_completed_total"], 2)
+            self.assertEqual(scan["records_seen_total"], 200)
+            self.assertEqual(scan["stop_reason"], "page_budget_reached")
+            self.assertFalse(scan["catalog_exhausted"])
+            self.assertTrue(scan["limit_reached"])
+            self.assertEqual(scan["next_page"], 3)
+            self.assertTrue(checkpoint_path.exists())
+
+            saved = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["seed_scan"]["next_page"], 3)
+            self.assertFalse(saved["policy"]["raw_catalogue_rows_retained"])
+
+    def test_seed_scan_resumes_from_checkpoint_and_detects_short_final_page(self):
+        import tempfile
+        from pathlib import Path
+
+        repository = "https://github.com/dan-beranek/dio-odi-reference-model"
+
+        class FakeClient:
+            def __init__(self, rows):
+                self.rows = rows
+                self.requests = 0
+                self.not_found = 0
+
+            def get(self, path="", params=None):
+                self.requests += 1
+                if path == "projects/search_seeds":
+                    return self.rows.get(params["page"], [])
+                return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            first_checkpoint = Path(tmp) / "first-checkpoint.json"
+            matching_row = {
+                "project_id": 1667772,
+                "repository_url": repository,
+                "seeds": [{"value": repository, "normalized_value": repository}],
+            }
+            first_rows = [matching_row] + [
+                {"project_id": 2000 + i, "seeds": []} for i in range(99)
+            ]
+            first = collector.collect_science(
+                FakeClient({1: first_rows}),
+                {"services": {"science": {"project_ids": []}}},
+                {"works": []},
+                {repository: "reference-model"},
+                True,
+                max_seed_pages=1,
+                checkpoint_every=1,
+                checkpoint_path=first_checkpoint,
+            )
+            self.assertEqual(first["seed_scan"]["stop_reason"], "page_budget_reached")
+            self.assertEqual(first["seed_scan"]["next_page"], 2)
+
+            resume_state = collector.read_json(first_checkpoint)
+            second = collector.collect_science(
+                FakeClient({2: [{"project_id": 3000 + i, "seeds": []} for i in range(12)]}),
+                {"services": {"science": {"project_ids": []}}},
+                {"works": []},
+                {repository: "reference-model"},
+                True,
+                max_seed_pages=3,
+                checkpoint_every=1,
+                checkpoint_path=Path(tmp) / "resumed-checkpoint.json",
+                resume_state=resume_state,
+            )
+
+            self.assertEqual(second["status"], "complete")
+            self.assertTrue(second["seed_scan"]["resumed"])
+            self.assertEqual(second["seed_scan"]["pages_completed_total"], 2)
+            self.assertEqual(second["seed_scan"]["records_seen_total"], 112)
+            self.assertEqual(second["seed_scan"]["stop_reason"], "short_page")
+            self.assertTrue(second["seed_scan"]["catalog_exhausted"])
+            self.assertIsNone(second["seed_scan"]["next_page"])
+            self.assertEqual(second["seed_projects_with_identity_matches"], 1)
+            self.assertEqual(
+                second["identity_matched_projects"][0]["project_id"], 1667772
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
