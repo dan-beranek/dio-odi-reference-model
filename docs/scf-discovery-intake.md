@@ -10,12 +10,12 @@ The query profile in discovery/query-profile.json supplies an explicit set of ou
 
 - Digital Identity Optimization (DIO), Ontology of Digital Identity (ODI), and Beránek Digital Identity Optimization are sent without search operators;
 - "DIO/ODI" and "dio-odi" are sent as exact-phrase queries;
-- the author's ORCID, the distinctive concepts "Semantic Connectome" and "Reconstruction Failure Modes", selected canonical work titles, and the works' own DOI/arXiv identifiers supplement those identity queries;
+- the author's ORCID, the distinctive concept "Semantic Connectome", selected canonical work titles, and the works' own DOI/arXiv identifiers supplement those identity queries;
 - "The Match Is Easy, the Merge Is Not" is explicitly excluded from the work-title query set.
 
 The identity phrases used later for candidate relevance matching remain distinct from the literal outbound query strings. The query builder preserves punctuation and quotation marks so that DIO/ODI and dio-odi remain separate forms. A small, explicit relationship-query set supplements those anchors with queries for third-party registry/vocabulary records, implementation/application traces, and independent citations or reviews. These are relationship intents, not preferred platforms.
 
-The profile can be extended when the identity vocabulary changes. Work-title queries are derived from the work registry rather than duplicated as another manually maintained publication inventory. A small number of distinctive concept anchors are selected deliberately; the engine does not send every generic keyword to a search provider. Provider-specific extensions can be kept separate from the shared query set: `brave_only_queries` is appended only to Brave Search requests and is never passed to Tavily, OpenAlex, or Crossref.
+The profile can be extended when the identity vocabulary changes. Work-title queries are derived from the work registry rather than duplicated as another manually maintained publication inventory. Concept anchors are deliberately narrow: a topical anchor by itself is not enough to admit a candidate; it must be corroborated by a core DIO/ODI identity phrase, a known work/identifier, or the canonical ORCID. Provider-specific extensions remain separate from the shared query set: `brave_only_queries` is appended only to Brave Search requests and is never passed to Tavily or to bibliographic metadata services.
 
 ## Search providers
 
@@ -23,8 +23,7 @@ The collector uses adapters rather than a platform allowlist:
 
 - **Tavily Search** provides general indexed-web discovery and retains its current review-candidate metadata path. Configure the repository Actions secret TAVILY_API_KEY to enable it.
 - **Brave Search API** provides a second general-web index. Configure the repository Actions secret BRAVE_SEARCH_API_KEY to enable it. Brave queries add the operator `NOT site:danielberanek.cz`; Tavily receives the native `exclude_domains: ["danielberanek.cz"]` filter. The collector also rejects first-party result URLs locally across all providers, including scholarly metadata adapters, and includes subdomains. Brave responses are used only transiently to obtain candidate URLs; the collector does not retain or publish Brave titles, snippets, ranking, scores, or per-candidate query provenance. Each URL is fetched directly from its public source page, with redirect and public-IP validation. Only metadata and a short description parsed from that independently fetched page can enter the review report. Search request bodies and raw responses are not written to workflow logs, summaries, or artifacts.
-- **OpenAlex** searches scholarly works and author/work metadata. Basic queries are available without a key; an optional OPENALEX_API_KEY Actions secret can be supplied for the account's larger daily budget.
-- **Crossref** searches registered scholarly metadata through the public Works API. The collector uses the public author contact in metadata/works.json as its polite-pool mailto parameter.
+- **OpenAlex and Crossref are not queried by this discovery collector.** They are reserved for a separate downstream bibliographic enrichment/verification step after a candidate has been discovered through a general-web or structured-source path. Their bibliographic coverage must not be used as a substitute for broad external-web discovery.
 
 The collector uses two distinct general-web handling paths. Tavily's existing path retains short search-result snippets for review. Brave's private-discovery path treats Search API URLs only as transient locators: its search-result title, text, ranking, score, and result metadata are discarded in memory after the locator is used to fetch the original public HTML page. The page fetcher accepts only HTTP(S) HTML, rejects destinations resolving to non-public IP addresses (including redirect targets), and limits response size and request time. Candidate titles, dates, and short descriptions for this path are parsed from the fetched source page, not copied from Brave. The shared canonical query profile remains the query source; per-candidate Brave query provenance is not retained. The collector does not scrape social-network interfaces or infer platform support. First-party exclusion is applied at the provider API where supported and repeated locally against returned source URLs so that subdomains and results from providers without domain-filter parameters are also excluded.
 
@@ -32,11 +31,9 @@ The workflow runs daily at 07:17 UTC and can also be started manually. Search qu
 
 ## Provider failure isolation
 
-Each provider is evaluated independently and its query count, returned observations, completion state, and errors remain visible in the report.
+Each enabled general-web provider is evaluated independently; query counts, observations, completion state, and errors remain visible in the report. At least one configured general-web provider must complete for the run to claim discovery coverage. If one web provider completes while another fails, the report marks the scan complete with provider gaps.
 
-When Tavily is configured, a fully completed Tavily scan is the workflow's acceptance criterion. An unavailable supplemental scholarly provider (for example, OpenAlex returning HTTP 429) is reported as a provider gap but does not mark the completed general-web scan as failed. The coverage label distinguishes web-and-scholarly from general-web-only when neither scholarly index completes.
-
-When Tavily is not configured, the run remains scholarly-only and requires at least one scholarly metadata provider to complete. If no enabled provider completes, the workflow fails rather than presenting an empty or partial run as a successful scan.
+If neither Tavily nor Brave is configured or completes, the scan is incomplete. OpenAlex and Crossref are explicitly disabled in this workflow and cannot make an otherwise empty discovery run appear successful. Their use is deferred to downstream bibliographic enrichment of already-discovered candidates.
 
 ## Ecosyste.ms structured software discovery
 
@@ -58,7 +55,7 @@ Each deduplicated candidate receives a separate discovery class. This is a triag
 - **external-registry-or-application** — a third-party registry-like record or a page suggesting an implementation or application, both requiring primary-source verification;
 - **unattributed-or-ambiguous** — an identity-related result for which available metadata does not establish authorship or ownership, including a reference to a canonical work whose source authorship is unknown.
 
-Authorship is considered explicit only when OpenAlex or Crossref supplies an author list. A page URL on a known first-party domain, a GitHub Pages hostname matching the canonical repository owner, an author-confirmed distribution URL, an ORCID profile, or an account slug matching canonical metadata can identify author-associated traces; account-slug matches are deliberately lower confidence. A search snippet mentioning the author is not itself treated as authorship.
+Authorship is considered explicit only when the independently fetched primary page supplies author metadata or another canonical source provides a reviewed attribution. A page URL on a known first-party domain, a GitHub Pages hostname matching the canonical repository owner, an author-confirmed distribution URL, an ORCID profile, or an account slug matching canonical metadata can identify author-associated traces; account-slug matches are deliberately lower confidence. A search snippet mentioning the author is not itself treated as authorship.
 
 The report includes a class summary and clusters separate records under linked canonical work IDs. A cluster does not merge distinct DOI records: it shows that different platform records may represent distributions or versions of one canonical work. Each record retains its own persistent identifier and observed URLs.
 
@@ -101,6 +98,6 @@ Reports are uploaded as GitHub Actions artifacts for 30 days and the Markdown re
 
 Zenodo record landing pages are matched to registered Zenodo DOIs through their numeric record IDs. This prevents already registered archived versions from reappearing as new review candidates merely because a search provider returned the `zenodo.org/records/{id}` URL instead of the DOI URL.
 
-The collector is review-only. It does not assign SCF event IDs, classify semantic change, decide whether an event is material, establish a definitive event date, update the External Reception Registry or any other canonical registry, modify semantic-change-feed/events.json, increment the feed version, create an archive, open issues, or deploy the site. All discovered items remain candidates for editorial assessment against primary evidence. Brave Search responses are not published or archived; only metadata from independently fetched source pages can become Brave-discovered review candidates.
+The collector is review-only. It does not assign SCF event IDs, classify semantic change, decide whether an event is material, establish a definitive event date, update the External Reception Registry or any other canonical registry, modify semantic-change-feed/events.json, increment the feed version, create an archive, open issues, or deploy the site. All discovered items remain candidates for editorial assessment against primary evidence. Brave Search responses are not published or archived; only metadata from independently fetched source pages can become Brave-discovered review candidates. OpenAlex and Crossref are not direct discovery inputs.
 
 The workflow reads the canonical registries but does not make any changes to them. No search provider is treated as an authority for DIO/ODI identity or for the truth of a candidate's claims.
