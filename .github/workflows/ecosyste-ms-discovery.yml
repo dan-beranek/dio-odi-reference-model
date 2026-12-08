@@ -16,10 +16,19 @@ on:
   workflow_dispatch:
     inputs:
       all_seeds:
-        description: "Run the full live Science Search Seeds pagination (may take several minutes)"
+        description: "Run the live Science Search Seeds pagination"
         required: false
         default: false
         type: boolean
+      max_seed_pages:
+        description: "Maximum seed pages in this run (1-5000; 100 records per page)"
+        required: false
+        default: 1200
+        type: number
+      resume_run_id:
+        description: "Optional prior Ecosyste.ms run ID containing a seed-scan-checkpoint.json artifact"
+        required: false
+        type: string
   pull_request:
     paths:
       - "scripts/prepare_ecosyste_ms_candidates.py"
@@ -39,12 +48,22 @@ jobs:
   discover:
     name: Query Science and Papers read-only APIs
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - name: Check out canonical repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Download prior seed-scan checkpoint
+        if: github.event_name != 'pull_request' && inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ecosyste-ms-discovery-${{ inputs.resume_run_id }}
+          path: ecosyste-ms-resume
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.resume_run_id }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -59,10 +78,21 @@ jobs:
         env:
           ALL_SEEDS: ${{ inputs.all_seeds }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MAX_SEED_PAGES: ${{ inputs.max_seed_pages || '1200' }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id || '' }}
         run: |
           ARGS=()
-          if [ "$ALL_SEEDS" = "true" ] || [ "$EVENT_SCHEDULE" = "13 3 * * 0" ]; then
+          if [ "$ALL_SEEDS" = "true" ] || [ "$EVENT_SCHEDULE" = "13 3 * * 0" ] || [ -n "$RESUME_RUN_ID" ]; then
             ARGS+=(--all-seeds)
+          fi
+          ARGS+=(--max-seed-pages "$MAX_SEED_PAGES")
+          if [ -n "$RESUME_RUN_ID" ]; then
+            CHECKPOINT="ecosyste-ms-resume/seed-scan-checkpoint.json"
+            if [ ! -s "$CHECKPOINT" ]; then
+              echo "The selected run has no resumable seed-scan checkpoint." >&2
+              exit 1
+            fi
+            ARGS+=(--resume-checkpoint "$CHECKPOINT")
           fi
           python scripts/prepare_ecosyste_ms_candidates.py \
             --output-dir ecosyste-ms-output \
