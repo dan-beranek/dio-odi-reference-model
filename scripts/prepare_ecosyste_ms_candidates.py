@@ -254,7 +254,7 @@ def write_seed_checkpoint(
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(
-        json.dumps(checkpoint, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(checkpoint, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     temporary.replace(path)
@@ -727,7 +727,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         ])
     lines.extend([
         "## Science identity matches", "",
-    ]
+    ])
     projects = report["science"]["identity_matched_projects"]
     if not projects:
         lines.append("No DIO/ODI identity-matched project was returned by this run.")
