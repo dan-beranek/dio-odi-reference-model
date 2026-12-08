@@ -1366,7 +1366,11 @@ def resolve_result(
     # Concept-anchor queries are deliberately gated: a generic topical mention
     # cannot enter the review queue unless it is also connected to canonical
     # DIO/ODI identity, a known work/identifier, or the author's ORCID.
-    if query.get("group") == "concept-anchor" and "distinctive-concept-anchor" not in matched_signals:
+    if (
+        query.get("group") in {"concept-anchor", "private-discovery"}
+        and concept_anchor_matched
+        and "distinctive-concept-anchor" not in matched_signals
+    ):
         return None
 
     if (
