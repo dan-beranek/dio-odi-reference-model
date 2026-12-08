@@ -48,7 +48,7 @@ jobs:
   discover:
     name: Query Science and Papers read-only APIs
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Check out canonical repository
         uses: actions/checkout@v4
