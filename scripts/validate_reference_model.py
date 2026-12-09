@@ -222,6 +222,87 @@ def check_html_and_jsonld() -> tuple[int, int]:
     return len(html_files), script_count
 
 
+
+
+def check_dataset_jsonld() -> int:
+    """Require complete metadata on every Dataset embedded in public HTML."""
+    dataset_count = 0
+    creator_types = {"Person", "Organization"}
+
+    def walk(value, source: str, script_index: int) -> None:
+        nonlocal dataset_count
+        if isinstance(value, dict):
+            node_type = value.get("@type")
+            is_dataset = node_type == "Dataset" or (
+                isinstance(node_type, list) and "Dataset" in node_type
+            )
+            if is_dataset:
+                context = f"{source}, JSON-LD script {script_index}"
+                require(
+                    isinstance(value.get("name"), str) and bool(value["name"].strip()),
+                    f"Dataset is missing name: {context}",
+                )
+                require(
+                    isinstance(value.get("url"), str) and bool(value["url"].strip()),
+                    f"Dataset is missing url: {context}",
+                )
+                require(
+                    isinstance(value.get("description"), str)
+                    and bool(value["description"].strip()),
+                    f"Dataset is missing description: {context}",
+                )
+                license_value = value.get("license")
+                require(
+                    isinstance(license_value, str) and bool(license_value.strip()),
+                    f"Dataset is missing a license URL: {context}",
+                )
+
+                creators = value.get("creator")
+                if not isinstance(creators, list):
+                    creators = [creators]
+                valid_creator = any(
+                    isinstance(item, dict)
+                    and (
+                        item.get("@type") in creator_types
+                        or (
+                            isinstance(item.get("@type"), list)
+                            and bool(creator_types.intersection(item["@type"]))
+                        )
+                    )
+                    and isinstance(item.get("name"), str)
+                    and bool(item["name"].strip())
+                    for item in creators
+                )
+                require(
+                    valid_creator,
+                    f"Dataset is missing a named Person or Organization creator: {context}",
+                )
+                dataset_count += 1
+
+            for child in value.values():
+                walk(child, source, script_index)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child, source, script_index)
+
+    for path in sorted(ROOT.rglob("*.html")):
+        source = path.relative_to(ROOT).as_posix()
+        parser = HtmlAuditParser()
+        parser.feed(path.read_text(encoding="utf-8"))
+        parser.close()
+        for index, payload in enumerate(parser.jsonld_scripts, start=1):
+            try:
+                document = json.loads(payload)
+            except json.JSONDecodeError as exc:
+                raise AssertionError(
+                    f"Invalid embedded JSON-LD in {source}, script {index}: {exc}"
+                ) from exc
+            walk(document, source, index)
+
+    require(dataset_count > 0, "No schema.org Dataset entities were found in HTML")
+    return dataset_count
+
+
 def check_svg_files() -> int:
     files = sorted(ROOT.rglob("*.svg"))
     for path in files:
@@ -1379,6 +1460,7 @@ def main() -> int:
         counts["html_pages"] = html_count
         counts["homepage"] = check_site_homepage()
         counts["embedded_jsonld_scripts"] = jsonld_count
+        counts["embedded_dataset_entities"] = check_dataset_jsonld()
         counts["svg_files"] = check_svg_files()
         counts["sitemap_urls"] = check_sitemap()
         counts["local_links_checked"] = check_local_links()
