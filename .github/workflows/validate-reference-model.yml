@@ -35,6 +35,8 @@ jobs:
 
       - name: Run SCF discovery-candidate unit tests
         run: python -m unittest discover -s tests -p "test_scf_discovery_candidates.py" -v
+      - name: Run navigation rendering tests
+        run: python -m unittest discover -s tests -p "test_navigation_rendering.py" -v
 
       - name: Run SCF review-intake unit tests when present
         run: |
