@@ -1,8 +1,8 @@
 {
-  "feed_version": "0.1.15",
+  "feed_version": "0.1.16",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
-  "generated_on": "2026-11-26",
+  "generated_on": "2026-12-09",
   "title": "DIO/ODI Semantic Change Feed",
   "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, and agent-discovery milestones through 25 November 2026.",
   "author": {
@@ -4195,6 +4195,90 @@
       "lineage": {
         "related_to": [
           "SCF-2026-058"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-064",
+      "date": "2026-12-09",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "distributed",
+      "title": "TIB Terminology Service lists the DIO/ODI Reference Vocabulary",
+      "summary": "TIB Terminology Service (TIB TS) makes the DIO/ODI Reference Vocabulary discoverable through its terminology catalogue and assigns the record to the NFDIxCS collection. The listing identifies the resource as SKOS, gives Computer Science as its subject, and links the canonical vocabulary IRI and the GitHub-hosted VersionIRI. This extends external terminology-service discovery without changing the vocabulary itself.",
+      "scope": [
+        {
+          "component": "TIB Terminology Service record — DIO/ODI Reference Vocabulary",
+          "component_type": "external-terminology-service-record",
+          "uri": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
+          "role": "external-terminology-service-entry"
+        },
+        {
+          "component": "DIO/ODI Reference Vocabulary v0.2.2",
+          "component_type": "reference-vocabulary",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
+          "role": "listed-resource"
+        },
+        {
+          "component": "NFDIxCS collection",
+          "component_type": "external-terminology-collection",
+          "uri": "https://terminology.tib.eu/ts/ontologies?and=false&sortedBy=title&page=1&size=10&collection=NFDIxCS",
+          "role": "collection-assignment"
+        }
+      ],
+      "before": "The DIO/ODI Reference Vocabulary had external prefix/resolver integrations in BioRegistry and Semantic Farm and catalogue records in BARTOC and FAIRsharing, but no documented listing in the TIB Terminology Service.",
+      "after": "TIB Terminology Service lists the DIO/ODI Reference Vocabulary as a SKOS resource, assigns Computer Science as its subject and places it in the NFDIxCS collection. The listing exposes the canonical IRI and GitHub-hosted VersionIRI and states the CC BY 4.0 licence. Its HomePage field currently displays N/A; the canonical human-readable landing page has been identified as the value to request for that field.",
+      "preserved_invariants": [
+        "The canonical Reference Vocabulary IRI, namespace and concept identifiers remain unchanged.",
+        "The vocabulary remains a SKOS ConceptScheme and a component of the DIO/ODI Reference Model; the TIB listing does not create a separately archived Vocabulary work or DOI.",
+        "The NFDIxCS collection assignment is a TIB catalogue classification and does not imply consortium membership, partnership, endorsement or independent scholarly assessment.",
+        "The TIB record is a terminology-service catalogue entry, not a namespace-prefix registration, compact-identifier resolver or separately verified distribution copy.",
+        "The missing HomePage value is a TIB record-metadata issue; it does not indicate that the canonical HTML landing page is unavailable."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "DIO/ODI Reference Vocabulary v0.2.2",
+          "TIB Terminology Service",
+          "NFDIxCS terminology collection",
+          "External vocabulary discovery"
+        ],
+        "notes": "The event records an external terminology-service listing. The TIB HomePage field is currently blank; https://vocab.danielberanek.cz/dio-odi/ is the corresponding canonical HTML landing page and a correction is pending."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "registry",
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "The event is dated 9 December 2026, when TIB's confirmation email and the public record were reviewed. The email confirms that the vocabulary was made available in the service, but neither the email nor the displayed record provides a reliable creation/import timestamp. The date therefore records documentation, not an asserted upstream publication timestamp.",
+        "sources": [
+          {
+            "label": "TIB Terminology Service — DIO/ODI Reference Vocabulary",
+            "url": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
+            "role": "public-terminology-service-record"
+          },
+          {
+            "label": "TIB Terminology Service — NFDIxCS collection",
+            "url": "https://terminology.tib.eu/ts/ontologies?and=false&sortedBy=title&page=1&size=10&collection=NFDIxCS",
+            "role": "collection-assignment"
+          },
+          {
+            "label": "DIO/ODI Reference Vocabulary — canonical HTML landing page",
+            "url": "https://vocab.danielberanek.cz/dio-odi/",
+            "role": "proposed-tib-homepage-value"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-051",
+          "SCF-2026-053",
+          "SCF-2026-055",
+          "SCF-2026-061"
         ],
         "supersedes": [],
         "corrects": []
