@@ -27,6 +27,10 @@ The [Semantic Change Feed](https://vocab.danielberanek.cz/semantic-change-feed/)
 
 The live Reference Vocabulary is v0.2.2. The current archived Reference Model package is v0.9.0 (https://doi.org/10.5281/zenodo.24085589); its predecessor is v0.8.0 (https://doi.org/10.5281/zenodo.24056601).
 
+## External research-graph integration
+
+The [ORKG integration registry](integrations/orkg/README.md) maintains reviewed mappings between canonical DIO/ODI concept URIs and ORKG resources. The registry separates concept mappings from publication-resource mappings and records verification status and provenance. The Reference Vocabulary remains authoritative for concept identity; ORKG remains authoritative for ORKG resource identifiers and research-graph statements. New concepts discovered through ORKG work return to the Reference Vocabulary only after semantic review.
+
 ## Agent-facing MCP distribution
 
 The Reference Model is also exposed through a separate public, stateless, read-only Model Context Protocol server. **DIO/ODI MCP v0.1.5** Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state.
