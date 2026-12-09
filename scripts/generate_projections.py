@@ -1605,7 +1605,8 @@ def render_primary_navigation(metadata: dict, relative_path: str) -> str:
         seen_ids.add(item_id)
         attrs = [f'href="{esc(href)}"']
         if page_path in item.get("current_paths", []):
-            attrs.append('aria-current="page"')
+            current = "page" if page_path == href else "location"
+            attrs.append(f'aria-current="{current}"')
         target = item.get("target")
         if target:
             attrs.append(f'target="{esc(target)}"')
