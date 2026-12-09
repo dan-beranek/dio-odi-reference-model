@@ -361,8 +361,8 @@ def build_outputs() -> dict[str, str]:
         })
 
     selected_profiles.sort(key=lambda item: item["url"])
-    if len(selected_profiles) != 10:
-        raise ValueError(f"Expected exactly 10 Reference Model page profiles; found {len(selected_profiles)}")
+    if len(selected_profiles) != 12:
+        raise ValueError(f"Expected exactly 12 Reference Model page profiles; found {len(selected_profiles)}")
     if len({item["page_key"] for item in selected_profiles}) != len(selected_profiles):
         raise ValueError("Duplicate Reference Model page_key in canonical surface profiles")
     if len({item["url"] for item in selected_profiles}) != len(selected_profiles):
