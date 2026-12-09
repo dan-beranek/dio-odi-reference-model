@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.18",
+  "registry_version": "0.1.19",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-09",
+  "generated_on": "2026-12-10",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
   "maintainer": {
@@ -35,6 +35,11 @@
       "title": "The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions",
       "url": "https://doi.org/10.5281/zenodo.22416026",
       "version": "1.1.0"
+    },
+    {
+      "id": "mvdio",
+      "title": "Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity",
+      "url": "https://doi.org/10.5281/zenodo.23226205"
     },
     {
       "id": "reference-model",
@@ -2431,6 +2436,59 @@
           "role": "proposed-tib-homepage-value"
         }
       ]
+    },
+    {
+      "id": "deepdyve-mvdio-index-record",
+      "title": "Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity",
+      "url": "https://www.deepdyve.com/lp/unpaywall/minimum-viable-digital-identity-optimization-dio-from-adversarial-zDZBSxT78Q",
+      "platform": "DeepDyve",
+      "category": "research-discovery",
+      "content_kind": "paper-index-record",
+      "target_work_ids": [
+        "mvdio"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only; no scholarly citation or independent assessment asserted",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "DeepDyve",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "The supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record for the MVDIO publication. The underlying work matches the SSRN record for abstract 7582778 (DOI 10.2139/ssrn.7582778) and the canonical Zenodo v1.0.0 record (DOI 10.5281/zenodo.23226205). This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, or adoption.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "The DeepDyve URL is not version-pinned; the linked work identity matches the MVDIO publication.",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "underlying_ssrn_abstract_id": "7582778",
+        "underlying_ssrn_doi": "10.2139/ssrn.7582778",
+        "canonical_zenodo_doi": "10.5281/zenodo.23226205",
+        "page_extraction_status": "bot_blocked"
+      },
+      "evidence_sources": [
+        {
+          "title": "SSRN — MVDIO publication record",
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7582778",
+          "role": "primary-bibliographic-identity-and-abstract"
+        },
+        {
+          "title": "Zenodo — MVDIO v1.0.0 canonical record",
+          "url": "https://zenodo.org/records/23226205",
+          "role": "canonical-publication-record-and-versioned-identity"
+        }
+      ],
+      "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the SSRN primary record and canonical Zenodo archive. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, or endorsement.",
+      "provenance": {
+        "basis": "The author supplied the DeepDyve landing URL. Direct extraction of the page was blocked (bot_blocked) on 10 December 2026. The underlying work identity was matched to SSRN abstract 7582778 (DOI 10.2139/ssrn.7582778) and the canonical Zenodo MVDIO v1.0.0 record (DOI 10.5281/zenodo.23226205). No independent citation or analysis was observed.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
     }
   ]
 }
