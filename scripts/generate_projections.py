@@ -1578,6 +1578,57 @@ def update_sitemap(sitemap_text: str, changed_paths: set[str], generated_date: s
     return ET.tostring(tree, encoding="unicode", xml_declaration=True) + "\n"
 
 
+
+def render_primary_navigation(metadata: dict, relative_path: str) -> str:
+    """Render the shared site navigation from the canonical JSON metadata."""
+    navigation = metadata.get("site_navigation", {})
+    items = navigation.get("items", []) if isinstance(navigation, dict) else []
+    if not items:
+        raise ValueError("Canonical site_navigation.items must contain at least one item.")
+
+    normalized = relative_path.replace("\\\\", "/")
+    if normalized == "index.html":
+        page_path = "/"
+    elif normalized.endswith("/index.html"):
+        page_path = "/" + normalized[:-len("index.html")]
+    else:
+        page_path = "/" + normalized
+
+    links = []
+    seen_ids = set()
+    for item in items:
+        item_id = item.get("id")
+        label = item.get("label")
+        href = item.get("href")
+        if not item_id or item_id in seen_ids or not label or not href:
+            raise ValueError("Every site navigation item needs a unique id, label, and href.")
+        seen_ids.add(item_id)
+        attrs = [f'href="{esc(href)}"']
+        if page_path in item.get("current_paths", []):
+            attrs.append('aria-current="page"')
+        target = item.get("target")
+        if target:
+            attrs.append(f'target="{esc(target)}"')
+            if target == "_blank":
+                attrs.append('rel="noopener noreferrer"')
+        links.append(f'<a {" ".join(attrs)}>{esc(label)}</a>')
+    return '<nav class="site-nav" aria-label="Primary navigation">' + "".join(links) + "</nav>"
+
+
+PRIMARY_NAVIGATION_PATHS = (
+    "index.html",
+    "dio-odi/index.html",
+    "mappings/index.html",
+    "mappings/rag-pipeline/index.html",
+    "mappings/hem-dio/index.html",
+    "mappings/commit-boundary-policy/index.html",
+    "mappings/agentic-er-architecture/index.html",
+    "metadata/index.html",
+    "external-reception/index.html",
+    "research-genealogy/index.html",
+    "semantic-change-feed/index.html",
+)
+
 def build_outputs() -> dict[str, str]:
     registry = load_json(RECEPTION_JSON)
     feed = load_json(SCF_JSON)
@@ -1679,6 +1730,18 @@ def build_outputs() -> dict[str, str]:
     for relative_path in PERSON_PROJECTION_PATHS:
         current = outputs.get(relative_path, read_text(relative_path))
         outputs[relative_path] = project_person_identity(current, relative_path)
+
+    # Render one canonical primary navigation across all public site frontends.
+    for relative_path in PRIMARY_NAVIGATION_PATHS:
+        current = outputs.get(relative_path, read_text(relative_path))
+        projected = replace_once(
+            current,
+            r'<nav class="site-nav"[^>]*>.*?</nav>',
+            render_primary_navigation(metadata, relative_path),
+            f"Primary navigation: {relative_path}",
+        )
+        if projected != current:
+            outputs[relative_path] = projected
 
     # Project Dataset metadata across every public HTML page, not just the
     # currently known Dataset-bearing frontends. New Dataset nodes must have
