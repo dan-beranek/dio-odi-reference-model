@@ -969,6 +969,8 @@ def check_metadata() -> dict[str, int | str]:
         "mappings/commit-boundary-policy/index.html",
         "mappings/agentic-er-architecture/index.html",
         "metadata/index.html",
+        "research-genealogy/index.html",
+        "research-genealogy/foundations/index.html",
         "external-reception/index.html",
         "semantic-change-feed/index.html",
     ]
