@@ -11,6 +11,7 @@
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#arxivlens-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
+        <https://vocab.danielberanek.cz/external-reception/#deepdyve-commit-boundary-index-record>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#foorilla-commit-boundary-paper-profile>,
@@ -81,6 +82,40 @@
     schema:genre "mcp-directory-discovery" ;
     schema:name "DIO/ODI MCP — Cosmic MCP community directory listing"@en ;
     schema:url <https://cosmic-mcp.app/servers/gh-dan-beranek-dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#deepdyve-crisis-entity-resolution-index-record> a schema:CreativeWork ;
+    dcterms:source <https://doi.org/10.5281/zenodo.22416026> ;
+    schema:about <https://doi.org/10.5281/zenodo.22416026> ;
+    schema:description "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the current Zenodo v1.1.0 record. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions"@en ;
+    schema:url <https://www.deepdyve.com/lp/unpaywall/the-crisis-of-entity-resolution-in-heterogeneous-ai-environments-data-7Ly30jzVD3> .
+
+<https://vocab.danielberanek.cz/external-reception/#deepdyve-dio-conceptual-framework-index-record> a schema:CreativeWork ;
+    dcterms:source <https://doi.org/10.5281/zenodo.23305929> ;
+    schema:about <https://doi.org/10.5281/zenodo.23305929> ;
+    schema:description "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the current Zenodo v1.1.0 record. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search"@en ;
+    schema:url <https://www.deepdyve.com/lp/unpaywall/digital-identity-optimization-dio-a-conceptual-framework-for-entity-QFbyJtPw3Y> .
+
+<https://vocab.danielberanek.cz/external-reception/#deepdyve-mvdio-index-record> a schema:CreativeWork ;
+    dcterms:source <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7582778>,
+        <https://zenodo.org/records/23226205> ;
+    schema:about <https://doi.org/10.5281/zenodo.23226205> ;
+    schema:description "The supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record for the MVDIO publication. The underlying work matches the SSRN record for abstract 7582778 (DOI 10.2139/ssrn.7582778) and the canonical Zenodo v1.0.0 record (DOI 10.5281/zenodo.23226205). This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, or adoption."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity"@en ;
+    schema:url <https://www.deepdyve.com/lp/unpaywall/minimum-viable-digital-identity-optimization-dio-from-adversarial-zDZBSxT78Q> .
+
+<https://vocab.danielberanek.cz/external-reception/#deepdyve-taxonomic-note-index-record> a schema:CreativeWork ;
+    dcterms:source <https://doi.org/10.5281/zenodo.23269323>,
+        <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7590979> ;
+    schema:about <https://doi.org/10.5281/zenodo.23269323> ;
+    schema:description "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the Zenodo v1.0.0 record and SSRN abstract 7590979. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO"@en ;
+    schema:url <https://www.deepdyve.com/lp/unpaywall/from-entity-resolution-anomalies-to-reconstruction-failure-modes-a-s19R4LI5ln> .
 
 <https://vocab.danielberanek.cz/external-reception/#ecosystems-science-dio-odi-reference-model-index> a schema:CreativeWork ;
     dcterms:source <https://github.com/dan-beranek/dio-odi-reference-model>,
@@ -225,6 +260,11 @@
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#cosmic-mcp-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#deepdyve-commit-boundary-index-record>,
+        <https://vocab.danielberanek.cz/external-reception/#deepdyve-crisis-entity-resolution-index-record>,
+        <https://vocab.danielberanek.cz/external-reception/#deepdyve-dio-conceptual-framework-index-record>,
+        <https://vocab.danielberanek.cz/external-reception/#deepdyve-mvdio-index-record>,
+        <https://vocab.danielberanek.cz/external-reception/#deepdyve-taxonomic-note-index-record>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#dou-commit-boundary-v1-profile>,
         <https://vocab.danielberanek.cz/external-reception/#ecosystems-science-dio-odi-reference-model-index>,
@@ -308,6 +348,15 @@
     schema:genre "technical-analysis" ;
     schema:name "Why an Identity Hypothesis Is Not Permission to Merge"@en ;
     schema:url <https://sgtcho.com/en/paper/2610-37407-constraining-the-commit-boundary-a-dio-odi-informed-authorization-guardrail-for-agentic-entity-resol.html> .
+
+<https://vocab.danielberanek.cz/external-reception/#deepdyve-commit-boundary-index-record> a schema:CreativeWork ;
+    dcterms:source <https://arxiv.org/abs/2610.37407>,
+        <https://doi.org/10.5281/zenodo.23580733> ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the Zenodo v1.0.0 record and arXiv:2610.37407. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text."@en ;
+    schema:genre "research-discovery" ;
+    schema:name "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution"@en ;
+    schema:url <https://www.deepdyve.com/lp/unpaywall/constraining-the-commit-boundary-a-dio-odi-informed-authorization-AUzcVaNe1r> .
 
 <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile> a schema:CreativeWork ;
     cito:cites <https://arxiv.org/abs/2610.37407v2> ;
