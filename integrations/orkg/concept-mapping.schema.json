@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vocab.danielberanek.cz/metadata/orkg-concept-mapping.schema.json",
+  "$id": "https://vocab.danielberanek.cz/integrations/orkg/concept-mapping.schema.json",
   "title": "DIO/ODI–ORKG Concept Mapping Registry",
   "type": "object",
   "additionalProperties": false,
