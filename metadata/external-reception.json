@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.19",
+  "registry_version": "0.1.20",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -68,6 +68,18 @@
       "concept_doi": "https://doi.org/10.5281/zenodo.24123228",
       "previous_version": "0.1.1",
       "previous_version_doi": "https://doi.org/10.5281/zenodo.24123229"
+    },
+    {
+      "id": "dio-conceptual-framework",
+      "title": "Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search",
+      "url": "https://doi.org/10.5281/zenodo.23305929",
+      "version": "1.1.0"
+    },
+    {
+      "id": "taxonomic-note",
+      "title": "From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO",
+      "url": "https://doi.org/10.5281/zenodo.23269323",
+      "version": "1.0.0"
     }
   ],
   "categories": [
@@ -2486,6 +2498,196 @@
       "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the SSRN primary record and canonical Zenodo archive. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, or endorsement.",
       "provenance": {
         "basis": "The author supplied the DeepDyve landing URL. Direct extraction of the page was blocked (bot_blocked) on 10 December 2026. The underlying work identity was matched to SSRN abstract 7582778 (DOI 10.2139/ssrn.7582778) and the canonical Zenodo MVDIO v1.0.0 record (DOI 10.5281/zenodo.23226205). No independent citation or analysis was observed.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "deepdyve-dio-conceptual-framework-index-record",
+      "title": "Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search",
+      "url": "https://www.deepdyve.com/lp/unpaywall/digital-identity-optimization-dio-a-conceptual-framework-for-entity-QFbyJtPw3Y",
+      "platform": "DeepDyve",
+      "category": "research-discovery",
+      "content_kind": "paper-index-record",
+      "target_work_ids": [
+        "dio-conceptual-framework"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only; no scholarly citation or independent assessment asserted",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "DeepDyve",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the current Zenodo v1.1.0 record. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "The DeepDyve URL is not version-pinned; the linked work is associated with the canonical work identity and versioned record listed in the evidence sources.",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "canonical_zenodo_doi": "10.5281/zenodo.23305929",
+        "canonical_version": "1.1.0",
+        "page_extraction_status": "bot_blocked"
+      },
+      "evidence_sources": [
+        {
+          "title": "Zenodo — canonical publication record",
+          "url": "https://doi.org/10.5281/zenodo.23305929",
+          "role": "canonical-publication-identity-and-version"
+        }
+      ],
+      "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the canonical record identified above. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, endorsement, or open access to the full text.",
+      "provenance": {
+        "basis": "The author supplied the DeepDyve landing URL. Direct extraction of the page was blocked (bot_blocked) on 10 December 2026. The publication identity was matched to the canonical Zenodo record (DOI 10.5281/zenodo.23305929) and the current Zenodo v1.1.0 record. No independent citation or analysis was observed.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "deepdyve-taxonomic-note-index-record",
+      "title": "From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO",
+      "url": "https://www.deepdyve.com/lp/unpaywall/from-entity-resolution-anomalies-to-reconstruction-failure-modes-a-s19R4LI5ln",
+      "platform": "DeepDyve",
+      "category": "research-discovery",
+      "content_kind": "paper-index-record",
+      "target_work_ids": [
+        "taxonomic-note"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only; no scholarly citation or independent assessment asserted",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "DeepDyve",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the Zenodo v1.0.0 record and SSRN abstract 7590979. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "The DeepDyve URL is not version-pinned; the linked work is associated with the canonical work identity and versioned record listed in the evidence sources.",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "canonical_zenodo_doi": "10.5281/zenodo.23269323",
+        "canonical_version": "1.0.0",
+        "underlying_ssrn_abstract_id": "7590979",
+        "page_extraction_status": "bot_blocked"
+      },
+      "evidence_sources": [
+        {
+          "title": "Zenodo — canonical publication record",
+          "url": "https://doi.org/10.5281/zenodo.23269323",
+          "role": "canonical-publication-identity-and-version"
+        }
+      ],
+      "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the canonical record identified above. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, endorsement, or open access to the full text.",
+      "provenance": {
+        "basis": "The author supplied the DeepDyve landing URL. Direct extraction of the page was blocked (bot_blocked) on 10 December 2026. The publication identity was matched to the canonical Zenodo record (DOI 10.5281/zenodo.23269323) and the Zenodo v1.0.0 record and SSRN abstract 7590979. No independent citation or analysis was observed.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "deepdyve-commit-boundary-index-record",
+      "title": "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+      "url": "https://www.deepdyve.com/lp/unpaywall/constraining-the-commit-boundary-a-dio-odi-informed-authorization-AUzcVaNe1r",
+      "platform": "DeepDyve",
+      "category": "research-discovery",
+      "content_kind": "paper-index-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only; no scholarly citation or independent assessment asserted",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "DeepDyve",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the Zenodo v1.0.0 record and arXiv:2610.37407. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "The DeepDyve URL is not version-pinned; the linked work is associated with the canonical work identity and versioned record listed in the evidence sources.",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "canonical_zenodo_doi": "10.5281/zenodo.23580733",
+        "canonical_version": "1.0.0",
+        "underlying_arxiv_id": "2610.37407",
+        "page_extraction_status": "bot_blocked"
+      },
+      "evidence_sources": [
+        {
+          "title": "Zenodo — canonical publication record",
+          "url": "https://doi.org/10.5281/zenodo.23580733",
+          "role": "canonical-publication-identity-and-version"
+        }
+      ],
+      "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the canonical record identified above. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, endorsement, or open access to the full text.",
+      "provenance": {
+        "basis": "The author supplied the DeepDyve landing URL. Direct extraction of the page was blocked (bot_blocked) on 10 December 2026. The publication identity was matched to the canonical Zenodo record (DOI 10.5281/zenodo.23580733) and the Zenodo v1.0.0 record and arXiv:2610.37407. No independent citation or analysis was observed.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "deepdyve-crisis-entity-resolution-index-record",
+      "title": "The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions",
+      "url": "https://www.deepdyve.com/lp/unpaywall/the-crisis-of-entity-resolution-in-heterogeneous-ai-environments-data-7Ly30jzVD3",
+      "platform": "DeepDyve",
+      "category": "research-discovery",
+      "content_kind": "paper-index-record",
+      "target_work_ids": [
+        "crisis-entity-resolution"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only; no scholarly citation or independent assessment asserted",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "DeepDyve",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "The author-supplied DeepDyve /lp/unpaywall/ URL identifies a platform landing record matching the publication title. The work identity was cross-checked against its canonical publication record and the current Zenodo v1.1.0 record. This is a discovery/indexing signal only; it does not evidence an independent citation, editorial assessment, scholarly analysis, endorsement, adoption, or open access to the full text.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "The DeepDyve URL is not version-pinned; the linked work is associated with the canonical work identity and versioned record listed in the evidence sources.",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "canonical_zenodo_doi": "10.5281/zenodo.22416026",
+        "canonical_version": "1.1.0",
+        "page_extraction_status": "bot_blocked"
+      },
+      "evidence_sources": [
+        {
+          "title": "Zenodo — canonical publication record",
+          "url": "https://doi.org/10.5281/zenodo.22416026",
+          "role": "canonical-publication-identity-and-version"
+        }
+      ],
+      "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the canonical record identified above. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, endorsement, or open access to the full text.",
+      "provenance": {
+        "basis": "The author supplied the DeepDyve landing URL. Direct extraction of the page was blocked (bot_blocked) on 10 December 2026. The publication identity was matched to the canonical Zenodo record (DOI 10.5281/zenodo.22416026) and the current Zenodo v1.1.0 record. No independent citation or analysis was observed.",
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       }
