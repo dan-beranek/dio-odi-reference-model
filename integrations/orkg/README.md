@@ -1,0 +1,75 @@
+# ORKG integration registry
+
+This directory maintains the bidirectional mapping between the DIO/ODI Reference Model and the Open Research Knowledge Graph (ORKG).
+
+## Authority boundaries
+
+- **Reference Vocabulary** is authoritative for DIO/ODI concept identity, preferred labels, definitions, vocabulary relations and canonical concept URIs.
+- **ORKG** is authoritative for its own resource identifiers and research-graph statements (papers, authors, research fields, citations and other scholarly relations).
+- **This registry** is the reviewed integration layer connecting those authorities. It does not redefine either side.
+
+A matching label is not sufficient to establish identity. A mapping is recorded only after the ORKG resource has been checked for semantic identity and its URI / resource identifier has been read back from ORKG.
+
+## Files
+
+- `concept-mapping.json`: canonical concept URI ↔ ORKG resource mapping.
+- `concept-mapping.schema.json`: JSON Schema for the mapping registry.
+- `README.md`: policy and workflow.
+
+The registry can later be generated or consumed by the ORKG publisher, validation scripts and the Reference Model frontend.
+
+## Mapping record
+
+Each concept mapping contains:
+
+- `concept_uri`: canonical URI from the Reference Vocabulary.
+- `preferred_label`: the vocabulary's preferred label, for human review.
+- `orkg_resource_id`: ORKG resource ID (for example `R123456`).
+- `orkg_resource_uri`: canonical ORKG resource URL.
+- `status`: `candidate`, `verified`, `deprecated` or `rejected`.
+- `verified_at`: date of the last successful ORKG read-back; required for `verified`.
+- `source_artifacts`: publications or artifacts supporting the concept identity.
+- `notes`: optional identity-resolution or scope notes.
+
+Publication resources are recorded separately from concept mappings. A paper resource must never be mistaken for a concept resource merely because its title contains a concept label.
+
+## Bidirectional workflow
+
+### Vocabulary → ORKG
+
+1. Read the canonical concept URI and preferred label from `vocabulary/dio-odi-skos.ttl`.
+2. Search ORKG for candidate resources.
+3. Resolve identity using URI, definition, class and provenance—not label alone.
+4. Reuse an existing ORKG resource if it is demonstrably the same concept; otherwise create a resource with the canonical vocabulary URI where ORKG supports resource URIs.
+5. Read the resource back from ORKG and verify its ID, URI, label and type.
+6. Add or update the mapping record in this registry in a reviewed pull request.
+
+### ORKG discovery → Vocabulary / Reference Model
+
+1. Record the discovery as a candidate, with its source publication and exact context.
+2. Check for an existing concept, synonym, narrower/broader concept, historical term or merely descriptive phrase.
+3. Do not mint a URI based only on a term occurrence.
+4. If it is a genuine new concept or a material definition/relation change, update the SKOS vocabulary, terminology, source map and any affected documentation through a reviewed pull request.
+5. Update the ORKG mapping only after the canonical vocabulary identity is accepted.
+6. Preserve provenance and vocabulary version history; never silently repurpose an existing URI.
+
+## Semantic relation policy
+
+The mapping registry is the primary cross-system identity link. Do not add `owl:sameAs`, `skos:exactMatch` or another equivalence assertion automatically. Such a relation may be added only after a separate semantic decision that the two resources have the intended equivalence semantics.
+
+Likewise, ORKG relations such as `addresses`, `has part`, `based on` and `cites` must not be substituted for one another. Each predicate must be resolved by exact label, checked for direction and read back after writing.
+
+## Status semantics
+
+- `candidate`: possible match, not yet accepted as identity.
+- `verified`: identity confirmed by human review and successful ORKG read-back.
+- `deprecated`: historical mapping retained for traceability; do not use for new writes.
+- `rejected`: investigated candidate that is not the same concept.
+
+An absent mapping means **not yet mapped**, not that no ORKG resource exists.
+
+## Change control
+
+Changes to concept definitions and canonical URIs belong in the Reference Vocabulary. Changes to ORKG IDs and verification dates belong in this integration registry. A change affecting both sides should update both in coordinated pull requests, with no production publisher run until both are reviewed.
+
+Never write ORKG production data directly from an unreviewed candidate registry. Publisher workflows remain manually dispatched and must perform preflight checks, idempotent writes and production read-back verification.
