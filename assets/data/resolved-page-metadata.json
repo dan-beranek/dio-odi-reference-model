@@ -9,9 +9,9 @@
   "keyword_registry": {
     "repository": "dan-beranek/dio-odi-reference-model",
     "file": "metadata/keywords.json",
-    "registry_version": "2.12.0",
+    "registry_version": "2.13.0",
     "status": "canonical-approved",
-    "sha256": "ba85c2626d376b4dccd7b4b86f0a0a928a5ed815bc960f52a90f5dc5c0a16f23"
+    "sha256": "a806cc623ffe15f516ec2778c9903b41aed051cdda601dcb1637d36f6590c8a9"
   },
   "artifacts": [
     {
@@ -808,6 +808,124 @@
       },
       "profile_status": "canonical-approved",
       "schema_entity_id": "https://vocab.danielberanek.cz/metadata/",
+      "in_language": "en"
+    },
+    {
+      "id": "reference-model-research-genealogy",
+      "page_key": "research-genealogy",
+      "path": "research-genealogy/index.html",
+      "url": "https://vocab.danielberanek.cz/research-genealogy/",
+      "purpose": "Public Research Genealogy frontend: distinct research objects, processes, publication manifestations, archive observations, lineage and provenance.",
+      "scope": "derived-public-webpage",
+      "keyword_chunks": {
+        "C0_identity_invariant": [
+          "Digital Identity Optimization",
+          "DIO",
+          "Ontology of Digital Identity",
+          "ODI",
+          "digital identity",
+          "identity reconstruction"
+        ],
+        "C1_reconstruction_environments": [
+          "artificial intelligence"
+        ],
+        "C2_work_positioning": [
+          "DIO/ODI Research Genealogy",
+          "research object lineage",
+          "AI-assisted research outputs",
+          "publication manifestations",
+          "archive observations"
+        ],
+        "C3_reconstruction_mechanics": [
+          "referential continuity"
+        ],
+        "C4_k6": [],
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "artificial intelligence",
+        "DIO/ODI Research Genealogy",
+        "research object lineage",
+        "AI-assisted research outputs",
+        "publication manifestations",
+        "archive observations",
+        "referential continuity",
+        "provenance"
+      ],
+      "keyword_rationales": {
+        "artificial intelligence": "The page explicitly records AI-generated intermediate outputs and AI-assisted research processes as part of the documented genealogy.",
+        "DIO/ODI Research Genealogy": "The page is the navigable public frontend for the DIO/ODI Research Genealogy Registry.",
+        "research object lineage": "The registry distinguishes underlying research objects, processes, derived artefacts and their typed relations.",
+        "AI-assisted research outputs": "AI outputs and exploratory AI-assisted processes are explicit object classes and subjects of the page.",
+        "publication manifestations": "The page distinguishes an underlying research output from its web, chat, application, document and presentation manifestations.",
+        "archive observations": "The page records archive captures as observations of representations, not as the creation dates of underlying works.",
+        "referential continuity": "The registry preserves links among distinct research objects and their manifestations without collapsing merely related records into one identity.",
+        "provenance": "Source records, archive captures, dates and typed relations are central parts of the Research Genealogy."
+      },
+      "profile_status": "canonical-approved",
+      "schema_entity_id": "https://vocab.danielberanek.cz/research-genealogy/",
+      "in_language": "en"
+    },
+    {
+      "id": "reference-model-genealogical-foundations",
+      "page_key": "genealogical-foundations",
+      "path": "research-genealogy/foundations/index.html",
+      "url": "https://vocab.danielberanek.cz/research-genealogy/foundations/",
+      "purpose": "Interpretive narrative of the professional, intellectual, methodological and practical foundations from which DIO and ODI emerged.",
+      "scope": "derived-public-webpage",
+      "keyword_chunks": {
+        "C0_identity_invariant": [
+          "Digital Identity Optimization",
+          "DIO",
+          "Ontology of Digital Identity",
+          "ODI",
+          "digital identity",
+          "identity reconstruction"
+        ],
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Genealogical Foundations of DIO/ODI",
+          "professional and intellectual history",
+          "communication and psychology",
+          "methodological formation",
+          "conceptual development"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_k6": [],
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": []
+      },
+      "keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "Genealogical Foundations of DIO/ODI",
+        "professional and intellectual history",
+        "communication and psychology",
+        "methodological formation",
+        "conceptual development"
+      ],
+      "keyword_rationales": {
+        "Genealogical Foundations of DIO/ODI": "The page's explicit subject is the formation of DIO and ODI from a series of professional, intellectual and practical foundations.",
+        "professional and intellectual history": "The narrative traces professional practice and academic inquiry as distinct but interacting historical sources.",
+        "communication and psychology": "Communication studies and psychology are explicitly identified as academic and intellectual foundations.",
+        "methodological formation": "The page describes how professional practice, research methods and academic inquiry contributed to the emergence of the approach.",
+        "conceptual development": "The page traces the cumulative articulation of recurring ideas into Digital Identity Optimization and the Ontology of Digital Identity."
+      },
+      "profile_status": "canonical-approved",
+      "schema_entity_id": "https://vocab.danielberanek.cz/research-genealogy/foundations/#article",
       "in_language": "en"
     },
     {
