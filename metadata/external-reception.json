@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.17",
+  "registry_version": "0.1.18",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-07",
+  "generated_on": "2026-12-09",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research-discovery records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary.",
   "maintainer": {
@@ -2367,6 +2367,70 @@
         "review_date": "2026-12-07",
         "reviewed_by": "author-assisted-curation"
       }
+    },
+    {
+      "id": "tib-terminology-service-dio-odi-vocabulary",
+      "title": "DIO/ODI Reference Vocabulary — TIB Terminology Service record",
+      "url": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
+      "platform": "TIB Terminology Service (TIB TS)",
+      "category": "registry-interoperability",
+      "content_kind": "external-terminology-service-record",
+      "target_work_ids": [
+        "reference-vocabulary"
+      ],
+      "relation_to_work": "listed-in-external-terminology-service",
+      "citation_status": "registry-entry; no scholarly citation asserted",
+      "content_origin": "externally-maintained-terminology-service",
+      "authors": [
+        {
+          "name": "TIB Terminology Service",
+          "kind": "registry"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "TIB Terminology Service lists the DIO/ODI Reference Vocabulary as a SKOS vocabulary. The record identifies the canonical vocabulary IRI and a GitHub-hosted VersionIRI, lists the CC BY 4.0 licence, assigns Computer Science as its subject, and places it in the NFDIxCS collection. This adds a terminology-service discovery record distinct from the prefix and resolver integrations in BioRegistry and Semantic Farm and the catalogue records in BARTOC and FAIRsharing.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "date": "2026-12-09",
+        "date_basis": "public-registry-observation-date",
+        "language": "en"
+      },
+      "key_points": [
+        "Identifies the DIO/ODI Reference Vocabulary as SKOS (Is Skos: true).",
+        "Links the canonical vocabulary IRI https://vocab.danielberanek.cz/dio-odi/# and the GitHub-hosted VersionIRI.",
+        "Classifies the resource under the subject Computer Science and assigns it to the NFDIxCS collection.",
+        "Lists the CC BY 4.0 licence."
+      ],
+      "notes": "The public record currently displays HomePage as N/A and does not expose a populated Download field. The canonical human-readable landing page is https://vocab.danielberanek.cz/dio-odi/; this is distinct from the vocabulary IRI https://vocab.danielberanek.cz/dio-odi/# and should be entered in the TIB HomePage field. The metadata correction is pending. The NFDIxCS assignment is a TIB collection classification and does not imply consortium membership, partnership, endorsement, or independent scholarly assessment.",
+      "related_entry_ids": [
+        "bioregistry-dio-odi-prefix",
+        "semantic-farm-dio-odi-prefix",
+        "bartoc-dio-odi-vocabulary",
+        "fairsharing-dio-odi-reference-vocabulary"
+      ],
+      "provenance": {
+        "basis": "The public TIB TS record and TIB's confirmation email from Aamir Muhammad were reviewed on 9 December 2026. The email confirms that the vocabulary is available in the service and asks whether the NFDIxCS collection assignment is acceptable; the record's creation/import timestamp is not displayed.",
+        "review_date": "2026-12-09",
+        "reviewed_by": "author-assisted-curation"
+      },
+      "evidence_sources": [
+        {
+          "title": "TIB Terminology Service — DIO/ODI Reference Vocabulary",
+          "url": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
+          "role": "public-terminology-service-record"
+        },
+        {
+          "title": "TIB Terminology Service — NFDIxCS collection",
+          "url": "https://terminology.tib.eu/ts/ontologies?and=false&sortedBy=title&page=1&size=10&collection=NFDIxCS",
+          "role": "collection-assignment"
+        },
+        {
+          "title": "DIO/ODI Reference Vocabulary — canonical HTML landing page",
+          "url": "https://vocab.danielberanek.cz/dio-odi/",
+          "role": "proposed-tib-homepage-value"
+        }
+      ]
     }
   ]
 }
