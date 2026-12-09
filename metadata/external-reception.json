@@ -2588,6 +2588,11 @@
           "title": "Zenodo — canonical publication record",
           "url": "https://doi.org/10.5281/zenodo.23269323",
           "role": "canonical-publication-identity-and-version"
+        },
+        {
+          "title": "SSRN — Taxonomic Note publication record",
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7590979",
+          "role": "secondary-primary-author-publication-identity-cross-check"
         }
       ],
       "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the canonical record identified above. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, endorsement, or open access to the full text.",
@@ -2636,6 +2641,11 @@
           "title": "Zenodo — canonical publication record",
           "url": "https://doi.org/10.5281/zenodo.23580733",
           "role": "canonical-publication-identity-and-version"
+        },
+        {
+          "title": "arXiv — Commit Boundary paper record",
+          "url": "https://arxiv.org/abs/2610.37407",
+          "role": "version-independent-paper-identity-cross-check"
         }
       ],
       "notes": "The DeepDyve page could not be extracted during the 10 December 2026 review (bot_blocked). The URL was supplied by the author; the publication identity was cross-checked against the canonical record identified above. Treat this as a third-party discovery/indexing listing only, not as evidence of citation, peer review, editorial assessment, adoption, endorsement, or open access to the full text.",
