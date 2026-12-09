@@ -227,5 +227,86 @@
     "relation": "derived-read-only-distribution",
     "note": "Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state."
   },
-  "research_genealogy_frontend": "https://vocab.danielberanek.cz/research-genealogy/"
+  "research_genealogy_frontend": "https://vocab.danielberanek.cz/research-genealogy/",
+  "site_navigation": {
+    "schema_version": "1.0.0",
+    "items": [
+      {
+        "id": "reference-model",
+        "label": "DIO/ODI Reference Model",
+        "href": "/",
+        "current_paths": [
+          "/"
+        ]
+      },
+      {
+        "id": "reference-vocabulary",
+        "label": "Reference Vocabulary",
+        "href": "/dio-odi/",
+        "current_paths": [
+          "/dio-odi/"
+        ]
+      },
+      {
+        "id": "application-mappings",
+        "label": "Application Mappings",
+        "href": "/mappings/",
+        "current_paths": [
+          "/mappings/",
+          "/mappings/rag-pipeline/",
+          "/mappings/hem-dio/",
+          "/mappings/commit-boundary-policy/",
+          "/mappings/agentic-er-architecture/"
+        ]
+      },
+      {
+        "id": "corpus-metadata",
+        "label": "Corpus Metadata",
+        "href": "/metadata/",
+        "current_paths": [
+          "/metadata/"
+        ]
+      },
+      {
+        "id": "research-genealogy",
+        "label": "Research Genealogy",
+        "href": "/research-genealogy/",
+        "current_paths": [
+          "/research-genealogy/"
+        ]
+      },
+      {
+        "id": "external-reception",
+        "label": "External Reception",
+        "href": "/external-reception/",
+        "current_paths": [
+          "/external-reception/"
+        ]
+      },
+      {
+        "id": "semantic-change-feed",
+        "label": "Semantic Change Feed",
+        "href": "/semantic-change-feed/",
+        "current_paths": [
+          "/semantic-change-feed/"
+        ]
+      },
+      {
+        "id": "measurement-framework",
+        "label": "DIO Measurement Framework",
+        "href": "https://method.danielberanek.cz/"
+      },
+      {
+        "id": "mcp",
+        "label": "MCP",
+        "href": "https://mcp.danielberanek.cz/"
+      },
+      {
+        "id": "dio-odi-hub",
+        "label": "DIO/ODI Hub",
+        "href": "https://danielberanek.cz/manifest-dio/",
+        "target": "_blank"
+      }
+    ]
+  }
 }
