@@ -657,6 +657,124 @@ def render_scf_event(event: dict, inbound_related: list[dict] | None = None) -> 
     return "".join(html_parts)
 
 
+
+
+def curated_dataset_descriptions() -> dict[str, str]:
+    """Resolve descriptions for first-party JSON registries from their canonical sources."""
+    works = load_json(WORKS_JSON)
+    relations = load_json("metadata/relations.json")
+    distributions = load_json("metadata/distributions.json")
+    keywords = load_json(KEYWORDS_JSON)
+    mappings = load_json("metadata/application-mappings.json")
+    genealogy = load_json("metadata/research-genealogy.json")
+    feed = load_json(SCF_JSON)
+
+    return {
+        "https://vocab.danielberanek.cz/metadata/works.json": (
+            works.get("authority_note", "")
+            + " The registry records canonical work identities, publication versions, "
+            "DOIs, and related publication metadata for the DIO/ODI corpus and Reference Model."
+        ).strip(),
+        "https://vocab.danielberanek.cz/metadata/relations.json": (
+            relations.get("relation_semantics", "")
+        ).strip(),
+        "https://vocab.danielberanek.cz/metadata/references.json": (
+            "A curated bibliographic registry of publications and technical sources "
+            "cited by DIO/ODI works, the Reference Model, and its derived mappings."
+        ),
+        "https://vocab.danielberanek.cz/metadata/distributions.json": (
+            distributions.get("semantics", "")
+        ).strip(),
+        "https://vocab.danielberanek.cz/metadata/keywords.json": (
+            keywords.get("purpose", "")
+        ).strip(),
+        "https://vocab.danielberanek.cz/metadata/application-mappings.json": (
+            mappings.get("authority_note", "")
+        ).strip(),
+        "https://vocab.danielberanek.cz/metadata/research-genealogy.json": (
+            genealogy.get("description", "")
+        ).strip(),
+        "https://vocab.danielberanek.cz/semantic-change-feed/events.json": (
+            feed.get("description", "")
+        ).strip(),
+    }
+
+
+def project_dataset_metadata(
+    source: str,
+    relative_path: str,
+    descriptions: dict[str, str],
+) -> str:
+    """Give every embedded Dataset its own description, creator, and license."""
+    pattern = re.compile(r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)')
+    matches = list(pattern.finditer(source))
+    replacements = []
+
+    creator = {
+        "@type": "Person",
+        "@id": PERSON_ENTITY["@id"],
+        "name": PERSON_ENTITY["name"],
+        "url": PERSON_ENTITY["url"],
+        "sameAs": PERSON_ENTITY.get("sameAs", []),
+    }
+
+    def walk(value, script_index: int) -> int:
+        found = 0
+        if isinstance(value, dict):
+            node_type = value.get("@type")
+            is_dataset = node_type == "Dataset" or (
+                isinstance(node_type, list) and "Dataset" in node_type
+            )
+            if is_dataset:
+                dataset_url = value.get("url")
+                description = descriptions.get(dataset_url) or value.get("description")
+                if not isinstance(description, str) or not description.strip():
+                    raise ValueError(
+                        f"Dataset in {relative_path}, JSON-LD script {script_index} "
+                        f"has no curated description (url={dataset_url!r})"
+                    )
+                value["description"] = description.strip()
+
+                # These first-party registries are maintained and published under
+                # the repository's canonical author identity and CC BY 4.0 license.
+                if dataset_url in descriptions:
+                    value["creator"] = creator.copy()
+                    value["license"] = LICENSE_URI
+                    if dataset_url.endswith(".json"):
+                        value.setdefault("encodingFormat", "application/json")
+
+                for field in ("creator", "license"):
+                    if not value.get(field):
+                        raise ValueError(
+                            f"Dataset in {relative_path}, JSON-LD script {script_index} "
+                            f"is missing {field} (url={dataset_url!r})"
+                        )
+                found += 1
+
+            for child in value.values():
+                found += walk(child, script_index)
+        elif isinstance(value, list):
+            for child in value:
+                found += walk(child, script_index)
+        return found
+
+    for index, match in enumerate(matches, start=1):
+        try:
+            document = json.loads(match.group(2))
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                f"Invalid JSON-LD in {relative_path}, script {index}: {exc}"
+            ) from exc
+        dataset_count = walk(document, index)
+        if dataset_count:
+            rendered = json.dumps(document, ensure_ascii=False, indent=2)
+            replacements.append((match.start(2), match.end(2), rendered))
+
+    for start, end, rendered in reversed(replacements):
+        source = source[:start] + rendered + source[end:]
+    return source
+
+
 def render_scf_html(feed: dict) -> str:
     source = read_text(SCF_HTML)
     events = feed.get("events", [])
@@ -1561,6 +1679,19 @@ def build_outputs() -> dict[str, str]:
     for relative_path in PERSON_PROJECTION_PATHS:
         current = outputs.get(relative_path, read_text(relative_path))
         outputs[relative_path] = project_person_identity(current, relative_path)
+
+    # Project Dataset metadata across every public HTML page, not just the
+    # currently known Dataset-bearing frontends. New Dataset nodes must have
+    # their own metadata; values are never inferred from an enclosing page.
+    dataset_descriptions = curated_dataset_descriptions()
+    for html_path in sorted(ROOT.rglob("*.html")):
+        relative_path = html_path.relative_to(ROOT).as_posix()
+        current = outputs.get(relative_path, read_text(relative_path))
+        projected = project_dataset_metadata(
+            current, relative_path, dataset_descriptions
+        )
+        if projected != current:
+            outputs[relative_path] = projected
 
     changed_paths = {
         path for path, content in outputs.items()
