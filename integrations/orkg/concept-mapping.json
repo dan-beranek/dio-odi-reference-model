@@ -1,0 +1,47 @@
+{
+  "registry": "DIO/ODI–ORKG Concept Mapping Registry",
+  "registry_version": "0.1.0",
+  "vocabulary": {
+    "version": "0.2.2",
+    "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
+    "namespace": "https://vocab.danielberanek.cz/dio-odi/#",
+    "source_file": "vocabulary/dio-odi-skos.ttl"
+  },
+  "orkg": {
+    "base_uri": "https://orkg.org/resource/"
+  },
+  "last_reviewed": "2026-12-10",
+  "concept_mappings": [],
+  "publication_mappings": [
+    {
+      "publication_key": "manifest-canonical-dataset",
+      "title": "Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition",
+      "doi": "10.5281/zenodo.21610934",
+      "orkg_resource_id": "R2000442",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000442",
+      "status": "verified",
+      "verified_at": "2026-12-09",
+      "resource_type": "Dataset"
+    },
+    {
+      "publication_key": "dio-conceptual-framework-paper",
+      "title": "Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search",
+      "doi": "10.5281/zenodo.21839422",
+      "orkg_resource_id": "R2000437",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000437",
+      "status": "verified",
+      "verified_at": "2026-12-09",
+      "resource_type": "Paper"
+    },
+    {
+      "publication_key": "crisis-entity-resolution-paper",
+      "title": "The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions",
+      "doi": "10.5281/zenodo.22257503",
+      "orkg_resource_id": "R2000463",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000463",
+      "status": "verified",
+      "verified_at": "2026-12-09",
+      "resource_type": "Paper"
+    }
+  ]
+}
