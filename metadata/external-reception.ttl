@@ -193,6 +193,17 @@
     schema:name "DIO/ODI MCP — Skills Hub server directory listing"@en ;
     schema:url <https://skills-hub.ai/mcp-servers/io-github-dan-beranek-dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#tib-terminology-service-dio-odi-vocabulary> a schema:CreativeWork ;
+    dcterms:source <https://terminology.tib.eu/ts/ontologies/dioodi?lang=en>,
+        <https://terminology.tib.eu/ts/ontologies?and=false&sortedBy=title&page=1&size=10&collection=NFDIxCS>,
+        <https://vocab.danielberanek.cz/dio-odi/> ;
+    schema:about <https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary> ;
+    schema:datePublished "2026-12-09"^^xsd:date ;
+    schema:description "TIB Terminology Service lists the DIO/ODI Reference Vocabulary as a SKOS vocabulary. The record identifies the canonical vocabulary IRI and a GitHub-hosted VersionIRI, lists the CC BY 4.0 licence, assigns Computer Science as its subject, and places it in the NFDIxCS collection. This adds a terminology-service discovery record distinct from the prefix and resolver integrations in BioRegistry and Semantic Farm and the catalogue records in BARTOC and FAIRsharing."@en ;
+    schema:genre "registry-interoperability" ;
+    schema:name "DIO/ODI Reference Vocabulary — TIB Terminology Service record"@en ;
+    schema:url <https://terminology.tib.eu/ts/ontologies/dioodi?lang=en> .
+
 <https://vocab.danielberanek.cz/external-reception/#wren-castillo-entity-resolution-heterogeneous-sources> a schema:CreativeWork ;
     cito:cites <https://doi.org/10.5281/zenodo.22416026> ;
     schema:about <https://doi.org/10.5281/zenodo.22416026> ;
@@ -245,6 +256,7 @@
         <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
+        <https://vocab.danielberanek.cz/external-reception/#tib-terminology-service-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
         <https://vocab.danielberanek.cz/external-reception/#weekinpapers-commit-boundary-v1>,
         <https://vocab.danielberanek.cz/external-reception/#wren-castillo-entity-resolution-heterogeneous-sources> ;

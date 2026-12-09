@@ -158,7 +158,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/external-reception.json</ns0:loc>
-    <ns0:lastmod>2026-12-06</ns0:lastmod>
+    <ns0:lastmod>2026-12-09</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/external-reception.schema.json</ns0:loc>
@@ -166,7 +166,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/external-reception.ttl</ns0:loc>
-    <ns0:lastmod>2026-12-06</ns0:lastmod>
+    <ns0:lastmod>2026-12-09</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/semantic-change-feed/</ns0:loc>
@@ -174,7 +174,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/semantic-change-feed/events.json</ns0:loc>
-    <ns0:lastmod>2026-11-26</ns0:lastmod>
+    <ns0:lastmod>2026-12-09</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/semantic-change-feed/schema.json</ns0:loc>
