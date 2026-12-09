@@ -706,7 +706,7 @@ def project_dataset_metadata(
     descriptions: dict[str, str],
 ) -> str:
     """Give every embedded Dataset its own description, creator, and license."""
-    pattern = re.compile(r'(<script type="application/ld\\+json">)([\\s\\S]*?)(</script>)')
+    pattern = re.compile(r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)')
     matches = list(pattern.finditer(source))
     replacements = []
 
