@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocab.danielberanek.cz/metadata/orkg-concept-mapping.schema.json",
+  "title": "DIO/ODI–ORKG Concept Mapping Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry",
+    "registry_version",
+    "vocabulary",
+    "orkg",
+    "last_reviewed",
+    "concept_mappings",
+    "publication_mappings"
+  ],
+  "properties": {
+    "registry": { "const": "DIO/ODI–ORKG Concept Mapping Registry" },
+    "registry_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "vocabulary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "concept_scheme_uri", "namespace", "source_file"],
+      "properties": {
+        "version": { "type": "string" },
+        "concept_scheme_uri": { "type": "string", "format": "uri" },
+        "namespace": { "type": "string", "format": "uri" },
+        "source_file": { "type": "string" }
+      }
+    },
+    "orkg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_uri"],
+      "properties": { "base_uri": { "type": "string", "format": "uri" } }
+    },
+    "last_reviewed": { "type": "string", "format": "date" },
+    "concept_mappings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/conceptMapping" }
+    },
+    "publication_mappings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/publicationMapping" }
+    }
+  },
+  "$defs": {
+    "conceptMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_uri",
+        "preferred_label",
+        "orkg_resource_id",
+        "orkg_resource_uri",
+        "status",
+        "source_artifacts"
+      ],
+      "properties": {
+        "concept_uri": { "type": "string", "format": "uri" },
+        "preferred_label": { "type": "string", "minLength": 1 },
+        "orkg_resource_id": { "type": "string", "pattern": "^R[0-9]+$" },
+        "orkg_resource_uri": { "type": "string", "format": "uri" },
+        "status": { "enum": ["candidate", "verified", "deprecated", "rejected"] },
+        "verified_at": { "type": "string", "format": "date" },
+        "source_artifacts": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "verified" } }, "required": ["status"] },
+          "then": { "required": ["verified_at"] }
+        }
+      ]
+    },
+    "publicationMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publication_key",
+        "title",
+        "doi",
+        "orkg_resource_id",
+        "orkg_resource_uri",
+        "status",
+        "verified_at",
+        "resource_type"
+      ],
+      "properties": {
+        "publication_key": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "doi": { "type": "string", "pattern": "^10\\.\\d{4,9}/\\S+$" },
+        "orkg_resource_id": { "type": "string", "pattern": "^R[0-9]+$" },
+        "orkg_resource_uri": { "type": "string", "format": "uri" },
+        "status": { "enum": ["candidate", "verified", "deprecated", "rejected"] },
+        "verified_at": { "type": "string", "format": "date" },
+        "resource_type": { "enum": ["Paper", "Dataset", "Preprint", "Other"] }
+      }
+    }
+  }
+}
