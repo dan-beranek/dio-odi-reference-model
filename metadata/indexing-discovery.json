@@ -35,12 +35,62 @@
     {
       "id": "openaire",
       "label": "OpenAIRE",
-      "description": "Research Graph and Explore records that aggregate publication, software, and research-data metadata."
+      "description": "OpenAIRE Research Graph and Explore records aggregating publication, software, and research-data metadata."
     },
     {
-      "id": "third-party-index",
-      "label": "Third-party research discovery platforms",
-      "description": "External paper profiles, bibliographic index pages, and research software catalogues."
+      "id": "aimodels-fyi",
+      "label": "AIModels.fyi",
+      "description": "Third-party research-paper discovery and index profiles."
+    },
+    {
+      "id": "arxivlens",
+      "label": "ArxivLens",
+      "description": "Third-party arXiv paper analysis and discovery profiles."
+    },
+    {
+      "id": "dou",
+      "label": "DOU",
+      "description": "Third-party research-paper profiles."
+    },
+    {
+      "id": "deepdyve",
+      "label": "DeepDyve",
+      "description": "Third-party bibliographic and article-discovery records."
+    },
+    {
+      "id": "ecosystems-science",
+      "label": "Ecosyste.ms: Science",
+      "description": "Open-source scientific software discovery and classification."
+    },
+    {
+      "id": "foorilla-research",
+      "label": "Foorilla Research",
+      "description": "Third-party research-paper catalogue and profile records."
+    },
+    {
+      "id": "hugging-face-papers",
+      "label": "Hugging Face Papers",
+      "description": "Research paper discovery and indexing profiles."
+    },
+    {
+      "id": "paperreading-club",
+      "label": "PaperReading.club",
+      "description": "Third-party research-paper discovery profiles."
+    },
+    {
+      "id": "pytorchkr-papers",
+      "label": "PyTorchKR Papers",
+      "description": "Research-paper index profiles."
+    },
+    {
+      "id": "search-arxiv-indiciae",
+      "label": "Search arXiv (Indiciae)",
+      "description": "Independent arXiv discovery and bibliographic index records."
+    },
+    {
+      "id": "weekinpapers",
+      "label": "WeekInPapers",
+      "description": "Third-party research-paper discovery profiles."
     }
   ],
   "records": [
@@ -75,7 +125,7 @@
         "review_date": "2026-11-14",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "AIModels.fyi",
+      "source_system": "aimodels-fyi",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -110,7 +160,7 @@
         "review_date": "2026-11-14",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "ArxivLens",
+      "source_system": "arxivlens",
       "record_kind": "research-discovery-and-analysis-profile",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -145,7 +195,7 @@
         "review_date": "2026-11-14",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "DOU",
+      "source_system": "dou",
       "record_kind": "paper-discovery-profile",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -180,7 +230,7 @@
         "review_date": "2026-11-14",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "WeekInPapers",
+      "source_system": "weekinpapers",
       "record_kind": "research-digest-profile",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -216,7 +266,7 @@
         "review_date": "2026-12-03",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "Foorilla Research",
+      "source_system": "foorilla-research",
       "record_kind": "research-paper-profile",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -265,7 +315,7 @@
         "review_date": "2026-12-05",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "Hugging Face Papers",
+      "source_system": "hugging-face-papers",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -321,7 +371,7 @@
         "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "PyTorchKR Papers",
+      "source_system": "pytorchkr-papers",
       "record_kind": "localized-paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -352,7 +402,7 @@
         "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "PaperReading.club",
+      "source_system": "paperreading-club",
       "record_kind": "unverified-paper-index-candidate",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -425,7 +475,7 @@
         "review_date": "2026-12-07",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "Search arXiv (Indiciae)",
+      "source_system": "search-arxiv-indiciae",
       "record_kind": "independent-arxiv-discovery-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -489,7 +539,7 @@
         "review_date": "2026-12-07",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "Ecosyste.ms: Science",
+      "source_system": "ecosystems-science",
       "record_kind": "scientific-software-catalogue-profile",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -544,7 +594,7 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "DeepDyve",
+      "source_system": "deepdyve",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -593,7 +643,7 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "DeepDyve",
+      "source_system": "deepdyve",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -648,7 +698,7 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "DeepDyve",
+      "source_system": "deepdyve",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -703,7 +753,7 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "DeepDyve",
+      "source_system": "deepdyve",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -752,7 +802,7 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       },
-      "source_system": "DeepDyve",
+      "source_system": "deepdyve",
       "record_kind": "paper-index-record",
       "migrated_from": "metadata/external-reception.json"
     },
@@ -760,7 +810,7 @@
       "id": "openaire-commit-boundary-paper",
       "title": "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
       "url": "https://explore.openaire.eu/search/publication?pid=10.2139%2Fssrn.7659038",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-publication-index-record",
       "target_work_ids": [
         "commit-boundary-paper"
@@ -791,13 +841,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-reference-model",
       "title": "DIO/ODI Reference Model",
       "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24085589",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-research-software-index-record",
       "target_work_ids": [
         "reference-model"
@@ -840,13 +891,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-mvdio",
       "title": "Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity",
       "url": "https://explore.openaire.eu/search/publication?pid=10.2139%2Fssrn.7582778",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-publication-index-record",
       "target_work_ids": [
         "mvdio"
@@ -877,13 +929,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-dio-conceptual-framework",
       "title": "Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search",
       "url": "https://explore.openaire.eu/search/publication?pid=10.2139%2Fssrn.7247578",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-publication-index-record",
       "target_work_ids": [
         "dio-conceptual-framework"
@@ -914,13 +967,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-crisis-entity-resolution",
       "title": "The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions",
       "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.22416026",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-publication-index-record",
       "target_work_ids": [
         "crisis-entity-resolution"
@@ -951,13 +1005,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-mcp-server",
       "title": "DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings",
       "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24883911",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-research-software-index-record",
       "target_work_ids": [
         "mcp-server"
@@ -992,13 +1047,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-taxonomic-note",
       "title": "From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO",
       "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.23269323",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-publication-index-record",
       "target_work_ids": [
         "taxonomic-note"
@@ -1029,13 +1085,14 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     },
     {
       "id": "openaire-manifest",
       "title": "Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition",
       "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.21610934",
-      "source_system": "OpenAIRE",
+      "source_system": "openaire",
       "record_kind": "openaire-research-data-index-record",
       "target_work_ids": [
         "manifest-v1"
@@ -1067,7 +1124,8 @@
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation",
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
-      }
+      },
+      "platform": "OpenAIRE"
     }
   ]
 }
