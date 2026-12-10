@@ -1281,7 +1281,7 @@ def update_discovery_metadata(
     if not coverage_line:
         raise ValueError("llms.txt is missing its current coverage description")
     updated_coverage = re.sub(
-        r", through \\d+ [A-Za-z]+ \\d{4}$",
+        r", through \d+ [A-Za-z]+ \d{4}$",
         f", through {coverage_date}",
         coverage_line,
     )
