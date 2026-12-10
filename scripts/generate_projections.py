@@ -694,6 +694,12 @@ def curated_dataset_descriptions() -> dict[str, str]:
         "https://vocab.danielberanek.cz/metadata/research-genealogy.json": (
             genealogy.get("description", "")
         ).strip(),
+        "https://vocab.danielberanek.cz/metadata/indexing-discovery.json": (
+            "A curated register of third-party research-product indexing, bibliographic discovery profiles, "
+            "and catalogue records linked to canonical DIO/ODI works. It preserves provider identifiers, "
+            "version observations, and explicitly observed workflow statuses without treating indexing "
+            "as independent reception, citation, peer review, validation, endorsement, or adoption."
+        ),
         "https://vocab.danielberanek.cz/semantic-change-feed/events.json": (
             feed.get("description", "")
         ).strip(),
@@ -1033,6 +1039,8 @@ def render_metadata_projection(
         "research_genealogy": "metadata/research-genealogy.json",
         "research_genealogy_schema": "metadata/research-genealogy.schema.json",
         "research_genealogy_guide": "docs/research-genealogy.md",
+        "indexing_discovery": "metadata/indexing-discovery.json",
+        "indexing_discovery_schema": "metadata/indexing-discovery.schema.json",
         "keyword_grammar_version": model.get("keyword_grammar_version", ""),
         "keyword_grammar_status": model.get("keyword_profile_status", ""),
     })
@@ -1329,6 +1337,17 @@ def update_discovery_metadata(
         f"  - Keyword registry version: {keywords['registry_version']}",
         "llms.txt canonical keyword registry version",
     )
+    indexing_registry_line = "- Indexing & Discovery Registry: https://vocab.danielberanek.cz/metadata/indexing-discovery.json (third-party research-product index records; not external-reception evidence)"
+    if any(line.startswith("- Indexing & Discovery Registry:") for line in llms_text.splitlines()):
+        llms_text = replace_line_with_prefix(llms_text, "- Indexing & Discovery Registry:", indexing_registry_line, "llms.txt indexing registry discovery")
+    else:
+        lines = llms_text.splitlines()
+        anchors = [index for index, line in enumerate(lines) if line.startswith("- Corpus Metadata Registry technical guide:")]
+        if len(anchors) != 1:
+            raise ValueError("Expected one Corpus Metadata technical guide line before adding the Indexing & Discovery Registry")
+        lines.insert(anchors[0] + 1, indexing_registry_line)
+        llms_text = "\n".join(lines) + "\n"
+
     manifest_line = "- Page-level metadata manifest: https://vocab.danielberanek.cz/assets/data/resolved-page-metadata.json"
     if any(line.startswith("- Page-level metadata manifest:") for line in llms_text.splitlines()):
         llms_text = replace_line_with_prefix(
