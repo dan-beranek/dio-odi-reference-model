@@ -1273,6 +1273,27 @@ def update_discovery_metadata(
         "llms.txt Semantic Change Feed version",
     )
 
+    coverage_date = format_date(feed["events"][-1]["date"])
+    coverage_line = next(
+        (line for line in llms_text.splitlines() if line.startswith("- Current coverage:")),
+        "",
+    )
+    if not coverage_line:
+        raise ValueError("llms.txt is missing its current coverage description")
+    updated_coverage = re.sub(
+        r", through \\d+ [A-Za-z]+ \\d{4}$",
+        f", through {coverage_date}",
+        coverage_line,
+    )
+    if updated_coverage == coverage_line and f"through {coverage_date}" not in coverage_line:
+        raise ValueError("Could not update the llms.txt current coverage date")
+    llms_text = replace_line_with_prefix(
+        llms_text,
+        "- Current coverage:",
+        updated_coverage,
+        "llms.txt Semantic Change Feed coverage date",
+    )
+
     releases_heading = re.search(r"(?m)^## Releases\s*$", llms_text)
     if releases_heading:
         next_heading = re.search(r"(?m)^## Source repository\s*$", llms_text[releases_heading.end():])
