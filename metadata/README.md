@@ -10,6 +10,8 @@ It is deliberately separate from the canonical DIO/ODI Reference Vocabulary. Upd
 - `relations.json` — directed inter-work relation graph. Only relations with `approved_for_zenodo: true` should be projected automatically into Zenodo metadata.
 - `references.json` — canonical bibliographic strings for internal and external references.
 - `distributions.json` — external distribution, identical, variant, and supplementary representations of each canonical work, preserving the exact relation type.
+- `indexing-discovery.json` — dedicated, provenance-preserving records of third-party research-product indexing and discovery, including OpenAIRE records and migrated research-index profiles.
+- `indexing-discovery.schema.json` — JSON Schema 2020-12 validation contract for the Indexing & Discovery Registry.
 - `keywords.json` — canonical C0–C6 keyword grammar, publication profiles, and derived product/public-page surface profiles for the Planner, author concept site, Reference Model, DIO Measurement Methodology site (16 page profiles), DIO to DIO analyses, open-source application, taxonomy map, terminology case study, MCP landing page and privacy policy, and Apps directory, plus non-export aliases.
 - `application-mappings.json` — canonical descriptive metadata, source paths, and release provenance for derived Application Mappings.
 - `application-mappings.schema.json` — JSON Schema 2020-12 validation contract for Application Mappings metadata.
@@ -186,9 +188,21 @@ The DIO/ODI corpus registry records the arXiv v2 representation of *Constraining
 The record's **Cites** relation to `10.48550/arXiv.2607.27435` identifies the separate paper *AgenticER: the next frontier in Entity Resolution* by Papadakis et al. It is a bibliographic citation, not an identifier for this preprint, and must not be conflated with the two version relations. The distribution registry records the Zenodo change as author-confirmed; it was not independently re-fetched during this update.
 
 
+## Indexing & Discovery Registry
+
+The Indexing & Discovery Registry records third-party catalogue and research-product indexing of DIO/ODI works. It is separate from both the internal bibliographic references and External Reception: an OpenAIRE or other index record establishes that a provider exposes metadata for a work, not that an independent party has cited, assessed, adopted, endorsed, or validated it.
+
+Files:
+- `indexing-discovery.json` — canonical records linking third-party index pages to the corresponding `works.json` identities. OpenAIRE result records preserve provider identifiers, record types, version observations, and any explicitly observed provider status.
+- `indexing-discovery.schema.json` — JSON Schema 2020-12 validation contract.
+
+The registry uses title-level grouping where a provider merges multiple versioned records for one work. Distinct DOI observations remain visible under that single work-level record. The OpenAIRE status `Under curation` is retained verbatim where observed; it is a provider workflow state, not a peer-review or quality judgement. Missing status information is left unasserted.
+
+All fifteen records previously classified as `research-discovery` were migrated from the External Reception Registry into this dedicated layer. The remaining External Reception categories continue to cover analyses, conceptual uptake, AI-generated representations, discussions, registry integrations, MCP directory listings, and runtime monitoring.
+
 ## External Reception Registry
 
-The External Reception Registry is a separate, manually curated record of material and registry entries maintained outside the DIO/ODI corpus that discuss, interpret, extend, summarize, index, or otherwise represent specific DIO/ODI research works and canonical reference artifacts.
+The External Reception Registry is a separate, manually curated record of material and registry entries maintained outside the DIO/ODI corpus that discuss, interpret, extend, summarize, or otherwise represent specific DIO/ODI research works and canonical reference artifacts. Bibliographic and research-product index records are maintained separately in the Indexing & Discovery Registry.
 
 Files:
 - `external-reception.json` — structured records for external reception, source provenance, target-work relationships, review status, citation evidence, and archive references.
@@ -196,7 +210,7 @@ Files:
 - `external-reception.ttl` — RDF projection for discovery and typed relations.
 - `/external-reception/` — human-readable frontend.
 
-The registry distinguishes independent technical analyses, conceptual uptake, agent-account-authored posts and discussions, adjacent community discussion without a direct paper citation, AI-generated or localized summaries, research-discovery/indexing profiles, registry and knowledge-organization catalogue integrations, and limited editorial summaries.
+The registry distinguishes independent technical analyses, conceptual uptake, agent-account-authored posts and discussions, adjacent community discussion without a direct paper citation, AI-generated or localized summaries, registry and knowledge-organization catalogue integrations, MCP server-directory listings, runtime monitoring, and limited editorial summaries.
 
 Each entry is linked to the specific research work or canonical reference artifact it concerns. The BioRegistry and Semantic Farm records document distinct prefix/resolver integrations for the Reference Vocabulary; BARTOC and FAIRsharing catalogue it as a terminology or knowledge-organization resource; TIB Terminology Service adds a terminology-service listing under the NFDIxCS collection. These entries are distinct integration types and none is treated as an independent scholarly assessment. TIB's HomePage field currently displays N/A; the canonical human-readable landing page is https://vocab.danielberanek.cz/dio-odi/ and should be requested as the field value. The Wren-Castillo article is linked to *The Crisis of Entity Resolution in Heterogeneous AI Environments*, not to *Constraining the Commit Boundary*.
 
@@ -206,7 +220,7 @@ Moltbook entries preserve the original post and Megalodon archive URLs, includin
 
 Implementation status is conservative. A technical proposal is not an implementation; an independently authored validator or illustrative code is not automatically an implementation of the source paper; an AI summary or paper index is not an independent review. The unGhost record is explicitly scoped to a limited summary of the arXiv v1 source.
 
-The registry does not modify the canonical DIO/ODI Reference Vocabulary or the Semantic Change Feed.
+The registry does not modify the canonical DIO/ODI Reference Vocabulary or the Semantic Change Feed. Research-product indexing is maintained in the separate Indexing & Discovery Registry and is not counted as external reception.
 
 ## Generated projections and maintenance
 

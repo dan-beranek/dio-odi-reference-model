@@ -1,10 +1,10 @@
 {
-  "feed_version": "0.1.16",
+  "feed_version": "0.1.17",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
-  "generated_on": "2026-12-09",
+  "generated_on": "2026-12-10",
   "title": "DIO/ODI Semantic Change Feed",
-  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, and agent-discovery milestones through 25 November 2026.",
+  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 10 December 2026.",
   "author": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 64,
+  "event_count": 65,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -4280,6 +4280,116 @@
           "SCF-2026-055",
           "SCF-2026-061"
         ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-065",
+      "date": "2026-12-10",
+      "date_basis": "documentation_date",
+      "event_class": "Artifact",
+      "change_type": "introduced",
+      "title": "OpenAIRE and third-party research indexing are consolidated in a dedicated Indexing & Discovery Registry",
+      "summary": "A separate Indexing & Discovery Registry is introduced for third-party research-product indexing and bibliographic discovery. It brings together eight title-level OpenAIRE records for the DIO/ODI corpus, preserving DOI and version observations (including the two Reference Model release identifiers), and migrates fifteen existing research-discovery profiles out of External Reception. OpenAIRE's provider status 'Under curation' is retained where observed. These records document indexing and metadata discoverability only, not independent scholarly reception, citation, peer review, validation, endorsement, or adoption.",
+      "scope": [
+        {
+          "component": "DIO/ODI Indexing & Discovery Registry",
+          "component_type": "metadata-registry",
+          "uri": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
+          "role": "canonical-indexing-records"
+        },
+        {
+          "component": "DIO/ODI External Reception Registry",
+          "component_type": "metadata-registry",
+          "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
+          "role": "separated-reception-records"
+        },
+        {
+          "component": "OpenAIRE Explore",
+          "component_type": "research-discovery-service",
+          "uri": "https://explore.openaire.eu/",
+          "role": "external-indexing-source"
+        }
+      ],
+      "before": "Third-party research-discovery profiles were grouped within the External Reception Registry, and OpenAIRE result records had not been assembled as a dedicated, title-linked indexing layer.",
+      "after": "The new Indexing & Discovery Registry holds eight OpenAIRE title-level groups and fifteen migrated third-party index profiles. External Reception retains only the records that describe external analyses, conceptual uptake, discussions, secondary interpretations, integrations, and related reception or monitoring activities.",
+      "preserved_invariants": [
+        "An index entry proves only that a provider exposes a record or catalogue profile; it does not establish a scholarly citation, independent reception, peer review, validation, endorsement, or adoption.",
+        "OpenAIRE provider status 'Under curation' is preserved as a provider workflow label and is not interpreted as scholarly review or quality assessment.",
+        "The Reference Model remains one title-level work; its v0.7.0 and v0.9.0 DOI observations remain separately identifiable within one OpenAIRE group.",
+        "The migration moves only research-discovery index profiles; registry/interoperability integrations, MCP directory listings, project-topic indexing, technical analyses, and other External Reception categories remain separate."
+      ],
+      "impact": {
+        "level": "metadata",
+        "compatibility": "metadata-only",
+        "affected_components": [
+          "Indexing & Discovery Registry",
+          "External Reception Registry",
+          "Corpus Metadata Registry frontend",
+          "External Reception frontend",
+          "Semantic Change Feed"
+        ],
+        "notes": "A registry-boundary and provenance change only. It does not modify canonical concepts, vocabulary definitions, publication content, or archived Reference Model releases."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "registry",
+          "archival-record",
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "10 December 2026 is the documentation date on which the separate registry and the reviewed OpenAIRE title groups are recorded. Provider statuses are retained only where explicitly observed.",
+        "sources": [
+          {
+            "label": "OpenAIRE — Commit Boundary paper (SSRN 7659038)",
+            "url": "https://explore.openaire.eu/search/publication?pid=10.2139%2Fssrn.7659038",
+            "role": "OpenAIRE publication-index record"
+          },
+          {
+            "label": "OpenAIRE — Reference Model v0.7.0",
+            "url": "https://explore.openaire.eu/search/software?pid=10.5281%2Fzenodo.24020300",
+            "role": "earlier Reference Model DOI observation"
+          },
+          {
+            "label": "OpenAIRE — Reference Model v0.9.0",
+            "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24085589",
+            "role": "current Reference Model DOI observation; Under curation status"
+          },
+          {
+            "label": "OpenAIRE — MVDIO (SSRN 7582778)",
+            "url": "https://explore.openaire.eu/search/publication?pid=10.2139%2Fssrn.7582778",
+            "role": "OpenAIRE publication-index record"
+          },
+          {
+            "label": "OpenAIRE — DIO Conceptual Framework (SSRN 7247578)",
+            "url": "https://explore.openaire.eu/search/publication?pid=10.2139%2Fssrn.7247578",
+            "role": "OpenAIRE publication-index record"
+          },
+          {
+            "label": "OpenAIRE — Crisis of Entity Resolution",
+            "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.22416026",
+            "role": "OpenAIRE publication-index record"
+          },
+          {
+            "label": "OpenAIRE — DIO/ODI MCP v0.1.5",
+            "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24883911",
+            "role": "OpenAIRE research-software record; Under curation status"
+          },
+          {
+            "label": "OpenAIRE — Taxonomic Note",
+            "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.23269323",
+            "role": "OpenAIRE publication-index record"
+          },
+          {
+            "label": "OpenAIRE — Canonical Multilingual Manifest",
+            "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.21610934",
+            "role": "OpenAIRE research-data record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
         "supersedes": [],
         "corrects": []
       }

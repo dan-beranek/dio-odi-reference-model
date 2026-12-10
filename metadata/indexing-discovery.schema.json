@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocab.danielberanek.cz/metadata/indexing-discovery.schema.json",
+  "title": "DIO/ODI Indexing & Discovery Registry",
+  "type": "object",
+  "required": [
+    "registry_version",
+    "schema_version",
+    "uri",
+    "frontend_uri",
+    "generated_on",
+    "title",
+    "description",
+    "maintainer",
+    "linked_work_registry",
+    "policy",
+    "migration",
+    "source_systems",
+    "records"
+  ],
+  "properties": {
+    "registry_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "frontend_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "generated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maintainer": {
+      "type": "object"
+    },
+    "linked_work_registry": {
+      "type": "string",
+      "format": "uri"
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "manual_curation",
+        "preserves_source_provenance",
+        "canonical_work_identity_is_resolved_via_works_registry",
+        "provider_status_is_preserved_without_interpretation",
+        "does_not_assert_scholarly_citation",
+        "does_not_assert_external_reception",
+        "does_not_assert_peer_review_or_validation",
+        "does_not_assert_endorsement_or_adoption",
+        "title_level_deduplication",
+        "version_and_identifier_observations_preserved",
+        "correction_rule"
+      ],
+      "properties": {
+        "manual_curation": {
+          "const": true
+        },
+        "preserves_source_provenance": {
+          "const": true
+        },
+        "canonical_work_identity_is_resolved_via_works_registry": {
+          "const": true
+        },
+        "provider_status_is_preserved_without_interpretation": {
+          "const": true
+        },
+        "does_not_assert_scholarly_citation": {
+          "const": true
+        },
+        "does_not_assert_external_reception": {
+          "const": true
+        },
+        "does_not_assert_peer_review_or_validation": {
+          "const": true
+        },
+        "does_not_assert_endorsement_or_adoption": {
+          "const": true
+        },
+        "title_level_deduplication": {
+          "const": true
+        },
+        "version_and_identifier_observations_preserved": {
+          "const": true
+        },
+        "correction_rule": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "migration": {
+      "type": "object",
+      "required": [
+        "source_registry",
+        "date",
+        "migrated_record_count",
+        "note"
+      ],
+      "properties": {
+        "source_registry": {
+          "type": "string",
+          "format": "uri"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "migrated_record_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "source_systems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "source_system",
+          "record_kind",
+          "target_work_ids",
+          "relation_to_work",
+          "review_status",
+          "summary",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_system": {
+            "type": "string",
+            "minLength": 1
+          },
+          "record_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_work_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "relation_to_work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review_status": {
+            "enum": [
+              "reviewed",
+              "partially-reviewed",
+              "link-only",
+              "pending-verification"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "review_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "reviewed_by": {
+                "type": "string"
+              }
+            }
+          },
+          "source_records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "identifier",
+                "identifier_type",
+                "url",
+                "record_type"
+              ],
+              "properties": {
+                "identifier": {
+                  "type": "string"
+                },
+                "identifier_type": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "record_type": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "provider_status": {
+                  "type": "string"
+                },
+                "aggregation_note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "provider_status": {
+            "type": "string"
+          },
+          "provider_status_observed_on": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
