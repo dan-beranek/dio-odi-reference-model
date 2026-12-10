@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "vocabulary": {
     "version": "0.2.2",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -11,7 +11,338 @@
     "base_uri": "https://orkg.org/resource/"
   },
   "last_reviewed": "2026-12-10",
-  "concept_mappings": [],
+  "concept_mappings": [
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIO",
+      "preferred_label": "Digital Identity Optimization",
+      "orkg_resource_id": "R2000483",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000483",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#MVDIO",
+      "preferred_label": "Minimum Viable Digital Identity Optimization",
+      "orkg_resource_id": "R2000484",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000484",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticField",
+      "preferred_label": "Semantic Field",
+      "orkg_resource_id": "R2000485",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000485",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#K6",
+      "preferred_label": "K6 Semantic Connectome",
+      "orkg_resource_id": "R2000486",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000486",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntityDimension",
+      "preferred_label": "Entity",
+      "orkg_resource_id": "R2000487",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000487",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#RepresentationDimension",
+      "preferred_label": "Representation",
+      "orkg_resource_id": "R2000488",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000488",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#InterpretationDimension",
+      "preferred_label": "Interpretation",
+      "orkg_resource_id": "R2000489",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000489",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TrustDimension",
+      "preferred_label": "Trust",
+      "orkg_resource_id": "R2000490",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000490",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#RelationshipDimension",
+      "preferred_label": "Relationship",
+      "orkg_resource_id": "R2000491",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000491",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionDimension",
+      "preferred_label": "Reconstruction",
+      "orkg_resource_id": "R2000492",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000492",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferentialContinuity",
+      "preferred_label": "Referential Continuity",
+      "orkg_resource_id": "R2000493",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000493",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DistributedRepresentationalState",
+      "preferred_label": "Distributed Digital Representational State",
+      "orkg_resource_id": "R2000494",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000494",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#Observer",
+      "preferred_label": "Observer",
+      "orkg_resource_id": "R2000495",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000495",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ObservationDomain",
+      "preferred_label": "Observation Domain",
+      "orkg_resource_id": "R2000496",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000496",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionMechanism",
+      "preferred_label": "Reconstruction Mechanism",
+      "orkg_resource_id": "R2000497",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000497",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIOProblem",
+      "preferred_label": "DIO Problem",
+      "orkg_resource_id": "R2000498",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000498",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIOIntervention",
+      "preferred_label": "DIO Intervention",
+      "orkg_resource_id": "R2000499",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000499",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityPreservingConstraint",
+      "preferred_label": "Identity-Preserving Constraint",
+      "orkg_resource_id": "R2000500",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000500",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityPreservingConstraints",
+      "preferred_label": "Identity-Preserving Constraints",
+      "orkg_resource_id": "R2000501",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000501",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EssentialVector",
+      "preferred_label": "Essential Vector",
+      "orkg_resource_id": "R2000502",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000502",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityPreservingVariation",
+      "preferred_label": "Identity-Preserving Variation",
+      "orkg_resource_id": "R2000503",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000503",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#MergeFailure",
+      "preferred_label": "Merge Failure",
+      "orkg_resource_id": "R2000504",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000504",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SplitFailure",
+      "preferred_label": "Split Failure",
+      "orkg_resource_id": "R2000505",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000505",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticFragmentation",
+      "preferred_label": "Semantic Fragmentation",
+      "orkg_resource_id": "R2000506",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000506",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TemporalDiscontinuity",
+      "preferred_label": "Temporal Discontinuity",
+      "orkg_resource_id": "R2000507",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000507",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TemporalMisalignment",
+      "preferred_label": "Temporal Misalignment",
+      "orkg_resource_id": "R2000508",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000508",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ContextualDisplacement",
+      "preferred_label": "Contextual Displacement",
+      "orkg_resource_id": "R2000509",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000509",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
+      "preferred_label": "Identity Collapse",
+      "orkg_resource_id": "R2000510",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000510",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticVulnerability",
+      "preferred_label": "Semantic Vulnerability",
+      "orkg_resource_id": "R2000511",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000511",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionCapture",
+      "preferred_label": "Reconstruction Capture",
+      "orkg_resource_id": "R2000512",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000512",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23226205"
+      ]
+    }
+  ],
   "publication_mappings": [
     {
       "publication_key": "manifest-canonical-dataset",
@@ -41,6 +372,16 @@
       "orkg_resource_uri": "https://orkg.org/resource/R2000463",
       "status": "verified",
       "verified_at": "2026-12-09",
+      "resource_type": "Paper"
+    },
+    {
+      "publication_key": "mvdio-preprint",
+      "title": "Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity",
+      "doi": "10.5281/zenodo.23226205",
+      "orkg_resource_id": "R2000482",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000482",
+      "status": "verified",
+      "verified_at": "2026-12-10",
       "resource_type": "Paper"
     }
   ]
