@@ -34,10 +34,10 @@ def observation_from_page(page, **_kwargs):
 
 
 class BraveDeepSearchTests(unittest.TestCase):
-    def test_short_semantic_connectome_anchor_maps_to_canonical_k6_term(self):
+    def test_short_semantic_connectome_anchor_maps_to_canonical_term(self):
         keywords = {
             "chunks": {
-                "C4_k6": {"terms": ["K6 Semantic Connectome"]},
+                "C4_semantic_connectome": {"terms": ["Semantic Connectome"]},
                 "C5_failures": {"terms": ["Reconstruction Failure Modes"]},
             }
         }
