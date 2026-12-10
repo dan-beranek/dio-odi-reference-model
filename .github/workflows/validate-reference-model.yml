@@ -56,6 +56,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install rdflib==7.5.0 PyYAML==6.0.3 jsonschema==4.26.0
+      - name: Run navigation rendering tests
+        run: python -m unittest discover -s tests -p "test_navigation_rendering.py" -v
       - name: Verify pinned Entity Registry snapshot
         run: python scripts/verify_entity_registry.py
       - name: Regenerate derived projections
