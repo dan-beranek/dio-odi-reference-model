@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.0",
+  "registry_version": "0.1.1",
   "schema_version": "0.1.0",
   "uri": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
   "frontend_uri": "https://vocab.danielberanek.cz/metadata/",
@@ -91,6 +91,11 @@
       "id": "weekinpapers",
       "label": "WeekInPapers",
       "description": "Third-party research-paper discovery profiles."
+    },
+    {
+      "id": "papervantage",
+      "label": "PaperVantage",
+      "description": "Public research-paper catalogue and clean-text discovery profiles, with paper lookup and research-reading functionality."
     }
   ],
   "records": [
@@ -217,22 +222,47 @@
           "kind": "platform"
         }
       ],
-      "review_status": "link-only",
-      "summary": "A research-digest profile identified by its URL; the URL identifies the WeekInPapers profile for arXiv v1.",
+      "review_status": "reviewed",
+      "summary": "A platform-generated plain-language research digest for the v1 arXiv preprint. The page displays the paper title, a publication date of 27 October 2026, three subject areas (Artificial Intelligence, Cryptography and Security, and Databases), a plain-language summary, and practical implications for identity-management and fraud-prevention teams. It explicitly describes the contribution as a position paper that proposes an approach and reports no results. The profile links to the arXiv v1 abstract and PDF.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "publication": {
-        "version_scope": "URL identifies v1",
-        "language": "en"
+        "version_scope": "arXiv v1 (2610.37407v1)",
+        "date": "2026-10-27",
+        "language": "en",
+        "subject_areas_display": [
+          "Artificial Intelligence",
+          "Cryptography and Security",
+          "Databases"
+        ],
+        "content_scope": "plain-language summary and practical implications"
       },
       "provenance": {
-        "basis": "User-supplied source URL and available metadata were reviewed; page-specific content may be incomplete.",
-        "review_date": "2026-11-14",
+        "basis": "Full page content was fetched and reviewed on 10 December 2026. The displayed title, abstract, publication date, author, subject areas, position-paper description, and outbound arXiv v1 links were verified from the profile.",
+        "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       },
       "source_system": "weekinpapers",
       "record_kind": "research-digest-profile",
-      "migrated_from": "metadata/external-reception.json"
+      "migrated_from": "metadata/external-reception.json",
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "page_title": "Agentic entity resolution adds evidence checks before identity updates",
+        "author_display": "Daniel Beránek",
+        "arxiv_version_id": "2610.37407v1",
+        "publication_date": "2026-10-27",
+        "subject_areas_display": [
+          "Artificial Intelligence",
+          "Cryptography and Security",
+          "Databases"
+        ],
+        "page_statement": "A position paper. It proposes an approach and reports no results.",
+        "linked_sources": [
+          "https://arxiv.org/abs/2610.37407v1",
+          "https://arxiv.org/pdf/2610.37407v1.pdf"
+        ],
+        "page_retrieval_status": "content-read"
+      }
     },
     {
       "id": "foorilla-commit-boundary-paper-profile",
@@ -1126,6 +1156,45 @@
         "source_note": "OpenAIRE record status is retained only where explicitly observed. An absent provider_status means that the status was not captured, not that the record is absent or fully curated."
       },
       "platform": "OpenAIRE"
+    },
+    {
+      "id": "papervantage-commit-boundary-paper",
+      "title": "A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+      "url": "https://papervantage.com/papers/27812",
+      "platform": "PaperVantage",
+      "source_system": "papervantage",
+      "record_kind": "research-paper-index-record",
+      "content_kind": "public-paper-catalogue-profile",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "platform-indexed-paper-profile",
+      "authors": [
+        {
+          "name": "PaperVantage",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A public PaperVantage catalogue profile whose indexed title and abstract snippet match the canonical Commit Boundary paper. Search results identify the platform display title as “A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution” and show the opening of the paper's Agentic Entity Resolution abstract. The page could not be retrieved directly during review, so this record documents catalogue presence only; version-specific scope and any further page metadata remain unasserted.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "source_record": {
+        "observed_on": "2026-12-10",
+        "search_result_title": "A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+        "indexed_underlying_title": "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+        "author_display": "Daniel Beránek",
+        "indexed_abstract_snippet": "Agentic Entity Resolution (ER) systems iteratively plan actions, retrieve evidence, update hypotheses, and propose graph mutations.",
+        "page_retrieval_status": "bot_blocked",
+        "page_version_scope": "not established from accessible page metadata"
+      },
+      "provenance": {
+        "basis": "User-supplied PaperVantage URL was matched to its indexed search result. Search metadata exposes the matching paper title, author display, and abstract opening; the direct page request was blocked, so no additional page-level claims are made.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
     }
   ]
 }

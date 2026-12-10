@@ -1,5 +1,5 @@
 {
-  "feed_version": "0.1.17",
+  "feed_version": "0.1.18",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
   "generated_on": "2026-12-10",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 65,
+  "event_count": 66,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -4390,6 +4390,84 @@
       },
       "lineage": {
         "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-066",
+      "date": "2026-12-10",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "documented",
+      "title": "PaperVantage is added and the WeekInPapers v1 profile is reviewed in Indexing & Discovery",
+      "summary": "The Indexing & Discovery Registry adds a PaperVantage catalogue profile for the Commit Boundary paper and upgrades the WeekInPapers v1 profile from URL-only identification to a reviewed content record. PaperVantage is kept link-only because direct page retrieval was blocked; indexed search metadata is sufficient to match the title and abstract opening to the canonical Commit Boundary work, but not to assert version scope. WeekInPapers content confirms its v1 scope, publication date, subject areas, plain-language summary, and explicit position-paper/no-results statement. Both entries document third-party indexing and presentation only, not independent scholarly reception, citation, peer review, validation, endorsement, or adoption.",
+      "scope": [
+        {
+          "component": "DIO/ODI Indexing & Discovery Registry",
+          "component_type": "metadata-registry",
+          "uri": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
+          "role": "updated-indexing-records"
+        },
+        {
+          "component": "PaperVantage Commit Boundary profile",
+          "component_type": "third-party-paper-catalogue-record",
+          "uri": "https://papervantage.com/papers/27812",
+          "role": "new-link-only-profile"
+        },
+        {
+          "component": "WeekInPapers Commit Boundary v1 profile",
+          "component_type": "third-party-research-digest-profile",
+          "uri": "https://weekinpapers.com/paper/2610.37407v1",
+          "role": "reviewed-existing-profile"
+        }
+      ],
+      "before": "The Indexing & Discovery Registry contained no PaperVantage profile. The WeekInPapers v1 entry recorded the profile URL but had not yet been reviewed against the page content.",
+      "after": "PaperVantage is recorded as a link-only catalogue profile for the Commit Boundary paper, with the direct-fetch limitation preserved. WeekInPapers is recorded as a reviewed v1 research digest with its displayed date, subject areas, explanatory content, and arXiv version links.",
+      "preserved_invariants": [
+        "PaperVantage's version scope is not inferred because its direct page content could not be retrieved.",
+        "WeekInPapers is explicitly scoped to arXiv v1 (2610.37407v1), not silently generalized to later versions.",
+        "The WeekInPapers statement that the paper is a position paper and reports no results is retained; no results or validation are inferred.",
+        "Both records remain indexing/discovery profiles and are not counted as independent reception, citations, peer review, endorsement, or adoption."
+      ],
+      "impact": {
+        "level": "metadata",
+        "compatibility": "metadata-only",
+        "affected_components": [
+          "Indexing & Discovery Registry",
+          "Semantic Change Feed"
+        ],
+        "notes": "Adds one third-party index record and improves evidence completeness for one existing v1 profile; canonical work identities and the Reference Vocabulary are unchanged."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "registry",
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "10 December 2026 is the documentation date for the PaperVantage addition and the full-content review of the WeekInPapers v1 profile.",
+        "sources": [
+          {
+            "label": "PaperVantage — A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+            "url": "https://papervantage.com/papers/27812",
+            "role": "third-party paper catalogue profile; direct page fetch blocked, indexed search metadata reviewed"
+          },
+          {
+            "label": "WeekInPapers — Agentic entity resolution adds evidence checks before identity updates",
+            "url": "https://weekinpapers.com/paper/2610.37407v1",
+            "role": "full-content research digest profile for arXiv v1"
+          },
+          {
+            "label": "arXiv — Constraining the Commit Boundary v1",
+            "url": "https://arxiv.org/abs/2610.37407v1",
+            "role": "version-specific source linked by WeekInPapers"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-065"
+        ],
         "supersedes": [],
         "corrects": []
       }
