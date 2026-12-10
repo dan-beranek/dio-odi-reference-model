@@ -1214,6 +1214,14 @@ def check_indexing_discovery() -> dict[str, int]:
     require({"10.5281/zenodo.24020300", "10.5281/zenodo.24085589"} <= reference_identifiers,
             "Reference Model OpenAIRE record must preserve both v0.7.0 and v0.9.0 DOI observations")
 
+    huggingface = next((record for record in records if record.get("id") == "huggingface-commit-boundary-paper-profile"), None)
+    require(huggingface is not None
+            and huggingface.get("record_kind") == "paper-index-record"
+            and huggingface.get("target_work_ids") == ["commit-boundary-paper"]
+            and huggingface.get("url") == "https://huggingface.co/papers/2610.37407"
+            and huggingface.get("review_status") == "reviewed",
+            "Hugging Face Papers must remain a separately reviewed discovery profile in Indexing & Discovery")
+
     mcp = next(record for record in openaire if record["id"] == "openaire-mcp-server")
     model = next(record for record in openaire if record["id"] == "openaire-reference-model")
     require(mcp.get("provider_status") == "Under curation",
@@ -1294,7 +1302,6 @@ def check_external_reception() -> dict[str, int]:
     glama_connector = next((e for e in entries if e.get("id") == "glama-dio-odi-mcp-connector"), None)
     lobehub = next((e for e in entries if e.get("id") == "lobehub-dio-odi-mcp-directory-listing"), None)
     mcpservers = next((e for e in entries if e.get("id") == "mcpservers-dio-odi-mcp-directory-listing"), None)
-    huggingface = next((e for e in entries if e.get("id") == "huggingface-commit-boundary-paper-profile"), None)
     require(glama_server is not None and glama_server.get("category") == "mcp-directory-discovery"
             and glama_server.get("content_kind") == "external-mcp-server-directory-record"
             and glama_server.get("target_work_ids") == ["mcp-server"]
@@ -1380,12 +1387,6 @@ def check_external_reception() -> dict[str, int]:
             and runtime_monitoring[0].get("target_work_ids") == ["mcp-server"]
             and runtime_monitoring[0].get("review_status") == "reviewed",
             "MCPBeat must remain a separately classified runtime-monitoring record")
-    require(huggingface is not None and huggingface.get("category") == "research-discovery"
-            and huggingface.get("content_kind") == "paper-index-record"
-            and huggingface.get("target_work_ids") == ["commit-boundary-paper"]
-            and huggingface.get("url") == "https://huggingface.co/papers/2610.37407"
-            and huggingface.get("review_status") == "reviewed",
-            "Hugging Face Papers must remain a separately reviewed discovery profile for the Commit Boundary paper")
     github_topic = next((e for e in entries if e.get("id") == "github-digital-identity-optimization-topic-index"), None)
     require(github_topic is not None and github_topic.get("category") == "project-topic-indexing"
             and github_topic.get("content_kind") == "public-project-topic-index"
