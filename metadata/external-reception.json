@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.22",
+  "registry_version": "0.1.23",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
@@ -2048,6 +2048,35 @@
       ],
       "provenance": {
         "basis": "The user-supplied TIB record URL was opened on 10 December 2026. TIB's Anubis anti-automation layer returned a proof-of-work page instead of the bibliographic record; only the addressable catalogue endpoint and its arxiv: identifier namespace could be verified. No bibliographic field values were inferred.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "dblp-arxiv-commit-boundary-bibliographic-record",
+      "title": "arXiv:2610.37407 — DBLP bibliographic record",
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-37407.html",
+      "platform": "DBLP",
+      "category": "scholarly-catalogue-indexing",
+      "content_kind": "scholarly-bibliographic-index-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "catalogued-as-arxiv-record",
+      "citation_status": "catalogue-record-only; citation or endorsement not asserted",
+      "content_origin": "externally-maintained-bibliographic-database",
+      "authors": [],
+      "review_status": "link-only",
+      "summary": "A directly addressable DBLP bibliographic record whose CoRR key, journals/corr/abs-2610-37407, aligns with the arXiv identifier 2610.37407. DBLP presented an anti-automation challenge during this review, so its bibliographic fields and version metadata could not be independently inspected. This entry records bibliographic indexing visibility only; it does not assert independent scholarly assessment, citation impact, endorsement, preservation, or full-text availability.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "The direct record URL uses DBLP's CoRR key journals/corr/abs-2610-37407, aligned with arXiv identifier 2610.37407.",
+        "DBLP's page presented an anti-automation challenge; title, author, publication date, and version fields are not claimed as DBLP-verified."
+      ],
+      "notes": "This entry is distinct from the existing TIB catalogue record. Both are bibliographic indexing records associated with the same arXiv work; neither is treated as independent scholarly assessment, citation evidence, or endorsement.",
+      "provenance": {
+        "basis": "The DBLP record URL was supplied by the user and fetched on 10 December 2026. DBLP's Anubis anti-automation layer returned a proof-of-work page instead of the bibliographic record; only the direct DBLP endpoint and its record key could be verified. No bibliographic field values were inferred.",
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
       }
