@@ -31,7 +31,7 @@ Each concept mapping contains:
 - `source_artifacts`: publications or artifacts supporting the concept identity.
 - `notes`: optional identity-resolution or scope notes.
 
-Publication resources are recorded separately from concept mappings. A paper resource must never be mistaken for a concept resource merely because its title contains a concept label.
+Publication resources are recorded separately from concept mappings. A paper resource must never be mistaken for a concept resource merely because its title contains a concept label. Taxonomy graphs are recorded in `taxonomy_mappings`, separately from both publications and individual concept mappings. A source publication DOI in a taxonomy mapping denotes provenance only; it does not mean that the source paper is the taxonomy being mapped.
 
 ## Bidirectional workflow
 

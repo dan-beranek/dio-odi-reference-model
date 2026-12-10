@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.2.0",
+  "registry_version": "0.3.0",
   "vocabulary": {
     "version": "0.2.2",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -341,6 +341,83 @@
       "source_artifacts": [
         "https://doi.org/10.5281/zenodo.23226205"
       ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionFailureMode",
+      "preferred_label": "Reconstruction Failure Mode",
+      "orkg_resource_id": "R2000526",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000526",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferentialReconstructionFailure",
+      "preferred_label": "Referential Reconstruction Failure",
+      "orkg_resource_id": "R2000527",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000527",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticCoherenceFailure",
+      "preferred_label": "Semantic Coherence Failure",
+      "orkg_resource_id": "R2000528",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000528",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TemporalReconstructionFailure",
+      "preferred_label": "Temporal Reconstruction Failure",
+      "orkg_resource_id": "R2000529",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000529",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ContextualAdequacyFailure",
+      "preferred_label": "Contextual Adequacy Failure",
+      "orkg_resource_id": "R2000530",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000530",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntitySubstitution",
+      "preferred_label": "Entity Substitution",
+      "orkg_resource_id": "R2000531",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000531",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntityOmission",
+      "preferred_label": "Entity Omission",
+      "orkg_resource_id": "R2000532",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000532",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
     }
   ],
   "publication_mappings": [
@@ -383,6 +460,129 @@
       "status": "verified",
       "verified_at": "2026-12-10",
       "resource_type": "Paper"
+    }
+  ],
+  "relation_mappings": [
+    {
+      "vocabulary_property_uri": "http://www.w3.org/2004/02/skos/core#narrower",
+      "direction": "parent-to-child",
+      "orkg_predicate_id": "P231048",
+      "orkg_predicate_label": "has subcategory",
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ],
+      "notes": "Operational mapping for hierarchy edges only. The ORKG predicate subject is the broader parent and its object is the narrower child. This record does not assert formal equivalence between SKOS narrower and the ORKG predicate."
+    }
+  ],
+  "taxonomy_mappings": [
+    {
+      "taxonomy_key": "reconstruction-failure-modes",
+      "title": "Reconstruction Failure Modes",
+      "root_concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionFailureMode",
+      "root_orkg_resource_id": "R2000526",
+      "root_orkg_resource_uri": "https://orkg.org/resource/R2000526",
+      "relation": {
+        "vocabulary_property_uri": "http://www.w3.org/2004/02/skos/core#narrower",
+        "orkg_predicate_id": "P231048",
+        "orkg_predicate_label": "has subcategory",
+        "direction": "parent-to-child"
+      },
+      "branches": [
+        {
+          "preferred_label": "Referential Reconstruction Failure",
+          "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferentialReconstructionFailure",
+          "orkg_resource_id": "R2000527",
+          "orkg_resource_uri": "https://orkg.org/resource/R2000527",
+          "children": [
+            {
+              "preferred_label": "Entity Substitution",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntitySubstitution",
+              "orkg_resource_id": "R2000531",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000531"
+            },
+            {
+              "preferred_label": "Merge Failure",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#MergeFailure",
+              "orkg_resource_id": "R2000504",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000504"
+            },
+            {
+              "preferred_label": "Split Failure",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SplitFailure",
+              "orkg_resource_id": "R2000505",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000505"
+            },
+            {
+              "preferred_label": "Entity Omission",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntityOmission",
+              "orkg_resource_id": "R2000532",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000532"
+            }
+          ]
+        },
+        {
+          "preferred_label": "Semantic Coherence Failure",
+          "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticCoherenceFailure",
+          "orkg_resource_id": "R2000528",
+          "orkg_resource_uri": "https://orkg.org/resource/R2000528",
+          "children": [
+            {
+              "preferred_label": "Semantic Fragmentation",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticFragmentation",
+              "orkg_resource_id": "R2000506",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000506"
+            }
+          ]
+        },
+        {
+          "preferred_label": "Temporal Reconstruction Failure",
+          "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TemporalReconstructionFailure",
+          "orkg_resource_id": "R2000529",
+          "orkg_resource_uri": "https://orkg.org/resource/R2000529",
+          "children": [
+            {
+              "preferred_label": "Temporal Discontinuity",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TemporalDiscontinuity",
+              "orkg_resource_id": "R2000507",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000507"
+            },
+            {
+              "preferred_label": "Temporal Misalignment",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#TemporalMisalignment",
+              "orkg_resource_id": "R2000508",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000508"
+            }
+          ]
+        },
+        {
+          "preferred_label": "Contextual Adequacy Failure",
+          "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ContextualAdequacyFailure",
+          "orkg_resource_id": "R2000530",
+          "orkg_resource_uri": "https://orkg.org/resource/R2000530",
+          "children": [
+            {
+              "preferred_label": "Contextual Displacement",
+              "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ContextualDisplacement",
+              "orkg_resource_id": "R2000509",
+              "orkg_resource_uri": "https://orkg.org/resource/R2000509"
+            }
+          ]
+        }
+      ],
+      "structure": {
+        "root_count": 1,
+        "branch_count": 4,
+        "leaf_count": 8,
+        "hierarchy_edge_count": 12
+      },
+      "status": "verified",
+      "verified_at": "2026-12-10",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ],
+      "notes": "The Taxonomic Note DOI is provenance for this taxonomy, not the published target represented by this mapping. Shared leaves already mapped through MVDIO are reused by their existing ORKG IDs."
     }
   ]
 }
