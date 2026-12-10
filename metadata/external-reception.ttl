@@ -9,6 +9,7 @@
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
+        <https://vocab.danielberanek.cz/external-reception/#dblp-arxiv-commit-boundary-bibliographic-record>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
         <https://vocab.danielberanek.cz/external-reception/#gist-science-commit-boundary-explanation>,
@@ -205,6 +206,7 @@
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#cosmic-mcp-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#dblp-arxiv-commit-boundary-bibliographic-record>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
@@ -267,6 +269,13 @@
     schema:genre "technical-analysis" ;
     schema:name "Why an Identity Hypothesis Is Not Permission to Merge"@en ;
     schema:url <https://sgtcho.com/en/paper/2610-37407-constraining-the-commit-boundary-a-dio-odi-informed-authorization-guardrail-for-agentic-entity-resol.html> .
+
+<https://vocab.danielberanek.cz/external-reception/#dblp-arxiv-commit-boundary-bibliographic-record> a schema:CreativeWork ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "DBLP provides a bibliographic record for the CoRR preprint arXiv:2610.37407, identifying Daniel Beranek as author, publication year 2026, DOI 10.48550/ARXIV.2610.37407, open access, and publication type “Informal or Other Publication”. Its displayed reference list includes three DIO/ODI works cited by the paper: the DIO/ODI Reference Vocabulary and Serialization (Version 0.2.0), The Crisis of Entity Resolution in Heterogeneous AI Environments (Version 1.0.0), and the DIO/ODI Reference Model (Version 0.5.0). The record documents bibliographic indexing and reference-list visibility, not peer review or endorsement by DBLP."@en ;
+    schema:genre "scholarly-catalogue-indexing" ;
+    schema:name "arXiv:2610.37407 — DBLP bibliographic record"@en ;
+    schema:url <https://dblp.org/rec/journals/corr/abs-2610-37407.html> .
 
 <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile> a schema:CreativeWork ;
     cito:cites <https://arxiv.org/abs/2610.37407v2> ;
