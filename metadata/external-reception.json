@@ -1,11 +1,11 @@
 {
-  "registry_version": "0.1.21",
+  "registry_version": "0.1.22",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
   "generated_on": "2026-12-10",
   "title": "DIO/ODI External Reception Registry",
-  "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception without modifying the canonical Reference Vocabulary; bibliographic and research-product indexing is maintained separately.",
+  "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, scholarly catalogue records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception and discovery visibility without modifying the canonical Reference Vocabulary; canonical bibliographic metadata for research products is maintained separately.",
   "maintainer": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -127,6 +127,11 @@
       "id": "registry-interoperability",
       "label": "Registry and interoperability integrations",
       "description": "External registries, knowledge-organization catalogues, and interoperability services that expose DIO/ODI reference artifacts through stable prefixes, identifiers, and catalogue records."
+    },
+    {
+      "id": "scholarly-catalogue-indexing",
+      "label": "Scholarly catalogues and bibliographic indexing",
+      "description": "External scholarly-library catalogues and bibliographic discovery systems that maintain directly addressable records for DIO/ODI research works. Inclusion documents catalogue or indexing visibility only; it does not by itself establish independent peer review, citation, endorsement, preservation, or full-text availability."
     },
     {
       "id": "mcp-directory-discovery",
@@ -2014,6 +2019,38 @@
           "role": "proposed-tib-homepage-value"
         }
       ]
+    },
+    {
+      "id": "tib-arxiv-commit-boundary-catalogue-record",
+      "title": "arXiv:2610.37407 — TIB scholarly catalogue record",
+      "url": "https://www.tib.eu/en/search/id/arxiv:d96489bb63ef30500a2b5edd68fa2911004937b5?cHash=62960cd235aa9f51f1f81aa360a002ff",
+      "platform": "TIB Catalogue",
+      "category": "scholarly-catalogue-indexing",
+      "content_kind": "scholarly-library-catalogue-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "catalogued-as-arxiv-record",
+      "citation_status": "catalogue-record-only; citation or endorsement not asserted",
+      "content_origin": "externally-maintained-catalogue",
+      "authors": [],
+      "review_status": "link-only",
+      "summary": "A directly addressable TIB scholarly-catalogue record associated with the Commit Boundary paper through TIB's arxiv: identifier namespace. The record URL establishes a catalogue discovery endpoint, but the bibliographic page returned an anti-automation challenge during this review. Detailed metadata and version fields therefore remain unverified. This entry records catalogue visibility only, not independent scholarly assessment, citation, endorsement, preservation, or full-text availability.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "The direct record URL is hosted on tib.eu and uses the arxiv: catalogue identifier namespace.",
+        "Bibliographic fields, record date, and version-specific metadata could not be inspected in this review."
+      ],
+      "notes": "This is distinct from the TIB Terminology Service record in this registry, which concerns the DIO/ODI Reference Vocabulary. The present entry concerns a scholarly catalogue record associated with the Commit Boundary paper.",
+      "related_entry_ids": [
+        "tib-terminology-service-dio-odi-vocabulary"
+      ],
+      "provenance": {
+        "basis": "The user-supplied TIB record URL was opened on 10 December 2026. TIB's Anubis anti-automation layer returned a proof-of-work page instead of the bibliographic record; only the addressable catalogue endpoint and its arxiv: identifier namespace could be verified. No bibliographic field values were inferred.",
+        "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
     }
   ]
 }
