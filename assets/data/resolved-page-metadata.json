@@ -9,9 +9,9 @@
   "keyword_registry": {
     "repository": "dan-beranek/dio-odi-reference-model",
     "file": "metadata/keywords.json",
-    "registry_version": "2.13.0",
+    "registry_version": "2.13.1",
     "status": "canonical-approved",
-    "sha256": "a806cc623ffe15f516ec2778c9903b41aed051cdda601dcb1637d36f6590c8a9"
+    "sha256": "6a2881e216baad074780b3b0a39c571077b10566775b8b07aaa866cc8791b644"
   },
   "artifacts": [
     {
@@ -44,7 +44,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "SKOS",
@@ -129,8 +129,8 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": [
-          "K6 Semantic Connectome",
+        "C4_semantic_connectome": [
+          "Semantic Connectome",
           "Entity",
           "Representation",
           "Interpretation",
@@ -167,7 +167,7 @@
         "reconstruction mechanism",
         "referential continuity",
         "semantic coherence",
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -194,13 +194,13 @@
         "reconstruction mechanism": "The page maps technical processing stages or architecture layers to identity reconstruction consequences.",
         "referential continuity": "Stable identifiers and typed relations preserve concept, work or event identity across representations and versions.",
         "semantic coherence": "The page explicitly maintains distinctions between canonical concepts, derived applications or compatible interpretations.",
-        "K6 Semantic Connectome": "The canonical vocabulary includes the full six-dimensional K6 Semantic Connectome.",
-        "Entity": "Entity is one of the six explicitly represented K6 dimensions.",
-        "Representation": "Representation is one of the six explicitly represented K6 dimensions.",
-        "Interpretation": "Interpretation is one of the six explicitly represented K6 dimensions.",
-        "Trust": "Trust is one of the six explicitly represented K6 dimensions.",
-        "Relationship": "Relationship is one of the six explicitly represented K6 dimensions.",
-        "Reconstruction": "Reconstruction is one of the six explicitly represented K6 dimensions.",
+        "Semantic Connectome": "The canonical vocabulary includes the full six-dimensional Semantic Connectome.",
+        "Entity": "Entity is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Representation": "Representation is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Interpretation": "Interpretation is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Trust": "Trust is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Relationship": "Relationship is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Reconstruction": "Reconstruction is one of the six explicitly represented Semantic Connectome dimensions.",
         "SKOS": "The page explicitly presents or links the canonical SKOS vocabulary or SKOS serialization.",
         "RDF": "The page explicitly provides or links RDF/Turtle representations.",
         "JSON-LD": "The page explicitly provides or links JSON-LD representations.",
@@ -246,7 +246,7 @@
           "observer",
           "referential continuity"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "RDF",
@@ -323,7 +323,7 @@
           "identity-preserving constraints",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes"
@@ -404,7 +404,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -504,7 +504,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -580,7 +580,7 @@
           "identity-preserving variation",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -672,7 +672,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -776,7 +776,7 @@
         "C3_reconstruction_mechanics": [
           "referential continuity"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -839,7 +839,7 @@
         "C3_reconstruction_mechanics": [
           "referential continuity"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -900,7 +900,7 @@
           "conceptual development"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": []
       },
@@ -957,7 +957,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": [],
+        "C4_semantic_connectome": [],
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
