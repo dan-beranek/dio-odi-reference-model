@@ -20,6 +20,7 @@
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
+        <https://vocab.danielberanek.cz/external-reception/#tib-arxiv-commit-boundary-catalogue-record>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail> .
 
 <https://vocab.danielberanek.cz/external-reception/#aipowered-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
@@ -228,6 +229,7 @@
         <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
+        <https://vocab.danielberanek.cz/external-reception/#tib-arxiv-commit-boundary-catalogue-record>,
         <https://vocab.danielberanek.cz/external-reception/#tib-terminology-service-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
         <https://vocab.danielberanek.cz/external-reception/#wren-castillo-entity-resolution-heterogeneous-sources> ;
@@ -351,6 +353,13 @@
     schema:genre "ai-summary" ;
     schema:name "Constraining the Commit Boundary — paper summary (v2)"@en ;
     schema:url <https://www.summarizepaper.com/en/paper/2610.37407v2/> .
+
+<https://vocab.danielberanek.cz/external-reception/#tib-arxiv-commit-boundary-catalogue-record> a schema:CreativeWork ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "A directly addressable TIB scholarly-catalogue record associated with the Commit Boundary paper through TIB's arxiv: identifier namespace. The record URL establishes a catalogue discovery endpoint, but the bibliographic page returned an anti-automation challenge during this review. Detailed metadata and version fields therefore remain unverified. This entry records catalogue visibility only, not independent scholarly assessment, citation, endorsement, preservation, or full-text availability."@en ;
+    schema:genre "scholarly-catalogue-indexing" ;
+    schema:name "arXiv:2610.37407 — TIB scholarly catalogue record"@en ;
+    schema:url <https://www.tib.eu/en/search/id/arxiv:d96489bb63ef30500a2b5edd68fa2911004937b5?cHash=62960cd235aa9f51f1f81aa360a002ff> .
 
 <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail> a schema:CreativeWork ;
     dcterms:source <https://unghost.com/>,
