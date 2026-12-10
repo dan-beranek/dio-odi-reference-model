@@ -292,11 +292,14 @@ def render_reception_card(entry: dict, works: dict[str, dict]) -> str:
     authors = ", ".join(author.get("name", "") for author in entry.get("authors", []) if author.get("name"))
     publication = entry.get("publication", {})
     date_label = publication.get("date") or publication.get("displayed_relative_age") \
+        or (str(publication["year"]) if publication.get("year") is not None else None) \
         or publication.get("version_scope") or "Date not clearly pinned"
     if publication.get("date"):
         date_label = format_date(publication["date"])
     elif publication.get("displayed_relative_age"):
         date_label = publication["displayed_relative_age"]
+    elif publication.get("year") is not None:
+        date_label = str(publication["year"])
 
     top = (
         '<div class="reception-card-top">'
