@@ -8,7 +8,7 @@ This directory maintains the bidirectional mapping between the DIO/ODI Reference
 - **ORKG** is authoritative for its own resource identifiers and research-graph statements (papers, authors, research fields, citations and other scholarly relations).
 - **This registry** is the reviewed integration layer connecting those authorities. It does not redefine either side.
 
-A matching label is not sufficient to establish identity. A mapping is recorded only after the ORKG resource has been checked for semantic identity and its URI / resource identifier has been read back from ORKG.
+A matching label is not sufficient to establish identity. A mapping is recorded only after the ORKG resource has been checked for semantic identity and its URI / resource identifier has been read back from ORKG. Concept resolution uses the exact canonical Vocabulary URI as the identity key; legacy ORKG resources that share a label but lack that URI are never silently reused or treated as blockers. The expected label and ORKG concept class are integrity checks on the URI-matched resource.
 
 ## Files
 
