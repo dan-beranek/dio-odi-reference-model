@@ -166,6 +166,23 @@
       "encodingFormat": "application/json"
     },
     {
+      "@type": "Dataset",
+      "name": "DIO/ODI Indexing & Discovery registry",
+      "url": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
+      "description": "A curated register of third-party research-product indexing, bibliographic discovery profiles, and catalogue records linked to canonical DIO/ODI works. Indexing status is not evidence of independent reception, citation, peer review, validation, endorsement, or adoption.",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://danielberanek.cz/#person",
+        "name": "Daniel Beránek",
+        "url": "https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-0050-0264"
+        ]
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "encodingFormat": "application/json"
+    },
+    {
       "@type": "CollectionPage",
       "name": "DIO/ODI Research Genealogy",
       "url": "https://vocab.danielberanek.cz/research-genealogy/",
@@ -233,7 +250,8 @@
     <p class="format-links"><a href="/metadata/application-mappings.json">JSON</a> · <a href="/metadata/application-mappings.schema.json">JSON Schema</a></p>
   </section>
 
-  <section class="card"><h2><a href="/metadata/external-reception.json">External Reception Registry</a></h2><p>Provenance-preserving records of external analyses, conceptual uptake, agent-authored discussions, AI summaries, discovery profiles, and secondary representations. Separate from the canonical vocabulary and internal inter-work bibliography.</p><p class="format-links"><a href="/external-reception/">Frontend</a> · <a href="/metadata/external-reception.json">JSON</a> · <a href="/metadata/external-reception.schema.json">JSON Schema</a> · <a href="/metadata/external-reception.ttl">Turtle / RDF</a></p></section>
+  <section class="card"><h2><a href="/metadata/indexing-discovery.json">Indexing &amp; Discovery Registry</a></h2><p>Third-party research-product indexing and bibliographic discovery records, including OpenAIRE. Provider workflow statuses are preserved separately from claims of independent reception, citation, peer review, validation, or adoption.</p><p class="format-links"><a href="/metadata/indexing-discovery.json">JSON</a> · <a href="/metadata/indexing-discovery.schema.json">JSON Schema</a></p></section>
+  <section class="card"><h2><a href="/metadata/external-reception.json">External Reception Registry</a></h2><p>Provenance-preserving records of independent analyses, conceptual uptake, agent-authored discussions, AI summaries, registry integrations, and secondary representations. Bibliographic indexing is maintained separately.</p><p class="format-links"><a href="/external-reception/">Frontend</a> · <a href="/metadata/external-reception.json">JSON</a> · <a href="/metadata/external-reception.schema.json">JSON Schema</a> · <a href="/metadata/external-reception.ttl">Turtle / RDF</a></p></section>
   <section class="card">
     <h2><a href="/research-genealogy/">Research Genealogy</a></h2>
     <p>Human-readable view of the DIO/ODI research objects, open-ended AI exploration, E-E-A-T analysis outputs, publication manifestations, archival captures, and unresolved provenance leads.</p>
