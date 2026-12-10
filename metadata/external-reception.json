@@ -2063,22 +2063,36 @@
         "commit-boundary-paper"
       ],
       "relation_to_work": "catalogued-as-arxiv-record",
-      "citation_status": "catalogue-record-only; citation or endorsement not asserted",
+      "citation_status": "DBLP-indexed-reference-list-includes-DIO/ODI-works; no citation or endorsement by DBLP asserted",
       "content_origin": "externally-maintained-bibliographic-database",
-      "authors": [],
-      "review_status": "link-only",
-      "summary": "A directly addressable DBLP bibliographic record whose CoRR key, journals/corr/abs-2610-37407, aligns with the arXiv identifier 2610.37407. DBLP presented an anti-automation challenge during this review, so its bibliographic fields and version metadata could not be independently inspected. This entry records bibliographic indexing visibility only; it does not assert independent scholarly assessment, citation impact, endorsement, preservation, or full-text availability.",
+      "authors": [
+        {
+          "name": "Daniel Beranek",
+          "kind": "named-author"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "DBLP provides a bibliographic record for the CoRR preprint arXiv:2610.37407, identifying Daniel Beranek as author, publication year 2026, DOI 10.48550/ARXIV.2610.37407, open access, and publication type “Informal or Other Publication”. Its displayed reference list includes three DIO/ODI works cited by the paper: the DIO/ODI Reference Vocabulary and Serialization (Version 0.2.0), The Crisis of Entity Resolution in Heterogeneous AI Environments (Version 1.0.0), and the DIO/ODI Reference Model (Version 0.5.0). The record documents bibliographic indexing and reference-list visibility, not peer review or endorsement by DBLP.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "key_points": [
-        "The direct record URL uses DBLP's CoRR key journals/corr/abs-2610-37407, aligned with arXiv identifier 2610.37407.",
-        "DBLP's page presented an anti-automation challenge; title, author, publication date, and version fields are not claimed as DBLP-verified."
+        "DBLP identifies the work as an open-access “Informal or Other Publication”, with publication year 2026 and DOI 10.48550/ARXIV.2610.37407.",
+        "DBLP's displayed References list includes DIO/ODI Reference Vocabulary and Serialization (Version 0.2.0), The Crisis of Entity Resolution in Heterogeneous AI Environments (Version 1.0.0), and DIO/ODI Reference Model (Version 0.5.0).",
+        "The DBLP record reports metadata version 2026-12-01; the page footer states that DBLP last updated it on 1 December 2026 at 23:03 CET."
       ],
-      "notes": "This entry is distinct from the existing TIB catalogue record. Both are bibliographic indexing records associated with the same arXiv work; neither is treated as independent scholarly assessment, citation evidence, or endorsement.",
+      "notes": "DBLP renders the author name as “Daniel Beranek” (without the diacritic). The three DIO/ODI version labels above are transcribed from the indexed paper's displayed reference list; they describe the cited versions at paper-time, not necessarily the current artifact versions. Their appearance in this list is evidence of references made by the paper, not a separate citation from DBLP or an endorsement by the catalogue.",
       "provenance": {
-        "basis": "The DBLP record URL was supplied by the user and fetched on 10 December 2026. DBLP's Anubis anti-automation layer returned a proof-of-work page instead of the bibliographic record; only the direct DBLP endpoint and its record key could be verified. No bibliographic field values were inferred.",
+        "basis": "The user supplied the rendered text of the DBLP page on 10 December 2026. The supplied content exposes the bibliographic title, author, year, DOI, access status, publication type, metadata version, last-updated timestamp, and the displayed References list. DBLP's reference entries were transcribed as displayed; no unavailable external citation counts or version-specific record fields were inferred.",
         "review_date": "2026-12-10",
         "reviewed_by": "author-assisted-curation"
+      },
+      "publication": {
+        "year": 2026,
+        "doi": "10.48550/ARXIV.2610.37407",
+        "access": "open",
+        "publication_type": "Informal or Other Publication",
+        "metadata_version": "2026-12-01",
+        "metadata_updated_at": "2026-12-01T23:03:00+01:00"
       }
     }
   ]
