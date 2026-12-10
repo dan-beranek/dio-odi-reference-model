@@ -1,5 +1,5 @@
 {
-  "feed_version": "0.1.18",
+  "feed_version": "0.1.19",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
   "generated_on": "2026-12-10",
@@ -4467,6 +4467,76 @@
       "lineage": {
         "related_to": [
           "SCF-2026-065"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-067",
+      "date": "2026-12-10",
+      "date_basis": "documentation_date",
+      "event_class": "Structural",
+      "change_type": "documented",
+      "title": "Google Search exposes an entity presentation for the canonical multilingual Manifest",
+      "summary": "An author-confirmed Google Search URL using the kgmid parameter `/g/11nvyf2y1y` resolves to an entity presentation displaying the full title of the canonical multilingual DIO/ODI Manifest. The observation is recorded as an externally visible Search-side representation of the work. It does not assert direct access to Google's internal Knowledge Graph record, an entity creation or indexing date, or any graph relationships.",
+      "scope": [
+        {
+          "component": "Google Search entity presentation for the canonical multilingual Manifest",
+          "component_type": "google-search-entity-presentation",
+          "uri": "https://www.google.com/search?kgmid=%2Fg%2F11nvyf2y1y",
+          "role": "observed-search-result"
+        },
+        {
+          "component": "Canonical multilingual Manifest edition",
+          "component_type": "archived-publication",
+          "uri": "https://doi.org/10.5281/zenodo.21610934",
+          "role": "canonical-publication-identity-reference"
+        }
+      ],
+      "before": "The SCF already documented Google's Search Knowledge Panel for Daniel Beránek (SCF-2026-062) and the canonical multilingual Manifest archive (SCF-2026-010), but it did not yet record a separate Google Search entity presentation associated with the Manifest.",
+      "after": "The SCF records the author-confirmed Google Search presentation reached through kgmid `/g/11nvyf2y1y`, which displays the canonical multilingual Manifest's full title, as an externally visible Search-side representation of the work.",
+      "preserved_invariants": [
+        "The observed kgmid is preserved as an identifier used by the Google Search URL; it is not assumed to be a Knowledge Graph Search API identifier or API lookup key.",
+        "The legacy Knowledge Graph Search API did not return this entity in the prior MID lookup or the six independent title, DOI, URL, and phrase queries. That API retrieval limitation is recorded separately and does not negate the observed Google Search presentation.",
+        "The event documents the Google Search surface only. It does not claim direct inspection of Google's internal Knowledge Graph record, its data model, or its entity properties.",
+        "No author, creator, citation, sameAs, or other graph edge between the author and the Manifest is inferred from the Search presentation.",
+        "10 December 2026 is the documentation date for this observation; no entity creation, ingestion, or first-indexing date is asserted.",
+        "The event does not modify the Manifest, canonical DIO/ODI concepts, the Reference Vocabulary, or the Reference Model."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "not-assessed",
+        "affected_components": [
+          "Google Search entity presentation for the canonical multilingual Manifest",
+          "Canonical multilingual Manifest edition",
+          "External digital representation of DIO/ODI research output"
+        ],
+        "notes": "A source-linked record of an externally visible Search-side entity presentation. It is distinct from the author's Google Search Knowledge Panel and from API-level access to Google's Knowledge Graph; no normative vocabulary or model assertion is added."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "10 December 2026 is the date on which the author-confirmed Google Search URL and its Manifest presentation were documented in the live SCF. The observed kgmid is part of the supplied Search URL. The date does not imply when Google created, ingested, or first indexed the entity.",
+        "sources": [
+          {
+            "label": "Google Search — canonical multilingual Manifest entity presentation",
+            "url": "https://www.google.com/search?kgmid=%2Fg%2F11nvyf2y1y",
+            "role": "author-confirmed Google Search entity presentation identified by kgmid"
+          },
+          {
+            "label": "Zenodo — Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition",
+            "url": "https://doi.org/10.5281/zenodo.21610934",
+            "role": "canonical archived publication and title reference"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-010",
+          "SCF-2026-062"
         ],
         "supersedes": [],
         "corrects": []
