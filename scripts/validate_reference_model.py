@@ -1165,6 +1165,76 @@ def check_llms_txt() -> int:
 
 
 
+
+def check_indexing_discovery() -> dict[str, int]:
+    registry = load_json("metadata/indexing-discovery.json")
+    schema = load_json("metadata/indexing-discovery.schema.json")
+    validate_json_schema(instance=registry, schema=schema)
+
+    works = load_json("metadata/works.json")
+    known_works = {item.get("id") for item in works.get("works", [])}
+    records = registry.get("records", [])
+    ids = [record.get("id") for record in records]
+    require(len(ids) == len(set(ids)), "Indexing & Discovery record IDs must be unique")
+
+    for record in records:
+        require(
+            set(record.get("target_work_ids", [])) <= known_works,
+            f"Indexing & Discovery record has an unknown target work: {record.get('id')}",
+        )
+        require(bool(record.get("provenance", {}).get("basis")),
+                f"Indexing & Discovery record is missing provenance: {record.get('id')}")
+        require(bool(record.get("source_system")) and bool(record.get("record_kind")),
+                f"Indexing & Discovery record is missing its source classification: {record.get('id')}")
+
+    openaire = [record for record in records if record.get("source_system") == "OpenAIRE"]
+    required_openaire_ids = {
+        "openaire-commit-boundary-paper",
+        "openaire-reference-model",
+        "openaire-mvdio",
+        "openaire-dio-conceptual-framework",
+        "openaire-crisis-entity-resolution",
+        "openaire-mcp-server",
+        "openaire-taxonomic-note",
+        "openaire-manifest",
+    }
+    openaire_ids = {record.get("id") for record in openaire}
+    require(openaire_ids == required_openaire_ids,
+            "OpenAIRE title-level coverage is incomplete or contains an unexpected record")
+    for record in openaire:
+        require(record.get("relation_to_work") == "indexes",
+                f"OpenAIRE record must be classified as indexing only: {record.get('id')}")
+        require("indexing-only" in record.get("citation_status", "").lower(),
+                f"OpenAIRE record must not be presented as reception or citation: {record.get('id')}")
+        require(bool(record.get("source_records")),
+                f"OpenAIRE record must retain at least one source identifier: {record.get('id')}")
+
+    reference_model = next(record for record in openaire if record["id"] == "openaire-reference-model")
+    reference_identifiers = {source.get("identifier") for source in reference_model.get("source_records", [])}
+    require({"10.5281/zenodo.24020300", "10.5281/zenodo.24085589"} <= reference_identifiers,
+            "Reference Model OpenAIRE record must preserve both v0.7.0 and v0.9.0 DOI observations")
+
+    mcp = next(record for record in openaire if record["id"] == "openaire-mcp-server")
+    model = next(record for record in openaire if record["id"] == "openaire-reference-model")
+    require(mcp.get("provider_status") == "Under curation",
+            "OpenAIRE MCP provider status must preserve the observed 'Under curation' state")
+    require(model.get("provider_status") == "Under curation",
+            "OpenAIRE Reference Model v0.9.0 provider status must preserve 'Under curation'")
+
+    external = load_json("metadata/external-reception.json")
+    require(all(category.get("id") != "research-discovery" for category in external.get("categories", [])),
+            "Research-discovery category must remain separate from External Reception")
+    migrated_ids = {record.get("id") for record in records if record.get("migrated_from")}
+    require(not any(entry.get("id") in migrated_ids for entry in external.get("entries", [])),
+            "Migrated Indexing & Discovery entries must not remain duplicated in External Reception")
+
+    return {
+        "indexing_discovery_records": len(records),
+        "indexing_discovery_openaire_title_groups": len(openaire),
+        "indexing_discovery_migrated_records": len(migrated_ids),
+    }
+
+
 def check_external_reception() -> dict[str, int]:
     registry = load_json("metadata/external-reception.json")
     schema = load_json("metadata/external-reception.schema.json")
@@ -1469,6 +1539,7 @@ def main() -> int:
         counts.update(check_vocabularies())
         counts.update(check_mapping_graphs())
         counts.update(check_metadata())
+        counts.update(check_indexing_discovery())
         counts.update(check_external_reception())
         counts.update(check_semantic_change_feed())
         counts["llms_metadata_checks"] = check_llms_txt()
