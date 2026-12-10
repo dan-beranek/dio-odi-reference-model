@@ -1280,13 +1280,9 @@ def update_discovery_metadata(
     )
     if not coverage_line:
         raise ValueError("llms.txt is missing its current coverage description")
-    updated_coverage = re.sub(
-        r", through \d+ [A-Za-z]+ \d{4}$",
-        f", through {coverage_date}",
-        coverage_line,
-    )
-    if updated_coverage == coverage_line and f"through {coverage_date}" not in coverage_line:
-        raise ValueError("Could not update the llms.txt current coverage date")
+    if ", through " not in coverage_line:
+        raise ValueError("Could not locate the trailing date in llms.txt current coverage")
+    updated_coverage = coverage_line.rsplit(", through ", 1)[0] + f", through {coverage_date}"
     llms_text = replace_line_with_prefix(
         llms_text,
         "- Current coverage:",
