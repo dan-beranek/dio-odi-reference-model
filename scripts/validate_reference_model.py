@@ -1187,7 +1187,10 @@ def check_indexing_discovery() -> dict[str, int]:
         require(bool(record.get("source_system")) and bool(record.get("record_kind")),
                 f"Indexing & Discovery record is missing its source classification: {record.get('id')}")
 
-    openaire = [record for record in records if record.get("source_system") == "OpenAIRE"]
+    known_sources = {item.get("id") for item in registry.get("source_systems", [])}
+    require(len(known_sources) == len(registry.get("source_systems", [])), "Indexing & Discovery source-system IDs must be unique")
+    require(all(record.get("source_system") in known_sources for record in records), "Indexing & Discovery record references an unknown source system")
+    openaire = [record for record in records if record.get("source_system") == "openaire"]
     required_openaire_ids = {
         "openaire-commit-boundary-paper",
         "openaire-reference-model",
