@@ -11,36 +11,84 @@
     "orkg",
     "last_reviewed",
     "concept_mappings",
-    "publication_mappings"
+    "publication_mappings",
+    "relation_mappings",
+    "taxonomy_mappings"
   ],
   "properties": {
-    "registry": { "const": "DIO/ODI–ORKG Concept Mapping Registry" },
-    "registry_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "registry": {
+      "const": "DIO/ODI–ORKG Concept Mapping Registry"
+    },
+    "registry_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
     "vocabulary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["version", "concept_scheme_uri", "namespace", "source_file"],
+      "required": [
+        "version",
+        "concept_scheme_uri",
+        "namespace",
+        "source_file"
+      ],
       "properties": {
-        "version": { "type": "string" },
-        "concept_scheme_uri": { "type": "string", "format": "uri" },
-        "namespace": { "type": "string", "format": "uri" },
-        "source_file": { "type": "string" }
+        "version": {
+          "type": "string"
+        },
+        "concept_scheme_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "namespace": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_file": {
+          "type": "string"
+        }
       }
     },
     "orkg": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["base_uri"],
-      "properties": { "base_uri": { "type": "string", "format": "uri" } }
+      "required": [
+        "base_uri"
+      ],
+      "properties": {
+        "base_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
     },
-    "last_reviewed": { "type": "string", "format": "date" },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
     "concept_mappings": {
       "type": "array",
-      "items": { "$ref": "#/$defs/conceptMapping" }
+      "items": {
+        "$ref": "#/$defs/conceptMapping"
+      }
     },
     "publication_mappings": {
       "type": "array",
-      "items": { "$ref": "#/$defs/publicationMapping" }
+      "items": {
+        "$ref": "#/$defs/publicationMapping"
+      }
+    },
+    "relation_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationMapping"
+      }
+    },
+    "taxonomy_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/taxonomyMapping"
+      }
     }
   },
   "$defs": {
@@ -56,23 +104,63 @@
         "source_artifacts"
       ],
       "properties": {
-        "concept_uri": { "type": "string", "format": "uri" },
-        "preferred_label": { "type": "string", "minLength": 1 },
-        "orkg_resource_id": { "type": "string", "pattern": "^R[0-9]+$" },
-        "orkg_resource_uri": { "type": "string", "format": "uri" },
-        "status": { "enum": ["candidate", "verified", "deprecated", "rejected"] },
-        "verified_at": { "type": "string", "format": "date" },
+        "concept_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "preferred_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orkg_resource_id": {
+          "type": "string",
+          "pattern": "^R[0-9]+$"
+        },
+        "orkg_resource_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
         "source_artifacts": {
           "type": "array",
-          "items": { "type": "string", "format": "uri" },
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
           "uniqueItems": true
         },
-        "notes": { "type": "string" }
+        "notes": {
+          "type": "string"
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "status": { "const": "verified" } }, "required": ["status"] },
-          "then": { "required": ["verified_at"] }
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_at"
+            ]
+          }
         }
       ]
     },
@@ -90,15 +178,323 @@
         "resource_type"
       ],
       "properties": {
-        "publication_key": { "type": "string", "minLength": 1 },
-        "title": { "type": "string", "minLength": 1 },
-        "doi": { "type": "string", "pattern": "^10\\.\\d{4,9}/\\S+$" },
-        "orkg_resource_id": { "type": "string", "pattern": "^R[0-9]+$" },
-        "orkg_resource_uri": { "type": "string", "format": "uri" },
-        "status": { "enum": ["candidate", "verified", "deprecated", "rejected"] },
-        "verified_at": { "type": "string", "format": "date" },
-        "resource_type": { "enum": ["Paper", "Dataset", "Preprint", "Other"] }
+        "publication_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.\\d{4,9}/\\S+$"
+        },
+        "orkg_resource_id": {
+          "type": "string",
+          "pattern": "^R[0-9]+$"
+        },
+        "orkg_resource_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "resource_type": {
+          "enum": [
+            "Paper",
+            "Dataset",
+            "Preprint",
+            "Other"
+          ]
+        }
       }
+    },
+    "relationMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vocabulary_property_uri",
+        "direction",
+        "orkg_predicate_id",
+        "orkg_predicate_label",
+        "status",
+        "verified_at",
+        "source_artifacts"
+      ],
+      "properties": {
+        "vocabulary_property_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "direction": {
+          "enum": [
+            "parent-to-child"
+          ]
+        },
+        "orkg_predicate_id": {
+          "type": "string",
+          "pattern": "^P[0-9]+$"
+        },
+        "orkg_predicate_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_at"
+            ]
+          }
+        }
+      ]
+    },
+    "taxonomyMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomy_key",
+        "title",
+        "root_concept_uri",
+        "root_orkg_resource_id",
+        "root_orkg_resource_uri",
+        "relation",
+        "branches",
+        "structure",
+        "status",
+        "verified_at",
+        "source_artifacts"
+      ],
+      "properties": {
+        "taxonomy_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_concept_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "root_orkg_resource_id": {
+          "type": "string",
+          "pattern": "^R[0-9]+$"
+        },
+        "root_orkg_resource_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "relation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vocabulary_property_uri",
+            "orkg_predicate_id",
+            "orkg_predicate_label",
+            "direction"
+          ],
+          "properties": {
+            "vocabulary_property_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "orkg_predicate_id": {
+              "type": "string",
+              "pattern": "^P[0-9]+$"
+            },
+            "orkg_predicate_label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "enum": [
+                "parent-to-child"
+              ]
+            }
+          }
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "preferred_label",
+              "concept_uri",
+              "orkg_resource_id",
+              "orkg_resource_uri",
+              "children"
+            ],
+            "properties": {
+              "preferred_label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "concept_uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "orkg_resource_id": {
+                "type": "string",
+                "pattern": "^R[0-9]+$"
+              },
+              "orkg_resource_uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "children": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "preferred_label",
+                    "concept_uri",
+                    "orkg_resource_id",
+                    "orkg_resource_uri"
+                  ],
+                  "properties": {
+                    "preferred_label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "concept_uri": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "orkg_resource_id": {
+                      "type": "string",
+                      "pattern": "^R[0-9]+$"
+                    },
+                    "orkg_resource_uri": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root_count",
+            "branch_count",
+            "leaf_count",
+            "hierarchy_edge_count"
+          ],
+          "properties": {
+            "root_count": {
+              "const": 1
+            },
+            "branch_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "leaf_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "hierarchy_edge_count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_at"
+            ]
+          }
+        }
+      ]
     }
   }
 }
