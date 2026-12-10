@@ -144,7 +144,8 @@
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
           },
           "label": {
             "type": "string"
@@ -153,7 +154,9 @@
             "type": "string"
           }
         }
-      }
+      },
+      "minItems": 1,
+      "uniqueItems": false
     },
     "records": {
       "type": "array",
