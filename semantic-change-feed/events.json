@@ -4610,7 +4610,6 @@
       "evidence": {
         "status": "documented",
         "basis": [
-          "user-supplied-source-url",
           "linked-publication-or-artifact"
         ],
         "temporal_note": "11 December 2026 is the documentation date. The URLs were supplied by the author; direct retrieval of the four pages was unavailable during review, so observations are limited to URL identity and the separately established Zenodo DOI.",
