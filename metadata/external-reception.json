@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.23",
+  "registry_version": "0.1.24",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-10",
+  "generated_on": "2026-12-11",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, scholarly catalogue records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception and discovery visibility without modifying the canonical Reference Vocabulary; canonical bibliographic metadata for research products is maintained separately.",
   "maintainer": {
@@ -132,6 +132,11 @@
       "id": "scholarly-catalogue-indexing",
       "label": "Scholarly catalogues and bibliographic indexing",
       "description": "External scholarly-library catalogues and bibliographic discovery systems that maintain directly addressable records for DIO/ODI research works. Inclusion documents catalogue or indexing visibility only; it does not by itself establish independent peer review, citation, endorsement, preservation, or full-text availability."
+    },
+    {
+      "id": "research-software-catalogue",
+      "label": "Research software catalogues and project indexing",
+      "description": "External catalogues that maintain project records for research-software repositories and expose software metadata, identifiers, citation files, metadata standards, or catalogue-inclusion decisions. Inclusion documents software-catalogue visibility and metadata indexing only; it does not by itself establish peer review, scholarly citation, endorsement, adoption, institutional affiliation, or independent technical validation."
     },
     {
       "id": "mcp-directory-discovery",
@@ -2093,6 +2098,106 @@
         "publication_type": "Informal or Other Publication",
         "metadata_version": "2026-12-01",
         "metadata_updated_at": "2026-12-01T23:03:00+01:00"
+      }
+    },
+    {
+      "id": "science-ecosyste-ms-dio-odi-mcp-project-record",
+      "title": "DIO/ODI MCP — Science.ecosyste.ms research software catalogue record",
+      "url": "https://science.ecosyste.ms/projects/1682484",
+      "platform": "Science.ecosyste.ms",
+      "category": "research-software-catalogue",
+      "content_kind": "research-software-catalogue-project-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "catalogued-as-research-software-project",
+      "citation_status": "catalogue-record-only; scholarly citation or endorsement not asserted",
+      "content_origin": "externally-maintained-research-software-catalogue",
+      "authors": [
+        {
+          "name": "Science.ecosyste.ms",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Science.ecosyste.ms maintains a directly addressable research-software project record for the DIO/ODI MCP GitHub repository (project ID 1682484). Following a successful project sync on 11 December 2026, the project API reported catalogue_included=true, a Science Score of 64, TypeScript as the repository language, and has_codemeta=true with the explicit detail “Found codemeta.json file”. It also detected CITATION.cff and .zenodo.json and resolved publication identifiers including arXiv:2610.37407 and five Zenodo DOIs. This documents software-catalogue visibility and metadata ingestion only; it does not establish peer review, scholarly citation, endorsement, adoption, or independent technical validation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Science project ID 1682484 directly identifies the DIO/ODI MCP project.",
+        "The post-sync API response observed on 11 December 2026 reports catalogue_included=true and a Science Score of 64.",
+        "Project-level metadata reports has_codemeta=true (“Found codemeta.json file”), detects CITATION.cff and .zenodo.json, and identifies TypeScript as the repository language.",
+        "The project record resolves arXiv:2610.37407 and five Zenodo publication identifiers; catalogue inclusion is not a scholarly citation or endorsement."
+      ],
+      "notes": "The project-level API reports has_codemeta=true and the detail “Found codemeta.json file”, while the nested repository.metadata.files.codemeta field is null. The null nested path is not evidence that project-level CodeMeta is absent; the Science sync successfully retrieves CodeMeta through its fallback path. This is a research-software catalogue entry for the GitHub repository, not an MCP-specific server-directory listing and not a registration of the hosted MCP endpoint itself. The public HTML page was not independently inspected because the browser fetch encountered the catalogue's anti-automation layer; the recorded status and metadata are based on the post-sync project API response.",
+      "source_record": {
+        "project_id": 1682484,
+        "observed_on": "2026-12-11",
+        "repository": "dan-beranek/dio-odi-mcp",
+        "last_synced_at": "2026-12-11T15:05:48.475Z",
+        "catalogue_included": true,
+        "science_score": 64,
+        "language": "TypeScript",
+        "has_codemeta": true,
+        "codemeta_detail": "Found codemeta.json file",
+        "repository_metadata_files_codemeta": null,
+        "has_citation_file": true,
+        "citation_file": "CITATION.cff",
+        "has_zenodo": true,
+        "zenodo_file": ".zenodo.json",
+        "publication_identifiers": [
+          {
+            "type": "arXiv",
+            "value": "2610.37407"
+          },
+          {
+            "type": "DOI",
+            "value": "10.5281/zenodo.24085589"
+          },
+          {
+            "type": "DOI",
+            "value": "10.5281/zenodo.25073686"
+          },
+          {
+            "type": "DOI",
+            "value": "10.5281/zenodo.24883911"
+          },
+          {
+            "type": "DOI",
+            "value": "10.5281/zenodo.24123229"
+          },
+          {
+            "type": "DOI",
+            "value": "10.5281/zenodo.24123228"
+          }
+        ]
+      },
+      "evidence_sources": [
+        {
+          "title": "Science.ecosyste.ms — DIO/ODI MCP project record",
+          "url": "https://science.ecosyste.ms/projects/1682484",
+          "role": "catalogue-project-record-endpoint"
+        },
+        {
+          "title": "Science.ecosyste.ms — DIO/ODI MCP project API record",
+          "url": "https://science.ecosyste.ms/api/v1/projects/1682484",
+          "role": "post-sync-project-metadata-and-catalogue-status"
+        },
+        {
+          "title": "DIO/ODI MCP — GitHub repository",
+          "url": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "catalogued-source-repository"
+        },
+        {
+          "title": "DIO/ODI MCP — CodeMeta record",
+          "url": "https://raw.githubusercontent.com/dan-beranek/dio-odi-mcp/main/codemeta.json",
+          "role": "repository-codemeta-metadata"
+        }
+      ],
+      "provenance": {
+        "basis": "The Science project API response and the post-sync synchronization output were reviewed on 11 December 2026. The API confirmed the project ID, updated project metadata, catalogue_included=true, Science Score 64, has_codemeta=true with the explicit detection detail, CITATION.cff and .zenodo.json, and the listed publication identifiers. The post-sync response was retained in the GitHub Actions evidence artifact for workflow run 48809521901. The public HTML page could not be visually inspected because the catalogue's anti-automation layer blocked the browser fetch; no page-layout claims are made.",
+        "review_date": "2026-12-11",
+        "reviewed_by": "author-assisted-curation"
       }
     }
   ]
