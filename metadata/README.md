@@ -19,11 +19,12 @@ It is deliberately separate from the canonical DIO/ODI Reference Vocabulary. Upd
 - [Research Genealogy frontend](https://vocab.danielberanek.cz/research-genealogy/) — human-readable timeline, thematic clusters, artifact filters, and archive-capture navigation.
 - `research-genealogy.schema.json` — JSON Schema 2020-12 validation contract for the Research Genealogy Registry, including output manifestations, archive captures, and thematic clusters.
 - root `.zenodo.json` — Zenodo-specific projection for future GitHub → Zenodo Reference Model releases.
+- root `codemeta.json` — CodeMeta 4.0 JSON-LD projection for software discovery, generated from `works.json` and the approved `keywords.json` work profile.
 
 ## Workflow
 
 1. Maintain canonical work identities, DOI/version information, relations, distribution representations, keyword profiles, and Application Mappings metadata in their JSON registries.
-2. The projection generator refreshes the shared identity and keyword fields in `.zenodo.json` and `CITATION.cff`. Review the release-specific description, related identifiers, and references separately; those remain editorial and relation-governed metadata.
+2. The projection generator refreshes identity, version, authorship, and keyword metadata in `.zenodo.json`, `CITATION.cff`, and `codemeta.json`. CodeMeta uses the Reference Model Concept DOI as the stable work identifier and `citeAsID` for the specific citable release. Review the Zenodo release description, related identifiers, and references separately; those remain editorial and relation-governed metadata.
 3. Zenodo GitHub archiving reads `.zenodo.json` for new releases.
 4. Existing historical Zenodo records are not retroactively changed by these files; they require metadata synchronization through Zenodo's editor, API, or browser automation.
 5. Zenodo assigns the version-specific DOI only after the GitHub Release is archived. Add the minted DOI and archived snapshot details once to `metadata/works.json`; the generator then synchronizes the derived metadata, citation, documentation, and site projections. Never rewrite an immutable archived snapshot.
@@ -226,7 +227,7 @@ The registry does not modify the canonical DIO/ODI Reference Vocabulary or the S
 
 Canonical JSON sources are the editable layer. External Reception HTML, embedded JSON-LD, and RDF/Turtle are generated from `metadata/external-reception.json`. The Semantic Change Feed frontend is generated from `semantic-change-feed/events.json`. Application Mappings index metadata is maintained in `metadata/application-mappings.json`; the mapping's substantive Markdown, JSON-LD, Turtle, and visualization content remains in its own source files.
 
-The generator also projects release and author metadata from `metadata/works.json`, keyword sequences from `metadata/keywords.json`, and mapping summaries from the Application Mappings registry into `metadata.json`, the root README, `llms.txt`, `CITATION.cff`, selected `.zenodo.json` fields, the SCF technical README, this guide's release summaries, and sitemap dates. Do not hand-edit generated copies. Change the canonical source and let the generator rebuild the projections.
+The generator also projects release and author metadata from `metadata/works.json`, keyword sequences from `metadata/keywords.json`, and mapping summaries from the Application Mappings registry into `metadata.json`, the root README, `llms.txt`, `CITATION.cff`, `codemeta.json`, selected `.zenodo.json` fields, the SCF technical README, this guide's release summaries, and sitemap dates. Do not hand-edit generated copies. Change the canonical source and let the generator rebuild the projections.
 
 GitHub Actions runs the generator during validation. After changes reach `main`, it commits regenerated projections automatically. A local rebuild, when needed, is:
 
