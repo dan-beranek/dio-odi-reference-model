@@ -2,8 +2,8 @@
 """Generate data-driven site projections from the canonical DIO/ODI JSON registries.
 
 Canonical editorial data stays in JSON. This script regenerates HTML, JSON-LD,
-RDF/Turtle, and selected discovery metadata so those representations do not
-need to be edited independently.
+RDF/Turtle, CodeMeta, citation and archive metadata, and selected discovery
+metadata so those representations do not need to be edited independently.
 """
 from __future__ import annotations
 
@@ -1035,6 +1035,7 @@ def render_metadata_projection(
         "relations": "metadata/relations.json",
         "references": "metadata/references.json",
         "zenodo_projection": ".zenodo.json",
+        "codemeta_projection": "codemeta.json",
         "distributions": "metadata/distributions.json",
         "keywords": "metadata/keywords.json",
         "application_mappings": "metadata/application-mappings.json",
@@ -1236,6 +1237,90 @@ def render_keyword_exports(
     )
     return zenodo, citation_text
 
+
+
+def render_codemeta(model: dict, author: dict, profile: list[str]) -> dict:
+    """Render the canonical CodeMeta 4.0 description of the Reference Model."""
+    target = model.get("release_candidate") or model["current_release"]
+    repository = model["repository"].rstrip("/")
+    site_root = model["site_homepage"].rstrip("/")
+    person_orcid = "https://orcid.org/" + author["orcid"]
+    author_node = {
+        "@type": "Person",
+        "@id": person_orcid,
+        "identifier": person_orcid,
+        "name": author["name"],
+        "givenName": author["given_names"],
+        "familyName": author["family_names"],
+    }
+    if author.get("email"):
+        author_node["email"] = author["email"]
+
+    license_id = model.get("license", "CC-BY-4.0")
+    license_uri = (
+        LICENSE_URI
+        if license_id == "CC-BY-4.0"
+        else f"https://spdx.org/licenses/{license_id}"
+    )
+
+    document = {
+        "@context": "https://w3id.org/codemeta/4.0",
+        "@type": "SoftwareSourceCode",
+        "name": model["title"],
+        "description": model["citation_abstract"],
+        # The Concept DOI identifies the work across versions; citeAsID below
+        # identifies the specific release represented by softwareVersion.
+        "identifier": model["reference_model_concept_doi_url"],
+        "softwareVersion": str(target["version"]),
+        "codeRepository": repository,
+        "url": model["site_homepage"],
+        "issueTracker": repository + "/issues",
+        "readme": repository + "/blob/main/README.md",
+        "documentation": model["namespace_document"],
+        "continuousIntegration": repository + "/actions",
+        "license": license_uri,
+        "author": [author_node],
+        "maintainer": {"@id": person_orcid},
+        "keywords": list(profile),
+        "hasPart": [
+            {
+                "@type": "DefinedTermSet",
+                "@id": model["reference_vocabulary_uri"],
+                "name": "DIO/ODI Reference Vocabulary",
+            },
+            {
+                "@type": "CollectionPage",
+                "@id": site_root + "/mappings/",
+                "name": "DIO/ODI Application Mappings",
+            },
+            {
+                "@type": "CollectionPage",
+                "@id": site_root + "/metadata/",
+                "name": "DIO/ODI Corpus Metadata Registry",
+            },
+            {
+                "@type": "Dataset",
+                "@id": site_root + "/metadata/research-genealogy.json",
+                "name": "DIO/ODI Research Genealogy Registry",
+            },
+            {
+                "@type": "Dataset",
+                "@id": site_root + "/semantic-change-feed/events.json",
+                "name": "DIO/ODI Semantic Change Feed",
+            },
+        ],
+    }
+
+    if target.get("doi"):
+        document["citeAsID"] = release_doi_url(target)
+    if target.get("publication_date"):
+        document["datePublished"] = target["publication_date"]
+
+    release_notes_path = f"RELEASE_NOTES_v{target['version']}.md"
+    if (ROOT / release_notes_path).is_file():
+        document["releaseNotes"] = f"{repository}/blob/main/{release_notes_path}"
+
+    return document
 
 
 
@@ -1702,6 +1787,12 @@ def build_outputs() -> dict[str, str]:
     )
     outputs[".zenodo.json"] = dump_json(zenodo)
     outputs["CITATION.cff"] = citation_text
+    codemeta = render_codemeta(
+        model,
+        works["author"],
+        keywords["work_profiles"][model["keyword_profile"]]["resolved_keywords"],
+    )
+    outputs["codemeta.json"] = dump_json(codemeta)
 
     root_readme = render_root_readme(
         read_text(ROOT_README), model, mcp, live_vocab_version

@@ -58,6 +58,8 @@ jobs:
           python -m pip install rdflib==7.5.0 PyYAML==6.0.3 jsonschema==4.26.0
       - name: Test External Reception year-only date rendering
         run: python -m unittest discover -s tests -p "test_external_reception_projection.py" -v
+      - name: Test CodeMeta metadata projection
+        run: python -m unittest discover -s tests -p "test_codemeta_projection.py" -v
       - name: Verify pinned Entity Registry snapshot
         run: python scripts/verify_entity_registry.py
       - name: Regenerate derived projections
@@ -112,7 +114,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html dio-odi/index.html external-reception/index.html metadata/external-reception.ttl mappings/index.html mappings/rag-pipeline/index.html mappings/hem-dio/index.html mappings/commit-boundary-policy/index.html mappings/agentic-er-architecture/index.html metadata/index.html research-genealogy/index.html semantic-change-feed/index.html assets/data/resolved-page-metadata.json semantic-change-feed/events.json metadata.json .zenodo.json CITATION.cff llms.txt README.md metadata/README.md semantic-change-feed/README.md sitemap.xml .well-known/ard.json .well-known/ai-catalog.json
+          git add index.html dio-odi/index.html external-reception/index.html metadata/external-reception.ttl mappings/index.html mappings/rag-pipeline/index.html mappings/hem-dio/index.html mappings/commit-boundary-policy/index.html mappings/agentic-er-architecture/index.html metadata/index.html research-genealogy/index.html semantic-change-feed/index.html assets/data/resolved-page-metadata.json semantic-change-feed/events.json metadata.json .zenodo.json CITATION.cff codemeta.json llms.txt README.md metadata/README.md semantic-change-feed/README.md sitemap.xml .well-known/ard.json .well-known/ai-catalog.json
           if git diff --cached --quiet; then
             echo "Generated projections are already current."
             exit 0
