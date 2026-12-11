@@ -175,7 +175,8 @@
     "research_genealogy_schema": "metadata/research-genealogy.schema.json",
     "research_genealogy_guide": "docs/research-genealogy.md",
     "indexing_discovery": "metadata/indexing-discovery.json",
-    "indexing_discovery_schema": "metadata/indexing-discovery.schema.json"
+    "indexing_discovery_schema": "metadata/indexing-discovery.schema.json",
+    "codemeta_projection": "codemeta.json"
   },
   "current_release": {
     "version": "0.9.0",
