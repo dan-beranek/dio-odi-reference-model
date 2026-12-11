@@ -170,11 +170,11 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/semantic-change-feed/</ns0:loc>
-    <ns0:lastmod>2026-12-10</ns0:lastmod>
+    <ns0:lastmod>2026-12-11</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/semantic-change-feed/events.json</ns0:loc>
-    <ns0:lastmod>2026-12-10</ns0:lastmod>
+    <ns0:lastmod>2026-12-11</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/semantic-change-feed/schema.json</ns0:loc>
@@ -202,7 +202,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/indexing-discovery.json</ns0:loc>
-    <ns0:lastmod>2026-12-10</ns0:lastmod>
+    <ns0:lastmod>2026-12-11</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/indexing-discovery.schema.json</ns0:loc>
