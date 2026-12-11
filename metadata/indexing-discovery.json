@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.1",
+  "registry_version": "0.1.2",
   "schema_version": "0.1.0",
   "uri": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
   "frontend_uri": "https://vocab.danielberanek.cz/metadata/",
-  "generated_on": "2026-12-10",
+  "generated_on": "2026-12-11",
   "title": "DIO/ODI Indexing & Discovery Registry",
   "description": "A curated register of third-party research-product indexing, bibliographic discovery profiles, and catalogue records linked to canonical DIO/ODI works. It records where works are indexed and how providers represent them; indexing status is not evidence of independent reception, citation, peer review, validation, endorsement, or adoption.",
   "maintainer": {
@@ -96,6 +96,26 @@
       "id": "papervantage",
       "label": "PaperVantage",
       "description": "Public research-paper catalogue and clean-text discovery profiles, with paper lookup and research-reading functionality."
+    },
+    {
+      "id": "freemcp",
+      "label": "freeMCP",
+      "description": "Third-party public directory profiles for Model Context Protocol servers."
+    },
+    {
+      "id": "get-agent-router",
+      "label": "Get Agent Router",
+      "description": "Third-party directory and routing catalogue profiles for MCP server identifiers."
+    },
+    {
+      "id": "roboticscenter",
+      "label": "Robotics Center",
+      "description": "Third-party research-paper catalogue and profile records."
+    },
+    {
+      "id": "papersgate",
+      "label": "PapersGate",
+      "description": "Third-party bibliographic or repository-metadata pages; repository-mirror status is not assumed without direct verification."
     }
   ],
   "records": [
@@ -1193,6 +1213,148 @@
       "provenance": {
         "basis": "User-supplied PaperVantage URL was matched to its indexed search result. Search metadata exposes the matching paper title, author display, and abstract opening; the direct page request was blocked, so no additional page-level claims are made.",
         "review_date": "2026-12-10",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "freemcp-dio-odi-mcp",
+      "title": "DIO/ODI MCP — freeMCP directory profile",
+      "url": "https://freemcp.net/mcp-servers/dan-beranek-dio-odi/",
+      "platform": "freeMCP",
+      "source_system": "freemcp",
+      "record_kind": "mcp-server-directory-profile",
+      "content_kind": "third-party-mcp-directory-listing",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "indexing-only; no independent scholarly citation, reception, validation, endorsement, or adoption asserted",
+      "content_origin": "third-party-mcp-directory",
+      "authors": [
+        {
+          "name": "freeMCP",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A user-supplied public directory URL identifying a freeMCP profile for the DIO/ODI MCP server. The page could not be retrieved during this review; listing details, version, status, ranking, and any validation claims are therefore not asserted.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "source_record": {
+        "observed_on": "2026-12-11",
+        "page_retrieval_status": "not_accessible_during_review",
+        "version_scope": "not_verified"
+      },
+      "provenance": {
+        "basis": "User-supplied URL; direct page retrieval and indexed corroboration were unavailable during this review. The URL path identifies the DIO/ODI MCP listing, but no additional provider claims are inferred.",
+        "review_date": "2026-12-11",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "get-agent-router-dio-odi-mcp",
+      "title": "DIO/ODI MCP — Get Agent Router catalogue profile",
+      "url": "https://get-agent-router.com/c/io.github.dan-beranek/dio-odi-mcp",
+      "platform": "Get Agent Router",
+      "source_system": "get-agent-router",
+      "record_kind": "mcp-server-directory-profile",
+      "content_kind": "third-party-mcp-catalogue-listing",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "indexing-only; no independent scholarly citation, reception, validation, endorsement, or adoption asserted",
+      "content_origin": "third-party-mcp-directory",
+      "authors": [
+        {
+          "name": "Get Agent Router",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A user-supplied catalogue URL keyed by the official-looking MCP identifier io.github.dan-beranek/dio-odi-mcp. The page could not be retrieved during this review; registry affiliation, listing details, version, status, and routing functionality are not independently verified.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "source_record": {
+        "observed_on": "2026-12-11",
+        "listed_identifier": "io.github.dan-beranek/dio-odi-mcp",
+        "identifier_origin": "URL path only; not independently verified",
+        "page_retrieval_status": "not_accessible_during_review"
+      },
+      "provenance": {
+        "basis": "User-supplied URL; the identifier is transcribed from the URL path only. No official-registry affiliation or provider functionality is inferred.",
+        "review_date": "2026-12-11",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "roboticscenter-commit-boundary-paper",
+      "title": "Constraining the Commit Boundary — Robotics Center research-paper profile",
+      "url": "https://www.roboticscenter.ai/research/papers/constraining-the-commit-boundary-a-dioodi-informed-authorization-guardrail-for-agentic-ent-2610",
+      "platform": "Robotics Center",
+      "source_system": "roboticscenter",
+      "record_kind": "research-paper-index-record",
+      "content_kind": "third-party-research-paper-profile",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "third-party-paper-catalogue-profile",
+      "authors": [
+        {
+          "name": "Robotics Center",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A user-supplied Robotics Center URL whose slug identifies a profile for the Commit Boundary paper. The page could not be retrieved during this review; the displayed title, abstract, version scope, editorial status, and any evaluation or endorsement are not independently confirmed.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "source_record": {
+        "observed_on": "2026-12-11",
+        "page_retrieval_status": "not_accessible_during_review",
+        "version_scope": "not_verified"
+      },
+      "provenance": {
+        "basis": "User-supplied URL. The URL slug is consistent with the canonical Commit Boundary paper title, but page content and version-specific identity were not independently accessible.",
+        "review_date": "2026-12-11",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "papersgate-mcp-zenodo-record",
+      "title": "DIO/ODI MCP v0.1.5 — PapersGate record profile",
+      "url": "https://papersgate.com/records/24883911",
+      "platform": "PapersGate",
+      "source_system": "papersgate",
+      "record_kind": "repository-record-profile",
+      "content_kind": "third-party-record-or-mirror-profile",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "record-identification-only",
+      "content_origin": "third-party-record-page-not-verified",
+      "authors": [
+        {
+          "name": "PapersGate",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A user-supplied URL whose numeric path component matches the Zenodo version record identifier for DIO/ODI MCP v0.1.5 (10.5281/zenodo.24883911). The page could not be retrieved during this review. It is recorded as a possible alternate record interface only; a full Zenodo mirror, file completeness, metadata synchronization, CERN affiliation, and platform legitimacy are not established.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "source_record": {
+        "observed_on": "2026-12-11",
+        "matching_zenodo_record": "https://doi.org/10.5281/zenodo.24883911",
+        "page_retrieval_status": "not_accessible_during_review",
+        "mirror_status": "unverified"
+      },
+      "provenance": {
+        "basis": "User-supplied URL and matching numeric record identifier. Direct page retrieval and independent platform verification were unavailable; no claim is made that this site mirrors Zenodo or is affiliated with CERN.",
+        "review_date": "2026-12-11",
         "reviewed_by": "author-assisted-curation"
       }
     }

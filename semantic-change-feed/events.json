@@ -1,5 +1,5 @@
 {
-  "feed_version": "0.1.19",
+  "feed_version": "0.1.20",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
   "generated_on": "2026-12-10",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 67,
+  "event_count": 68,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -4538,6 +4538,111 @@
           "SCF-2026-010",
           "SCF-2026-062"
         ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-068",
+      "date": "2026-12-11",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "documented",
+      "title": "Four third-party catalogue profiles are recorded for the DIO/ODI MCP and Commit Boundary paper",
+      "summary": "The Indexing & Discovery Registry records user-supplied profiles at freeMCP and Get Agent Router for the DIO/ODI MCP, a Robotics Center paper profile for Constraining the Commit Boundary, and a PapersGate record URL whose numeric identifier matches the Zenodo v0.1.5 record. All four are link-only observations because the pages could not be retrieved during this review. The records document potential catalogue discoverability only; they do not establish provider validation, scholarly reception, citation, adoption, endorsement, repository mirroring, file completeness, or platform affiliation.",
+      "scope": [
+        {
+          "component": "DIO/ODI Indexing & Discovery Registry",
+          "component_type": "metadata-registry",
+          "uri": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
+          "role": "updated-indexing-records"
+        },
+        {
+          "component": "freeMCP DIO/ODI MCP profile",
+          "component_type": "third-party-mcp-directory-profile",
+          "uri": "https://freemcp.net/mcp-servers/dan-beranek-dio-odi/",
+          "role": "link-only-directory-observation"
+        },
+        {
+          "component": "Get Agent Router DIO/ODI MCP profile",
+          "component_type": "third-party-mcp-directory-profile",
+          "uri": "https://get-agent-router.com/c/io.github.dan-beranek/dio-odi-mcp",
+          "role": "link-only-directory-observation"
+        },
+        {
+          "component": "Robotics Center Commit Boundary paper profile",
+          "component_type": "third-party-research-paper-profile",
+          "uri": "https://www.roboticscenter.ai/research/papers/constraining-the-commit-boundary-a-dioodi-informed-authorization-guardrail-for-agentic-ent-2610",
+          "role": "link-only-paper-index-observation"
+        },
+        {
+          "component": "PapersGate record URL for DIO/ODI MCP v0.1.5",
+          "component_type": "third-party-repository-record-profile",
+          "uri": "https://papersgate.com/records/24883911",
+          "role": "possible-alternate-record-interface-not-verified"
+        },
+        {
+          "component": "DIO/ODI MCP v0.1.5 canonical Zenodo record",
+          "component_type": "archived-software-release",
+          "uri": "https://doi.org/10.5281/zenodo.24883911",
+          "role": "canonical-record-identity-reference"
+        }
+      ],
+      "before": "The Indexing & Discovery Registry did not contain these four user-supplied catalogue URLs.",
+      "after": "Four link-only third-party profile records are added, linked to the MCP software work or the Commit Boundary paper as appropriate. The PapersGate URL is associated with the matching Zenodo record identifier but is not classified as a verified mirror.",
+      "preserved_invariants": [
+        "All four pages were inaccessible to direct retrieval during this review; provider-specific claims are not inferred from URL paths.",
+        "freeMCP and Get Agent Router are recorded as directory/catalogue observations, not as official MCP registry entries or endorsements.",
+        "The Robotics Center profile is not treated as peer review, citation, independent validation, or adoption.",
+        "The PapersGate record is not asserted to be a complete Zenodo mirror, a CERN-operated service, or affiliated with Zenodo; the matching numeric identifier alone does not establish those claims.",
+        "The canonical software identity remains DIO/ODI MCP v0.1.5, Zenodo DOI 10.5281/zenodo.24883911; no duplicate work or publication is created.",
+        "No distribution-equivalence relation is asserted and no canonical work, vocabulary concept, or Reference Model definition is changed."
+      ],
+      "impact": {
+        "level": "metadata",
+        "compatibility": "metadata-only",
+        "affected_components": [
+          "Indexing & Discovery Registry",
+          "Semantic Change Feed"
+        ],
+        "notes": "Adds four provenance-preserving link-only discovery records. No claims of independent reception, citation, validation, adoption, endorsement, or mirror equivalence are introduced."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "11 December 2026 is the documentation date. The URLs were supplied by the author; direct retrieval of the four pages was unavailable during review, so observations are limited to URL identity and the separately established Zenodo DOI.",
+        "sources": [
+          {
+            "label": "freeMCP — DIO/ODI MCP profile",
+            "url": "https://freemcp.net/mcp-servers/dan-beranek-dio-odi/",
+            "role": "user-supplied third-party directory URL; page content not verified"
+          },
+          {
+            "label": "Get Agent Router — DIO/ODI MCP profile",
+            "url": "https://get-agent-router.com/c/io.github.dan-beranek/dio-odi-mcp",
+            "role": "user-supplied third-party catalogue URL; page content not verified"
+          },
+          {
+            "label": "Robotics Center — Commit Boundary paper profile",
+            "url": "https://www.roboticscenter.ai/research/papers/constraining-the-commit-boundary-a-dioodi-informed-authorization-guardrail-for-agentic-ent-2610",
+            "role": "user-supplied third-party paper-profile URL; page content not verified"
+          },
+          {
+            "label": "PapersGate — record 24883911",
+            "url": "https://papersgate.com/records/24883911",
+            "role": "user-supplied third-party record URL; mirror status not verified"
+          },
+          {
+            "label": "Zenodo — DIO/ODI MCP v0.1.5",
+            "url": "https://doi.org/10.5281/zenodo.24883911",
+            "role": "canonical software release record and identifier reference"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
         "supersedes": [],
         "corrects": []
       }
