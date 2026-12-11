@@ -58,6 +58,8 @@ jobs:
           python -m pip install rdflib==7.5.0 PyYAML==6.0.3 jsonschema==4.26.0
       - name: Test External Reception year-only date rendering
         run: python -m unittest discover -s tests -p "test_external_reception_projection.py" -v
+      - name: Test CodeMeta metadata projection
+        run: python -m unittest discover -s tests -p "test_codemeta_projection.py" -v
       - name: Verify pinned Entity Registry snapshot
         run: python scripts/verify_entity_registry.py
       - name: Regenerate derived projections
