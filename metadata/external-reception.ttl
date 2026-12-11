@@ -158,6 +158,17 @@
     schema:name "DIO/ODI MCP — mcptry server directory listing"@en ;
     schema:url <https://mcptry.com/servers/io.github.dan-beranek/dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#science-ecosyste-ms-dio-odi-mcp-project-record> a schema:CreativeWork ;
+    dcterms:source <https://github.com/dan-beranek/dio-odi-mcp>,
+        <https://raw.githubusercontent.com/dan-beranek/dio-odi-mcp/main/codemeta.json>,
+        <https://science.ecosyste.ms/api/v1/projects/1682484>,
+        <https://science.ecosyste.ms/projects/1682484> ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "Science.ecosyste.ms maintains a directly addressable research-software project record for the DIO/ODI MCP GitHub repository (project ID 1682484). Following a successful project sync on 11 December 2026, the project API reported catalogue_included=true, a Science Score of 64, TypeScript as the repository language, and has_codemeta=true with the explicit detail “Found codemeta.json file”. It also detected CITATION.cff and .zenodo.json and resolved publication identifiers including arXiv:2610.37407 and five Zenodo DOIs. This documents software-catalogue visibility and metadata ingestion only; it does not establish peer review, scholarly citation, endorsement, adoption, or independent technical validation."@en ;
+    schema:genre "research-software-catalogue" ;
+    schema:name "DIO/ODI MCP — Science.ecosyste.ms research software catalogue record"@en ;
+    schema:url <https://science.ecosyste.ms/projects/1682484> .
+
 <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix> a schema:CreativeWork ;
     dcterms:source <https://semantic.farm/registry/dio-odi>,
         <https://semantic.farm/summary> ;
@@ -227,6 +238,7 @@
         <https://vocab.danielberanek.cz/external-reception/#moltbook-vina-confidence-match>,
         <https://vocab.danielberanek.cz/external-reception/#pickett-missing-ring0-protections>,
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
+        <https://vocab.danielberanek.cz/external-reception/#science-ecosyste-ms-dio-odi-mcp-project-record>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
         <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix>,
         <https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing>,
