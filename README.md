@@ -153,6 +153,7 @@ The namespace is owned by the author and is intended to remain stable independen
 - `mappings/agentic-er-architecture/index.html` and `architecture.svg` — human-readable architecture mapping frontend and diagram
 - `mappings/` — derived application layer, deliberately separate from the canonical vocabulary
 - `CITATION.cff` — repository citation metadata
+- `codemeta.json` — generated CodeMeta 4.0 JSON-LD metadata for software discovery
 - `.zenodo.json` — Zenodo-specific metadata projection for future Reference Model releases
 - `metadata/works.json` — canonical operational registry of DIO/ODI works and Reference Model releases
 - `metadata/relations.json` — directed inter-work relation graph
@@ -169,7 +170,7 @@ The namespace is owned by the author and is intended to remain stable independen
 - `semantic-change-feed/events.json` — append-only event registry
 - `semantic-change-feed/schema.json` — JSON Schema for the feed and event records
 - `semantic-change-feed/README.md` — SCF model, temporal discipline, and correction policy
-- `scripts/generate_projections.py` — regenerates HTML, JSON-LD, RDF/Turtle, and selected discovery metadata from canonical JSON registries
+- `scripts/generate_projections.py` — regenerates HTML, JSON-LD, RDF/Turtle, CodeMeta, citation/archive metadata, and selected discovery metadata from canonical JSON registries
 - `external-reception/index.html` and `metadata/external-reception.ttl` — generated projections of `metadata/external-reception.json`
 
 ## Derived application mappings
