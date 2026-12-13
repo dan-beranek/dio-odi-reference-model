@@ -33,17 +33,6 @@ It is deliberately separate from the canonical DIO/ODI Reference Vocabulary. Upd
 
 The read-only MCP server is registered as the separate work `mcp-server` in `works.json`. Its v0.1.5 version DOI is `10.5281/zenodo.24883911`; its Concept DOI is `10.5281/zenodo.24123228`. The server's recorded scope is: Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state. Its registered relation is `derived-read-only-distribution`. Its implementation is licensed under MIT; embedded DIO/ODI reference content remains CC-BY-4.0.
 
-## DIO Measurement Methodology preprint
-
-The scholarly preprint is registered as `dio-mf-preprint` in `works.json` and `references.json`: **From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)**, version 0.1.0, Zenodo DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). The deposit is PDF-only; it is a separate publication identity from the DIO-MF research-software source repository.
-
-The same publication version has two first-party web representations:
-
-- [Structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) — generated from canonical JSON; related to the preprint as `IsSupplementedBy`.
-- [Full-text HTML](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/) — rendered from the registered Revision 10 manuscript used for the PDF; related as `IsIdenticalTo`.
-
-The [DIO-MF source repository](https://github.com/dan-beranek/dio-measurement-framework) supplies the machine-readable metric and method specifications, schemas, tests, and build tooling; it is related as `IsSupplementedBy` with DataCite resource type `Software`. The paper explicitly references archived DIO/ODI Reference Model v0.9.0 ([10.5281/zenodo.24085589](https://doi.org/10.5281/zenodo.24085589)). These relationships are recorded in `relations.json` and the representation provenance is maintained in `distributions.json`. The preprint's CC BY 4.0 licence does not extend to the software source code or build tooling.
-
 ## Reference Vocabulary identity and parent Reference Model DOI
 
 The canonical DIO/ODI Reference Vocabulary is identified by its own SKOS ConceptScheme URI:
@@ -58,6 +47,17 @@ The Zenodo Concept DOI `10.5281/zenodo.23272897` identifies the **DIO/ODI Refere
 - distinguish the live vocabulary version from the vocabulary state included in a particular archived Reference Model release.
 
 The live Reference Vocabulary is v0.2.2 (a metadata-only namespace-prefix alignment to v0.2.1; the concept model is unchanged). The current archived Reference Model v0.9.0 (https://doi.org/10.5281/zenodo.24085589) contains Vocabulary v0.2.2 and SCF v0.1.1, schema v0.2.0, 45 events, through 9 November 2026. The previous archived Reference Model v0.8.0 (https://doi.org/10.5281/zenodo.24056601) contains Vocabulary v0.2.1 and SCF v0.1.0, schema v0.2.0, 44 events, through 8 November 2026. First archival inclusion for each recorded vocabulary state is preserved in `reference_vocabulary_inclusion_history` in `works.json`: v0.1.0 was first included in archived Reference Model v0.1.0 (https://doi.org/10.5281/zenodo.23272898); v0.2.0 was first included in archived Reference Model v0.2.0 (https://doi.org/10.5281/zenodo.23282752); v0.2.1 was first included in archived Reference Model v0.7.0 (https://doi.org/10.5281/zenodo.24020300); v0.2.2 was first included in archived Reference Model v0.9.0 (https://doi.org/10.5281/zenodo.24085589). These DOI values identify the enclosing Reference Model archives, not separately archived Vocabulary packages. The Vocabulary has no separate version-specific Zenodo DOI; use its canonical ConceptScheme URI. The `reference-vocabulary-v0.2.0` entry in `references.json` provides the corresponding URI-based citation without assigning the parent model's DOI to the Vocabulary.
+
+## DIO Measurement Methodology preprint
+
+The scholarly preprint is registered as `dio-mf-preprint` in `works.json` and `references.json`: **From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)**, version 0.1.0, Zenodo DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). The deposit is PDF-only; it is a separate publication identity from the DIO-MF research-software source repository.
+
+The same publication version has two first-party web representations:
+
+- [Structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) — generated from canonical JSON; related to the preprint as `IsSupplementedBy`.
+- [Full-text HTML](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/) — rendered from the registered Revision 10 manuscript used for the PDF; related as `IsIdenticalTo`.
+
+The [DIO-MF source repository](https://github.com/dan-beranek/dio-measurement-framework) supplies the machine-readable metric and method specifications, schemas, tests, and build tooling; it is related as `IsSupplementedBy` with DataCite resource type `Software`. The paper explicitly references archived DIO/ODI Reference Model v0.9.0 ([10.5281/zenodo.24085589](https://doi.org/10.5281/zenodo.24085589)). These relationships are recorded in `relations.json` and the representation provenance is maintained in `distributions.json`. The preprint's CC BY 4.0 licence does not extend to the software source code or build tooling.
 
 ## Relation discipline
 
