@@ -1,5 +1,5 @@
 {
-  "registry_version": "2.13.1",
+  "registry_version": "2.13.2",
   "status": "canonical-approved",
   "approved_on": "2026-12-10",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
@@ -768,6 +768,59 @@
       "term_rationales": {
         "artificial intelligence": "The MCP distribution is an agent-facing, read-only reference service; it does not itself reconstruct identity in search engines, knowledge graphs or human-observer environments."
       }
+    },
+    "dio-mf-preprint": {
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "measurement validity"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "knowledge graphs": "The paper explicitly includes knowledge graphs among the environments in which digital entity representations are examined; the term refers to identity representations rather than arbitrary graph structures."
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "measurement validity",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ]
     }
   },
   "excluded_terms": [
