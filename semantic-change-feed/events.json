@@ -1,8 +1,8 @@
 {
-  "feed_version": "0.1.20",
+  "feed_version": "0.1.21",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
-  "generated_on": "2026-12-10",
+  "generated_on": "2026-12-13",
   "title": "DIO/ODI Semantic Change Feed",
   "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 10 December 2026.",
   "author": {
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 68,
+  "event_count": 69,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -4638,6 +4638,111 @@
             "label": "Zenodo — DIO/ODI MCP v0.1.5",
             "url": "https://doi.org/10.5281/zenodo.24883911",
             "role": "canonical software release record and identifier reference"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-069",
+      "date": "2026-12-13",
+      "date_basis": "publication_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "DIO Measurement Methodology 0.1.0 is published as a PDF-only Zenodo preprint",
+      "summary": "The scholarly preprint “From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)” is published on Zenodo under DOI 10.5281/zenodo.25141904. The archival record contains the full-text PDF only. The existing web-first publication pair remains available as a structured overview and a full-text HTML view of the same version, while the DIO-MF GitHub repository provides the accompanying machine-readable specifications and research-software tooling.",
+      "scope": [
+        {
+          "component": "DIO Measurement Methodology (DIO-MF) v0.1.0 — Zenodo preprint",
+          "component_type": "scholarly-preprint-archive-record",
+          "uri": "https://doi.org/10.5281/zenodo.25141904",
+          "role": "canonical-pdf-only-archival-record"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.0 — structured overview",
+          "component_type": "first-party-structured-web-overview",
+          "uri": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+          "role": "supplementary-web-representation"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.0 — full-text HTML",
+          "component_type": "first-party-full-text-html",
+          "uri": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+          "role": "identical-full-text-web-representation"
+        },
+        {
+          "component": "DIO Measurement Methodology source repository",
+          "component_type": "research-software-source-repository",
+          "uri": "https://github.com/dan-beranek/dio-measurement-framework",
+          "role": "supplementary-software-source"
+        },
+        {
+          "component": "DIO/ODI Reference Model v0.9.0",
+          "component_type": "cited-reference-model-archive",
+          "uri": "https://doi.org/10.5281/zenodo.24085589",
+          "role": "bibliographic-reference"
+        }
+      ],
+      "before": "DIO-MF v0.1.0 was available as a web-first publication pair and its full-text PDF had been prepared, but the separate PDF-only Zenodo preprint deposit had not yet been published and no archival DOI was assigned to the paper.",
+      "after": "Zenodo record 10.5281/zenodo.25141904 is publicly available for the DIO-MF v0.1.0 full-text PDF. The structured overview and full-text HTML remain first-party web representations of that same publication version. The GitHub repository is recorded as accompanying research software, not as content included in the PDF-only deposit or as a separately DOI-archived software release.",
+      "preserved_invariants": [
+        "The Zenodo DOI identifies the scholarly preprint v0.1.0, not the DIO-MF source repository or a software release.",
+        "The Zenodo record is PDF-only; the two web frontends remain independently hosted representations of the same publication version.",
+        "The full-text HTML is generated from the same registered Revision 10 Markdown source used for the PDF; the structured overview is a complementary JSON-generated view, not an identical full-text copy.",
+        "The GitHub repository is a distinct research-software source artefact. Its code and build tooling are not covered by the preprint's CC BY 4.0 license or included in the PDF-only deposit.",
+        "The paper cites archived DIO/ODI Reference Model v0.9.0 (10.5281/zenodo.24085589); this does not assert identity or derivation between the paper and the Reference Model.",
+        "No new Reference Model release, Reference Vocabulary version, or DIO/ODI concept definition is created by this publication."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "provenance-only",
+        "affected_components": [
+          "DIO-MF publication identity and DOI metadata",
+          "DIO/ODI Corpus Metadata Registry",
+          "Inter-work and publication-representation relations",
+          "Semantic Change Feed",
+          "DIO/ODI publication discovery"
+        ],
+        "notes": "A scholarly publication and provenance synchronization. It does not modify the Reference Vocabulary or the immutable archived Reference Model v0.9.0."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "primary-publication",
+          "archival-record",
+          "linked-publication-or-artifact",
+          "registry"
+        ],
+        "temporal_note": "13 December 2026 is the Zenodo publication date for the PDF-only preprint record. The earlier web-first publication pair was released separately on 12 December 2026; neither date is a source-control timestamp. The source repository remains a separate research-software artefact without a DOI asserted by this event.",
+        "sources": [
+          {
+            "label": "Zenodo — DIO Measurement Methodology v0.1.0",
+            "url": "https://doi.org/10.5281/zenodo.25141904",
+            "role": "primary-pdf-only-preprint-record"
+          },
+          {
+            "label": "DIO Measurement Methodology — structured overview",
+            "url": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+            "role": "first-party-structured-web-view"
+          },
+          {
+            "label": "DIO Measurement Methodology — full-text HTML",
+            "url": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+            "role": "first-party-full-text-web-view"
+          },
+          {
+            "label": "DIO Measurement Methodology — source repository",
+            "url": "https://github.com/dan-beranek/dio-measurement-framework",
+            "role": "accompanying-research-software-source"
+          },
+          {
+            "label": "DIO/ODI Reference Model v0.9.0",
+            "url": "https://doi.org/10.5281/zenodo.24085589",
+            "role": "cited-conceptual-and-semantic-reference"
           }
         ]
       },
