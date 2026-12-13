@@ -1,6 +1,6 @@
 # DIO/ODI Semantic Change Feed
 
-**Feed version:** 0.1.21  
+**Feed version:** 0.1.22  
 **Schema version:** 0.2.1  
 **Status:** Live append-only maintenance after archived Reference Model v0.9.0; no new Reference Model release  
 **Maintainer:** Daniel Beránek  
@@ -20,7 +20,7 @@ The Semantic Change Feed is a structured, reflexive artefact within this cycle. 
 
 ## Coverage
 
-Version 0.1.21 is the current live feed and covers:
+Version 0.1.22 is the current live feed and covers:
 
 - Every dated entry in the DIO/ODI Hub Changelog from **25 March through 25 October 2026**.
 - The appearance of a Google Search Knowledge Panel for Daniel Beránek on **21 September 2026** (SCF-2026-062), recorded as an externally visible structural outcome associated with DIO. Contemporaneous author announcements across Instagram, LinkedIn, Pinterest, X, Facebook, Tumblr, Mastodon, Bluesky, Witter, and Threads are treated as multiple records of one observation; Witter's 33-minute approval interval is identified as an author-reported elapsed time, not a Google processing timestamp. The public panel is not conflated with direct access to Google's internal Knowledge Graph record.
@@ -34,6 +34,7 @@ Version 0.1.21 is the current live feed and covers:
 - An editorially revised HackerNoon variant of the engineering deep dive was documented on 25 November 2026 (SCF-2026-063). Its editorial contribution is attributed to Sheharyar Khan. Hashnode remains canonical; HackerNoon is represented as a variant form rather than an identical copy.
 - TIB Terminology Service made the DIO/ODI Reference Vocabulary available in its terminology catalogue on **9 December 2026** (SCF-2026-064), with the subject Computer Science and collection assignment NFDIxCS. The public record's HomePage field currently displays N/A; the canonical human-readable vocabulary page has been identified as the appropriate value to request.
 - Publication of DIO Measurement Methodology v0.1.0 as a PDF-only Zenodo preprint on **13 December 2026** (SCF-2026-069), DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). The existing structured overview and full-text HTML are recorded as first-party web representations of the same version; the DIO-MF GitHub repository is the accompanying research-software source, not part of the PDF-only deposit. The paper cites archived Reference Model v0.9.0. The publication adds corpus provenance and typed relations only; it does not modify the Reference Vocabulary or create a new Reference Model archive.
+- Synchronization of DIO Measurement Methodology v0.1.0 into ORKG on **13 December 2026** (SCF-2026-070): Paper R2003153, Contribution R2003155 and versioned Methodology resource R2003156 have been read back and verified. ORKG is a structured research-graph representation, not a second archival deposit or repository mirror; the Reference Model stores the Paper link under publication mappings, not concept mappings.
 - Initial publication of the public **DIO to DIO** portfolio with ten author-led, model-specific reconstruction analyses, followed by a separate event recording the addition of the eleventh report (Claude Sonnet 5.5) on 7 November 2026.
 - Compound Changelog bullets split into separate records where they describe distinct conceptual, publication, distribution, mapping, or archival events.
 - The live Reference Vocabulary v0.2.2 metadata-only prefix-alignment update on 9 November 2026.
@@ -63,7 +64,7 @@ The SCF does not replace or redefine any of these sources.
 
 The human-readable SCF frontend is generated from `events.json` by `scripts/generate_projections.py`. Event cards, class/component filter options, and chronology dates are projections of the canonical event records; do not maintain a second manual event inventory in HTML. The `event_count` field in `events.json` is recalculated from the length of `events` during generation. When adding records, edit the event array only; do not maintain the count manually.
 
-The archived Reference Model v0.9.0 (https://doi.org/10.5281/zenodo.24085589) contains SCF v0.1.1 with 45 events and schema v0.2.0 through 9 November 2026. The live feed now advances independently to v0.1.21 with schema v0.2.1. The archive-reconciliation records, SPARQL endpoint record, MCP integration-service deployment record, and MCP Zenodo archival-publication record are live maintenance only: neither v0.8.0 nor v0.9.0 is rewritten, and no new Reference Model archive or DOI is created.
+The archived Reference Model v0.9.0 (https://doi.org/10.5281/zenodo.24085589) contains SCF v0.1.1 with 45 events and schema v0.2.0 through 9 November 2026. The live feed now advances independently to v0.1.22 with schema v0.2.1. The archive-reconciliation records, SPARQL endpoint record, MCP integration-service deployment record, and MCP Zenodo archival-publication record are live maintenance only: neither v0.8.0 nor v0.9.0 is rewritten, and no new Reference Model archive or DOI is created.
 
 The DIO to DIO portfolio is included as a documented research-and-distribution milestone, not as an authority for historical claims. Its model-specific analyses retain different observation boundaries and interpretations; they may guide discovery of potentially relevant evidence, but factual claims entering the SCF must be checked against primary publications, release records, registries, or archives.
 
