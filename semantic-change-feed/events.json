@@ -1,10 +1,10 @@
 {
-  "feed_version": "0.1.21",
+  "feed_version": "0.1.22",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
   "generated_on": "2026-12-13",
   "title": "DIO/ODI Semantic Change Feed",
-  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 10 December 2026.",
+  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 13 December 2026.",
   "author": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -4748,6 +4748,111 @@
       },
       "lineage": {
         "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-070",
+      "date": "2026-12-13",
+      "date_basis": "documentation_date",
+      "event_class": "Mapping",
+      "change_type": "synchronized",
+      "title": "DIO Measurement Methodology v0.1.0 is synchronized into ORKG as a verified Paper and methodology node",
+      "summary": "The DIO-MF v0.1.0 preprint is represented in ORKG as Paper R2003153. Its single Contribution R2003155 introduces the versioned Methodology resource R2003156. The Paper DOI, publication metadata, author, research field, Contribution relation and Methodology URI were read back from the ORKG API and verified. The Reference Model publication-mapping registry records the verified Paper identifier separately from concept mappings.",
+      "scope": [
+        {
+          "component": "ORKG Paper R2003153",
+          "component_type": "orkg-paper",
+          "uri": "https://orkg.org/paper/R2003153",
+          "role": "verified-structured-paper-record"
+        },
+        {
+          "component": "ORKG Contribution R2003155",
+          "component_type": "orkg-contribution",
+          "uri": "https://orkg.org/api/contributions/R2003155",
+          "role": "paper-contribution"
+        },
+        {
+          "component": "ORKG DIO-MF Methodology resource R2003156",
+          "component_type": "orkg-methodology-resource",
+          "uri": "https://orkg.org/resource/R2003156",
+          "role": "introduced-methodology-resource"
+        },
+        {
+          "component": "DIO-MF v0.1.0 Zenodo preprint",
+          "component_type": "scholarly-preprint-archive-record",
+          "uri": "https://doi.org/10.5281/zenodo.25141904",
+          "role": "canonical-publication-identity-reference"
+        },
+        {
+          "component": "DIO/ODI–ORKG publication mapping registry",
+          "component_type": "integration-registry",
+          "uri": "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/integrations/orkg/concept-mapping.json",
+          "role": "verified-cross-system-publication-mapping"
+        }
+      ],
+      "before": "The DIO-MF v0.1.0 preprint had a Zenodo DOI and first-party web representations, but no verified ORKG Paper mapping was recorded.",
+      "after": "ORKG Paper R2003153 is linked to DIO-MF v0.1.0 DOI 10.5281/zenodo.25141904. Its Contribution R2003155 introduces a version-specific Methodology resource R2003156, and the Reference Model registry records the read-back-verified Paper mapping.",
+      "preserved_invariants": [
+        "ORKG Paper R2003153 is a structured research-graph representation, not a second archival deposit, PDF mirror, or software repository.",
+        "The Paper carries only the DIO-MF version DOI 10.5281/zenodo.25141904; it does not conflate the preprint, source repository, or Reference Model DOI.",
+        "The Methodology resource is a versioned ORKG graph node linked to the first-party structured overview URL; it is not a newly minted DIO/ODI Reference Vocabulary concept.",
+        "The ORKG Contribution records the method's metric-configuration and cross-metric analysis contribution; it does not claim that any of the twelve metric specifications is operational or validated.",
+        "The ORKG record is linked through the separate publication_mappings collection, not concept_mappings; no owl:sameAs or SKOS equivalence assertion is made.",
+        "No new Reference Model archive/DOI or Reference Vocabulary concept/version is created."
+      ],
+      "impact": {
+        "level": "mapping",
+        "compatibility": "provenance-only",
+        "affected_components": [
+          "ORKG Paper R2003153 and its contribution graph",
+          "DIO/ODI–ORKG publication-mapping registry",
+          "Semantic Change Feed"
+        ],
+        "notes": "Adds a read-back-verified cross-system publication mapping. ORKG remains authoritative for its graph identifiers; no normative vocabulary concept or Reference Model definition changes."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "primary-publication",
+          "registry",
+          "archival-record",
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "13 December 2026 is the documentation date of the ORKG publication and successful API read-back. It does not imply an earlier ingestion or indexing date.",
+        "sources": [
+          {
+            "label": "ORKG — DIO-MF v0.1.0 Paper R2003153",
+            "url": "https://orkg.org/paper/R2003153",
+            "role": "published ORKG Paper page and API-verified Paper identity"
+          },
+          {
+            "label": "ORKG — DIO-MF Contribution R2003155",
+            "url": "https://orkg.org/api/contributions/R2003155",
+            "role": "API-verified contribution resource"
+          },
+          {
+            "label": "ORKG — DIO-MF Methodology resource R2003156",
+            "url": "https://orkg.org/resource/R2003156",
+            "role": "API-verified versioned methodology resource"
+          },
+          {
+            "label": "Zenodo — DIO Measurement Methodology v0.1.0",
+            "url": "https://doi.org/10.5281/zenodo.25141904",
+            "role": "canonical scholarly preprint and version DOI"
+          },
+          {
+            "label": "DIO/ODI–ORKG publication mapping registry",
+            "url": "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/integrations/orkg/concept-mapping.json",
+            "role": "verified publication mapping"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-069"
+        ],
         "supersedes": [],
         "corrects": []
       }
