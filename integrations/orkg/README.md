@@ -33,6 +33,8 @@ Each concept mapping contains:
 
 Publication resources are recorded separately from concept mappings. A paper resource must never be mistaken for a concept resource merely because its title contains a concept label. Taxonomy graphs are recorded in `taxonomy_mappings`, separately from both publications and individual concept mappings. A source publication DOI in a taxonomy mapping denotes provenance only; it does not mean that the source paper is the taxonomy being mapped.
 
+Each publication mapping records a stable `publication_key`, exact title and version DOI, the ORKG Paper resource ID and URI, a verification status and date, and the ORKG resource type. The mapping is accepted only after the Paper and its identifying metadata have been read back from ORKG. Related ORKG Contribution and methodology nodes remain documented in the relevant publication evidence and SCF event; they are not added as DIO/ODI concept mappings unless a separate vocabulary concept decision warrants that step.
+
 ## Bidirectional workflow
 
 ### Vocabulary → ORKG
@@ -72,4 +74,4 @@ An absent mapping means **not yet mapped**, not that no ORKG resource exists.
 
 Changes to concept definitions and canonical URIs belong in the Reference Vocabulary. Changes to ORKG IDs and verification dates belong in this integration registry. A change affecting both sides should update both in coordinated pull requests, with no production publisher run until both are reviewed.
 
-Never write ORKG production data directly from an unreviewed candidate registry. Publisher workflows remain manually dispatched and must perform preflight checks, idempotent writes and production read-back verification.
+Never write ORKG production data directly from an unreviewed candidate registry. Production publication or mapping workflows must be triggered deliberately after their target and source metadata are reviewed (for example through a reviewed merge-triggered workflow or an explicit workflow dispatch), and must perform preflight checks, idempotent writes and production read-back verification.
