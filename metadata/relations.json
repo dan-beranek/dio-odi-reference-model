@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.5.6",
+  "registry_version": "1.5.7",
   "relation_semantics": "Directed edges are expressed from subject to object using Zenodo/DataCite-style relation names where possible. Only edges with approved_for_zenodo=true should be projected automatically into .zenodo.json or historical Zenodo records.",
   "relations": [
     {
@@ -298,13 +298,13 @@
     },
     {
       "subject": "dio-mf-preprint",
-      "relation": "references",
+      "relation": "isDerivedFrom",
       "object": "reference-model",
       "approved_for_zenodo": true,
-      "relation_class": "bibliographic-reference",
+      "relation_class": "conceptual-and-semantic-foundation",
       "applies_to_version_doi": "10.5281/zenodo.25141904",
       "status": "source-verified",
-      "note": "The DIO-MF 0.1.0 paper explicitly cites archived DIO/ODI Reference Model v0.9.0 (10.5281/zenodo.24085589) as its conceptual and semantic foundation. This is a bibliographic reference, not a claim that the methodology paper is identical to or derived from the Reference Model."
+      "note": "The published DIO-MF 0.1.0 Zenodo record identifies archived DIO/ODI Reference Model v0.9.0 (10.5281/zenodo.24085589) as its source through the IsDerivedFrom relation. This records the declared methodological foundation, not identity or equivalence between the two works."
     },
     {
       "subject": "dio-mf-preprint",
@@ -335,6 +335,16 @@
       "applies_to_version_doi": "10.5281/zenodo.25141904",
       "status": "author-confirmed",
       "note": "The GitHub repository supplies the accompanying machine-readable specifications, schemas, tests, and build tooling. It is a distinct software-source artefact and is not part of the PDF-only Zenodo deposit; no software DOI is asserted by this relation."
+    },
+    {
+      "subject": "dio-mf-preprint",
+      "relation": "isDocumentedBy",
+      "object": "https://method.danielberanek.cz/",
+      "approved_for_zenodo": true,
+      "relation_class": "first-party-project-documentation",
+      "applies_to_version_doi": "10.5281/zenodo.25141904",
+      "status": "source-verified",
+      "note": "The published Zenodo record already identifies the DIO Measurement Methodology project homepage as IsDocumentedBy. This is the general project/documentation page; the two version-specific publication frontends are separately represented as an identical full-text view and a supplementary structured overview."
     }
   ]
 }
