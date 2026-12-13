@@ -197,6 +197,7 @@ The HEM × DIO mapping was introduced in **Reference Model v0.3.0**, included in
 5. Beránek, D. (2026). *Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity*. Zenodo. https://doi.org/10.5281/zenodo.23226205
 6. Beránek, D. (2026). *From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO*. Zenodo. https://doi.org/10.5281/zenodo.23269323
 7. Beránek, D. (2026, 5 November). *Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution* [Preprint, version 2]. arXiv. https://arxiv.org/abs/2610.37407v2. Concept DOI: https://doi.org/10.48550/arXiv.2610.37407. Earlier Zenodo version 1 record: https://zenodo.org/records/23580733
+8. Beránek, D. (2026). *From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)* (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25141904
 
 ## Epistemic rule
 
