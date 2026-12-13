@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: brand-assets-sync-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -30,5 +34,6 @@ jobs:
           git add assets/brand/family
           if ! git diff --cached --quiet; then
             git commit -m "Sync DIO/ODI product-family brand assets"
+            git pull --rebase origin main
             git push
           fi
