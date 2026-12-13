@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.3.13",
+  "registry_version": "1.3.14",
   "status": "operational",
   "semantics": "External distribution and supplementary representations of canonical DIO/ODI works. Existing relation types observed on Zenodo are evidence of prior metadata choices, not automatically authoritative semantic classifications.",
   "relation_rule": "Treat existing Zenodo Related Works relation types as observed metadata until independently verified. IsIdenticalTo requires the exact same research output in two locations. IsSupplementedBy requires the related resource to be a genuine supplement, not merely another distribution copy. Where exact equivalence is not established, keep the relation under semantic review.",
@@ -442,6 +442,56 @@
           "semantic_status": "pending-author-confirmation",
           "evidence": "The Figshare API metadata matches the Taxonomic Note title and author and identifies one PDF file. Zenodo record 10.5281/zenodo.23269323 lists the Figshare DOI under Related works as Is identical to.",
           "verification_basis": "Zenodo related-identifiers metadata and Figshare API metadata checked on 2026-11-27. File-level equivalence was not independently hash-verified; canonical relation remains pending author confirmation."
+        }
+      ]
+    },
+    {
+      "work": "dio-mf-preprint",
+      "audit_status": "author-confirmed-first-party web representations and accompanying software source",
+      "representations": [
+        {
+          "id": "distribution:dio-mf-preprint:full-text-html",
+          "platform": "DIO Measurement Methodology website",
+          "identifier_type": "url",
+          "identifier": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+          "url": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+          "resource_type": "full-text-html-representation",
+          "version": "0.1.0",
+          "applies_to_version_doi": "10.5281/zenodo.25141904",
+          "canonical_relation": "isIdenticalTo",
+          "semantic_status": "source-verified-first-party-representation",
+          "approved_for_zenodo": true,
+          "evidence": "The canonical DIO-MF publication manifest and publishing documentation identify this URL as the full-text HTML view of version 0.1.0. The HTML and PDF are both rendered from the same registered Revision 10 Markdown manuscript, so the HTML is the same scholarly output in another format.",
+          "verification_basis": "DIO-MF versioned publication manifest, README, publishing guide, and registered manuscript source."
+        },
+        {
+          "id": "distribution:dio-mf-preprint:structured-overview",
+          "platform": "DIO Measurement Methodology website",
+          "identifier_type": "url",
+          "identifier": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+          "url": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+          "resource_type": "structured-web-overview",
+          "version": "0.1.0",
+          "applies_to_version_doi": "10.5281/zenodo.25141904",
+          "canonical_relation": "isSupplementedBy",
+          "semantic_status": "source-verified-first-party-representation",
+          "approved_for_zenodo": true,
+          "evidence": "The canonical publication manifest and publishing documentation identify this URL as the structured overview generated from canonical JSON. It is a complementary navigable presentation of the same scholarly publication version, not an identical copy of the full text.",
+          "verification_basis": "DIO-MF versioned publication manifest, README, publishing guide, and canonical JSON build architecture."
+        },
+        {
+          "id": "distribution:dio-mf-preprint:source-repository",
+          "platform": "GitHub",
+          "identifier_type": "url",
+          "identifier": "https://github.com/dan-beranek/dio-measurement-framework",
+          "url": "https://github.com/dan-beranek/dio-measurement-framework",
+          "resource_type": "research-software-source-repository",
+          "applies_to_version_doi": "10.5281/zenodo.25141904",
+          "canonical_relation": "isSupplementedBy",
+          "semantic_status": "author-confirmed-software-companion",
+          "approved_for_zenodo": true,
+          "evidence": "The repository maintains the canonical machine-readable metric and method specifications, JSON Schemas, tests, validation and generation tooling, and publication workflow for DIO-MF. It is a software companion to the scholarly paper, not the PDF-only preprint itself.",
+          "verification_basis": "DIO-MF project README, repository architecture, publication manifest, and publishing guide."
         }
       ]
     }

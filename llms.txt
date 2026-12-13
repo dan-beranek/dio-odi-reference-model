@@ -46,6 +46,11 @@
   - Version 1.1.0 adds four standalone conceptual visualizations: Identity Collapse, Semantic Fragmentation, Temporal Discontinuity, and Semantic Vulnerability.
   - The primary PDF remains unchanged; the four visualizations are supplementary explanatory models.
   - The work is registered in `metadata/works.json`, cited in `metadata/references.json`, and linked from the Reference Model in `metadata/relations.json`.
+- DIO Measurement Methodology (DIO-MF) v0.1.0 — PDF-only Zenodo preprint: https://doi.org/10.5281/zenodo.25141904
+  - Structured overview: https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/
+  - Full-text HTML: https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/
+  - Accompanying research-software source: https://github.com/dan-beranek/dio-measurement-framework
+  - Registered as `dio-mf-preprint` in the Works, References, Relations, and Distributions metadata. The paper cites archived Reference Model v0.9.0; the GitHub repository is not part of the PDF-only Zenodo deposit.
 
 ## Canonical vocabulary
 

@@ -678,6 +678,70 @@ def check_metadata() -> dict[str, int | str]:
         and "10.5281/zenodo.23272897" not in json.dumps(vocabulary_reference, ensure_ascii=False),
         "Reference Model Concept DOI must not be assigned to the Reference Vocabulary",
     )
+    dio_mf_doi = "10.5281/zenodo.25141904"
+    dio_mf_doi_url = "https://doi.org/" + dio_mf_doi
+    dio_mf = next(
+        (item for item in works.get("works", []) if item.get("id") == "dio-mf-preprint"),
+        None,
+    )
+    require(dio_mf is not None, "DIO-MF preprint is missing from works.json")
+    require(
+        dio_mf.get("version") == "0.1.0"
+        and dio_mf.get("version_doi") == dio_mf_doi
+        and dio_mf.get("canonical_url") == dio_mf_doi_url
+        and dio_mf.get("publication_date") == "2026-12-13"
+        and dio_mf.get("license") == "CC-BY-4.0",
+        "DIO-MF 0.1.0 work identity, DOI, date, or licence is inconsistent",
+    )
+    dio_mf_reference = next(
+        (item for item in references.get("references", []) if item.get("id") == "dio-mf-preprint"),
+        None,
+    )
+    require(
+        dio_mf_reference is not None
+        and dio_mf_reference.get("doi") == dio_mf_doi
+        and dio_mf_doi in dio_mf_reference.get("citation", ""),
+        "DIO-MF 0.1.0 bibliographic citation is missing or inconsistent",
+    )
+    expected_dio_mf_relations = {
+        ("isDerivedFrom", "reference-model"),
+        ("isDocumentedBy", "https://method.danielberanek.cz/"),
+        ("isIdenticalTo", "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/"),
+        ("isSupplementedBy", "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/"),
+        ("isSupplementedBy", "https://github.com/dan-beranek/dio-measurement-framework"),
+    }
+    recorded_dio_mf_relations = {
+        (item.get("relation"), item.get("object"))
+        for item in relations.get("relations", [])
+        if item.get("subject") == "dio-mf-preprint"
+    }
+    require(
+        expected_dio_mf_relations <= recorded_dio_mf_relations,
+        "DIO-MF DOI, web views, and source repository are missing their approved typed relations",
+    )
+    dio_mf_distribution = next(
+        (item for item in distributions.get("works", []) if item.get("work") == "dio-mf-preprint"),
+        None,
+    )
+    require(dio_mf_distribution is not None, "DIO-MF distribution representations are missing")
+    dio_mf_representation_relations = {
+        (item.get("url"), item.get("canonical_relation"))
+        for item in dio_mf_distribution.get("representations", [])
+    }
+    require(
+        ("https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/", "isIdenticalTo") in dio_mf_representation_relations
+        and ("https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/", "isSupplementedBy") in dio_mf_representation_relations
+        and ("https://github.com/dan-beranek/dio-measurement-framework", "isSupplementedBy") in dio_mf_representation_relations,
+        "DIO-MF distribution representations do not preserve the canonical relation types",
+    )
+    dio_mf_profile = keywords.get("work_profiles", {}).get("dio-mf-preprint")
+    require(
+        dio_mf_profile is not None
+        and dio_mf_profile.get("chunks", {}).get("C1_reconstruction_environments") == ["knowledge graphs"]
+        and "DIO Measurement Methodology" in dio_mf_profile.get("resolved_keywords", [])
+        and "Cross-Metric Pattern Analysis" in dio_mf_profile.get("resolved_keywords", []),
+        "DIO-MF keyword profile is missing or has lost its declared work positioning",
+    )
     require(model.get("reference_model_concept_doi") == "10.5281/zenodo.23272897",
             "Reference Model Concept DOI has changed unexpectedly")
     vocabulary_graph = parse_turtle("vocabulary/dio-odi-skos.ttl")
@@ -1071,6 +1135,16 @@ def check_semantic_change_feed() -> dict[str, int | str]:
                 f"{event_id} does not identify archived Reference Model {version}")
         require(any(source.get("url") == f"https://doi.org/{expected_doi}" for source in event.get("evidence", {}).get("sources", [])),
                 f"{event_id} does not cite its corresponding archival record")
+    dio_mf_event = events_by_id.get("SCF-2026-069")
+    require(
+        dio_mf_event is not None
+        and dio_mf_event.get("date_basis") == "publication_date"
+        and dio_mf_event.get("date") == "2026-12-13"
+        and dio_mf_event.get("change_type") == "published"
+        and any(scope.get("uri") == "https://doi.org/10.5281/zenodo.25141904" for scope in dio_mf_event.get("scope", []))
+        and any(source.get("url") == "https://doi.org/10.5281/zenodo.25141904" for source in dio_mf_event.get("evidence", {}).get("sources", [])),
+        "SCF-2026-069 must document the DIO-MF 0.1.0 Zenodo publication with its publication date and DOI",
+    )
     for event in events:
         for relation in ("related_to", "supersedes", "corrects"):
             unknown = set(event.get("lineage", {}).get(relation, [])) - known_ids

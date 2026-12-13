@@ -6,13 +6,13 @@ It is deliberately separate from the canonical DIO/ODI Reference Vocabulary. Upd
 
 ## Files
 
-- `works.json` — identities and publication metadata of DIO/ODI works, Reference Model releases, and the separate DIO/ODI MCP software distribution.
+- `works.json` — identities and publication metadata of DIO/ODI works, the DIO Measurement Methodology preprint, Reference Model releases, and software distributions.
 - `relations.json` — directed inter-work relation graph. Only relations with `approved_for_zenodo: true` should be projected automatically into Zenodo metadata.
 - `references.json` — canonical bibliographic strings for internal and external references.
-- `distributions.json` — external distribution, identical, variant, and supplementary representations of each canonical work, preserving the exact relation type.
+- `distributions.json` — external and first-party publication representations, software companions, and other identical, variant, or supplementary forms, preserving the exact relation type.
 - `indexing-discovery.json` — dedicated, provenance-preserving records of third-party research-product indexing and discovery, including OpenAIRE records and migrated research-index profiles.
 - `indexing-discovery.schema.json` — JSON Schema 2020-12 validation contract for the Indexing & Discovery Registry.
-- `keywords.json` — canonical C0–C6 keyword grammar, publication profiles, and derived product/public-page surface profiles for the Planner, author concept site, Reference Model, DIO Measurement Methodology site (16 page profiles), DIO to DIO analyses, open-source application, taxonomy map, terminology case study, MCP landing page and privacy policy, and Apps directory, plus non-export aliases.
+- `keywords.json` — canonical C0–C6 keyword grammar, publication profiles (including DIO Measurement Methodology), and derived product/public-page surface profiles for the Planner, author concept site, Reference Model, DIO Measurement Methodology site (18 page profiles), DIO to DIO analyses, open-source application, taxonomy map, terminology case study, MCP landing page and privacy policy, and Apps directory, plus non-export aliases.
 - `application-mappings.json` — canonical descriptive metadata, source paths, and release provenance for derived Application Mappings.
 - `application-mappings.schema.json` — JSON Schema 2020-12 validation contract for Application Mappings metadata.
 - `research-genealogy.json` — source-linked research-object, process, milestone, output, publication-manifestation, archive-observation, cluster, and provenance-lead genealogy for the emergence and early exploration of DIO/ODI.
@@ -47,6 +47,17 @@ The Zenodo Concept DOI `10.5281/zenodo.23272897` identifies the **DIO/ODI Refere
 - distinguish the live vocabulary version from the vocabulary state included in a particular archived Reference Model release.
 
 The live Reference Vocabulary is v0.2.2 (a metadata-only namespace-prefix alignment to v0.2.1; the concept model is unchanged). The current archived Reference Model v0.9.0 (https://doi.org/10.5281/zenodo.24085589) contains Vocabulary v0.2.2 and SCF v0.1.1, schema v0.2.0, 45 events, through 9 November 2026. The previous archived Reference Model v0.8.0 (https://doi.org/10.5281/zenodo.24056601) contains Vocabulary v0.2.1 and SCF v0.1.0, schema v0.2.0, 44 events, through 8 November 2026. First archival inclusion for each recorded vocabulary state is preserved in `reference_vocabulary_inclusion_history` in `works.json`: v0.1.0 was first included in archived Reference Model v0.1.0 (https://doi.org/10.5281/zenodo.23272898); v0.2.0 was first included in archived Reference Model v0.2.0 (https://doi.org/10.5281/zenodo.23282752); v0.2.1 was first included in archived Reference Model v0.7.0 (https://doi.org/10.5281/zenodo.24020300); v0.2.2 was first included in archived Reference Model v0.9.0 (https://doi.org/10.5281/zenodo.24085589). These DOI values identify the enclosing Reference Model archives, not separately archived Vocabulary packages. The Vocabulary has no separate version-specific Zenodo DOI; use its canonical ConceptScheme URI. The `reference-vocabulary-v0.2.0` entry in `references.json` provides the corresponding URI-based citation without assigning the parent model's DOI to the Vocabulary.
+
+## DIO Measurement Methodology preprint
+
+The scholarly preprint is registered as `dio-mf-preprint` in `works.json` and `references.json`: **From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)**, version 0.1.0, Zenodo DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). The deposit is PDF-only; it is a separate publication identity from the DIO-MF research-software source repository.
+
+The same publication version has two first-party web representations:
+
+- [Structured overview](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/) — generated from canonical JSON; related to the preprint as `IsSupplementedBy`.
+- [Full-text HTML](https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/) — rendered from the registered Revision 10 manuscript used for the PDF; related as `IsIdenticalTo`.
+
+The [DIO-MF source repository](https://github.com/dan-beranek/dio-measurement-framework) supplies the machine-readable metric and method specifications, schemas, tests, and build tooling; it is related as `IsSupplementedBy` with DataCite resource type `Software`. The paper's published Zenodo record retains the `IsDerivedFrom` relation to archived DIO/ODI Reference Model v0.9.0 ([10.5281/zenodo.24085589](https://doi.org/10.5281/zenodo.24085589)), the `IsDocumentedBy` project homepage relation, and the `IsSupplementedBy` source-repository relation. The version-specific full-text and structured-overview URLs are the two additional first-party frontend identifiers. These relations are mirrored in `relations.json`; existing links are not duplicated. These relationships are recorded in `relations.json` and the representation provenance is maintained in `distributions.json`. The preprint's CC BY 4.0 licence does not extend to the software source code or build tooling.
 
 ## Relation discipline
 
