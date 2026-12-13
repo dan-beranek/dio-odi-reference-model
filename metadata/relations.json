@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.5.5",
+  "registry_version": "1.5.6",
   "relation_semantics": "Directed edges are expressed from subject to object using Zenodo/DataCite-style relation names where possible. Only edges with approved_for_zenodo=true should be projected automatically into .zenodo.json or historical Zenodo records.",
   "relations": [
     {
@@ -295,6 +295,46 @@
       "relation_class": "social-media-reference",
       "status": "source-verified",
       "note": "The author-authored LinkedIn post discusses Identity Collapse in a DIO context and links to the SSRN representation of The Crisis of Entity Resolution."
+    },
+    {
+      "subject": "dio-mf-preprint",
+      "relation": "references",
+      "object": "reference-model",
+      "approved_for_zenodo": true,
+      "relation_class": "bibliographic-reference",
+      "applies_to_version_doi": "10.5281/zenodo.25141904",
+      "status": "source-verified",
+      "note": "The DIO-MF 0.1.0 paper explicitly cites archived DIO/ODI Reference Model v0.9.0 (10.5281/zenodo.24085589) as its conceptual and semantic foundation. This is a bibliographic reference, not a claim that the methodology paper is identical to or derived from the Reference Model."
+    },
+    {
+      "subject": "dio-mf-preprint",
+      "relation": "isIdenticalTo",
+      "object": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/",
+      "approved_for_zenodo": true,
+      "relation_class": "first-party-web-publication-representation",
+      "applies_to_version_doi": "10.5281/zenodo.25141904",
+      "status": "source-verified",
+      "note": "The full-text HTML is rendered from the same registered Revision 10 Markdown manuscript used for the PDF export. It is the same scholarly output in another format, not a separate publication."
+    },
+    {
+      "subject": "dio-mf-preprint",
+      "relation": "isSupplementedBy",
+      "object": "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/",
+      "approved_for_zenodo": true,
+      "relation_class": "first-party-structured-web-representation",
+      "applies_to_version_doi": "10.5281/zenodo.25141904",
+      "status": "source-verified",
+      "note": "The structured overview is generated from canonical JSON and presents a complementary, navigable view of the same DIO-MF 0.1.0 publication. It is not a separate scholarly work or a duplicate full-text copy."
+    },
+    {
+      "subject": "dio-mf-preprint",
+      "relation": "isSupplementedBy",
+      "object": "https://github.com/dan-beranek/dio-measurement-framework",
+      "approved_for_zenodo": true,
+      "relation_class": "research-software-source-repository",
+      "applies_to_version_doi": "10.5281/zenodo.25141904",
+      "status": "author-confirmed",
+      "note": "The GitHub repository supplies the accompanying machine-readable specifications, schemas, tests, and build tooling. It is a distinct software-source artefact and is not part of the PDF-only Zenodo deposit; no software DOI is asserted by this relation."
     }
   ]
 }
