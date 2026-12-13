@@ -704,7 +704,8 @@ def check_metadata() -> dict[str, int | str]:
         "DIO-MF 0.1.0 bibliographic citation is missing or inconsistent",
     )
     expected_dio_mf_relations = {
-        ("references", "reference-model"),
+        ("isDerivedFrom", "reference-model"),
+        ("isDocumentedBy", "https://method.danielberanek.cz/"),
         ("isIdenticalTo", "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/"),
         ("isSupplementedBy", "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/"),
         ("isSupplementedBy", "https://github.com/dan-beranek/dio-measurement-framework"),
