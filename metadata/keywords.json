@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.13.2",
+  "registry_version": "2.13.3",
   "status": "canonical-approved",
-  "approved_on": "2026-12-10",
+  "approved_on": "2026-12-13",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
   "principles": [
     "Keywords are an ordered metadata grammar, not an unordered bag of tags.",
@@ -4147,6 +4147,173 @@
         "MCP request data": "The page explains how MCP operations and arguments supplied by a client are processed to return reference responses.",
         "Cloudflare Workers logs": "The notice specifically documents Workers Logs, invocation metadata, retention and configuration boundaries.",
         "data protection rights": "The page explains rights of access, rectification, erasure, restriction, objection and complaint."
+      }
+    },
+    "measurement-methodology-preprint-0-1-0-overview": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Versioned structured overview of DIO Measurement Methodology 0.1.0, generated from canonical JSON and presenting the metric catalogue, analytical methods, metric configurations, and cross-metric analysis.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publication-0-1-0-overview",
+        "paths": [
+          "publications/dio-measurement-framework/0.1.0/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/"
+        ],
+        "locale_policy": "single canonical English versioned publication page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "metric catalogue",
+          "analytical methods"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "metric catalogue",
+        "analytical methods",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ],
+      "term_rationales": {
+        "knowledge graphs": "The publication explicitly studies digital entity representations across knowledge graphs; the term refers to identity representations, not arbitrary graph-shaped structures.",
+        "DIO Measurement Methodology": "Identifies the specific measurement methodology documented by this versioned page.",
+        "multi-metric methodology": "The work specifies complementary metrics and treats their configurations without collapsing them into a composite score.",
+        "metric configurations": "Metric configurations, including their elements, distributions, relations, and provenance, are the central object of observation.",
+        "Cross-Metric Pattern Analysis": "The publication defines a separate analytical layer for examining recurring and interacting configurations across metric outputs.",
+        "metric catalogue": "The structured overview exposes the provisional metric catalogue and its individual specification states.",
+        "analytical methods": "The structured overview presents a separate catalogue of mathematical and computational methods used by the metric definitions.",
+        "observation domain": "The methodology specifies declared observation domains and their boundaries.",
+        "semantic coherence": "Semantic coherence is an explicit dimension of the measurement methodology and its metric specifications.",
+        "entity resolution": "The paper addresses uncertain referent assignments and evidence-sensitive entity-resolution outcomes.",
+        "Merge Failure": "The full text uses Merge Failure as a DIO/ODI reconstruction outcome in its synthetic positive and negative case.",
+        "Semantic Fragmentation": "The work situates metric interpretation within DIO/ODI reconstruction-failure concerns, including semantic fragmentation.",
+        "Temporal Discontinuity": "The paper treats time-bounded claims and temporal continuity as relevant to identity reconstruction.",
+        "provenance": "Source, context, method version, parameters, and observation time are retained as part of an inspectable metric configuration."
+      }
+    },
+    "measurement-methodology-preprint-0-1-0-full-text": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Complete scholarly full-text manuscript for DIO Measurement Methodology 0.1.0, covering metric configurations, Cross-Metric Pattern Analysis, temporal validity, methodological limits, and provenance.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publication-0-1-0-full-text",
+        "paths": [
+          "publications/dio-measurement-framework/0.1.0/full-text/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/"
+        ],
+        "locale_policy": "single canonical English versioned publication page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "measurement validity",
+          "temporal validity",
+          "methodological validation"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "measurement validity",
+        "temporal validity",
+        "methodological validation",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ],
+      "term_rationales": {
+        "knowledge graphs": "The publication explicitly studies digital entity representations across knowledge graphs; the term refers to identity representations, not arbitrary graph-shaped structures.",
+        "DIO Measurement Methodology": "Identifies the specific measurement methodology documented by this versioned page.",
+        "multi-metric methodology": "The work specifies complementary metrics and treats their configurations without collapsing them into a composite score.",
+        "metric configurations": "Metric configurations, including their elements, distributions, relations, and provenance, are the central object of observation.",
+        "Cross-Metric Pattern Analysis": "The publication defines a separate analytical layer for examining recurring and interacting configurations across metric outputs.",
+        "measurement validity": "The paper explicitly distinguishes metric values from what an observation can validly establish and outlines metric-specific validation work.",
+        "temporal validity": "The paper addresses claims with different periods of validity and the temporal conditions for comparing representations.",
+        "methodological validation": "The full text outlines a metric-specific validation agenda and distinguishes deterministic demonstrations from empirical validation.",
+        "observation domain": "The methodology specifies declared observation domains and their boundaries.",
+        "semantic coherence": "Semantic coherence is an explicit dimension of the measurement methodology and its metric specifications.",
+        "entity resolution": "The paper addresses uncertain referent assignments and evidence-sensitive entity-resolution outcomes.",
+        "Merge Failure": "The full text uses Merge Failure as a DIO/ODI reconstruction outcome in its synthetic positive and negative case.",
+        "Semantic Fragmentation": "The work situates metric interpretation within DIO/ODI reconstruction-failure concerns, including semantic fragmentation.",
+        "Temporal Discontinuity": "The paper treats time-bounded claims and temporal continuity as relevant to identity reconstruction.",
+        "provenance": "Source, context, method version, parameters, and observation time are retained as part of an inspectable metric configuration."
       }
     }
   }
