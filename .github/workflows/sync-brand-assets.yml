@@ -1,0 +1,34 @@
+name: Sync DIO/ODI brand assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-brand-assets.mjs"
+      - ".github/workflows/sync-brand-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Sharp
+        run: npm install --no-save sharp
+      - name: Sync canonical SVGs and render PNGs
+        run: node scripts/sync-brand-assets.mjs
+      - name: Commit synchronized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/brand/family
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync DIO/ODI product-family brand assets"
+            git push
+          fi
