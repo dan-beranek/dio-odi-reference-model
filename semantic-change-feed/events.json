@@ -1,10 +1,10 @@
 {
-  "feed_version": "0.1.22",
+  "feed_version": "0.1.23",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
-  "generated_on": "2026-12-13",
+  "generated_on": "2026-12-14",
   "title": "DIO/ODI Semantic Change Feed",
-  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 13 December 2026.",
+  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 14 December 2026.",
   "author": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -4852,6 +4852,112 @@
       "lineage": {
         "related_to": [
           "SCF-2026-069"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-071",
+      "date": "2026-12-14",
+      "date_basis": "documentation_date",
+      "event_class": "Provenance",
+      "change_type": "synchronized",
+      "title": "DIO-MF v0.1.0's additional Figshare and ResearchGate DOI identifiers are synchronized into ORKG",
+      "summary": "The verified ORKG Paper R2003153 for DIO Measurement Methodology v0.1.0 now carries three DOI identifiers: Zenodo 10.5281/zenodo.25141904 remains the canonical scholarly preprint and version DOI, with Figshare 10.6084/m9.figshare.35308921 and ResearchGate 10.13140/RG.2.2.13999.37285 recorded as additional DOI-bearing identifiers for the same publication version. The production repair run read back the native DOI metadata and verified the corresponding DOI URL graph statements. This synchronization adds identifiers without creating a new publication version or replacing the Zenodo record.",
+      "scope": [
+        {
+          "component": "DIO Measurement Methodology v0.1.0 — Zenodo canonical preprint",
+          "component_type": "scholarly-preprint-archive-record",
+          "uri": "https://doi.org/10.5281/zenodo.25141904",
+          "role": "canonical-scholarly-preprint-and-version-doi"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.0 — Figshare DOI identifier",
+          "component_type": "additional-doi-bearing-publication-record",
+          "uri": "https://doi.org/10.6084/m9.figshare.35308921",
+          "role": "additional-doi-identifier-associated-with-the-same-publication-version"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.0 — ResearchGate DOI identifier",
+          "component_type": "additional-doi-bearing-publication-record",
+          "uri": "https://doi.org/10.13140/RG.2.2.13999.37285",
+          "role": "additional-doi-identifier-associated-with-the-same-publication-version"
+        },
+        {
+          "component": "ORKG Paper R2003153",
+          "component_type": "orkg-paper",
+          "uri": "https://orkg.org/paper/R2003153",
+          "role": "verified-paper-record-with-three-doi-identifiers-and-doi-url-statements"
+        },
+        {
+          "component": "ORKG DIO-MF metadata and graph repair — production verification",
+          "component_type": "production-verification-run",
+          "uri": "https://github.com/dan-beranek/api-integr-runner/actions/runs/49207603014",
+          "role": "successful-production-readback-verification"
+        }
+      ],
+      "before": "ORKG Paper R2003153 carried the canonical Zenodo DOI for DIO-MF v0.1.0. Figshare and ResearchGate DOI identifiers had not yet been synchronized into its native DOI metadata and corresponding graph URL statements.",
+      "after": "ORKG Paper R2003153 carries the canonical Zenodo DOI plus the additional Figshare and ResearchGate DOI identifiers in its native identifiers.doi metadata. Their resolver URLs are also represented in the Paper graph. Zenodo remains the canonical scholarly preprint and version DOI.",
+      "preserved_invariants": [
+        "Zenodo DOI 10.5281/zenodo.25141904 remains the canonical scholarly preprint and version DOI.",
+        "The Figshare and ResearchGate DOI identifiers are additional identifiers associated with the same DIO-MF v0.1.0 publication version; they do not supersede Zenodo or define new versions.",
+        "The three DOI identifiers remain separately identifiable and their resolver URLs are preserved as distinct graph values.",
+        "ORKG Paper R2003153 remains the single structured research-graph record for this DIO-MF publication; adding identifiers does not create additional Paper resources.",
+        "The DIO-MF GitHub repository and first-party HTML pages remain separate software-source and web-representation resources.",
+        "This live metadata synchronization does not modify the Reference Vocabulary or create a new archived Reference Model release."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "provenance-only",
+        "affected_components": [
+          "DIO-MF v0.1.0 publication DOI metadata",
+          "ORKG Paper R2003153 native DOI metadata and graph URL statements",
+          "Semantic Change Feed"
+        ],
+        "notes": "Adds two DOI identifiers to an existing verified ORKG Paper record while preserving Zenodo as the canonical publication DOI. No content, version, vocabulary, or archived Reference Model change is asserted."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "primary-publication",
+          "archival-record",
+          "registry",
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "14 December 2026 is the documentation date of the successful production read-back verification. It is not asserted as the publication or deposit date of the Figshare or ResearchGate DOI records.",
+        "sources": [
+          {
+            "label": "Zenodo — DIO Measurement Methodology v0.1.0",
+            "url": "https://doi.org/10.5281/zenodo.25141904",
+            "role": "canonical scholarly preprint and version DOI"
+          },
+          {
+            "label": "Figshare — DIO Measurement Methodology v0.1.0 DOI",
+            "url": "https://doi.org/10.6084/m9.figshare.35308921",
+            "role": "additional DOI identifier recorded in the verified ORKG Paper metadata"
+          },
+          {
+            "label": "ResearchGate — DIO Measurement Methodology v0.1.0 DOI",
+            "url": "https://doi.org/10.13140/RG.2.2.13999.37285",
+            "role": "additional DOI identifier recorded in the verified ORKG Paper metadata"
+          },
+          {
+            "label": "ORKG — DIO-MF v0.1.0 Paper R2003153",
+            "url": "https://orkg.org/paper/R2003153",
+            "role": "published Paper page and read-back-verified native DOI metadata and graph"
+          },
+          {
+            "label": "ORKG DIO-MF production repair workflow run 49207603014",
+            "url": "https://github.com/dan-beranek/api-integr-runner/actions/runs/49207603014",
+            "role": "successful production verification run"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-069",
+          "SCF-2026-070"
         ],
         "supersedes": [],
         "corrects": []
