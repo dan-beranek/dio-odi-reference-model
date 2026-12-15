@@ -2532,6 +2532,9 @@ def build_report(
                     "raw_observations": sum(1 for _, _, source in raw_observations if source == provider),
                     "candidates": sum(1 for candidate in candidates if provider in candidate.get("observed_by", [])),
                     "verified_hyperlinks": sum(1 for link in verified_external_links if link.get("provider") == provider),
+                    "reported_inbound_links": (
+                        len(bing_reported_links) if provider == "Bing Webmaster API" else 0
+                    ),
                 }
                 for provider in sorted(
                     {source for _, _, source in raw_observations}
@@ -2652,7 +2655,25 @@ def render_markdown(report: dict[str, Any]) -> str:
     else:
         lines.append("No exact hyperlinks to the current canonical target inventory were verified in the fetched source pages.")
     lines.append("")
-    lines.extend(["## Provider checks", ""])
+    lines.extend([
+        "## Provider yield",
+        "",
+        "| Source | Raw observations | Review candidates | Reported inbound links | HTML-confirmed hyperlinks |",
+        "|---|---:|---:|---:|---:|",
+    ])
+    for provider, metrics in report["stats"].get("provider_yield", {}).items():
+        lines.append(
+            f"| {provider} | {metrics['raw_observations']} | "
+            f"{metrics['candidates']} | {metrics.get('reported_inbound_links', 0)} | "
+            f"{metrics['verified_hyperlinks']} |"
+        )
+    lines.extend([
+        "",
+        f"Distinct external source domains with verified hyperlinks: **{report['stats'].get('external_source_domains_count', 0)}**",
+        "",
+        "## Provider checks",
+        "",
+    ])
     for check in report["provider_checks"]:
         lines.append(
             f"- **{check['provider']}** — "
