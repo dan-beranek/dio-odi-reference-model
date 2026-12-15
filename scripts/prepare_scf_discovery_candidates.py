@@ -2498,6 +2498,23 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append("")
     if coverage.get("limitation"):
         lines.extend([f"**Coverage limitation:** {coverage['limitation']}", ""])
+    lines.extend([
+        "## Verified external hyperlinks",
+        "",
+        f"Primary source pages fetched for link verification: **{report['stats'].get('source_pages_checked_for_links', 0)}**  ",
+        f"Exact canonical-target hyperlinks found: **{report['stats'].get('verified_external_hyperlinks', 0)}**",
+        "",
+    ])
+    if report.get("verified_external_links"):
+        for link in report["verified_external_links"]:
+            lines.append(
+                f"- [{link['anchor_text'] or 'linked target'}]({link['target_url']}) "
+                f"on [{link['source_url']}]({link['source_url']}) "
+                f"(provider: {link['provider']}; verified from HTML href)"
+            )
+    else:
+        lines.append("No exact hyperlinks to the current canonical target inventory were verified in the fetched source pages.")
+    lines.append("")
     lines.extend(["## Provider checks", ""])
     for check in report["provider_checks"]:
         lines.append(
