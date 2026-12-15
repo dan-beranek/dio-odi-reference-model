@@ -634,7 +634,7 @@ def verify_page_links(
         matches.append({
             "source_url": normalise_link_url(source_url),
             "target_url": target,
-            "anchor_text": re.sub(r"\\s+", " ", str(link.get("anchor_text") or "")).strip()[:300],
+            "anchor_text": re.sub(r"\s+", " ", str(link.get("anchor_text") or "")).strip()[:300],
             "provider": provider,
             "verification": "html-href-exact-match",
             "verified_at": verified_at,
@@ -2465,7 +2465,7 @@ def build_report(
         else "incomplete"
     )
     return {
-        "report_version": "0.2.0",
+        "report_version": "0.3.0",
         "generated_at": now.isoformat(),
         "query_profile_version": profile.get("profile_version"),
         "query_count": len(active_queries),
@@ -2509,10 +2509,7 @@ def build_report(
             "verified_external_hyperlinks": len(verified_external_links),
             "bing_inbound_links_reported": len(bing_reported_links),
             "bing_source_pages_attempted": bing_source_pages_attempted,
-            "bing_source_pages_checked": len({
-                link["source_url"] for link in bing_reported_links
-                if link.get("html_href_status") != "source-page-not-fetched-limit"
-            }),
+            "bing_source_pages_checked": bing_source_pages_checked,
             "bing_inbound_links_html_confirmed": sum(
                 1 for link in bing_reported_links if link.get("html_href_verified")
             ),
@@ -2536,9 +2533,11 @@ def build_report(
                     "candidates": sum(1 for candidate in candidates if provider in candidate.get("observed_by", [])),
                     "verified_hyperlinks": sum(1 for link in verified_external_links if link.get("provider") == provider),
                 }
-                for provider in sorted({
-                    source for _, _, source in raw_observations
-                } | {"Bing Webmaster API"})
+                for provider in sorted(
+                    {source for _, _, source in raw_observations}
+                    | {link.get("provider", "") for link in verified_external_links}
+                    | {"Bing Webmaster API"}
+                )
             },
             "review_required": sum(
                 1 for candidate in candidates
