@@ -8,8 +8,8 @@ STATE_VERSION = 1
 GROUP_INTERVAL_DAYS = {
     "identity": 1, "author-identifier": 1, "concept-anchor": 7,
     "known-work-title": 7, "external-relationship": 7,
-    "mcp-directory-discovery": 7, "reference-url-discovery": 6,
-    "work-identifier": 10,
+    "mcp-directory-discovery": 7, "reference-url-discovery": 1,
+    "work-identifier": 2,
 }
 BATCH_SIZE = {"reference-url-discovery": 5, "work-identifier": 8}
 
