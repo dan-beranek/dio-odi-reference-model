@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.8.25",
+  "registry_version": "1.8.26",
   "status": "operational-metadata-registry",
   "scope": "DIO/ODI corpus and DIO/ODI Reference Model publication metadata",
   "authority_note": "This registry is an operational source of truth for publication metadata and inter-work relations. It does not modify the canonical DIO/ODI Reference Vocabulary.",
@@ -127,10 +127,10 @@
       "type": "publication-preprint",
       "version": "0.1.0",
       "version_doi": "10.5281/zenodo.25141904",
-      "preferred_relation_identifier": "10.5281/zenodo.25141904",
+      "preferred_relation_identifier": "10.5281/zenodo.25141903",
       "publication_date": "2026-12-13",
       "license": "CC-BY-4.0",
-      "canonical_url": "https://doi.org/10.5281/zenodo.25141904",
+      "canonical_url": "https://doi.org/10.5281/zenodo.25141903",
       "repository": "https://github.com/dan-beranek/dio-measurement-framework",
       "web_representations": [
         {
@@ -151,7 +151,10 @@
       "keyword_profile": "dio-mf-preprint",
       "keyword_profile_status": "canonical-approved",
       "keyword_grammar_version": "2.0.0",
-      "note": "PDF-only scholarly preprint, version 0.1.0, published on Zenodo under DOI 10.5281/zenodo.25141904. The first-party web publication exposes a structured overview and a full-text HTML representation of the same version. The GitHub repository is the accompanying research-software source and is not included in the PDF-only Zenodo deposit or identified by this publication DOI. CC BY 4.0 applies to the scholarly preprint and its full-text representations, not to the software source code or build tooling."
+      "note": "PDF-only scholarly preprint, version 0.1.0, published on Zenodo under DOI 10.5281/zenodo.25141904. The first-party web publication exposes a structured overview and a full-text HTML representation of the same version. The GitHub repository is the accompanying research-software source and is not included in the PDF-only Zenodo deposit or identified by this publication DOI. CC BY 4.0 applies to the scholarly preprint and its full-text representations, not to the software source code or build tooling.",
+      "concept_doi": "10.5281/zenodo.25141903",
+      "current_version": "0.1.0",
+      "current_version_doi": "10.5281/zenodo.25141904"
     },
     {
       "id": "commit-boundary-paper",
