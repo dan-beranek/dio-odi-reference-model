@@ -75,6 +75,22 @@ class BingWebmasterBacklinkTests(unittest.TestCase):
             "http://example.org/research/manifest",
         ))
 
+    def test_pagination_truncation_is_reported_as_incomplete(self):
+        def fake_request(method, params, api_key):
+            if method == "GetUserSites":
+                return {"d": [{"Url": "https://example.org/", "IsVerified": True}]}
+            return {"d": {"Details": [], "TotalPages": 3}}
+
+        links, check = bing.collect_inbound_links(
+            "test-key",
+            {"https://example.org/manifest"},
+            max_pages_per_target=1,
+            request_json=fake_request,
+        )
+        self.assertEqual(links, [])
+        self.assertFalse(check["complete"])
+        self.assertTrue(any("pagination limit reached" in item for item in check["errors"]))
+
     def test_no_verified_sites_is_reported_as_limited_coverage(self):
         links, check = bing.collect_inbound_links(
             "test-key",
