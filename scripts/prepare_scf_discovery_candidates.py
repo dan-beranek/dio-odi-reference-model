@@ -2338,6 +2338,49 @@ def build_report(
         key=lambda item: (item["source_url"], item["target_url"], item["anchor_text"]),
     )
 
+    # Bing is a separate backlink index. Keep its report distinct, then fetch
+    # a bounded sample of reported source pages to independently confirm hrefs.
+    bing_source_pages_attempted = 0
+    bing_source_pages_checked = 0
+    bing_page_cache: dict[str, dict[str, Any] | None] = {}
+    for link in bing_reported_links:
+        source_url = link["source_url"]
+        if source_url not in bing_page_cache and bing_source_pages_attempted < 50:
+            bing_source_pages_attempted += 1
+            bing_page_cache[source_url] = fetch_primary_page(source_url)
+        page = bing_page_cache.get(source_url)
+        if page is None:
+            link["html_href_status"] = (
+                "source-page-not-fetched-limit"
+                if source_url not in bing_page_cache
+                else "source-page-unavailable"
+            )
+            continue
+        if source_url not in seen_source_pages:
+            seen_source_pages.add(source_url)
+            source_pages_checked += 1
+        bing_source_pages_checked += 1
+        matches = verify_page_links(
+            page, source_url, {link["target_url"]},
+            provider="Bing Webmaster API + source HTML",
+            verified_at=now.isoformat().replace("+00:00", "Z"),
+        )
+        if matches:
+            link["html_href_verified"] = True
+            link["html_href_status"] = "exact-href-confirmed"
+            verified_external_links.extend(matches)
+        else:
+            link["html_href_status"] = "reported-by-bing-not-found-in-fetched-html"
+
+    unique_links = {
+        (item["source_url"], item["target_url"], item["anchor_text"]): item
+        for item in verified_external_links
+    }
+    verified_external_links = sorted(
+        unique_links.values(),
+        key=lambda item: (item["source_url"], item["target_url"], item["anchor_text"]),
+    )
+
     resolved: list[dict[str, Any]] = []
     first_party_observations_excluded = 0
     for item, query, provider in raw_observations:
