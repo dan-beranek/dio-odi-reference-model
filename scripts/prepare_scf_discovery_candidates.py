@@ -2182,6 +2182,7 @@ def build_report(
     research_genealogy: dict[str, Any] | None = None,
     provider_queries: dict[str, list[dict[str, str]]] | None = None,
     bing_webmaster_api_key: str | None = None,
+    bing_webmaster_targets: list[str] | None = None,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
@@ -2271,9 +2272,25 @@ def build_report(
     # snippets and URL mentions are never counted as backlinks.
     target_urls = canonical_link_targets(works, distributions, application_mappings)
     bing_reported_links: list[dict[str, Any]] = []
-    if bing_webmaster_api_key:
+    if bing_webmaster_api_key and bing_webmaster_targets == []:
+        provider_checks.append({
+            "provider": "Bing Webmaster API",
+            "enabled": True,
+            "skipped": True,
+            "queries_attempted": 0,
+            "requests_succeeded": 0,
+            "raw_results": 0,
+            "reason": "Bing target-page rotation is not due in this run",
+            "complete": True,
+        })
+    elif bing_webmaster_api_key:
+        selected_bing_targets = (
+            set(bing_webmaster_targets)
+            if bing_webmaster_targets is not None
+            else target_urls
+        )
         bing_links, bing_check = bing_webmaster_backlinks.collect_inbound_links(
-            bing_webmaster_api_key, target_urls, now=now,
+            bing_webmaster_api_key, selected_bing_targets, now=now,
         )
         provider_checks.append(bing_check)
         for link in bing_links:
