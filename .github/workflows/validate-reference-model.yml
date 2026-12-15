@@ -39,6 +39,9 @@ jobs:
       - name: Run SCF query-rotation unit tests
         run: python -m unittest discover -s tests -p "test_scf_query_rotation.py" -v
 
+      - name: Run Bing Webmaster backlink adapter unit tests
+        run: python -m unittest discover -s tests -p "test_bing_webmaster_backlinks.py" -v
+
       - name: Run SCF review-intake unit tests when present
         run: |
           if [ -f scripts/prepare_scf_review_candidates.py ]; then
