@@ -2667,6 +2667,53 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"Already registered: **{report['stats']['already_registered']}**  ",
         f"Already cited: **{report['stats']['already_cited']}**",
         "",
+    ]
+    usage = report.get("usage_telemetry", {})
+    tavily_usage = usage.get("tavily", {})
+    brave_usage = usage.get("brave_search", {})
+    lines.extend([
+        "## API usage telemetry",
+        "",
+        "| Provider | Current run / period | Usage measure |",
+        "|---|---:|---|",
+        f"| Tavily Search | {tavily_usage.get('successful_requests', 0)} successful requests | "
+        f"{tavily_usage.get('credits_reported_this_run') if tavily_usage.get('credits_reported_this_run') is not None else 'credits not reported'} credits this run |",
+        f"| Brave Web Search | {brave_usage.get('successful_search_requests_this_run', 0)} successful requests | request count; not a monetary charge |",
+    ])
+    brave_admin = usage.get("brave_admin", {})
+    if brave_admin.get("enabled") and brave_admin.get("usage_totals"):
+        totals = brave_admin["usage_totals"]
+        lines.append(
+            f"| Brave Admin API | {brave_admin.get('period_start')}–{brave_admin.get('period_end')} | "
+            f"{totals.get('requests')} requests; {totals.get('queries')} queries; "
+            f"{totals.get('input_tokens')} input / {totals.get('output_tokens')} output tokens |"
+        )
+    else:
+        status = (
+            "enabled, but unavailable"
+            if brave_admin.get("enabled")
+            else "disabled (optional secret not configured)"
+        )
+        lines.append(f"| Brave Admin API | {status} | month-to-date usage not available |")
+    lines.append("")
+    if brave_admin.get("enabled") and brave_admin.get("by_endpoint_and_plan"):
+        lines.append("Brave usage by endpoint and plan:")
+        for item in brave_admin["by_endpoint_and_plan"]:
+            plan = item.get("plan", {})
+            billed_on = ", ".join(plan.get("billed_on", [])) or "not supplied"
+            lines.append(
+                f"- {item['endpoint']} / {plan.get('name') or item['plan_id']}: "
+                f"requests={item.get('requests')}, queries={item.get('queries')}, "
+                f"tokens={item.get('input_tokens')}/{item.get('output_tokens')}; "
+                f"billed on: {billed_on}"
+            )
+        lines.append("")
+    for error in brave_admin.get("errors", []):
+        lines.append(f"Brave Admin API usage error: {error}")
+    if brave_admin.get("enabled") and brave_admin.get("billing_note"):
+        lines.append(brave_admin["billing_note"])
+    lines.append("")
+    lines.extend([
         "## Classification overview",
         "",
         "| Discovery class | Candidates | Interpretation |",
