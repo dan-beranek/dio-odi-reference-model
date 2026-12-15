@@ -57,7 +57,7 @@ class QueryRotationTests(unittest.TestCase):
             state, "Tavily", first, success=True, now=self.now,
             inventory_queries=self.queries,
         )
-        later = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+        later = datetime(2026, 12, 15, 13, tzinfo=timezone.utc)
         self.assertEqual(
             rotation.select_due_queries(self.queries, state, "Tavily", now=later),
             [],
