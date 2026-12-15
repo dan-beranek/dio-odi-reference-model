@@ -36,6 +36,9 @@ jobs:
       - name: Run SCF discovery-candidate unit tests
         run: python -m unittest discover -s tests -p "test_scf_discovery_candidates.py" -v
 
+      - name: Run SCF query-rotation unit tests
+        run: python -m unittest discover -s tests -p "test_scf_query_rotation.py" -v
+
       - name: Run SCF review-intake unit tests when present
         run: |
           if [ -f scripts/prepare_scf_review_candidates.py ]; then
