@@ -2723,6 +2723,7 @@ def main() -> int:
         all_queries = build_search_queries(profile, works)
         tavily_key = os.environ.get("TAVILY_API_KEY")
         brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
+        bing_key = os.environ.get("BING_WEBMASTER_API_KEY")
         provider_batches: dict[str, list[dict[str, str]]] = {}
         inventories: dict[str, list[dict[str, str]]] = {}
         provider_full_sweeps: dict[str, bool] = {}
@@ -2757,6 +2758,7 @@ def main() -> int:
             tavily_api_key=tavily_key,
             brave_api_key=brave_key,
             provider_queries=provider_batches,
+            bing_webmaster_api_key=bing_key,
         )
         for provider, attempted in provider_batches.items():
             rotation_state = scf_query_rotation.set_inventory_sizes(
