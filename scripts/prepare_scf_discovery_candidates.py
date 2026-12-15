@@ -357,7 +357,7 @@ class PrimaryPageHTMLParser(HTMLParser):
             self.skip_depth -= 1
             return
         if tag.casefold() == "a" and self.active_anchor is not None:
-            anchor_text = re.sub(r"\\s+", " ", " ".join(self.active_anchor["text"])).strip()
+            anchor_text = re.sub(r"\s+", " ", " ".join(self.active_anchor["text"])).strip()
             self.links.append({"href": self.active_anchor["href"], "anchor_text": anchor_text[:300]})
             self.active_anchor = None
         if tag.casefold() == "title":
@@ -2341,7 +2341,6 @@ def build_report(
     # Bing is a separate backlink index. Keep its report distinct, then fetch
     # a bounded sample of reported source pages to independently confirm hrefs.
     bing_source_pages_attempted = 0
-    bing_source_pages_checked = 0
     bing_page_cache: dict[str, dict[str, Any] | None] = {}
     for link in bing_reported_links:
         source_url = link["source_url"]
@@ -2359,7 +2358,6 @@ def build_report(
         if source_url not in seen_source_pages:
             seen_source_pages.add(source_url)
             source_pages_checked += 1
-        bing_source_pages_checked += 1
         matches = verify_page_links(
             page, source_url, {link["target_url"]},
             provider="Bing Webmaster API + source HTML",
@@ -2372,6 +2370,9 @@ def build_report(
         else:
             link["html_href_status"] = "reported-by-bing-not-found-in-fetched-html"
 
+    bing_source_pages_checked = sum(
+        1 for page in bing_page_cache.values() if page is not None
+    )
     unique_links = {
         (item["source_url"], item["target_url"], item["anchor_text"]): item
         for item in verified_external_links
