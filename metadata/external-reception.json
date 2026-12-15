@@ -2515,7 +2515,7 @@
       "content_origin": "external-mcp-registry-candidate",
       "authors": [],
       "review_status": "link-only",
-      "summary": "A candidate URL in Lazaretto's MCP registry namespace. The page content could not be retrieved in this review, so this record preserves only the observed URL for subsequent manual verification.",
+      "summary": "The Lazaretto MCP registry URL is recorded as a discovery lead, but the listing is not verified: its page content could not be retrieved during review. No listing metadata, server status, version, or endpoint details are asserted.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "key_points": [
