@@ -125,6 +125,10 @@ def fetch_monthly_usage(
         ],
         "data_refreshed_at": payload.get("data_refreshed_at"),
         "has_more": bool(payload.get("has_more")),
+        "scope_note": (
+            "Month-to-date Brave usage is organization/account-wide and can include "
+            "other API keys or integrations using the same organization."
+        ),
         "billing_note": (
             "Brave Admin API reports usage measures and each plan's billed_on basis; "
             "it does not report monetary charges."
