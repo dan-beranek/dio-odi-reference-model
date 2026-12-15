@@ -25,7 +25,10 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
-from scripts import scf_query_rotation
+try:
+    from scripts import scf_query_rotation
+except ModuleNotFoundError:  # direct execution from the scripts/ directory
+    import scf_query_rotation
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
