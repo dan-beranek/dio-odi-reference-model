@@ -2439,6 +2439,9 @@ def main() -> int:
             provider_queries=provider_batches,
         )
         for provider, attempted in provider_batches.items():
+            rotation_state = scf_query_rotation.set_inventory_sizes(
+                rotation_state, provider, inventories[provider]
+            )
             check = next((item for item in report["provider_checks"] if item["provider"] == provider), {})
             rotation_state = scf_query_rotation.record_provider_result(
                 rotation_state, provider, attempted,
