@@ -217,6 +217,16 @@
             "Preprint",
             "Other"
           ]
+        },
+        "concept_doi": {
+          "type": "string",
+          "pattern": "^10\\.\\d{4,9}/\\S+$",
+          "description": "Optional all-versions DOI identifying the scholarly work across versioned deposits."
+        },
+        "version_doi": {
+          "type": "string",
+          "pattern": "^10\\.\\d{4,9}/\\S+$",
+          "description": "Optional DOI identifying the exact archived version represented by this ORKG publication mapping."
         }
       }
     },
