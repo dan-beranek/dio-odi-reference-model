@@ -50,7 +50,7 @@ The live Reference Vocabulary is v0.2.2 (a metadata-only namespace-prefix alignm
 
 ## DIO Measurement Methodology preprint
 
-The scholarly preprint is registered as `dio-mf-preprint` in `works.json` and `references.json`: **From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)**, version 0.1.0, Zenodo DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). The deposit is PDF-only; it is a separate publication identity from the DIO-MF research-software source repository.
+The scholarly preprint is registered as `dio-mf-preprint` in `works.json` and `references.json`: **From Metric Values to Configurations: A Multi-Metric Methodology for Observing Digital Identity Representations within Digital Identity Optimization (DIO)**. Its stable all-versions identifier is the Zenodo Concept DOI [10.5281/zenodo.25141903](https://doi.org/10.5281/zenodo.25141903); the exact archived version 0.1.0 is identified by Version DOI [10.5281/zenodo.25141904](https://doi.org/10.5281/zenodo.25141904). Use the Concept DOI for the work-level canonical URL and the Version DOI when citing or identifying the frozen v0.1.0 deposit. The deposit is PDF-only; it is a separate publication identity from the DIO-MF research-software source repository.
 
 The same publication version has two first-party web representations:
 
