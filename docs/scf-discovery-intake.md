@@ -70,6 +70,18 @@ The daily adapter uses bounded Science lookups and Papers checks. A weekly run p
 
 Ecosyste.ms records are discovery evidence, not automatically External Reception entries. The adapter creates review-only artifacts and does not update canonical registries or SCF. The platform's Science Score is retained as platform metadata, not treated as peer review or validation.
 
+## Provider usage and budget telemetry
+
+The discovery report now records operational usage separately from candidate yield:
+
+- Tavily Search: the collector requests `include_usage=true` and sums the returned `usage.credits` values for the current run. The report also shows how many successful responses supplied a usage value.
+- Brave Search: the report records successful Web Search API requests for the current run. These are request counts, not a monetary charge estimate.
+- Optional Brave month-to-date usage: add the repository Actions secret `BRAVE_ADMIN_API_KEY` to retrieve usage buckets grouped by endpoint and plan from the read-only Admin API. Create a separate admin key in the Brave dashboard with only the `usage:read` scope. The key must not be the normal Brave Search API key; Admin API and search API keys are separate. The usage response reports requests/queries/tokens and each plan's `billed_on` measure, but does not report monetary charges.
+
+The Admin API secret is optional. Without it, discovery still runs and reports Tavily credits and per-run Brave request counts; the monthly Brave usage block is marked disabled. Usage telemetry errors do not invalidate general-web coverage or advance/rewind discovery query rotation. Do not copy secret values into repository files or artifacts.
+
+See the official [Tavily Search API response schema](https://docs.tavily.com/documentation/api-reference/endpoint/search) for `usage.credits`, and the [Brave Admin API usage guide](https://api-dashboard.search.brave.com/documentation/guides/admin-api) and [Brave rate-limit guide](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting) for usage buckets and request-quota headers.
+
 ## Candidate classification
 
 Each deduplicated candidate receives a separate discovery class. This is a triage aid, not a finding that the item constitutes reception or adoption:
