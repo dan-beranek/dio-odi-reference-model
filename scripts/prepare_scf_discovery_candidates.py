@@ -2264,6 +2264,36 @@ def build_report(
             "complete": None,
         })
 
+    # Verify actual outbound hyperlinks from independently fetched HTML. Search
+    # snippets and URL mentions are never counted as backlinks.
+    target_urls = canonical_link_targets(works, distributions, application_mappings)
+    verified_external_links: list[dict[str, str]] = []
+    seen_source_pages: set[str] = set()
+    source_pages_checked = 0
+    for item, query, provider in raw_observations:
+        source_url = item.get("url") or item.get("source_url") or ""
+        source_key = normalise_url(source_url)
+        if not source_key or source_key in seen_source_pages or is_first_party_url(source_url):
+            continue
+        seen_source_pages.add(source_key)
+        page = item if isinstance(item.get("links"), list) else None
+        if page is None and provider == "Tavily Search" and source_pages_checked < 100:
+            page = fetch_primary_page(source_url)
+        if page:
+            source_pages_checked += 1
+            verified_external_links.extend(verify_page_links(
+                page, source_url, target_urls, provider=provider,
+                verified_at=now.isoformat().replace("+00:00", "Z"),
+            ))
+    unique_links = {
+        (item["source_url"], item["target_url"], item["anchor_text"]): item
+        for item in verified_external_links
+    }
+    verified_external_links = sorted(
+        unique_links.values(),
+        key=lambda item: (item["source_url"], item["target_url"], item["anchor_text"]),
+    )
+
     resolved: list[dict[str, Any]] = []
     first_party_observations_excluded = 0
     for item, query, provider in raw_observations:
@@ -2386,6 +2416,8 @@ def build_report(
             "raw_observations": len(raw_observations),
             "relevant_observations": len(resolved),
             "unique_candidates": len(candidates),
+            "source_pages_checked_for_links": source_pages_checked,
+            "verified_external_hyperlinks": len(verified_external_links),
             "review_required": sum(
                 1 for candidate in candidates
                 if candidate["reference_status"] == "review-required"
@@ -2404,6 +2436,7 @@ def build_report(
             "unattributed_or_ambiguous": classification_counts["unattributed-or-ambiguous"],
         },
         "provider_checks": provider_checks,
+        "verified_external_links": verified_external_links,
         "candidates": candidates,
         "errors": errors,
         "scan_complete": scan_complete,
