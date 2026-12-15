@@ -60,6 +60,9 @@ jobs:
       - name: Run query-rotation unit tests
         run: python -m unittest discover -s tests -p "test_scf_query_rotation.py" -v
 
+      - name: Run Bing Webmaster backlink adapter unit tests
+        run: python -m unittest discover -s tests -p "test_bing_webmaster_backlinks.py" -v
+
       - name: Run local Serper audit unit tests
         run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
 
