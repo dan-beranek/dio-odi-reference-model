@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - "scripts/prepare_scf_discovery_candidates.py"
+      - "scripts/scf_query_rotation.py"
       - "scripts/run_serper_one_off.py"
       - "scripts/deduplicate_serper_review.py"
       - "tests/test_scf_discovery_candidates.py"\n      - "tests/test_scf_query_rotation.py"
