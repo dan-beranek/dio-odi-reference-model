@@ -2618,6 +2618,24 @@ def render_markdown(report: dict[str, Any]) -> str:
     if coverage.get("limitation"):
         lines.extend([f"**Coverage limitation:** {coverage['limitation']}", ""])
     lines.extend([
+        "## Bing Webmaster API inbound-link reports",
+        "",
+        f"Links reported by Bing: **{report['stats'].get('bing_inbound_links_reported', 0)}**  ",
+        f"Reported source pages fetched: **{report['stats'].get('bing_source_pages_checked', 0)}**  ",
+        f"Reports independently confirmed in current HTML: **{report['stats'].get('bing_inbound_links_html_confirmed', 0)}**",
+        "",
+    ])
+    if report.get("bing_reported_links"):
+        for link in report["bing_reported_links"]:
+            lines.append(
+                f"- [{link['anchor_text'] or 'linked page'}]({link['target_url']}) "
+                f"from [{link['source_url']}]({link['source_url']}) "
+                f"(Bing report; HTML status: {link['html_href_status']})"
+            )
+    else:
+        lines.append("No Bing Webmaster inbound-link records were returned for verified site properties.")
+    lines.append("")
+    lines.extend([
         "## Verified external hyperlinks",
         "",
         f"Primary source pages fetched for link verification: **{report['stats'].get('source_pages_checked_for_links', 0)}**  ",
