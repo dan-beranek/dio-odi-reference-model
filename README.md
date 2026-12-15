@@ -33,12 +33,12 @@ The [ORKG integration registry](integrations/orkg/README.md) maintains reviewed 
 
 ## Agent-facing MCP distribution
 
-The Reference Model is also exposed through a separate public, stateless, read-only Model Context Protocol server. **DIO/ODI MCP v0.1.5** Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state.
+The Reference Model is also exposed through a separate public, stateless, read-only Model Context Protocol server. **DIO/ODI MCP v0.1.6** Public, stateless, read-only MCP distribution exposing the DIO/ODI Reference Model, canonical SKOS vocabulary, selected Agentic ER and Policy-as-Code mappings, and read-only ORKG publication-graph access. Latest archived software release and last successfully deployed Worker version: v0.1.6 (2026-12-10), DOI 10.5281/zenodo.25073686; the last successful deployment exposed 12 tools. The Official MCP Registry still advertises v0.1.5 as active/latest (observed 2026-12-15); this is a separate registry record and has not yet been updated. Earlier archived releases: v0.1.5 (10.5281/zenodo.24883911) and v0.1.1 (10.5281/zenodo.24123229).
 
 - MCP endpoint: https://mcp.danielberanek.cz/mcp
 - Health endpoint: https://mcp.danielberanek.cz/healthz
 - Source repository: https://github.com/dan-beranek/dio-odi-mcp
-- Version DOI (v0.1.5): https://doi.org/10.5281/zenodo.24883911
+- Version DOI (v0.1.6): https://doi.org/10.5281/zenodo.25073686
 - Concept DOI (all versions): https://doi.org/10.5281/zenodo.24123228
 
 The MCP server is a separate derived software distribution. It does not alter the canonical vocabulary or the immutable Reference Model v0.9.0 archive.

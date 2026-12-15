@@ -113,12 +113,12 @@ Derived mappings are not part of the canonical DIO/ODI Reference Vocabulary. The
 
 ## Agent-facing MCP distribution
 
-- DIO/ODI MCP v0.1.5: https://doi.org/10.5281/zenodo.24883911
+- DIO/ODI MCP v0.1.6: https://doi.org/10.5281/zenodo.25073686
 - MCP Concept DOI (all versions): https://doi.org/10.5281/zenodo.24123228
 - Public Streamable HTTP endpoint: https://mcp.danielberanek.cz/mcp
 - Health endpoint: https://mcp.danielberanek.cz/healthz
 - Source repository: https://github.com/dan-beranek/dio-odi-mcp
-- Scope: Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state.
+- Scope: Public, stateless, read-only MCP distribution exposing the DIO/ODI Reference Model, canonical SKOS vocabulary, selected Agentic ER and Policy-as-Code mappings, and read-only ORKG publication-graph access. Latest archived software release and last successfully deployed Worker version: v0.1.6 (2026-12-10), DOI 10.5281/zenodo.25073686; the last successful deployment exposed 12 tools. The Official MCP Registry still advertises v0.1.5 as active/latest (observed 2026-12-15); this is a separate registry record and has not yet been updated. Earlier archived releases: v0.1.5 (10.5281/zenodo.24883911) and v0.1.1 (10.5281/zenodo.24123229).
 
 ## Related Agentic ER planning product
 

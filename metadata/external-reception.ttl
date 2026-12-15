@@ -84,6 +84,13 @@
     schema:name "DIO/ODI Reference Vocabulary — FAIRsharing record"@en ;
     schema:url <https://fairsharing.org/9470/> .
 
+<https://vocab.danielberanek.cz/external-reception/#findmcp-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "FindMCP.dev maintains an MCP server listing that combines Official MCP Registry and Glama data through MCPfinder. It identifies the remote Streamable HTTP endpoint, namespace-qualified server name, repository, version, and client configuration examples, and reports that the server appears in two registries."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — FindMCP directory listing"@en ;
+    schema:url <https://findmcp.dev/servers/io-github-dan-beranek-dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#franklin-ai-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:datePublished "2026-12-05"^^xsd:date ;
@@ -122,6 +129,27 @@
     schema:name "DIO/ODI MCP — Glama server directory listing"@en ;
     schema:url <https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp> .
 
+<https://vocab.danielberanek.cz/external-reception/#lagora-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "L'Agora maintains a server entry for DIO/ODI MCP with its canonical repository, website, hosted endpoint, Streamable HTTP transport, and installation instructions for multiple clients. The page identifies the Official MCP Registry as its upstream source and displays v0.1.5."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — L'Agora directory listing"@en ;
+    schema:url <https://lagora.dev/en/entry/io.github.dan-beranek/dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#latlas-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "L'Atlas maintains a directly addressable MCP server record with endpoint, Streamable HTTP transport, authentication state, displayed tool count, client configuration examples, and a recurring endpoint probe. Its page reports a successful initialization and tools/list check with 10 tools and a 459 ms response time at the recorded observation."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — L'Atlas directory and compatibility record"@en ;
+    schema:url <https://latlas.dev/en/mcp/io.github.dan-beranek/dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#lazaretto-dio-odi-mcp-registry-candidate> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "The Lazaretto MCP registry URL is recorded as a discovery lead, but the listing is not verified: its page content could not be retrieved during review. No listing metadata, server status, version, or endpoint details are asserted."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Lazaretto MCP registry candidate"@en ;
+    schema:url <https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "LobeHub's public MCP server catalogue lists DIO/ODI MCP as a public, read-only server and links its service endpoint and technical documentation. The public page displays the publisher record as claimed. This entry records LobeHub as an external MCP discovery surface; the catalogue's displayed software version is not treated as authoritative release metadata, and no endorsement or independent technical validation is inferred."@en ;
@@ -144,6 +172,20 @@
     schema:name "DIO/ODI MCP — MCPBeat runtime monitoring record"@en ;
     schema:url <https://mcpbeat.com/mcp-servers/dan-beranek/dio-odi-mcp/> .
 
+<https://vocab.danielberanek.cz/external-reception/#mcpcentral-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "MCP Central maintains a directly addressable server listing for DIO/ODI MCP, showing the namespace-qualified server name, active status, v0.1.5, hosted Streamable HTTP endpoint, installation instructions, and a rendered Official MCP Registry document."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — MCP Central directory listing"@en ;
+    schema:url <https://mcpcentral.io/servers/io.github.dan-beranek/dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#mcpfield-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "MCP Field maintains a server entry for DIO/ODI MCP with its hosted endpoint, client installation/configuration examples, supported use cases and a description derived from the project README. The page was also available in a Chinese-language route."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — MCP Field directory listing"@en ;
+    schema:url <https://mcpfield.com/en/servers/dan-beranek-dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:description "MCP Servers publishes a public directory page for DIO/ODI MCP. The listing identifies the remotely hosted read-only Streamable HTTP service, provides an installation command and client configuration example, and links to the live endpoint, documentation, API contract, and source repository."@en ;
@@ -157,6 +199,13 @@
     schema:genre "mcp-directory-discovery" ;
     schema:name "DIO/ODI MCP — mcptry server directory listing"@en ;
     schema:url <https://mcptry.com/servers/io.github.dan-beranek/dio-odi-mcp> .
+
+<https://vocab.danielberanek.cz/external-reception/#official-mcp-registry-dio-odi-mcp> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "The official MCP Registry exposes the DIO/ODI MCP server record under its canonical namespace-qualified name. The API response identifies v0.1.5 as active and latest, with the registry record published and last updated on 3 December 2026. This is the registry's version state; it is distinct from the separately archived and successfully deployed v0.1.6 software release."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Official Model Context Protocol Registry record"@en ;
+    schema:url <https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest> .
 
 <https://vocab.danielberanek.cz/external-reception/#science-ecosyste-ms-dio-odi-mcp-project-record> a schema:CreativeWork ;
     dcterms:source <https://github.com/dan-beranek/dio-odi-mcp>,
@@ -179,6 +228,13 @@
     schema:name "DIO/ODI Reference Vocabulary — Semantic Farm registry record"@en ;
     schema:url <https://semantic.farm/registry/dio-odi> .
 
+<https://vocab.danielberanek.cz/external-reception/#serverdex-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "Serverdex maintains an active MCP server listing for DIO/ODI MCP, displaying its namespace-qualified name, description, repository and hosted endpoint, together with remote connection and client configuration instructions."@en ;
+    schema:genre "mcp-directory-discovery" ;
+    schema:name "DIO/ODI MCP — Serverdex directory listing"@en ;
+    schema:url <https://serverdex.io/server/io-github-dan-beranek-dio-odi-mcp> .
+
 <https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
     schema:datePublished "2026-12-03"^^xsd:date ;
@@ -197,6 +253,13 @@
     schema:genre "registry-interoperability" ;
     schema:name "DIO/ODI Reference Vocabulary — TIB Terminology Service record"@en ;
     schema:url <https://terminology.tib.eu/ts/ontologies/dioodi?lang=en> .
+
+<https://vocab.danielberanek.cz/external-reception/#verifymcp-dio-odi-mcp-endpoint-assessment> a schema:CreativeWork ;
+    schema:about <https://mcp.danielberanek.cz/> ;
+    schema:description "VerifyMCP maintains a time-bounded assessment of the hosted DIO/ODI MCP endpoint. Its page reports a 79/100 trust score, a reachable endpoint and 13 automated checks, with the latest scan dated 8 December 2026. The score is a platform-generated observation, not a certification or guarantee."@en ;
+    schema:genre "runtime-monitoring" ;
+    schema:name "DIO/ODI MCP — VerifyMCP endpoint security and reachability assessment"@en ;
+    schema:url <https://verifymcp.io/servers/dan-beranek-dio-odi-mcp/mcp> .
 
 <https://vocab.danielberanek.cz/external-reception/#wren-castillo-entity-resolution-heterogeneous-sources> a schema:CreativeWork ;
     cito:cites <https://doi.org/10.5281/zenodo.22416026> ;
@@ -220,6 +283,7 @@
         <https://vocab.danielberanek.cz/external-reception/#dblp-arxiv-commit-boundary-bibliographic-record>,
         <https://vocab.danielberanek.cz/external-reception/#deeppaper-commit-boundary-v2-profile>,
         <https://vocab.danielberanek.cz/external-reception/#fairsharing-dio-odi-reference-vocabulary>,
+        <https://vocab.danielberanek.cz/external-reception/#findmcp-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial>,
         <https://vocab.danielberanek.cz/external-reception/#franklin-ai-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#getmcpindex-dio-odi-mcp-directory-listing>,
@@ -227,25 +291,33 @@
         <https://vocab.danielberanek.cz/external-reception/#github-digital-identity-optimization-topic-index>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-connector>,
         <https://vocab.danielberanek.cz/external-reception/#glama-dio-odi-mcp-server-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#lagora-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#latlas-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#lazaretto-dio-odi-mcp-registry-candidate>,
         <https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcp-marketplace-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcpbeat-dio-odi-mcp-runtime-monitoring>,
+        <https://vocab.danielberanek.cz/external-reception/#mcpcentral-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#mcpfield-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcpservers-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#mcptry-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-aiicli-evidence-write-access>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-evil-robot-identity-permanent>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-neo-konsi-permission-escalation>,
         <https://vocab.danielberanek.cz/external-reception/#moltbook-vina-confidence-match>,
+        <https://vocab.danielberanek.cz/external-reception/#official-mcp-registry-dio-odi-mcp>,
         <https://vocab.danielberanek.cz/external-reception/#pickett-missing-ring0-protections>,
         <https://vocab.danielberanek.cz/external-reception/#powerdrill-commit-boundary-digest>,
         <https://vocab.danielberanek.cz/external-reception/#science-ecosyste-ms-dio-odi-mcp-project-record>,
         <https://vocab.danielberanek.cz/external-reception/#sciencecast-commit-boundary-audio>,
         <https://vocab.danielberanek.cz/external-reception/#semantic-farm-dio-odi-prefix>,
+        <https://vocab.danielberanek.cz/external-reception/#serverdex-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#skills-hub-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#summarizepaper-commit-boundary-v2>,
         <https://vocab.danielberanek.cz/external-reception/#tib-arxiv-commit-boundary-catalogue-record>,
         <https://vocab.danielberanek.cz/external-reception/#tib-terminology-service-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#unghost-agentic-er-loop-guardrail>,
+        <https://vocab.danielberanek.cz/external-reception/#verifymcp-dio-odi-mcp-endpoint-assessment>,
         <https://vocab.danielberanek.cz/external-reception/#wren-castillo-entity-resolution-heterogeneous-sources> ;
     schema:name "DIO/ODI External Reception Registry"@en ;
     schema:url <https://vocab.danielberanek.cz/external-reception/> .
