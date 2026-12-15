@@ -85,6 +85,23 @@ class QueryRotationTests(unittest.TestCase):
         reference_ids = [q["id"] for q in next_batch if q["group"] == "reference-url-discovery"]
         self.assertEqual(reference_ids, [f"ref-{i}" for i in range(5, 10)])
 
+    def test_periodic_full_sweep_becomes_due_after_21_days(self):
+        state = rotation.empty_state()
+        selected = rotation.select_due_queries(self.queries, state, "Tavily", now=self.now)
+        state = rotation.set_inventory_sizes(state, "Tavily", self.queries)
+        state = rotation.record_provider_result(
+            state, "Tavily", selected, success=True, now=self.now,
+            inventory_queries=self.queries,
+        )
+        self.assertFalse(rotation.full_sweep_due(
+            state, "Tavily",
+            now=datetime(2027, 1, 4, 12, tzinfo=timezone.utc),
+        ))
+        self.assertTrue(rotation.full_sweep_due(
+            state, "Tavily",
+            now=datetime(2027, 1, 5, 12, tzinfo=timezone.utc),
+        ))
+
     def test_full_sweep_overrides_group_intervals_and_batches(self):
         state = rotation.empty_state()
         selected = rotation.select_due_queries(
