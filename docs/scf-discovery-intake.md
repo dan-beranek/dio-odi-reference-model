@@ -54,6 +54,9 @@ The adapter uses the JSON/HTTP API path. Microsoft's notice states that legacy S
 
 Bing-reported inbound links are not automatically treated as HTML-verified backlinks. The collector keeps them in `bing_reported_links`, then fetches up to 50 distinct external source pages per run with the existing public-IP/redirect-safe page fetcher. A matching HTML `href` is separately recorded in `verified_external_links`. If a page cannot be fetched or the target link is absent from its current HTML, the report preserves the Bing observation with an explicit unverified status rather than silently promoting it to an exact hyperlink. Bing reports are therefore a discovery/index signal; source-page HTML remains the stronger verification layer.
 
+
+The Google Search Console API is not used as a parallel backlink source in this implementation: Google's current API reference documents Search Analytics, Sitemaps, Sites and URL Inspection services, but does not document a Links/backlink service. The UI Links report therefore remains a manual reference rather than an API integration. See the [Search Console API service reference](https://developers.google.com/webmaster-tools/v1/api_reference_index).
+
 Bing can report inbound links only for DIO/ODI targets that lie within one of the user's verified Bing site properties. It does not provide backlink data for arbitrary third-party DOI, Zenodo, arXiv, registry or catalogue pages unless those target pages are themselves covered by a verified property. This is a complementary first-party-web view, not a replacement for Tavily/Brave discovery.
 
 ## Ecosyste.ms structured software discovery
