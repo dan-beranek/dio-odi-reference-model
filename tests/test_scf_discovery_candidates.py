@@ -858,6 +858,61 @@ class DiscoveryIntakeTests(unittest.TestCase):
         )
 
 
+    def test_tavily_usage_credits_are_aggregated_from_api_responses(self):
+        queries = [
+            {"id": "q1", "query": "DIO/ODI", "group": "identity"},
+            {"id": "q2", "query": "Semantic Connectome", "group": "concept-anchor"},
+            {"id": "q3", "query": "no usage sample", "group": "identity"},
+        ]
+        responses = [
+            {"results": [{"url": "https://example.org/a"}], "usage": {"credits": 1}},
+            {"results": [], "usage": {"credits": 2}},
+            {"results": [], "usage": {}},
+        ]
+        with (
+            patch.object(discovery, "fetch_json", side_effect=responses),
+            patch.object(discovery.time, "sleep"),
+        ):
+            observations, check = discovery.search_tavily(
+                queries, "test-key", max_results=5
+            )
+        self.assertEqual(len(observations), 1)
+        self.assertEqual(check["requests_succeeded"], 3)
+        self.assertEqual(check["usage_credits_reported"], 3)
+        self.assertEqual(check["usage_responses"], 2)
+        self.assertFalse(check["usage_reporting_complete"])
+
+    def test_usage_telemetry_remains_separate_from_general_web_coverage(self):
+        with patch.object(
+            discovery.brave_admin_usage,
+            "fetch_monthly_usage",
+            return_value={
+                "period_start": "2026-12-01",
+                "period_end": "2026-12-15",
+                "usage_totals": {
+                    "requests": 15,
+                    "queries": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                },
+                "by_endpoint_and_plan": [],
+            },
+        ):
+            report = discovery.build_report(
+                self.profile,
+                self.works,
+                self.keywords,
+                {},
+                {},
+                {},
+                {"events": []},
+                brave_admin_api_key="test-admin-key",
+            )
+        telemetry = report["usage_telemetry"]
+        self.assertTrue(telemetry["brave_admin"]["enabled"])
+        self.assertEqual(telemetry["brave_admin"]["usage_totals"]["requests"], 15)
+        self.assertFalse(report["scan_complete"])
+
     def test_build_report_filters_first_party_urls_from_web_providers(self):
         first_party = {
             "title": "Own-site copy of the DIO/ODI work",
