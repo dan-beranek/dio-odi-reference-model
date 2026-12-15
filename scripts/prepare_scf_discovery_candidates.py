@@ -24,6 +24,8 @@ from html.parser import HTMLParser
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
+
+from scripts import scf_query_rotation
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -983,6 +985,7 @@ def build_known_context(
     application_mappings: dict[str, Any],
     feed: dict[str, Any],
     research_genealogy: dict[str, Any] | None = None,
+    provider_queries: dict[str, list[dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     title_to_work: dict[str, str] = {}
     work_id_to_title: dict[str, str] = {}
@@ -2062,11 +2065,19 @@ def build_report(
     context["author_names"] = [author["name"]] if author.get("name") else []
 
     provider_checks: list[dict[str, Any]] = []
+    provider_queries = provider_queries or {}
+    tavily_queries = provider_queries.get("Tavily Search", queries)
+    brave_queries = provider_queries.get("Brave Search (private discovery)", queries + build_brave_only_queries(profile, queries))
+    active_queries = []
+    for batch in (tavily_queries, brave_queries):
+        for query in batch:
+            if query not in active_queries:
+                active_queries.append(query)
     raw_observations: list[tuple[dict[str, Any], dict[str, str], str]] = []
 
     if tavily_api_key:
         found, check = search_tavily(
-            queries,
+            tavily_queries,
             tavily_api_key,
             int(profile.get("max_results_per_query", 5)),
             int(profile.get("max_results_per_mcp_query", 10)),
@@ -2082,7 +2093,6 @@ def build_report(
         })
 
     if brave_api_key:
-        brave_queries = queries + build_brave_only_queries(profile, queries)
         found, check = search_brave_private(
             brave_queries,
             brave_api_key,
@@ -2200,8 +2210,8 @@ def build_report(
         "report_version": "0.2.0",
         "generated_at": now.isoformat(),
         "query_profile_version": profile.get("profile_version"),
-        "query_count": len(queries),
-        "queries": queries,
+        "query_count": len(active_queries),
+        "queries": active_queries,
         "coverage": {
             "general_web_search_configured": web_configured,
             "general_web_search_enabled": web_enabled,
@@ -2377,6 +2387,8 @@ def render_markdown(report: dict[str, Any]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="scf-discovery-output")
+    parser.add_argument("--rotation-state", default="discovery/rotation-state.json")
+    parser.add_argument("--force-full-sweep", action="store_true")
     args = parser.parse_args()
 
     try:
@@ -2388,12 +2400,52 @@ def main() -> int:
         application_mappings = read_json("metadata/application-mappings.json")
         research_genealogy = read_json("metadata/research-genealogy.json")
         feed = read_json("semantic-change-feed/events.json")
+        state_path = Path(args.rotation_state)
+        if state_path.exists():
+            rotation_state = json.loads(state_path.read_text(encoding="utf-8"))
+            if not isinstance(rotation_state, dict) or rotation_state.get("version") != scf_query_rotation.STATE_VERSION:
+                raise DiscoveryError("Unsupported or malformed query rotation state")
+        else:
+            rotation_state = scf_query_rotation.empty_state()
+
+        all_queries = build_search_queries(profile, works)
+        tavily_key = os.environ.get("TAVILY_API_KEY")
+        brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
+        provider_batches: dict[str, list[dict[str, str]]] = {}
+        inventories: dict[str, list[dict[str, str]]] = {}
+        if tavily_key:
+            provider = "Tavily Search"
+            provider_batches[provider] = scf_query_rotation.select_due_queries(
+                all_queries, rotation_state, provider, force_full_sweep=args.force_full_sweep
+            )
+            inventories[provider] = all_queries
+        if brave_key:
+            provider = "Brave Search (private discovery)"
+            brave_inventory = all_queries + build_brave_only_queries(profile, all_queries)
+            provider_batches[provider] = scf_query_rotation.select_due_queries(
+                brave_inventory, rotation_state, provider, force_full_sweep=args.force_full_sweep
+            )
+            inventories[provider] = brave_inventory
+
         report = build_report(
             profile, works, keywords, distributions, external_reception,
             application_mappings, feed,
             research_genealogy=research_genealogy,
-            tavily_api_key=os.environ.get("TAVILY_API_KEY"),
-            brave_api_key=os.environ.get("BRAVE_SEARCH_API_KEY"),
+            tavily_api_key=tavily_key,
+            brave_api_key=brave_key,
+            provider_queries=provider_batches,
+        )
+        for provider, attempted in provider_batches.items():
+            check = next((item for item in report["provider_checks"] if item["provider"] == provider), {})
+            rotation_state = scf_query_rotation.record_provider_result(
+                rotation_state, provider, attempted,
+                success=check.get("complete") is True,
+                inventory_queries=inventories[provider],
+            )
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(
+            json.dumps(rotation_state, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
         )
     except DiscoveryError as exc:
         print(str(exc), file=sys.stderr)
