@@ -26,9 +26,10 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts import scf_query_rotation
+    from scripts import scf_query_rotation, bing_webmaster_backlinks
 except ModuleNotFoundError:  # direct execution from the scripts/ directory
     import scf_query_rotation
+    import bing_webmaster_backlinks
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -2180,6 +2181,7 @@ def build_report(
     now: datetime | None = None,
     research_genealogy: dict[str, Any] | None = None,
     provider_queries: dict[str, list[dict[str, str]]] | None = None,
+    bing_webmaster_api_key: str | None = None,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
