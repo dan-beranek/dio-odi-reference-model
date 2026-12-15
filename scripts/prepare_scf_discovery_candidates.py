@@ -26,10 +26,11 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts import scf_query_rotation, bing_webmaster_backlinks
+    from scripts import scf_query_rotation, bing_webmaster_backlinks, brave_admin_usage
 except ModuleNotFoundError:  # direct execution from the scripts/ directory
     import scf_query_rotation
     import bing_webmaster_backlinks
+    import brave_admin_usage
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -2002,6 +2003,8 @@ def search_tavily(
     observations: list[tuple[dict[str, Any], dict[str, str]]] = []
     errors: list[str] = []
     calls = 0
+    reported_credits = 0.0
+    usage_responses = 0
     for query in queries:
         query_limit = (
             mcp_max_results
@@ -2026,6 +2029,11 @@ def search_tavily(
                 },
             )
             calls += 1
+            usage = payload.get("usage", {}) if isinstance(payload, dict) else {}
+            credits = usage.get("credits") if isinstance(usage, dict) else None
+            if isinstance(credits, (int, float)) and not isinstance(credits, bool):
+                reported_credits += float(credits)
+                usage_responses += 1
             results = payload.get("results", []) if isinstance(payload, dict) else []
             if not isinstance(results, list):
                 raise DiscoveryError("Tavily response has no results array")
@@ -2041,6 +2049,9 @@ def search_tavily(
         "queries_attempted": len(queries),
         "requests_succeeded": calls,
         "raw_results": len(observations),
+        "usage_credits_reported": reported_credits if usage_responses else None,
+        "usage_responses": usage_responses,
+        "usage_reporting_complete": usage_responses == calls,
         "errors": errors,
         "complete": not errors and calls == len(queries),
     }
@@ -2183,6 +2194,7 @@ def build_report(
     provider_queries: dict[str, list[dict[str, str]]] | None = None,
     bing_webmaster_api_key: str | None = None,
     bing_webmaster_targets: list[str] | None = None,
+    brave_admin_api_key: str | None = None,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
@@ -2473,6 +2485,54 @@ def build_report(
         {"source": check["provider"], "error": error}
         for check in provider_checks for error in check.get("errors", [])
     ]
+
+    tavily_check = next(
+        (item for item in provider_checks if item.get("provider") == "Tavily Search"),
+        {},
+    )
+    brave_check = next(
+        (item for item in provider_checks if item.get("provider") == "Brave Search (private discovery)"),
+        {},
+    )
+    usage_telemetry: dict[str, Any] = {
+        "tavily": {
+            "enabled": bool(tavily_api_key),
+            "successful_requests": tavily_check.get("requests_succeeded", 0),
+            "credits_reported_this_run": tavily_check.get("usage_credits_reported"),
+            "usage_responses": tavily_check.get("usage_responses", 0),
+            "usage_reporting_complete": tavily_check.get("usage_reporting_complete", False),
+            "billing_note": (
+                "Credits are summed from Tavily's usage.credits response field; "
+                "no monetary conversion is inferred."
+            ),
+        },
+        "brave_search": {
+            "enabled": bool(brave_api_key),
+            "successful_search_requests_this_run": brave_check.get("requests_succeeded", 0),
+            "rate_limit_snapshot": brave_check.get("rate_limit_snapshot"),
+            "billing_note": (
+                "Successful Web Search API requests are counted for this run. "
+                "Plan-specific monthly usage is reported separately when an Admin API key is configured."
+            ),
+        },
+        "brave_admin": {
+            "enabled": False,
+            "reason": "BRAVE_ADMIN_API_KEY is not configured",
+        },
+    }
+    if brave_admin_api_key:
+        try:
+            usage_telemetry["brave_admin"] = {
+                "enabled": True,
+                **brave_admin_usage.fetch_monthly_usage(brave_admin_api_key, now=now),
+            }
+        except brave_admin_usage.BraveAdminUsageError as exc:
+            usage_telemetry["brave_admin"] = {
+                "enabled": True,
+                "complete": False,
+                "errors": [str(exc)],
+            }
+
     # This collector is for general-web discovery only. Bibliographic indexes
     # cannot substitute for an incomplete or unconfigured web search.
     scan_complete = web_enabled
@@ -2577,6 +2637,7 @@ def build_report(
             "unattributed_or_ambiguous": classification_counts["unattributed-or-ambiguous"],
         },
         "provider_checks": provider_checks,
+        "usage_telemetry": usage_telemetry,
         "verified_external_links": verified_external_links,
         "bing_reported_links": bing_reported_links,
         "candidates": candidates,
@@ -2779,6 +2840,7 @@ def main() -> int:
         all_queries = build_search_queries(profile, works)
         tavily_key = os.environ.get("TAVILY_API_KEY")
         brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
+        brave_admin_key = os.environ.get("BRAVE_ADMIN_API_KEY")
         bing_key = os.environ.get("BING_WEBMASTER_API_KEY")
         provider_batches: dict[str, list[dict[str, str]]] = {}
         inventories: dict[str, list[dict[str, str]]] = {}
@@ -2851,6 +2913,7 @@ def main() -> int:
                 [item["query"] for item in provider_batches.get("Bing Webmaster API", [])]
                 if bing_key else None
             ),
+            brave_admin_api_key=brave_admin_key,
         )
         for provider, attempted in provider_batches.items():
             rotation_state = scf_query_rotation.set_inventory_sizes(
