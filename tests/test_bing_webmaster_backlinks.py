@@ -22,7 +22,7 @@ class BingWebmasterBacklinkTests(unittest.TestCase):
                     {"Url": "https://unverified.example/", "IsVerified": False},
                 ]}
             self.assertEqual(method, "GetUrlLinks")
-            if params["page"] == "0":
+            if params["page"] == 0:
                 return {"d": {
                     "Details": [
                         {"Url": "https://catalog.example.org/item", "AnchorText": "DIO/ODI"},
@@ -54,7 +54,7 @@ class BingWebmasterBacklinkTests(unittest.TestCase):
         self.assertEqual(len(links), 3)
         self.assertTrue(all(item["provider"] == "Bing Webmaster API" for item in links))
         self.assertEqual(links[0]["reported_at"], "2026-12-15T20:00:00Z")
-        self.assertEqual([call[1].get("page") for call in calls if call[0] == "GetUrlLinks"], ["0", "1"])
+        self.assertEqual([call[1].get("page") for call in calls if call[0] == "GetUrlLinks"], [0, 1])
         self.assertTrue(all(call[2] == "test-key" for call in calls))
 
     def test_property_path_matching_does_not_accept_prefix_lookalikes(self):
