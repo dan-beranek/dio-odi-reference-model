@@ -100,7 +100,7 @@ These are matching outcomes, not semantic judgments. A result may still be a dup
 
 Each run creates:
 
-- scf-discovery-candidates.json — structured candidate records, source URLs, identifiers, dates, relevance signals, and provider observations. Tavily observations retain the existing query/snippet fields; Brave-derived candidates contain only independently fetched source-page metadata and do not retain Brave result data or per-candidate queries;
+- scf-discovery-candidates.json — structured candidate records, source URLs, identifiers, dates, relevance signals, provider observations, and a separate `verified_external_links` collection containing only exact HTML `href` matches to canonical DIO/ODI targets. Tavily observations retain the existing query/snippet fields; Brave-derived candidates contain only independently fetched source-page metadata and do not retain Brave result data or per-candidate queries;
 - scf-discovery-candidates.md — a human-readable triage report containing query and provider coverage.
 
 Reports are uploaded as GitHub Actions artifacts for 30 days and the Markdown report is added to the workflow summary. An API error from an enabled provider is reported as an incomplete scan; missing Tavily credentials are not silently passed off as general-web coverage.
