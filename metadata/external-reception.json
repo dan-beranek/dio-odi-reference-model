@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.24",
+  "registry_version": "0.1.25",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-11",
+  "generated_on": "2026-12-15",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, scholarly catalogue records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception and discovery visibility without modifying the canonical Reference Vocabulary; canonical bibliographic metadata for research products is maintained separately.",
   "maintainer": {
@@ -63,11 +63,15 @@
       "id": "mcp-server",
       "title": "DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings",
       "url": "https://mcp.danielberanek.cz/",
-      "version": "0.1.5",
-      "version_doi": "https://doi.org/10.5281/zenodo.24883911",
+      "version": "0.1.6",
+      "version_doi": "https://doi.org/10.5281/zenodo.25073686",
       "concept_doi": "https://doi.org/10.5281/zenodo.24123228",
-      "previous_version": "0.1.1",
-      "previous_version_doi": "https://doi.org/10.5281/zenodo.24123229"
+      "previous_version": "0.1.5",
+      "previous_version_doi": "https://doi.org/10.5281/zenodo.24883911",
+      "official_registry_version": "0.1.5",
+      "official_registry_status": "active",
+      "official_registry_is_latest": true,
+      "official_registry_observed_on": "2026-12-15"
     },
     {
       "id": "dio-conceptual-framework",
@@ -1637,7 +1641,7 @@
         "health_method": "freshness-derived; server not executed by GetMCPIndex",
         "github_last_read_date": "2026-12-02"
       },
-      "notes": "The page states that its description is generated from the official MCP Registry and that the index does not run the server. Its freshness and health labels must not be interpreted as a live availability check or a behavioral/security assessment.",
+      "notes": "The page states that its description is generated from the official MCP Registry and that the index does not run the server. Its freshness and health labels must not be interpreted as a live availability check or a behavioral/security assessment. The same GetMCPIndex listing is also surfaced under the mcp.kymatalabs.com host; retained as an observed URL alias rather than a second platform entry.",
       "evidence_sources": [
         {
           "title": "Official MCP Registry source record",
@@ -1654,7 +1658,10 @@
         "basis": "The full public GetMCPIndex record was fetched and reviewed on 6 December 2026. Its displayed publication/update dates, version, client configuration examples, source registry, freshness labels, and explicit non-execution limits were recorded.",
         "review_date": "2026-12-06",
         "reviewed_by": "author-assisted-curation"
-      }
+      },
+      "discovery_url_aliases": [
+        "https://mcp.kymatalabs.com/s/io-github-dan-beranek-dio-odi-mcp"
+      ]
     },
     {
       "id": "cosmic-mcp-dio-odi-mcp-directory-listing",
@@ -2197,6 +2204,370 @@
       "provenance": {
         "basis": "The Science project API response and the post-sync synchronization output were reviewed on 11 December 2026. The API confirmed the project ID, updated project metadata, catalogue_included=true, Science Score 64, has_codemeta=true with the explicit detection detail, CITATION.cff and .zenodo.json, and the listed publication identifiers. The post-sync response was retained in the GitHub Actions evidence artifact for workflow run 48809521901. The public HTML page could not be visually inspected because the catalogue's anti-automation layer blocked the browser fetch; no page-layout claims are made.",
         "review_date": "2026-12-11",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "official-mcp-registry-dio-odi-mcp",
+      "title": "DIO/ODI MCP — Official Model Context Protocol Registry record",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+      "platform": "Official Model Context Protocol Registry",
+      "category": "mcp-directory-discovery",
+      "content_kind": "official-mcp-registry-server-version-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "official-mcp-registry",
+      "authors": [
+        {
+          "name": "Official Model Context Protocol Registry",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "The official MCP Registry exposes the DIO/ODI MCP server record under its canonical namespace-qualified name. The API response identifies v0.1.5 as active and latest, with the registry record published and last updated on 3 December 2026. This is the registry's version state; it is distinct from the separately archived and successfully deployed v0.1.6 software release.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "The official MCP Registry exposes the DIO/ODI MCP server record under its canonical namespace-qualified name. The API response identifies v0.1.5 as active and latest, with the registry record published and last updated on 3 December 2026. This is the registry's version state; it is distinct from the separately archived and successfully deployed v0.1.6 software release."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "server_name": "io.github.dan-beranek/dio-odi-mcp",
+        "registry_version": "0.1.5",
+        "registry_status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-03T01:33:05.303121Z",
+        "updated_at": "2026-12-03T01:33:05.303121Z",
+        "endpoint": "https://mcp.danielberanek.cz/mcp"
+      },
+      "provenance": {
+        "basis": "The official MCP Registry's public latest-version endpoint was fetched on 15 December 2026. Its JSON response identifies the canonical server name, hosted Streamable HTTP endpoint, v0.1.5, active status, isLatest=true, and publication/update timestamps.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "mcpcentral-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — MCP Central directory listing",
+      "url": "https://mcpcentral.io/servers/io.github.dan-beranek/dio-odi-mcp",
+      "platform": "MCP Central",
+      "category": "mcp-directory-discovery",
+      "content_kind": "official-registry-derived-mcp-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "official-registry-derived-directory",
+      "authors": [
+        {
+          "name": "MCP Central",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "MCP Central maintains a directly addressable server listing for DIO/ODI MCP, showing the namespace-qualified server name, active status, v0.1.5, hosted Streamable HTTP endpoint, installation instructions, and a rendered Official MCP Registry document.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "MCP Central maintains a directly addressable server listing for DIO/ODI MCP, showing the namespace-qualified server name, active status, v0.1.5, hosted Streamable HTTP endpoint, installation instructions, and a rendered Official MCP Registry document."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "displayed_version": "0.1.5",
+        "displayed_status": "active",
+        "displayed_tool_count": 10,
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "source_registry": "Official Model Context Protocol Registry"
+      },
+      "provenance": {
+        "basis": "The public MCP Central listing was retrieved and reviewed on 15 December 2026. The page exposes the server name, active state, version, endpoint, installation instructions, and a Registry-derived JSON record.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "lagora-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — L'Agora directory listing",
+      "url": "https://lagora.dev/en/entry/io.github.dan-beranek/dio-odi-mcp",
+      "platform": "L'Agora",
+      "category": "mcp-directory-discovery",
+      "content_kind": "official-registry-mirror-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "official-registry-derived-directory",
+      "authors": [
+        {
+          "name": "L'Agora",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "L'Agora maintains a server entry for DIO/ODI MCP with its canonical repository, website, hosted endpoint, Streamable HTTP transport, and installation instructions for multiple clients. The page identifies the Official MCP Registry as its upstream source and displays v0.1.5.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "L'Agora maintains a server entry for DIO/ODI MCP with its canonical repository, website, hosted endpoint, Streamable HTTP transport, and installation instructions for multiple clients. The page identifies the Official MCP Registry as its upstream source and displays v0.1.5."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "displayed_version": "0.1.5",
+        "source_registry": "Official Model Context Protocol Registry",
+        "server_name": "io.github.dan-beranek/dio-odi-mcp",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "review_count": 0
+      },
+      "provenance": {
+        "basis": "The public English-language L'Agora record was retrieved and reviewed on 15 December 2026. The page exposes the namespace-qualified ID, repository, website, endpoint, transport, version, installation instructions, and upstream-registry attribution.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "latlas-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — L'Atlas directory and compatibility record",
+      "url": "https://latlas.dev/en/mcp/io.github.dan-beranek/dio-odi-mcp",
+      "platform": "L'Atlas",
+      "category": "mcp-directory-discovery",
+      "content_kind": "mcp-directory-record-with-runtime-probe",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "external-mcp-directory-and-monitoring-platform",
+      "authors": [
+        {
+          "name": "L'Atlas",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "L'Atlas maintains a directly addressable MCP server record with endpoint, Streamable HTTP transport, authentication state, displayed tool count, client configuration examples, and a recurring endpoint probe. Its page reports a successful initialization and tools/list check with 10 tools and a 459 ms response time at the recorded observation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "L'Atlas maintains a directly addressable MCP server record with endpoint, Streamable HTTP transport, authentication state, displayed tool count, client configuration examples, and a recurring endpoint probe. Its page reports a successful initialization and tools/list check with 10 tools and a 459 ms response time at the recorded observation."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "displayed_version": "0.1.5",
+        "transport": "Streamable HTTP",
+        "authentication": "none (observed by platform)",
+        "displayed_tool_count": 10,
+        "last_tested_at": "2026-12-02T09:50:00",
+        "test_result": "OK",
+        "response_time_ms": 459,
+        "probe_method": "initialize followed by tools/list; no tool invocation"
+      },
+      "provenance": {
+        "basis": "The public L'Atlas record and its displayed test history were retrieved and reviewed on 15 December 2026. The page reports publication/update on 3 December 2026 and a successful probe on 2 December 2026.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "serverdex-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — Serverdex directory listing",
+      "url": "https://serverdex.io/server/io-github-dan-beranek-dio-odi-mcp",
+      "platform": "Serverdex",
+      "category": "mcp-directory-discovery",
+      "content_kind": "mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "external-mcp-server-directory",
+      "authors": [
+        {
+          "name": "Serverdex",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Serverdex maintains an active MCP server listing for DIO/ODI MCP, displaying its namespace-qualified name, description, repository and hosted endpoint, together with remote connection and client configuration instructions.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Serverdex maintains an active MCP server listing for DIO/ODI MCP, displaying its namespace-qualified name, description, repository and hosted endpoint, together with remote connection and client configuration instructions."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "displayed_status": "active",
+        "server_name": "io.github.dan-beranek/dio-odi-mcp",
+        "endpoint": "https://mcp.danielberanek.cz/mcp"
+      },
+      "provenance": {
+        "basis": "The public Serverdex page was retrieved and reviewed on 15 December 2026. It exposes the active listing, canonical server identifier, hosted endpoint, repository link and connection examples.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "mcpfield-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — MCP Field directory listing",
+      "url": "https://mcpfield.com/en/servers/dan-beranek-dio-odi-mcp",
+      "platform": "MCP Field",
+      "category": "mcp-directory-discovery",
+      "content_kind": "mcp-server-directory-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "external-mcp-server-directory",
+      "authors": [
+        {
+          "name": "MCP Field",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "MCP Field maintains a server entry for DIO/ODI MCP with its hosted endpoint, client installation/configuration examples, supported use cases and a description derived from the project README. The page was also available in a Chinese-language route.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "MCP Field maintains a server entry for DIO/ODI MCP with its hosted endpoint, client installation/configuration examples, supported use cases and a description derived from the project README. The page was also available in a Chinese-language route."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "server_name": "DIO/ODI MCP",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "transports": [
+          "Streamable HTTP"
+        ],
+        "alternate_language_url": "https://mcpfield.com/servers/dan-beranek-dio-odi-mcp"
+      },
+      "discovery_url_aliases": [
+        "https://mcpfield.com/servers/dan-beranek-dio-odi-mcp"
+      ],
+      "provenance": {
+        "basis": "The English-language MCP Field page and its Chinese-language alternate route were retrieved from the public index on 15 December 2026. The entry identifies the hosted endpoint and gives configuration examples for several MCP clients.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "findmcp-dio-odi-mcp-directory-listing",
+      "title": "DIO/ODI MCP — FindMCP directory listing",
+      "url": "https://findmcp.dev/servers/io-github-dan-beranek-dio-odi-mcp",
+      "platform": "FindMCP.dev",
+      "category": "mcp-directory-discovery",
+      "content_kind": "multi-source-mcp-directory-aggregator-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "listed-as-remote-mcp-server",
+      "citation_status": "directory-listing-only; no scholarly citation asserted",
+      "content_origin": "external-mcp-directory-aggregator",
+      "authors": [
+        {
+          "name": "FindMCP.dev",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "FindMCP.dev maintains an MCP server listing that combines Official MCP Registry and Glama data through MCPfinder. It identifies the remote Streamable HTTP endpoint, namespace-qualified server name, repository, version, and client configuration examples, and reports that the server appears in two registries.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "FindMCP.dev maintains an MCP server listing that combines Official MCP Registry and Glama data through MCPfinder. It identifies the remote Streamable HTTP endpoint, namespace-qualified server name, repository, version, and client configuration examples, and reports that the server appears in two registries."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "displayed_version": "0.1.5",
+        "transport": "remote (Streamable HTTP)",
+        "registries_displayed": 2,
+        "source": "Official MCP Registry and Glama via MCPfinder",
+        "updated_on": "2026-12-03"
+      },
+      "provenance": {
+        "basis": "The public FindMCP.dev record was retrieved and reviewed on 15 December 2026. The page footer attributes its data to the Official MCP Registry and Glama via MCPfinder; the page identifies v0.1.5 and a 3 December 2026 update.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "lazaretto-dio-odi-mcp-registry-candidate",
+      "title": "DIO/ODI MCP — Lazaretto MCP registry candidate",
+      "url": "https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp",
+      "platform": "Lazaretto",
+      "category": "mcp-directory-discovery",
+      "content_kind": "mcp-registry-listing-candidate",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "candidate-registry-listing",
+      "citation_status": "URL-only discovery lead; page content not verified",
+      "content_origin": "external-mcp-registry-candidate",
+      "authors": [
+        {
+          "name": "Lazaretto",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "link-only",
+      "summary": "A candidate URL in Lazaretto's MCP registry namespace. The page content could not be retrieved in this review, so this record preserves only the observed URL for subsequent manual verification.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "Direct URL uses the Lazaretto /mcp-registry/ route.",
+        "Listing content and its relation to the canonical MCP server remain unverified."
+      ],
+      "provenance": {
+        "basis": "The direct URL was supplied by the user on 15 December 2026. Automated page retrieval returned an internal fetch error; no listing metadata, status, version, or endpoint details are asserted.",
+        "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "verifymcp-dio-odi-mcp-endpoint-assessment",
+      "title": "DIO/ODI MCP — VerifyMCP endpoint security and reachability assessment",
+      "url": "https://verifymcp.io/servers/dan-beranek-dio-odi-mcp/mcp",
+      "platform": "VerifyMCP",
+      "category": "runtime-monitoring",
+      "content_kind": "hosted-mcp-endpoint-monitoring-record",
+      "target_work_ids": [
+        "mcp-server"
+      ],
+      "relation_to_work": "monitored-as-hosted-mcp-endpoint",
+      "citation_status": "automated endpoint assessment; no scholarly citation asserted",
+      "content_origin": "external-mcp-endpoint-monitoring-platform",
+      "authors": [
+        {
+          "name": "VerifyMCP",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "VerifyMCP maintains a time-bounded assessment of the hosted DIO/ODI MCP endpoint. Its page reports a 79/100 trust score, a reachable endpoint and 13 automated checks, with the latest scan dated 8 December 2026. The score is a platform-generated observation, not a certification or guarantee.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "key_points": [
+        "VerifyMCP maintains a time-bounded assessment of the hosted DIO/ODI MCP endpoint. Its page reports a 79/100 trust score, a reachable endpoint and 13 automated checks, with the latest scan dated 8 December 2026. The score is a platform-generated observation, not a certification or guarantee."
+      ],
+      "source_record": {
+        "observed_on": "2026-12-15",
+        "trust_score": 79,
+        "trust_score_out_of": 100,
+        "checks_run": 13,
+        "last_scanned_on": "2026-12-08",
+        "last_reached_on": "2026-12-08",
+        "endpoint": "https://mcp.danielberanek.cz/mcp",
+        "assessment_type": "automated hosted-endpoint security and reachability checks",
+        "certification": false
+      },
+      "notes": "The numeric score is VerifyMCP's own point-in-time composite. It is not an independent security certification or proof of complete safety.",
+      "provenance": {
+        "basis": "The public VerifyMCP endpoint record and its displayed check summary were retrieved and reviewed on 15 December 2026. The page identifies the endpoint, score, last scan date, last-reached date and number/scope of checks.",
+        "review_date": "2026-12-15",
         "reviewed_by": "author-assisted-curation"
       }
     }
