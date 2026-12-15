@@ -318,6 +318,8 @@ class PrimaryPageHTMLParser(HTMLParser):
         self.canonical_url = ""
         self.in_title = False
         self.skip_depth = 0
+        self.links: list[dict[str, str]] = []
+        self.active_anchor: dict[str, Any] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.casefold()
@@ -328,6 +330,8 @@ class PrimaryPageHTMLParser(HTMLParser):
         if tag in self.SKIP_TAGS:
             self.skip_depth = 1
             return
+        if tag == "a" and values.get("href"):
+            self.active_anchor = {"href": values["href"].strip(), "text": []}
         if tag == "title":
             self.in_title = True
         if tag == "meta":
@@ -351,6 +355,10 @@ class PrimaryPageHTMLParser(HTMLParser):
         if self.skip_depth:
             self.skip_depth -= 1
             return
+        if tag.casefold() == "a" and self.active_anchor is not None:
+            anchor_text = re.sub(r"\\s+", " ", " ".join(self.active_anchor["text"])).strip()
+            self.links.append({"href": self.active_anchor["href"], "anchor_text": anchor_text[:300]})
+            self.active_anchor = None
         if tag.casefold() == "title":
             self.in_title = False
         if tag.casefold() in {"p", "div", "article", "section", "li", "h1", "h2", "h3"}:
@@ -366,6 +374,8 @@ class PrimaryPageHTMLParser(HTMLParser):
             self.title_parts.append(value)
         else:
             self.text_parts.append(value)
+        if self.active_anchor is not None:
+            self.active_anchor["text"].append(value)
 
 
 SENSITIVE_URL_PARAMS = {
@@ -501,6 +511,14 @@ def parse_primary_page_html(
         "content": content,
         "public_description": _limited_words(description, 20),
         "authors": authors,
+        "links": [
+            {
+                "url": urljoin(final_url or source_url, item["href"]),
+                "anchor_text": item["anchor_text"],
+            }
+            for item in parser.links
+            if item.get("href")
+        ],
     }
 
 
