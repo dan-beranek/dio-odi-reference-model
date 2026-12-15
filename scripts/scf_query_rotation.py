@@ -45,6 +45,9 @@ def select_due_queries(queries, state, provider, *, now=None, force_full_sweep=F
         grouped.setdefault(query["group"], []).append(query)
     selected = []
     for group, items in grouped.items():
+        if force_full_sweep:
+            selected.extend(items)
+            continue
         fresh = [item for item in items if item["id"] not in known] if initialized else []
         if fresh:
             selected.extend(fresh)
