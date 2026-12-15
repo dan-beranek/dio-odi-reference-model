@@ -2179,6 +2179,7 @@ def build_report(
     brave_api_key: str | None = None,
     now: datetime | None = None,
     research_genealogy: dict[str, Any] | None = None,
+    provider_queries: dict[str, list[dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
