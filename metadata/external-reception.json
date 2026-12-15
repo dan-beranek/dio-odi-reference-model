@@ -1660,7 +1660,10 @@
         "reviewed_by": "author-assisted-curation"
       },
       "discovery_url_aliases": [
-        "https://mcp.kymatalabs.com/s/io-github-dan-beranek-dio-odi-mcp"
+        {
+          "url": "https://mcp.kymatalabs.com/s/io-github-dan-beranek-dio-odi-mcp",
+          "basis": "The public GetMCPIndex result is also served under the mcp.kymatalabs.com host; matching canonical server ID and publisher-declared endpoint."
+        }
       ]
     },
     {
@@ -2446,7 +2449,10 @@
         "alternate_language_url": "https://mcpfield.com/servers/dan-beranek-dio-odi-mcp"
       },
       "discovery_url_aliases": [
-        "https://mcpfield.com/servers/dan-beranek-dio-odi-mcp"
+        {
+          "url": "https://mcpfield.com/servers/dan-beranek-dio-odi-mcp",
+          "basis": "Alternate Chinese-language route for the same MCP Field server entry; same server name and hosted endpoint."
+        }
       ],
       "provenance": {
         "basis": "The English-language MCP Field page and its Chinese-language alternate route were retrieved from the public index on 15 December 2026. The entry identifies the hosted endpoint and gives configuration examples for several MCP clients.",
@@ -2507,12 +2513,7 @@
       "relation_to_work": "candidate-registry-listing",
       "citation_status": "URL-only discovery lead; page content not verified",
       "content_origin": "external-mcp-registry-candidate",
-      "authors": [
-        {
-          "name": "Lazaretto",
-          "kind": "platform"
-        }
-      ],
+      "authors": [],
       "review_status": "link-only",
       "summary": "A candidate URL in Lazaretto's MCP registry namespace. The page content could not be retrieved in this review, so this record preserves only the observed URL for subsequent manual verification.",
       "implementation_status": "not-claimed",
