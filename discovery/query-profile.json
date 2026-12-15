@@ -1,5 +1,5 @@
 {
-  "profile_version": "0.2.3",
+  "profile_version": "0.2.4",
   "purpose": "Discovery anchors for the DIO/ODI identity. Exact outbound query strings are explicitly configured so that phrase matching and operator use are deliberate. Search terms come from the canonical identity, work registry and keyword grammar; no publication platform or external registry is preferred.",
   "identity_phrases": [
     "Digital Identity Optimization",
@@ -31,7 +31,7 @@
   "concept_anchors": [
     "Semantic Connectome"
   ],
-  "work_title_query_limit": 8,
+  "work_title_query_limit": 20,
   "excluded_work_titles": [
     "The Match Is Easy, the Merge Is Not"
   ],
@@ -46,7 +46,7 @@
     "generic_acronym_only_queries": false,
     "search_known_work_identifiers": true
   },
-  "identifier_query_limit": 6,
+  "identifier_query_limit": 25,
   "relationship_queries": [
     {
       "id": "external-registry",
@@ -61,10 +61,37 @@
       "query": "\"DIO/ODI\" citation cited-by reference independent review"
     }
   ],
-  "brave_only_queries": [
+  "brave_only_queries": [],
+  "reference_url_query_limit": 25,
+  "max_results_per_mcp_query": 10,
+  "mcp_directory_queries": [
     {
-      "id": "brave-dio-odi-mcp",
+      "id": "mcp-server-name",
       "query": "\"DIO/ODI MCP\""
+    },
+    {
+      "id": "mcp-server-id",
+      "query": "\"io.github.dan-beranek/dio-odi-mcp\""
+    },
+    {
+      "id": "mcp-server-endpoint",
+      "query": "\"mcp.danielberanek.cz/mcp\""
+    },
+    {
+      "id": "mcp-server-repository",
+      "query": "\"github.com/dan-beranek/dio-odi-mcp\""
+    },
+    {
+      "id": "mcp-server-directory",
+      "query": "\"DIO/ODI MCP\" directory listing"
+    },
+    {
+      "id": "mcp-server-marketplace",
+      "query": "\"DIO/ODI MCP\" MCP catalog"
+    },
+    {
+      "id": "mcp-server-slug",
+      "query": "\"dio-odi-mcp\" \"MCP server\""
     }
   ]
 }

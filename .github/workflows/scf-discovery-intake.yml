@@ -1,5 +1,9 @@
 name: SCF discovery-first evidence intake
 
+concurrency:
+  group: scf-discovery-intake-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   schedule:
     - cron: "17 7 * * *"
@@ -7,9 +11,10 @@ on:
   pull_request:
     paths:
       - "scripts/prepare_scf_discovery_candidates.py"
+      - "scripts/scf_query_rotation.py"
       - "scripts/run_serper_one_off.py"
       - "scripts/deduplicate_serper_review.py"
-      - "tests/test_scf_discovery_candidates.py"
+      - "tests/test_scf_discovery_candidates.py"\n      - "tests/test_scf_query_rotation.py"
       - "tests/test_serper_one_off.py"
       - "tests/test_deduplicate_serper_review.py"
       - "discovery/query-profile.json"
@@ -31,6 +36,8 @@ permissions:
 jobs:
   discover-external-evidence:
     name: Discover public DIO ODI evidence
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -47,7 +54,7 @@ jobs:
       - name: Run discovery-intake unit tests
         run: python -m unittest discover -s tests -p "test_scf_discovery_candidates.py" -v
 
-      - name: Run local Serper audit unit tests
+      - name: Run query-rotation unit tests\n        run: python -m unittest discover -s tests -p "test_scf_query_rotation.py" -v\n\n      - name: Run local Serper audit unit tests
         run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
 
       - name: Run post-review Serper deduplication unit tests
@@ -60,7 +67,20 @@ jobs:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
           python scripts/prepare_scf_discovery_candidates.py \
-            --output-dir scf-discovery-output
+            --output-dir scf-discovery-output \
+            --rotation-state discovery/rotation-state.json
+
+
+      - name: Persist successful query rotation state
+        if: always() && github.event_name != 'pull_request' && hashFiles('discovery/rotation-state.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery/rotation-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: persist SCF discovery query rotation state"
+            git push
+          fi
 
       - name: Upload discovery review report
         if: always() && github.event_name != 'pull_request'

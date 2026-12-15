@@ -24,6 +24,11 @@ from html.parser import HTMLParser
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
+
+try:
+    from scripts import scf_query_rotation
+except ModuleNotFoundError:  # direct execution from the scripts/ directory
+    import scf_query_rotation
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -313,6 +318,8 @@ class PrimaryPageHTMLParser(HTMLParser):
         self.canonical_url = ""
         self.in_title = False
         self.skip_depth = 0
+        self.links: list[dict[str, str]] = []
+        self.active_anchor: dict[str, Any] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.casefold()
@@ -323,6 +330,8 @@ class PrimaryPageHTMLParser(HTMLParser):
         if tag in self.SKIP_TAGS:
             self.skip_depth = 1
             return
+        if tag == "a" and values.get("href"):
+            self.active_anchor = {"href": values["href"].strip(), "text": []}
         if tag == "title":
             self.in_title = True
         if tag == "meta":
@@ -346,6 +355,10 @@ class PrimaryPageHTMLParser(HTMLParser):
         if self.skip_depth:
             self.skip_depth -= 1
             return
+        if tag.casefold() == "a" and self.active_anchor is not None:
+            anchor_text = re.sub(r"\\s+", " ", " ".join(self.active_anchor["text"])).strip()
+            self.links.append({"href": self.active_anchor["href"], "anchor_text": anchor_text[:300]})
+            self.active_anchor = None
         if tag.casefold() == "title":
             self.in_title = False
         if tag.casefold() in {"p", "div", "article", "section", "li", "h1", "h2", "h3"}:
@@ -361,6 +374,8 @@ class PrimaryPageHTMLParser(HTMLParser):
             self.title_parts.append(value)
         else:
             self.text_parts.append(value)
+        if self.active_anchor is not None:
+            self.active_anchor["text"].append(value)
 
 
 SENSITIVE_URL_PARAMS = {
@@ -496,7 +511,134 @@ def parse_primary_page_html(
         "content": content,
         "public_description": _limited_words(description, 20),
         "authors": authors,
+        "links": [
+            {
+                "url": urljoin(final_url or source_url, item["href"]),
+                "anchor_text": item["anchor_text"],
+            }
+            for item in parser.links
+            if item.get("href")
+        ],
     }
+
+
+
+def normalise_link_url(value: str) -> str:
+    """Normalise an href while preserving a meaningful URI fragment."""
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    clean = normalise_url(value)
+    if not clean:
+        return ""
+    fragment = urlparse(value.strip()).fragment
+    return f"{clean}#{fragment}" if fragment else clean
+
+
+def canonical_link_targets(
+    works: dict[str, Any],
+    distributions: dict[str, Any],
+    application_mappings: dict[str, Any],
+) -> set[str]:
+    """Build exact target URLs from canonical DIO/ODI artefact metadata only."""
+    targets: set[str] = set()
+    url_fields = {
+        "canonical_url", "canonical_hub", "repository", "homepage", "endpoint",
+        "health_endpoint", "site_homepage", "namespace_document",
+        "reference_vocabulary_uri", "canonical_namespace", "concept_url",
+        "version_url", "pdf_url", "html_url", "frontend", "url",
+    }
+
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in url_fields and isinstance(child, str):
+                    target = normalise_link_url(child)
+                    if target:
+                        targets.add(target)
+                elif isinstance(child, (dict, list)):
+                    collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+
+    collect(works)
+    collect(distributions)
+    collect(application_mappings)
+    if isinstance(works.get("hub"), str):
+        target = normalise_link_url(works["hub"])
+        if target:
+            targets.add(target)
+
+    for work in works.get("works", []):
+        if not isinstance(work, dict):
+            continue
+        for doi in work_doi_identifiers(work):
+            targets.add(normalise_link_url(f"https://doi.org/{doi}"))
+        arxiv = work.get("arxiv")
+        if isinstance(arxiv, dict) and isinstance(arxiv.get("id"), str):
+            arxiv_id = arxiv["id"].strip()
+            if ARXIV_ID_RE.fullmatch(arxiv_id):
+                targets.add(normalise_link_url(f"https://arxiv.org/abs/{arxiv_id}"))
+                targets.add(normalise_link_url(f"https://doi.org/10.48550/arXiv.{arxiv_id}"))
+
+    for group in distributions.get("works", []):
+        if not isinstance(group, dict):
+            continue
+        for representation in group.get("representations", []):
+            if not isinstance(representation, dict):
+                continue
+            identifier = representation.get("identifier")
+            kind = representation.get("identifier_type")
+            if not isinstance(identifier, str):
+                continue
+            if kind == "url":
+                target = normalise_link_url(identifier)
+                if target:
+                    targets.add(target)
+            elif kind == "doi":
+                for doi in extract_dois(identifier):
+                    targets.add(normalise_link_url(f"https://doi.org/{doi}"))
+
+    mapping_doi_fields = {
+        "archived_release_doi", "previous_archived_release_doi",
+        "earlier_archived_release_doi", "first_archived_release_doi",
+        "introduced_archived_release_doi", "base_mapping_first_archived_release_doi",
+    }
+    for mapping in application_mappings.get("mappings", []):
+        if isinstance(mapping, dict):
+            for field in mapping_doi_fields:
+                for doi in extract_dois(mapping.get(field)):
+                    targets.add(normalise_link_url(f"https://doi.org/{doi}"))
+    return {target for target in targets if target}
+
+
+def verify_page_links(
+    page: dict[str, Any],
+    source_url: str,
+    targets: set[str],
+    *,
+    provider: str,
+    verified_at: str,
+) -> list[dict[str, str]]:
+    """Return only exact hyperlinks from a fetched external page to canonical targets."""
+    if is_first_party_url(source_url):
+        return []
+    matches = []
+    for link in page.get("links", []):
+        if not isinstance(link, dict):
+            continue
+        target = normalise_link_url(link.get("url", ""))
+        if target not in targets:
+            continue
+        matches.append({
+            "source_url": normalise_link_url(source_url),
+            "target_url": target,
+            "anchor_text": re.sub(r"\\s+", " ", str(link.get("anchor_text") or "")).strip()[:300],
+            "provider": provider,
+            "verification": "html-href-exact-match",
+            "verified_at": verified_at,
+        })
+    return matches
 
 
 def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | None:
@@ -588,17 +730,25 @@ def brave_search_query(query: str) -> str:
 
 
 def search_brave_private(
-    queries: list[dict[str, str]], api_key: str, max_results: int
+    queries: list[dict[str, str]], api_key: str, max_results: int,
+    mcp_max_results: int = 10,
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
-    """Use Brave URLs transiently as locators, then retain only source-page observations."""
+    """Use Brave result URLs transiently; never retain its title, snippet or ranking."""
     observations: list[tuple[dict[str, Any], dict[str, str]]] = []
     successful_requests = 0
     failed_requests = 0
     pages_not_retrieved = 0
     first_party_urls_excluded = 0
-    result_limit = max(1, min(int(max_results), 3))
+    primary_pages_fetched = 0
+    url_only_candidates = 0
 
     for query in queries:
+        query_limit = (
+            mcp_max_results
+            if query.get("group") == "mcp-directory-discovery"
+            else max_results
+        )
+        result_limit = max(1, min(int(query_limit), 10))
         try:
             payload = fetch_json(
                 BRAVE_SEARCH_ENDPOINT,
@@ -608,7 +758,6 @@ def search_brave_private(
                     "q": brave_search_query(query["query"]),
                     "count": result_limit,
                     "country": "ALL",
-                    "search_lang": "en",
                     "spellcheck": False,
                     "operators": True,
                     "result_filter": "web",
@@ -636,13 +785,39 @@ def search_brave_private(
                 first_party_urls_excluded += 1
                 continue
             page = fetch_primary_page(locator)
+            query_group = query.get("group", "private-discovery")
+            safe_group = (
+                query_group
+                if query_group in {"mcp-directory-discovery", "reference-url-discovery"}
+                else "private-discovery"
+            )
             if page:
+                primary_pages_fetched += 1
                 observations.append((
                     page,
-                    {"id": "", "query": "", "group": "private-discovery"},
+                    {"id": "", "query": "", "group": safe_group},
                 ))
             else:
                 pages_not_retrieved += 1
+                # A page-fetch failure must not erase a URL returned for a
+                # targeted DIO/ODI reference query. Retain only the URL, and only
+                # after the same public-IP / credential safety checks.
+                if safe_group in {"mcp-directory-discovery", "reference-url-discovery"}:
+                    try:
+                        validate_public_http_url(locator)
+                    except DiscoveryError:
+                        pass
+                    else:
+                        observations.append(({
+                            "title": "External DIO/ODI reference URL — source page unavailable",
+                            "url": normalise_url(locator),
+                            "content": "",
+                            "public_description": (
+                                "URL-only lead; the original source page could not "
+                                "be retrieved automatically and requires manual review."
+                            ),
+                        }, {"id": "", "query": "", "group": safe_group}))
+                        url_only_candidates += 1
             time.sleep(0.1)
         time.sleep(0.2)
 
@@ -652,8 +827,10 @@ def search_brave_private(
         "enabled": True,
         "queries_attempted": len(queries),
         "requests_succeeded": successful_requests,
-        "primary_pages_fetched": len(observations),
+        "primary_pages_fetched": primary_pages_fetched,
         "primary_pages_not_retrieved": pages_not_retrieved,
+        "url_only_candidates": url_only_candidates,
+        "page_fetch_complete": pages_not_retrieved == 0,
         "first_party_urls_excluded": first_party_urls_excluded,
         "errors": errors,
         "complete": failed_requests == 0,
@@ -811,6 +988,63 @@ def build_search_queries(
             raise DiscoveryError("Each relationship query needs a non-empty query")
         add(query_id.strip(), query.strip(), "external-relationship")
 
+    # Query exact canonical artifact URLs as well as names and identifiers. This
+    # captures catalogue records that link to a DIO/ODI artifact without repeating
+    # its title or describing DIO/ODI in their page text.
+    reference_url_limit = profile.get("reference_url_query_limit", 25)
+    if not isinstance(reference_url_limit, int) or reference_url_limit < 0:
+        raise DiscoveryError("reference_url_query_limit must be a non-negative integer")
+    reference_urls: list[str] = []
+    url_fields = (
+        "canonical_url", "canonical_hub", "repository", "homepage",
+        "endpoint", "health_endpoint", "site_homepage", "namespace_document",
+        "reference_vocabulary_uri", "canonical_namespace",
+    )
+    for work in works.get("works", []):
+        if not isinstance(work, dict):
+            continue
+        for field in url_fields:
+            value = work.get(field)
+            if isinstance(value, str) and value.startswith(("http://", "https://")):
+                parsed = urlparse(value)
+                if (parsed.hostname or "").casefold() not in {"doi.org", "dx.doi.org"}:
+                    clean = normalise_url(value)
+                    if clean and clean not in reference_urls:
+                        reference_urls.append(clean)
+        arxiv = work.get("arxiv")
+        if isinstance(arxiv, dict):
+            for field in ("concept_url", "version_url"):
+                value = arxiv.get(field)
+                if isinstance(value, str) and value.startswith("https://"):
+                    clean = normalise_url(value)
+                    if clean and clean not in reference_urls:
+                        reference_urls.append(clean)
+        representations = work.get("web_representations", [])
+        if isinstance(representations, list):
+            for representation in representations:
+                if isinstance(representation, dict):
+                    value = representation.get("url")
+                    if isinstance(value, str) and value.startswith("https://"):
+                        clean = normalise_url(value)
+                        if clean and clean not in reference_urls:
+                            reference_urls.append(clean)
+    for index, value in enumerate(reference_urls[:reference_url_limit], start=1):
+        add(f"reference-url-{index}", f'"{value}"', "reference-url-discovery")
+
+    mcp_directory_queries = profile.get("mcp_directory_queries", [])
+    if not isinstance(mcp_directory_queries, list):
+        raise DiscoveryError("mcp_directory_queries must be an array")
+    for item in mcp_directory_queries:
+        if not isinstance(item, dict):
+            raise DiscoveryError("Each MCP directory query must be an object")
+        query_id = item.get("id")
+        query = item.get("query")
+        if not isinstance(query_id, str) or not query_id.strip():
+            raise DiscoveryError("Each MCP directory query needs a non-empty id")
+        if not isinstance(query, str) or not query.strip():
+            raise DiscoveryError("Each MCP directory query needs a non-empty query")
+        add(query_id.strip(), query.strip(), "mcp-directory-discovery")
+
     # Search for references to canonical research identifiers as well as titles.
     # Only the work's own DOI fields and version records are used here; cited DOIs
     # embedded in notes or abstracts are deliberately not treated as its identity.
@@ -891,6 +1125,7 @@ def build_known_context(
     application_mappings: dict[str, Any],
     feed: dict[str, Any],
     research_genealogy: dict[str, Any] | None = None,
+    provider_queries: dict[str, list[dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     title_to_work: dict[str, str] = {}
     work_id_to_title: dict[str, str] = {}
@@ -1317,6 +1552,10 @@ def resolve_result(
     ]
     if matched_identity_phrases:
         matched_signals.append("core-identity-phrase")
+    if query.get("group") == "mcp-directory-discovery":
+        matched_signals.append("mcp-directory-query")
+    elif query.get("group") == "reference-url-discovery":
+        matched_signals.append("canonical-reference-url-query")
     if any(
         normalise_text(phrase) != normalise_text("Digital Identity Optimization")
         for phrase in matched_identity_phrases
@@ -1443,6 +1682,10 @@ def resolve_result(
         or "known-arxiv-identifier" in matched_signals
     ):
         match_class, relevance = "known-work-reference", 95
+    elif "mcp-directory-query" in matched_signals:
+        match_class, relevance = "targeted-mcp-directory-result", 80
+    elif "canonical-reference-url-query" in matched_signals:
+        match_class, relevance = "canonical-reference-url-result", 80
     elif (
         "distinctive-identity-phrase" in matched_signals
         or "author-linked-identity" in matched_signals
@@ -1752,12 +1995,18 @@ def build_work_groups(candidates: list[dict[str, Any]], context: dict[str, Any])
 
 
 def search_tavily(
-    queries: list[dict[str, str]], api_key: str, max_results: int
+    queries: list[dict[str, str]], api_key: str, max_results: int,
+    mcp_max_results: int = 10,
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
     observations: list[tuple[dict[str, Any], dict[str, str]]] = []
     errors: list[str] = []
     calls = 0
     for query in queries:
+        query_limit = (
+            mcp_max_results
+            if query.get("group") == "mcp-directory-discovery"
+            else max_results
+        )
         try:
             payload = fetch_json(
                 TAVILY_ENDPOINT,
@@ -1766,13 +2015,12 @@ def search_tavily(
                 payload={
                     "query": query["query"],
                     "search_depth": "basic",
-                    "max_results": max_results,
+                    "max_results": query_limit,
                     "topic": "general",
                     "include_answer": False,
                     "include_raw_content": False,
                     "include_published_date": True,
                     "include_usage": True,
-                    "language": "en",
                     "exclude_domains": [FIRST_PARTY_DOMAIN],
                 },
             )
@@ -1931,6 +2179,7 @@ def build_report(
     brave_api_key: str | None = None,
     now: datetime | None = None,
     research_genealogy: dict[str, Any] | None = None,
+    provider_queries: dict[str, list[dict[str, str]]] | None = None,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
@@ -1957,11 +2206,22 @@ def build_report(
     context["author_names"] = [author["name"]] if author.get("name") else []
 
     provider_checks: list[dict[str, Any]] = []
+    provider_queries = provider_queries or {}
+    tavily_queries = provider_queries.get("Tavily Search", queries)
+    brave_queries = provider_queries.get("Brave Search (private discovery)", queries + build_brave_only_queries(profile, queries))
+    active_queries = []
+    for batch in (tavily_queries, brave_queries):
+        for query in batch:
+            if query not in active_queries:
+                active_queries.append(query)
     raw_observations: list[tuple[dict[str, Any], dict[str, str], str]] = []
 
     if tavily_api_key:
         found, check = search_tavily(
-            queries, tavily_api_key, int(profile.get("max_results_per_query", 5))
+            tavily_queries,
+            tavily_api_key,
+            int(profile.get("max_results_per_query", 5)),
+            int(profile.get("max_results_per_mcp_query", 10)),
         )
         raw_observations.extend((item, query, "Tavily Search") for item, query in found)
         provider_checks.append(check)
@@ -1974,9 +2234,11 @@ def build_report(
         })
 
     if brave_api_key:
-        brave_queries = queries + build_brave_only_queries(profile, queries)
         found, check = search_brave_private(
-            brave_queries, brave_api_key, int(profile.get("max_results_per_query", 5))
+            brave_queries,
+            brave_api_key,
+            int(profile.get("max_results_per_query", 5)),
+            int(profile.get("max_results_per_mcp_query", 10)),
         )
         raw_observations.extend(
             (item, query, "Primary source page") for item, query in found
@@ -2002,6 +2264,38 @@ def build_report(
             "reason": "Excluded from direct discovery; reserved for downstream bibliographic enrichment",
             "complete": None,
         })
+
+    # Verify actual outbound hyperlinks from independently fetched HTML. Search
+    # snippets and URL mentions are never counted as backlinks.
+    target_urls = canonical_link_targets(works, distributions, application_mappings)
+    verified_external_links: list[dict[str, str]] = []
+    seen_source_pages: set[str] = set()
+    source_pages_checked = 0
+    source_pages_attempted = 0
+    for item, query, provider in raw_observations:
+        source_url = item.get("url") or item.get("source_url") or ""
+        source_key = normalise_url(source_url)
+        if not source_key or source_key in seen_source_pages or is_first_party_url(source_url):
+            continue
+        seen_source_pages.add(source_key)
+        page = item if isinstance(item.get("links"), list) else None
+        if page is None and provider == "Tavily Search" and source_pages_attempted < 100:
+            source_pages_attempted += 1
+            page = fetch_primary_page(source_url)
+        if page:
+            source_pages_checked += 1
+            verified_external_links.extend(verify_page_links(
+                page, source_url, target_urls, provider=provider,
+                verified_at=now.isoformat().replace("+00:00", "Z"),
+            ))
+    unique_links = {
+        (item["source_url"], item["target_url"], item["anchor_text"]): item
+        for item in verified_external_links
+    }
+    verified_external_links = sorted(
+        unique_links.values(),
+        key=lambda item: (item["source_url"], item["target_url"], item["anchor_text"]),
+    )
 
     resolved: list[dict[str, Any]] = []
     first_party_observations_excluded = 0
@@ -2089,8 +2383,8 @@ def build_report(
         "report_version": "0.2.0",
         "generated_at": now.isoformat(),
         "query_profile_version": profile.get("profile_version"),
-        "query_count": len(queries),
-        "queries": queries,
+        "query_count": len(active_queries),
+        "queries": active_queries,
         "coverage": {
             "general_web_search_configured": web_configured,
             "general_web_search_enabled": web_enabled,
@@ -2125,6 +2419,9 @@ def build_report(
             "raw_observations": len(raw_observations),
             "relevant_observations": len(resolved),
             "unique_candidates": len(candidates),
+            "source_pages_attempted_for_links": source_pages_attempted,
+            "source_pages_checked_for_links": source_pages_checked,
+            "verified_external_hyperlinks": len(verified_external_links),
             "review_required": sum(
                 1 for candidate in candidates
                 if candidate["reference_status"] == "review-required"
@@ -2143,6 +2440,7 @@ def build_report(
             "unattributed_or_ambiguous": classification_counts["unattributed-or-ambiguous"],
         },
         "provider_checks": provider_checks,
+        "verified_external_links": verified_external_links,
         "candidates": candidates,
         "errors": errors,
         "scan_complete": scan_complete,
@@ -2201,6 +2499,23 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append("")
     if coverage.get("limitation"):
         lines.extend([f"**Coverage limitation:** {coverage['limitation']}", ""])
+    lines.extend([
+        "## Verified external hyperlinks",
+        "",
+        f"Primary source pages fetched for link verification: **{report['stats'].get('source_pages_checked_for_links', 0)}**  ",
+        f"Exact canonical-target hyperlinks found: **{report['stats'].get('verified_external_hyperlinks', 0)}**",
+        "",
+    ])
+    if report.get("verified_external_links"):
+        for link in report["verified_external_links"]:
+            lines.append(
+                f"- [{link['anchor_text'] or 'linked target'}]({link['target_url']}) "
+                f"on [{link['source_url']}]({link['source_url']}) "
+                f"(provider: {link['provider']}; verified from HTML href)"
+            )
+    else:
+        lines.append("No exact hyperlinks to the current canonical target inventory were verified in the fetched source pages.")
+    lines.append("")
     lines.extend(["## Provider checks", ""])
     for check in report["provider_checks"]:
         lines.append(
@@ -2266,6 +2581,8 @@ def render_markdown(report: dict[str, Any]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="scf-discovery-output")
+    parser.add_argument("--rotation-state", default="discovery/rotation-state.json")
+    parser.add_argument("--force-full-sweep", action="store_true")
     args = parser.parse_args()
 
     try:
@@ -2277,12 +2594,67 @@ def main() -> int:
         application_mappings = read_json("metadata/application-mappings.json")
         research_genealogy = read_json("metadata/research-genealogy.json")
         feed = read_json("semantic-change-feed/events.json")
+        state_path = Path(args.rotation_state)
+        if state_path.exists():
+            rotation_state = json.loads(state_path.read_text(encoding="utf-8"))
+            if not isinstance(rotation_state, dict) or rotation_state.get("version") != scf_query_rotation.STATE_VERSION:
+                raise DiscoveryError("Unsupported or malformed query rotation state")
+        else:
+            rotation_state = scf_query_rotation.empty_state()
+
+        all_queries = build_search_queries(profile, works)
+        tavily_key = os.environ.get("TAVILY_API_KEY")
+        brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
+        provider_batches: dict[str, list[dict[str, str]]] = {}
+        inventories: dict[str, list[dict[str, str]]] = {}
+        provider_full_sweeps: dict[str, bool] = {}
+        if tavily_key:
+            provider = "Tavily Search"
+            provider_full_sweeps[provider] = (
+                args.force_full_sweep
+                or scf_query_rotation.full_sweep_due(rotation_state, provider)
+            )
+            provider_batches[provider] = scf_query_rotation.select_due_queries(
+                all_queries, rotation_state, provider,
+                force_full_sweep=provider_full_sweeps[provider],
+            )
+            inventories[provider] = all_queries
+        if brave_key:
+            provider = "Brave Search (private discovery)"
+            brave_inventory = all_queries + build_brave_only_queries(profile, all_queries)
+            provider_full_sweeps[provider] = (
+                args.force_full_sweep
+                or scf_query_rotation.full_sweep_due(rotation_state, provider)
+            )
+            provider_batches[provider] = scf_query_rotation.select_due_queries(
+                brave_inventory, rotation_state, provider,
+                force_full_sweep=provider_full_sweeps[provider],
+            )
+            inventories[provider] = brave_inventory
+
         report = build_report(
             profile, works, keywords, distributions, external_reception,
             application_mappings, feed,
             research_genealogy=research_genealogy,
-            tavily_api_key=os.environ.get("TAVILY_API_KEY"),
-            brave_api_key=os.environ.get("BRAVE_SEARCH_API_KEY"),
+            tavily_api_key=tavily_key,
+            brave_api_key=brave_key,
+            provider_queries=provider_batches,
+        )
+        for provider, attempted in provider_batches.items():
+            rotation_state = scf_query_rotation.set_inventory_sizes(
+                rotation_state, provider, inventories[provider]
+            )
+            check = next((item for item in report["provider_checks"] if item["provider"] == provider), {})
+            rotation_state = scf_query_rotation.record_provider_result(
+                rotation_state, provider, attempted,
+                success=check.get("complete") is True,
+                inventory_queries=inventories[provider],
+                full_sweep=provider_full_sweeps[provider],
+            )
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(
+            json.dumps(rotation_state, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
         )
     except DiscoveryError as exc:
         print(str(exc), file=sys.stderr)

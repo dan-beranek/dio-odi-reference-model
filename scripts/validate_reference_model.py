@@ -1462,15 +1462,48 @@ def check_external_reception() -> dict[str, int]:
                 "aitn-dio-odi-mcp-directory-listing",
                 "franklin-ai-dio-odi-mcp-directory-listing",
                 "mcp-marketplace-dio-odi-mcp-directory-listing",
-                "skills-hub-dio-odi-mcp-directory-listing"
+                "skills-hub-dio-odi-mcp-directory-listing",
+                "official-mcp-registry-dio-odi-mcp",
+                "mcpcentral-dio-odi-mcp-directory-listing",
+                "lagora-dio-odi-mcp-directory-listing",
+                "latlas-dio-odi-mcp-directory-listing",
+                "serverdex-dio-odi-mcp-directory-listing",
+                "mcpfield-dio-odi-mcp-directory-listing",
+                "findmcp-dio-odi-mcp-directory-listing",
+                "lazaretto-dio-odi-mcp-registry-candidate"
             },
             "MCP discovery category must retain every separately curated server-directory and connector listing")
+    for entry_id in (
+        "official-mcp-registry-dio-odi-mcp",
+        "mcpcentral-dio-odi-mcp-directory-listing",
+        "lagora-dio-odi-mcp-directory-listing",
+        "latlas-dio-odi-mcp-directory-listing",
+        "serverdex-dio-odi-mcp-directory-listing",
+        "mcpfield-dio-odi-mcp-directory-listing",
+        "findmcp-dio-odi-mcp-directory-listing",
+        "lazaretto-dio-odi-mcp-registry-candidate",
+    ):
+        entry = next((e for e in entries if e.get("id") == entry_id), None)
+        require(entry is not None
+                and entry.get("category") == "mcp-directory-discovery"
+                and entry.get("target_work_ids") == ["mcp-server"]
+                and isinstance(entry.get("url"), str)
+                and entry.get("url", "").startswith("https://"),
+                f"{entry_id} must remain a separately addressable MCP server reference")
+    lazaretto = next((e for e in entries if e.get("id") == "lazaretto-dio-odi-mcp-registry-candidate"), None)
+    require(lazaretto.get("review_status") == "link-only"
+            and "not verified" in lazaretto.get("summary", "").casefold(),
+            "Lazaretto must remain explicitly unverified until its registry page is inspected")
     runtime_monitoring = [e for e in entries if e.get("category") == "runtime-monitoring"]
-    require(len(runtime_monitoring) == 1
-            and runtime_monitoring[0].get("id") == "mcpbeat-dio-odi-mcp-runtime-monitoring"
-            and runtime_monitoring[0].get("target_work_ids") == ["mcp-server"]
-            and runtime_monitoring[0].get("review_status") == "reviewed",
-            "MCPBeat must remain a separately classified runtime-monitoring record")
+    runtime_monitoring_ids = {e.get("id") for e in runtime_monitoring}
+    require(runtime_monitoring_ids == {
+                "mcpbeat-dio-odi-mcp-runtime-monitoring",
+                "verifymcp-dio-odi-mcp-endpoint-assessment"
+            }
+            and all(e.get("target_work_ids") == ["mcp-server"]
+                    and e.get("review_status") == "reviewed"
+                    for e in runtime_monitoring),
+            "MCPBeat and VerifyMCP must remain separately classified runtime-monitoring records")
     github_topic = next((e for e in entries if e.get("id") == "github-digital-identity-optimization-topic-index"), None)
     require(github_topic is not None and github_topic.get("category") == "project-topic-indexing"
             and github_topic.get("content_kind") == "public-project-topic-index"

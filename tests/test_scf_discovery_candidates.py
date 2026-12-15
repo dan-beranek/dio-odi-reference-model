@@ -73,6 +73,78 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "work_id_to_title": {"paper-a": "Digital Identity Optimization: A Test Framework"},
         }
 
+    def test_external_hyperlink_verification_requires_exact_canonical_target(self):
+        works = {
+            "hub": "https://vocab.example.org/",
+            "works": [
+                {
+                    "id": "paper-a",
+                    "title": "Paper A",
+                    "canonical_url": "https://method.example.org/paper-a",
+                    "version_doi": "10.5281/zenodo.24085589",
+                    "arxiv": {"id": "2610.37407"},
+                }
+            ],
+        }
+        targets = discovery.canonical_link_targets(works, {}, {})
+        page = {
+            "links": [
+                {"url": "https://doi.org/10.5281/zenodo.24085589", "anchor_text": "Reference Model"},
+                {"url": "https://doi.org/10.5281/zenodo.24085589.evil", "anchor_text": "lookalike"},
+                {"url": "https://method.example.org/paper-a", "anchor_text": "Paper A"},
+            ]
+        }
+        matches = discovery.verify_page_links(
+            page,
+            "https://catalog.example.org/dio-odi",
+            targets,
+            provider="Tavily Search",
+            verified_at="2026-12-15T12:00:00Z",
+        )
+        self.assertEqual(len(matches), 2)
+        self.assertEqual(
+            {item["target_url"] for item in matches},
+            {
+                "https://doi.org/10.5281/zenodo.24085589",
+                "https://method.example.org/paper-a",
+            },
+        )
+        self.assertTrue(all(item["verification"] == "html-href-exact-match" for item in matches))
+
+    def test_first_party_source_is_not_counted_as_external_backlink(self):
+        page = {"links": [{"url": "https://vocab.example.org/", "anchor_text": "Vocabulary"}]}
+        matches = discovery.verify_page_links(
+            page,
+            "https://danielberanek.cz/manifest-dio/",
+            {"https://vocab.example.org/"},
+            provider="Tavily Search",
+            verified_at="2026-12-15T12:00:00Z",
+        )
+        self.assertEqual(matches, [])
+
+    def test_primary_page_parser_extracts_resolved_anchor_links(self):
+        html = """
+        <html><head><title>Directory</title></head>
+        <body><p><a href="/registry/dio-odi">DIO/ODI <strong>vocabulary</strong></a></p>
+        <a href="https://doi.org/10.5281/zenodo.24085589">Reference Model</a></body></html>
+        """
+        page = discovery.parse_primary_page_html(
+            html, "https://catalog.example.org/listing"
+        )
+        self.assertEqual(
+            page["links"],
+            [
+                {
+                    "url": "https://catalog.example.org/registry/dio-odi",
+                    "anchor_text": "DIO/ODI vocabulary",
+                },
+                {
+                    "url": "https://doi.org/10.5281/zenodo.24085589",
+                    "anchor_text": "Reference Model",
+                },
+            ],
+        )
+
     def test_research_genealogy_artifacts_are_resolved_as_author_corpus(self):
         source_url = (
             "https://de.slideshare.net/slideshow/semioticka-a-diskurzivni-dekonstrukce-"
@@ -588,24 +660,42 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertFalse(any("K6" in q for q in queries))
         self.assertFalse(any('"Daniel Beránek"' in q for q in queries))
 
-    def test_brave_only_query_is_not_part_of_the_shared_provider_query_set(self):
+    def test_mcp_directory_queries_are_shared_by_both_general_web_providers(self):
         profile = discovery.read_json("discovery/query-profile.json")
         works = discovery.read_json("metadata/works.json")
         shared = discovery.build_search_queries(profile, works)
         brave_only = discovery.build_brave_only_queries(profile, shared)
-
-        self.assertEqual(
-            [item["query"] for item in brave_only], ['"DIO/ODI MCP"']
-        )
-        self.assertEqual(brave_only[0]["group"], "brave-only")
-        self.assertFalse(any(item["query"] == '"DIO/ODI MCP"' for item in shared))
-
-
-    def test_brave_only_query_is_sent_only_to_brave_not_bibliographic_indexes(self):
-        profile = dict(self.profile)
-        profile["brave_only_queries"] = [
-            {"id": "brave-dio-odi-mcp", "query": '"DIO/ODI MCP"'}
+        mcp_queries = [
+            item for item in shared
+            if item["group"] == "mcp-directory-discovery"
         ]
+
+        self.assertGreaterEqual(len(mcp_queries), 5)
+        self.assertTrue(any("io.github.dan-beranek/dio-odi-mcp" in item["query"] for item in mcp_queries))
+        self.assertTrue(any("mcp.danielberanek.cz/mcp" in item["query"] for item in mcp_queries))
+        self.assertEqual(brave_only, [])
+
+    def test_reference_url_queries_cover_canonical_repository_and_vocabulary_urls(self):
+        profile = discovery.read_json("discovery/query-profile.json")
+        works = discovery.read_json("metadata/works.json")
+        queries = discovery.build_search_queries(profile, works)
+        reference_queries = [
+            item for item in queries
+            if item["group"] == "reference-url-discovery"
+        ]
+
+        self.assertGreaterEqual(len(reference_queries), 3)
+        joined = "\n".join(item["query"] for item in reference_queries)
+        self.assertIn("github.com/dan-beranek/dio-odi-reference-model", joined)
+        self.assertIn("vocab.danielberanek.cz/dio-odi", joined)
+        self.assertIn("method.danielberanek.cz", joined)
+
+    def test_mcp_directory_query_is_sent_to_both_web_providers(self):
+        profile = dict(self.profile)
+        profile["mcp_directory_queries"] = [
+            {"id": "mcp-name", "query": '"DIO/ODI MCP"'}
+        ]
+        profile["brave_only_queries"] = []
         tavily_check = {
             "provider": "Tavily Search", "enabled": True,
             "queries_attempted": 1, "requests_succeeded": 1,
@@ -615,6 +705,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "provider": "Brave Search (private discovery)", "enabled": True,
             "queries_attempted": 1, "requests_succeeded": 1,
             "primary_pages_fetched": 0, "primary_pages_not_retrieved": 0,
+            "url_only_candidates": 0, "page_fetch_complete": True,
             "first_party_urls_excluded": 0, "errors": [], "complete": True,
         }
         with (
@@ -623,18 +714,16 @@ class DiscoveryIntakeTests(unittest.TestCase):
             patch.object(discovery, "search_openalex") as openalex,
             patch.object(discovery, "search_crossref") as crossref,
         ):
-            report = discovery.build_report(
+            discovery.build_report(
                 profile, self.works, self.keywords, {}, {}, {}, {"events": []},
                 tavily_api_key="tavily-test-key",
                 brave_api_key="brave-test-key",
             )
 
-        self.assertNotIn('"DIO/ODI MCP"', [item["query"] for item in tavily.call_args.args[0]])
+        self.assertIn('"DIO/ODI MCP"', [item["query"] for item in tavily.call_args.args[0]])
         self.assertIn('"DIO/ODI MCP"', [item["query"] for item in brave.call_args.args[0]])
         openalex.assert_not_called()
         crossref.assert_not_called()
-        self.assertFalse(report["coverage"]["scholarly_indexes_enabled"])
-        self.assertFalse(report["policy"]["openalex_crossref_direct_discovery"])
     def test_brave_query_excludes_first_party_domain(self):
         self.assertEqual(
             discovery.brave_search_query('"DIO/ODI"'),
@@ -1028,7 +1117,54 @@ class DiscoveryIntakeTests(unittest.TestCase):
             '"PRIVATE QUERY TEXT" NOT site:danielberanek.cz',
         )
         self.assertTrue(payload["operators"])
-        self.assertEqual(payload["count"], 3)
+        self.assertEqual(payload["count"], 5)
+
+    def test_brave_keeps_url_only_mcp_candidates_when_primary_page_fetch_fails(self):
+        api_result = {
+            "title": "API-only directory title must not be retained",
+            "url": "https://catalog.example.org/servers/dio-odi",
+            "description": "API-only description must not be retained",
+            "score": 0.91,
+        }
+        query = {
+            "id": "mcp-server-directory",
+            "query": '"DIO/ODI MCP" directory listing',
+            "group": "mcp-directory-discovery",
+        }
+        with patch.object(
+            discovery, "fetch_json", return_value={"web": {"results": [api_result]}}
+        ) as api_call, patch.object(
+            discovery, "fetch_primary_page", return_value=None
+        ), patch.object(
+            discovery, "validate_public_http_url", return_value=["93.184.216.34"]
+        ), patch.object(discovery.time, "sleep"):
+            observations, check = discovery.search_brave_private(
+                [query], "test-api-key", 5, 10
+            )
+
+        self.assertEqual(len(observations), 1)
+        item, private_query = observations[0]
+        self.assertEqual(item["url"], "https://catalog.example.org/servers/dio-odi")
+        self.assertIn("source page unavailable", item["title"])
+        self.assertEqual(private_query, {
+            "id": "", "query": "", "group": "mcp-directory-discovery"
+        })
+        self.assertEqual(check["primary_pages_fetched"], 0)
+        self.assertEqual(check["primary_pages_not_retrieved"], 1)
+        self.assertEqual(check["url_only_candidates"], 1)
+        self.assertFalse(check["page_fetch_complete"])
+        self.assertEqual(api_call.call_args.kwargs["payload"]["count"], 10)
+
+        candidate = discovery.resolve_result(
+            item, provider="Primary source page", query=private_query,
+            context=self.context,
+            identity_phrases=self.profile["identity_phrases"],
+            concept_anchors=self.profile["concept_anchors"],
+        )
+        self.assertIsNotNone(candidate)
+        self.assertIn("mcp-directory-query", candidate["matched_signals"])
+        self.assertEqual(candidate["reference_status"], "review-required")
+        self.assertIn("URL-only lead", candidate["snippet"])
 
     def test_first_party_domain_exclusion_covers_apex_and_subdomains(self):
         for url in (
@@ -1065,6 +1201,21 @@ class DiscoveryIntakeTests(unittest.TestCase):
             api_call.call_args.kwargs["payload"]["exclude_domains"],
             ["danielberanek.cz"],
         )
+        self.assertNotIn("language", api_call.call_args.kwargs["payload"])
+
+    def test_tavily_uses_targeted_mcp_budget_without_english_only_filter(self):
+        query = {
+            "id": "mcp-server-id",
+            "query": '"io.github.dan-beranek/dio-odi-mcp"',
+            "group": "mcp-directory-discovery",
+        }
+        with patch.object(
+            discovery, "fetch_json", return_value={"results": []}
+        ) as api_call, patch.object(discovery.time, "sleep"):
+            discovery.search_tavily([query], "test-api-key", 5, 10)
+        payload = api_call.call_args.kwargs["payload"]
+        self.assertEqual(payload["max_results"], 10)
+        self.assertNotIn("language", payload)
 
     def test_brave_skips_first_party_result_urls_before_fetching_pages(self):
         results = [
