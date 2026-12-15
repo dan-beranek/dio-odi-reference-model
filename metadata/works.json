@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.8.26",
+  "registry_version": "1.8.27",
   "status": "operational-metadata-registry",
   "scope": "DIO/ODI corpus and DIO/ODI Reference Model publication metadata",
   "authority_note": "This registry is an operational source of truth for publication metadata and inter-work relations. It does not modify the canonical DIO/ODI Reference Vocabulary.",
@@ -318,21 +318,53 @@
       "id": "mcp-server",
       "title": "DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings",
       "type": "software",
-      "version": "0.1.5",
-      "version_doi": "10.5281/zenodo.24883911",
+      "version": "0.1.6",
+      "version_doi": "10.5281/zenodo.25073686",
       "concept_doi": "10.5281/zenodo.24123228",
-      "preferred_relation_identifier": "10.5281/zenodo.24883911",
+      "preferred_relation_identifier": "10.5281/zenodo.25073686",
       "repository": "https://github.com/dan-beranek/dio-odi-mcp",
       "endpoint": "https://mcp.danielberanek.cz/mcp",
       "health_endpoint": "https://mcp.danielberanek.cz/healthz",
       "license": "MIT",
       "embedded_content_license": "CC-BY-4.0",
-      "note": "Public, stateless, read-only MCP distribution exposing a bounded snapshot of the DIO/ODI Reference Model and selected derived Agentic ER and Policy-as-Code mappings. Current archived software release: v0.1.5 (2026-12-06), version DOI 10.5281/zenodo.24883911; previous archived v0.1.1 record: 10.5281/zenodo.24123229. It is not an MVDIO Supervisor or authorization service and does not execute application-side authorization or mutate application state.",
+      "note": "Public, stateless, read-only MCP distribution exposing the DIO/ODI Reference Model, canonical SKOS vocabulary, selected Agentic ER and Policy-as-Code mappings, and read-only ORKG publication-graph access. Latest archived software release and last successfully deployed Worker version: v0.1.6 (2026-12-10), DOI 10.5281/zenodo.25073686; the last successful deployment exposed 12 tools. The Official MCP Registry still advertises v0.1.5 as active/latest (observed 2026-12-15); this is a separate registry record and has not yet been updated. Earlier archived releases: v0.1.5 (10.5281/zenodo.24883911) and v0.1.1 (10.5281/zenodo.24123229).",
       "keyword_profile": "mcp-server",
       "keyword_profile_status": "canonical-approved",
       "keyword_grammar_version": "2.0.0",
       "access": "public-read-only",
-      "relation": "derived-read-only-distribution"
+      "relation": "derived-read-only-distribution",
+      "versions": [
+        {
+          "version": "0.1.6",
+          "doi": "10.5281/zenodo.25073686",
+          "publication_date": "2026-12-10"
+        },
+        {
+          "version": "0.1.5",
+          "doi": "10.5281/zenodo.24883911",
+          "publication_date": "2026-12-06"
+        },
+        {
+          "version": "0.1.1",
+          "doi": "10.5281/zenodo.24123229"
+        }
+      ],
+      "last_successful_deployment": {
+        "version": "0.1.6",
+        "deployed_at": "2026-12-10T20:45:03Z",
+        "workflow_run": "https://github.com/dan-beranek/dio-odi-mcp/actions/runs/48643509570",
+        "commit": "ef37aa1cda6ef1955340deb0f76aa9f11515341a",
+        "exposed_tool_count": 12
+      },
+      "official_registry_observation": {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+        "version": "0.1.5",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-03T01:33:05.303121Z",
+        "updated_at": "2026-12-03T01:33:05.303121Z",
+        "observed_on": "2026-12-15"
+      }
     },
     {
       "id": "match-is-easy-merge-is-not",
