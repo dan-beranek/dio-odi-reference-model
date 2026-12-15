@@ -1,5 +1,9 @@
 name: SCF discovery-first evidence intake
 
+concurrency:
+  group: scf-discovery-intake-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   schedule:
     - cron: "17 7 * * *"
@@ -31,6 +35,8 @@ permissions:
 jobs:
   discover-external-evidence:
     name: Discover public DIO ODI evidence
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -60,7 +66,20 @@ jobs:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
           python scripts/prepare_scf_discovery_candidates.py \
-            --output-dir scf-discovery-output
+            --output-dir scf-discovery-output \
+            --rotation-state discovery/rotation-state.json
+
+
+      - name: Persist successful query rotation state
+        if: always() && github.event_name != 'pull_request' && hashFiles('discovery/rotation-state.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery/rotation-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: persist SCF discovery query rotation state"
+            git push
+          fi
 
       - name: Upload discovery review report
         if: always() && github.event_name != 'pull_request'
