@@ -2270,6 +2270,7 @@ def build_report(
     verified_external_links: list[dict[str, str]] = []
     seen_source_pages: set[str] = set()
     source_pages_checked = 0
+    source_pages_attempted = 0
     for item, query, provider in raw_observations:
         source_url = item.get("url") or item.get("source_url") or ""
         source_key = normalise_url(source_url)
@@ -2277,7 +2278,8 @@ def build_report(
             continue
         seen_source_pages.add(source_key)
         page = item if isinstance(item.get("links"), list) else None
-        if page is None and provider == "Tavily Search" and source_pages_checked < 100:
+        if page is None and provider == "Tavily Search" and source_pages_attempted < 100:
+            source_pages_attempted += 1
             page = fetch_primary_page(source_url)
         if page:
             source_pages_checked += 1
@@ -2416,6 +2418,7 @@ def build_report(
             "raw_observations": len(raw_observations),
             "relevant_observations": len(resolved),
             "unique_candidates": len(candidates),
+            "source_pages_attempted_for_links": source_pages_attempted,
             "source_pages_checked_for_links": source_pages_checked,
             "verified_external_hyperlinks": len(verified_external_links),
             "review_required": sum(
