@@ -2506,6 +2506,39 @@ def build_report(
             "source_pages_attempted_for_links": source_pages_attempted,
             "source_pages_checked_for_links": source_pages_checked,
             "verified_external_hyperlinks": len(verified_external_links),
+            "bing_inbound_links_reported": len(bing_reported_links),
+            "bing_source_pages_attempted": bing_source_pages_attempted,
+            "bing_source_pages_checked": len({
+                link["source_url"] for link in bing_reported_links
+                if link.get("html_href_status") != "source-page-not-fetched-limit"
+            }),
+            "bing_inbound_links_html_confirmed": sum(
+                1 for link in bing_reported_links if link.get("html_href_verified")
+            ),
+            "external_source_domains_count": len({
+                (urlparse(link["source_url"]).hostname or "").casefold()
+                for link in verified_external_links
+                if urlparse(link["source_url"]).hostname
+            }),
+            "verified_links_by_provider": {
+                provider: sum(
+                    1 for link in verified_external_links
+                    if link.get("provider") == provider
+                )
+                for provider in sorted({
+                    link.get("provider", "") for link in verified_external_links
+                })
+            },
+            "provider_yield": {
+                provider: {
+                    "raw_observations": sum(1 for _, _, source in raw_observations if source == provider),
+                    "candidates": sum(1 for candidate in candidates if provider in candidate.get("observed_by", [])),
+                    "verified_hyperlinks": sum(1 for link in verified_external_links if link.get("provider") == provider),
+                }
+                for provider in sorted({
+                    source for _, _, source in raw_observations
+                } | {"Bing Webmaster API"})
+            },
             "review_required": sum(
                 1 for candidate in candidates
                 if candidate["reference_status"] == "review-required"
@@ -2525,6 +2558,7 @@ def build_report(
         },
         "provider_checks": provider_checks,
         "verified_external_links": verified_external_links,
+        "bing_reported_links": bing_reported_links,
         "candidates": candidates,
         "errors": errors,
         "scan_complete": scan_complete,
