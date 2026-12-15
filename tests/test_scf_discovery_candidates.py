@@ -73,6 +73,81 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "work_id_to_title": {"paper-a": "Digital Identity Optimization: A Test Framework"},
         }
 
+    def test_build_report_separates_bing_reported_links_from_html_confirmed_links(self):
+        target = "https://vocab.danielberanek.cz/"
+        source = "https://catalog.example.org/records/dio-odi"
+        works = {
+            "author": self.works["author"],
+            "hub": target,
+            "works": [],
+        }
+        bing_links = [{
+            "provider": "Bing Webmaster API",
+            "site_url": "https://vocab.danielberanek.cz/",
+            "source_url": source,
+            "target_url": target,
+            "anchor_text": "DIO/ODI vocabulary",
+            "evidence_type": "bing-reported-inbound-link",
+            "html_href_verified": False,
+            "reported_at": "2026-12-15T20:00:00Z",
+        }]
+        bing_check = {
+            "provider": "Bing Webmaster API",
+            "enabled": True,
+            "queries_attempted": 1,
+            "requests_succeeded": 2,
+            "source_links_reported": 1,
+            "raw_results": 1,
+            "errors": [],
+            "complete": True,
+        }
+        source_page = {
+            "links": [{
+                "url": target,
+                "anchor_text": "DIO/ODI vocabulary",
+            }]
+        }
+        with (
+            patch.object(
+                discovery.bing_webmaster_backlinks,
+                "collect_inbound_links",
+                return_value=(bing_links, bing_check),
+            ),
+            patch.object(
+                discovery,
+                "fetch_primary_page",
+                return_value=source_page,
+            ),
+            patch.object(
+                discovery,
+                "validate_public_http_url",
+                return_value=["93.184.216.34"],
+            ),
+        ):
+            report = discovery.build_report(
+                self.profile,
+                works,
+                self.keywords,
+                {},
+                {},
+                {},
+                {"events": []},
+                bing_webmaster_api_key="test-key",
+            )
+        self.assertEqual(len(report["bing_reported_links"]), 1)
+        self.assertTrue(report["bing_reported_links"][0]["html_href_verified"])
+        self.assertEqual(
+            report["bing_reported_links"][0]["html_href_status"],
+            "exact-href-confirmed",
+        )
+        self.assertEqual(report["stats"]["bing_inbound_links_reported"], 1)
+        self.assertEqual(report["stats"]["bing_inbound_links_html_confirmed"], 1)
+        self.assertEqual(len(report["verified_external_links"]), 1)
+        self.assertEqual(
+            report["verified_external_links"][0]["provider"],
+            "Bing Webmaster API + source HTML",
+        )
+
     def test_external_hyperlink_verification_requires_exact_canonical_target(self):
         works = {
             "hub": "https://vocab.example.org/",
