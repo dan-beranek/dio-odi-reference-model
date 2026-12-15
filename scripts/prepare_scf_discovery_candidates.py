@@ -2725,7 +2725,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"| External registries or applications | **{report['classification_summary']['external-registry-or-application']}** | Potential third-party registrations or implementations, not confirmed adoption |",
         f"| Unattributed / ambiguous | **{report['classification_summary']['unattributed-or-ambiguous']}** | Identity-related leads without sufficient attribution or relationship evidence |",
         "",
-    ]
+    ])
     if report["classification_summary"]["independent-external-reception"] == 0:
         lines.extend([
             "**No independent external-reception candidate was identified in this run.** The current results primarily describe the author's own publication and distribution footprint.",
