@@ -2710,6 +2710,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append("")
     for error in brave_admin.get("errors", []):
         lines.append(f"Brave Admin API usage error: {error}")
+    if brave_admin.get("enabled") and brave_admin.get("scope_note"):
+        lines.append(brave_admin["scope_note"])
     if brave_admin.get("enabled") and brave_admin.get("billing_note"):
         lines.append(brave_admin["billing_note"])
     lines.append("")
