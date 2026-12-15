@@ -20,6 +20,12 @@ The identity phrases used later for candidate relevance matching remain distinct
 
 The profile can be extended when the identity vocabulary or canonical work inventory changes. Work-title and reference-URL queries are derived from canonical metadata rather than maintained as duplicated publication inventories. MCP-directory searches use a separate result budget of up to 10 results per query; general searches retain the standard budget. The query builder does not maintain a fixed directory allowlist, so new catalogs can be discovered without adding each domain to the code.
 
+## Query rotation and provider state
+
+The scheduled collector retains the full query inventory but runs only due groups. Rotation state is stored in `discovery/rotation-state.json` and is tracked independently for Tavily and Brave, so a successful provider does not advance the other provider's schedule. The current intervals are: identity and author-identifier anchors daily; concept anchors, work titles, relationship queries and MCP directories every seven days; canonical reference URLs in batches of five on a six-day cycle; and DOI/arXiv identifiers in batches of eight every ten days. The collector supports `--force-full-sweep` for an explicit complete pass.
+
+New query IDs are prioritised immediately after the provider's initial inventory has been established. A failed provider batch does not update its last-success timestamp, inventory baseline or rotation cursor. Successful provider state is committed by the scheduled workflow; concurrent scheduled/manual runs are serialized to prevent state races. The state contains query IDs and scheduling metadata only, not search results, snippets, rankings or raw query observations.
+
 ## Search providers
 
 The collector uses adapters rather than a platform allowlist:
