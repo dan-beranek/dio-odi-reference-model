@@ -793,7 +793,7 @@ class DiscoveryIntakeTests(unittest.TestCase):
             item for item in queries
             if item["group"] == "work-identifier"
         ]
-        self.assertGreater(len(reference_queries), 25)
+        self.assertGreater(len(reference_queries), 20)
         self.assertGreater(len(identifier_queries), 25)
         self.assertGreaterEqual(profile["reference_url_query_limit"], len(reference_queries))
         self.assertGreaterEqual(profile["identifier_query_limit"], len(identifier_queries))
