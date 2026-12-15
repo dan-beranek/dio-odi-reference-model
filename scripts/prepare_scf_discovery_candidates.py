@@ -2607,17 +2607,28 @@ def main() -> int:
         brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
         provider_batches: dict[str, list[dict[str, str]]] = {}
         inventories: dict[str, list[dict[str, str]]] = {}
+        provider_full_sweeps: dict[str, bool] = {}
         if tavily_key:
             provider = "Tavily Search"
+            provider_full_sweeps[provider] = (
+                args.force_full_sweep
+                or scf_query_rotation.full_sweep_due(rotation_state, provider)
+            )
             provider_batches[provider] = scf_query_rotation.select_due_queries(
-                all_queries, rotation_state, provider, force_full_sweep=args.force_full_sweep
+                all_queries, rotation_state, provider,
+                force_full_sweep=provider_full_sweeps[provider],
             )
             inventories[provider] = all_queries
         if brave_key:
             provider = "Brave Search (private discovery)"
             brave_inventory = all_queries + build_brave_only_queries(profile, all_queries)
+            provider_full_sweeps[provider] = (
+                args.force_full_sweep
+                or scf_query_rotation.full_sweep_due(rotation_state, provider)
+            )
             provider_batches[provider] = scf_query_rotation.select_due_queries(
-                brave_inventory, rotation_state, provider, force_full_sweep=args.force_full_sweep
+                brave_inventory, rotation_state, provider,
+                force_full_sweep=provider_full_sweeps[provider],
             )
             inventories[provider] = brave_inventory
 
@@ -2638,6 +2649,7 @@ def main() -> int:
                 rotation_state, provider, attempted,
                 success=check.get("complete") is True,
                 inventory_queries=inventories[provider],
+                full_sweep=provider_full_sweeps[provider],
             )
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(
