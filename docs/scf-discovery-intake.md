@@ -44,6 +44,18 @@ Each enabled general-web provider is evaluated independently; query counts, obse
 
 If neither Tavily nor Brave is configured or completes, the scan is incomplete. OpenAlex and Crossref are explicitly disabled in this workflow and cannot make an otherwise empty discovery run appear successful. Their use is deferred to downstream bibliographic enrichment of already-discovered candidates.
 
+## Bing Webmaster direct inbound-link source
+
+An optional Bing Webmaster API adapter complements general-web search with direct inbound-link reports for DIO/ODI pages covered by a verified Bing Webmaster site property. It calls the JSON/HTTP endpoints `GetUserSites` and `GetUrlLinks`; only properties whose API response marks `IsVerified=true` are queried. The API reports the source URL and anchor text for links to a target page. Results are paginated and kept separate from general-web search observations.
+
+To enable the adapter, add the repository Actions secret `BING_WEBMASTER_API_KEY`. Microsoft documents API-key creation in Bing Webmaster Tools under Settings → API Access; the key is associated with the user account and can be used for that account's verified sites. No site is queried unless it is returned by `GetUserSites` as verified. See the [official access guide](https://learn.microsoft.com/en-us/bingwebmaster/getting-access), [GetUserSites API reference](https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.getusersites), and [GetUrlLinks API reference](https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.geturllinks).
+
+The adapter uses the JSON/HTTP API path. Microsoft's notice states that legacy SOAP and POX/HTTP endpoints were retired on 31 August 2026; JSON/HTTP remains supported. The API key is sent only in the HTTPS request and is not included in workflow output or discovery artifacts. See [Microsoft's protocol notice](https://learn.microsoft.com/en-us/bingwebmaster/api-protocols).
+
+Bing-reported inbound links are not automatically treated as HTML-verified backlinks. The collector keeps them in `bing_reported_links`, then fetches up to 50 distinct external source pages per run with the existing public-IP/redirect-safe page fetcher. A matching HTML `href` is separately recorded in `verified_external_links`. If a page cannot be fetched or the target link is absent from its current HTML, the report preserves the Bing observation with an explicit unverified status rather than silently promoting it to an exact hyperlink. Bing reports are therefore a discovery/index signal; source-page HTML remains the stronger verification layer.
+
+Bing can report inbound links only for DIO/ODI targets that lie within one of the user's verified Bing site properties. It does not provide backlink data for arbitrary third-party DOI, Zenodo, arXiv, registry or catalogue pages unless those target pages are themselves covered by a verified property. This is a complementary first-party-web view, not a replacement for Tavily/Brave discovery.
+
 ## Ecosyste.ms structured software discovery
 
 The separate [Ecosyste.ms integration](ecosyste-ms-discovery.md) adds two structured-data services to the broader discovery process:
