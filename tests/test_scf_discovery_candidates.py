@@ -73,6 +73,55 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "work_id_to_title": {"paper-a": "Digital Identity Optimization: A Test Framework"},
         }
 
+    def test_external_hyperlink_verification_requires_exact_canonical_target(self):
+        works = {
+            "hub": "https://vocab.example.org/",
+            "works": [
+                {
+                    "id": "paper-a",
+                    "title": "Paper A",
+                    "canonical_url": "https://method.example.org/paper-a",
+                    "version_doi": "10.5281/zenodo.24085589",
+                    "arxiv": {"id": "2610.37407"},
+                }
+            ],
+        }
+        targets = discovery.canonical_link_targets(works, {}, {})
+        page = {
+            "links": [
+                {"url": "https://doi.org/10.5281/zenodo.24085589", "anchor_text": "Reference Model"},
+                {"url": "https://doi.org/10.5281/zenodo.24085589.evil", "anchor_text": "lookalike"},
+                {"url": "https://method.example.org/paper-a", "anchor_text": "Paper A"},
+            ]
+        }
+        matches = discovery.verify_page_links(
+            page,
+            "https://catalog.example.org/dio-odi",
+            targets,
+            provider="Tavily Search",
+            verified_at="2026-12-15T12:00:00Z",
+        )
+        self.assertEqual(len(matches), 2)
+        self.assertEqual(
+            {item["target_url"] for item in matches},
+            {
+                "https://doi.org/10.5281/zenodo.24085589",
+                "https://method.example.org/paper-a",
+            },
+        )
+        self.assertTrue(all(item["verification"] == "html-href-exact-match" for item in matches))
+
+    def test_first_party_source_is_not_counted_as_external_backlink(self):
+        page = {"links": [{"url": "https://vocab.example.org/", "anchor_text": "Vocabulary"}]}
+        matches = discovery.verify_page_links(
+            page,
+            "https://danielberanek.cz/manifest-dio/",
+            {"https://vocab.example.org/"},
+            provider="Tavily Search",
+            verified_at="2026-12-15T12:00:00Z",
+        )
+        self.assertEqual(matches, [])
+
     def test_primary_page_parser_extracts_resolved_anchor_links(self):
         html = """
         <html><head><title>Directory</title></head>
