@@ -73,6 +73,37 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "work_id_to_title": {"paper-a": "Digital Identity Optimization: A Test Framework"},
         }
 
+    def test_build_report_skips_bing_requests_when_target_rotation_is_not_due(self):
+        target = "https://vocab.danielberanek.cz/"
+        works = {
+            "author": self.works["author"],
+            "hub": target,
+            "works": [],
+        }
+        with patch.object(
+            discovery.bing_webmaster_backlinks,
+            "collect_inbound_links",
+        ) as collect:
+            report = discovery.build_report(
+                self.profile,
+                works,
+                self.keywords,
+                {},
+                {},
+                {},
+                {"events": []},
+                bing_webmaster_api_key="test-key",
+                bing_webmaster_targets=[],
+            )
+        collect.assert_not_called()
+        bing_check = next(
+            item for item in report["provider_checks"]
+            if item["provider"] == "Bing Webmaster API"
+        )
+        self.assertTrue(bing_check["enabled"])
+        self.assertTrue(bing_check["skipped"])
+        self.assertTrue(bing_check["complete"])
+
     def test_build_report_separates_bing_reported_links_from_html_confirmed_links(self):
         target = "https://vocab.danielberanek.cz/"
         source = "https://catalog.example.org/records/dio-odi"
