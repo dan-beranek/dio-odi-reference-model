@@ -115,6 +115,7 @@ def collect_inbound_links(
             "enabled": True,
             "queries_attempted": 0,
             "requests_succeeded": 0,
+            "raw_results": 0,
             "verified_sites": 0,
             "target_pages_queried": 0,
             "source_links_reported": 0,
@@ -184,6 +185,10 @@ def collect_inbound_links(
             except BingWebmasterError as exc:
                 errors.append(f"{target_url}: {exc}")
                 break
+        if page_index < total_pages:
+            errors.append(
+                f"{target_url}: pagination limit reached ({max_pages_per_target} pages)"
+            )
 
     unique = {
         (item["source_url"], item["target_url"], item["anchor_text"]): item
@@ -201,6 +206,7 @@ def collect_inbound_links(
         "api_pages_read": pages_read,
         "verified_sites": len(verified_sites),
         "target_pages_queried": len(target_site_pairs),
+        "raw_results": len(links),
         "source_links_reported": len(links),
         "errors": errors,
         "complete": not errors,
