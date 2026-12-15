@@ -522,6 +522,125 @@ def parse_primary_page_html(
     }
 
 
+
+def normalise_link_url(value: str) -> str:
+    """Normalise an href while preserving a meaningful URI fragment."""
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    clean = normalise_url(value)
+    if not clean:
+        return ""
+    fragment = urlparse(value.strip()).fragment
+    return f"{clean}#{fragment}" if fragment else clean
+
+
+def canonical_link_targets(
+    works: dict[str, Any],
+    distributions: dict[str, Any],
+    application_mappings: dict[str, Any],
+) -> set[str]:
+    """Build exact target URLs from canonical DIO/ODI artefact metadata only."""
+    targets: set[str] = set()
+    url_fields = {
+        "canonical_url", "canonical_hub", "repository", "homepage", "endpoint",
+        "health_endpoint", "site_homepage", "namespace_document",
+        "reference_vocabulary_uri", "canonical_namespace", "concept_url",
+        "version_url", "pdf_url", "html_url", "frontend", "url",
+    }
+
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in url_fields and isinstance(child, str):
+                    target = normalise_link_url(child)
+                    if target:
+                        targets.add(target)
+                elif isinstance(child, (dict, list)):
+                    collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+
+    collect(works)
+    collect(distributions)
+    collect(application_mappings)
+    if isinstance(works.get("hub"), str):
+        target = normalise_link_url(works["hub"])
+        if target:
+            targets.add(target)
+
+    for work in works.get("works", []):
+        if not isinstance(work, dict):
+            continue
+        for doi in work_doi_identifiers(work):
+            targets.add(normalise_link_url(f"https://doi.org/{doi}"))
+        arxiv = work.get("arxiv")
+        if isinstance(arxiv, dict) and isinstance(arxiv.get("id"), str):
+            arxiv_id = arxiv["id"].strip()
+            if ARXIV_ID_RE.fullmatch(arxiv_id):
+                targets.add(normalise_link_url(f"https://arxiv.org/abs/{arxiv_id}"))
+                targets.add(normalise_link_url(f"https://doi.org/10.48550/arXiv.{arxiv_id}"))
+
+    for group in distributions.get("works", []):
+        if not isinstance(group, dict):
+            continue
+        for representation in group.get("representations", []):
+            if not isinstance(representation, dict):
+                continue
+            identifier = representation.get("identifier")
+            kind = representation.get("identifier_type")
+            if not isinstance(identifier, str):
+                continue
+            if kind == "url":
+                target = normalise_link_url(identifier)
+                if target:
+                    targets.add(target)
+            elif kind == "doi":
+                for doi in extract_dois(identifier):
+                    targets.add(normalise_link_url(f"https://doi.org/{doi}"))
+
+    mapping_doi_fields = {
+        "archived_release_doi", "previous_archived_release_doi",
+        "earlier_archived_release_doi", "first_archived_release_doi",
+        "introduced_archived_release_doi", "base_mapping_first_archived_release_doi",
+    }
+    for mapping in application_mappings.get("mappings", []):
+        if isinstance(mapping, dict):
+            for field in mapping_doi_fields:
+                for doi in extract_dois(mapping.get(field)):
+                    targets.add(normalise_link_url(f"https://doi.org/{doi}"))
+    return {target for target in targets if target}
+
+
+def verify_page_links(
+    page: dict[str, Any],
+    source_url: str,
+    targets: set[str],
+    *,
+    provider: str,
+    verified_at: str,
+) -> list[dict[str, str]]:
+    """Return only exact hyperlinks from a fetched external page to canonical targets."""
+    if is_first_party_url(source_url):
+        return []
+    matches = []
+    for link in page.get("links", []):
+        if not isinstance(link, dict):
+            continue
+        target = normalise_link_url(link.get("url", ""))
+        if target not in targets:
+            continue
+        matches.append({
+            "source_url": normalise_link_url(source_url),
+            "target_url": target,
+            "anchor_text": re.sub(r"\\s+", " ", str(link.get("anchor_text") or "")).strip()[:300],
+            "provider": provider,
+            "verification": "html-href-exact-match",
+            "verified_at": verified_at,
+        })
+    return matches
+
+
 def fetch_primary_page(source_url: str, timeout: int = 8) -> dict[str, Any] | None:
     """Fetch a public HTML source directly, pinning every validated redirect target."""
     current_url = source_url
