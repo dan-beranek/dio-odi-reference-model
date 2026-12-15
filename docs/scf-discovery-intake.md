@@ -22,7 +22,7 @@ The profile can be extended when the identity vocabulary or canonical work inven
 
 ## Query rotation and provider state
 
-The scheduled collector retains the full query inventory but runs only due groups. Rotation state is stored in `discovery/rotation-state.json` and is tracked independently for Tavily and Brave, so a successful provider does not advance the other provider's schedule. The current intervals are: identity and author-identifier anchors daily; concept anchors, work titles, relationship queries and MCP directories every seven days; canonical reference URLs in daily batches of five (a typical 25-URL inventory completes in five days); and DOI/arXiv identifiers in batches of eight every two days (a typical 37-item inventory completes in about ten days). The collector supports `--force-full-sweep` for an explicit complete pass.
+The scheduled collector retains the full query inventory but runs only due groups. Rotation state is stored in `discovery/rotation-state.json` and is tracked independently for Tavily and Brave, so a successful provider does not advance the other provider's schedule. The current intervals are: identity and author-identifier anchors daily; concept anchors, work titles, relationship queries and MCP directories every seven days; canonical reference URLs in daily batches of five (the current 26-URL inventory completes in about six days); and DOI/arXiv identifiers in batches of eight every two days (the current 35-query identifier inventory completes in about eight days). The collector supports `--force-full-sweep` for an explicit complete pass.
 
 New query IDs are prioritised immediately after the provider's initial inventory has been established. A failed provider batch does not update its last-success timestamp, inventory baseline or rotation cursor. Each provider also performs an automatic full-inventory sweep every 21 days; a manual full sweep can be requested with `--force-full-sweep`. Successful provider state is committed by the scheduled workflow; concurrent scheduled/manual runs are serialized to prevent state races. The state contains query IDs and scheduling metadata only, not search results, snippets, rankings or raw query observations.
 
@@ -113,7 +113,7 @@ These are matching outcomes, not semantic judgments. A result may still be a dup
 Each run creates:
 
 - scf-discovery-candidates.json — structured candidate records, source URLs, identifiers, dates, relevance signals, provider observations, and a separate `verified_external_links` collection containing only exact HTML `href` matches to canonical DIO/ODI targets. Tavily observations retain the existing query/snippet fields; Brave-derived candidates contain only independently fetched source-page metadata and do not retain Brave result data or per-candidate queries;
-- scf-discovery-candidates.md — a human-readable triage report containing query and provider coverage.
+- scf-discovery-candidates.md — a human-readable triage report containing query and provider coverage, Bing-reported inbound-link observations, separately HTML-confirmed hyperlinks, per-provider yield and distinct external source-domain counts.
 
 Reports are uploaded as GitHub Actions artifacts for 30 days and the Markdown report is added to the workflow summary. An API error from an enabled provider is reported as an incomplete scan; missing Tavily credentials are not silently passed off as general-web coverage.
 
