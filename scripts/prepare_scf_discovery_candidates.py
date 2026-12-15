@@ -2783,6 +2783,23 @@ def main() -> int:
         provider_batches: dict[str, list[dict[str, str]]] = {}
         inventories: dict[str, list[dict[str, str]]] = {}
         provider_full_sweeps: dict[str, bool] = {}
+        bing_target_inventory: list[dict[str, str]] = []
+        if bing_key:
+            canonical_targets = canonical_link_targets(
+                works, distributions, application_mappings
+            )
+            first_party_targets = sorted({
+                normalise_url(target) for target in canonical_targets
+                if is_first_party_url(target) and normalise_url(target)
+            })
+            bing_target_inventory = [
+                {
+                    "id": f"bing-target-{stable_fingerprint(target)[:16]}",
+                    "query": target,
+                    "group": "bing-target-pages",
+                }
+                for target in first_party_targets
+            ]
         if tavily_key:
             provider = "Tavily Search"
             provider_full_sweeps[provider] = (
@@ -2806,6 +2823,21 @@ def main() -> int:
                 force_full_sweep=provider_full_sweeps[provider],
             )
             inventories[provider] = brave_inventory
+        if bing_key and bing_target_inventory:
+            provider = "Bing Webmaster API"
+            provider_full_sweeps[provider] = (
+                args.force_full_sweep
+                or scf_query_rotation.full_sweep_due(rotation_state, provider)
+            )
+            selected_bing_targets = scf_query_rotation.select_due_queries(
+                bing_target_inventory,
+                rotation_state,
+                provider,
+                force_full_sweep=provider_full_sweeps[provider],
+            )
+            inventories[provider] = bing_target_inventory
+            if selected_bing_targets:
+                provider_batches[provider] = selected_bing_targets
 
         report = build_report(
             profile, works, keywords, distributions, external_reception,
@@ -2815,6 +2847,10 @@ def main() -> int:
             brave_api_key=brave_key,
             provider_queries=provider_batches,
             bing_webmaster_api_key=bing_key,
+            bing_webmaster_targets=(
+                [item["query"] for item in provider_batches.get("Bing Webmaster API", [])]
+                if bing_key else None
+            ),
         )
         for provider, attempted in provider_batches.items():
             rotation_state = scf_query_rotation.set_inventory_sizes(
