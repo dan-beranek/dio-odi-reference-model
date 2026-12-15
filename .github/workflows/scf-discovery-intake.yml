@@ -16,7 +16,8 @@ on:
       - "tests/test_bing_webmaster_backlinks.py"
       - "scripts/run_serper_one_off.py"
       - "scripts/deduplicate_serper_review.py"
-      - "tests/test_scf_discovery_candidates.py"\n      - "tests/test_scf_query_rotation.py"
+      - "tests/test_scf_discovery_candidates.py"
+      - "tests/test_scf_query_rotation.py"
       - "tests/test_serper_one_off.py"
       - "tests/test_deduplicate_serper_review.py"
       - "discovery/query-profile.json"
@@ -56,7 +57,10 @@ jobs:
       - name: Run discovery-intake unit tests
         run: python -m unittest discover -s tests -p "test_scf_discovery_candidates.py" -v
 
-      - name: Run query-rotation unit tests\n        run: python -m unittest discover -s tests -p "test_scf_query_rotation.py" -v\n\n      - name: Run local Serper audit unit tests
+      - name: Run query-rotation unit tests
+        run: python -m unittest discover -s tests -p "test_scf_query_rotation.py" -v
+
+      - name: Run local Serper audit unit tests
         run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
 
       - name: Run post-review Serper deduplication unit tests
