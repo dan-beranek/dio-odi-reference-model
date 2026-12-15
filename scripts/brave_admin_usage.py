@@ -70,12 +70,8 @@ def fetch_monthly_usage(
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
         raise BraveAdminUsageError("Brave Admin API returned a malformed usage report")
 
-    totals = {
-        "requests": 0,
-        "queries": 0,
-        "input_tokens": 0,
-        "output_tokens": 0,
-    }
+    metrics = ("requests", "queries", "input_tokens", "output_tokens")
+    totals: dict[str, int | float | None] = {metric: None for metric in metrics}
     groups: dict[tuple[str, str], dict[str, Any]] = {}
     bucket_count = 0
 
@@ -92,16 +88,16 @@ def fetch_monthly_usage(
             group = groups.setdefault(key, {
                 "endpoint": endpoint,
                 "plan_id": plan_id,
-                "requests": 0,
-                "queries": 0,
-                "input_tokens": 0,
-                "output_tokens": 0,
+                "requests": None,
+                "queries": None,
+                "input_tokens": None,
+                "output_tokens": None,
             })
-            for metric in totals:
+            for metric in metrics:
                 value = item.get(metric)
                 if isinstance(value, (int, float)) and not isinstance(value, bool):
-                    totals[metric] += value
-                    group[metric] += value
+                    totals[metric] = (totals[metric] or 0) + value
+                    group[metric] = (group[metric] or 0) + value
 
     plans = payload.get("plans", {})
     plan_details: dict[str, dict[str, Any]] = {}
