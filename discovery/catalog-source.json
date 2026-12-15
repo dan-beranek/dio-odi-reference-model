@@ -12,7 +12,7 @@
       "type": "application/mcp-server-card+json",
       "url": "https://mcp.danielberanek.cz/mcp/server-card",
       "description": "Public, stateless, read-only MCP Streamable HTTP service exposing the DIO/ODI Reference Model, canonical SKOS vocabulary, and selected derived Agentic ER and Policy-as-Code reference mappings. It does not inspect integrating applications, validate evidence, authorize mutations, or execute production writes.",
-      "version": "0.1.4",
+      "version": "0.1.6",
       "tags": [
         "DIO/ODI",
         "MCP",
@@ -22,20 +22,25 @@
         "read-only"
       ],
       "capabilities": [
+        "get_mutation_guardrail_profile",
+        "get_reconstruction_failure_profile",
+        "get_evidence_promotion_contract",
+        "get_commit_boundary_contract",
         "search_concepts",
         "get_concept",
         "get_relations",
-        "get_mutation_guardrail_profile",
-        "get_evidence_promotion_contract",
-        "get_commit_boundary_contract",
-        "get_reference_status"
+        "get_application_mapping",
+        "get_policy_as_code_mapping",
+        "get_reference_status",
+        "search_orkg_records",
+        "get_orkg_record_graph"
       ],
       "representativeQueries": [
         "Find a canonical DIO/ODI concept and its stable identifier.",
         "Retrieve the broader, narrower, and related SKOS concepts for a DIO/ODI term.",
         "Find the DIO/ODI diagnostic profile for a proposed entity merge, split, or unmerge.",
-        "Retrieve the evidence-promotion and commit-boundary reference requirements for an identity-changing operation.",
-        "Check the current Reference Model, vocabulary, and application-mapping versions exposed by DIO/ODI MCP."
+        "Retrieve evidence-promotion and commit-boundary requirements for an identity-changing operation.",
+        "Search public ORKG records for DIO/ODI research outputs and inspect their direct graph relations."
       ]
     },
     {
