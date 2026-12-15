@@ -588,17 +588,25 @@ def brave_search_query(query: str) -> str:
 
 
 def search_brave_private(
-    queries: list[dict[str, str]], api_key: str, max_results: int
+    queries: list[dict[str, str]], api_key: str, max_results: int,
+    mcp_max_results: int = 10,
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
-    """Use Brave URLs transiently as locators, then retain only source-page observations."""
+    """Use Brave result URLs transiently; never retain its title, snippet or ranking."""
     observations: list[tuple[dict[str, Any], dict[str, str]]] = []
     successful_requests = 0
     failed_requests = 0
     pages_not_retrieved = 0
     first_party_urls_excluded = 0
-    result_limit = max(1, min(int(max_results), 3))
+    primary_pages_fetched = 0
+    url_only_candidates = 0
 
     for query in queries:
+        query_limit = (
+            mcp_max_results
+            if query.get("group") == "mcp-directory-discovery"
+            else max_results
+        )
+        result_limit = max(1, min(int(query_limit), 10))
         try:
             payload = fetch_json(
                 BRAVE_SEARCH_ENDPOINT,
@@ -608,7 +616,6 @@ def search_brave_private(
                     "q": brave_search_query(query["query"]),
                     "count": result_limit,
                     "country": "ALL",
-                    "search_lang": "en",
                     "spellcheck": False,
                     "operators": True,
                     "result_filter": "web",
@@ -636,13 +643,39 @@ def search_brave_private(
                 first_party_urls_excluded += 1
                 continue
             page = fetch_primary_page(locator)
+            query_group = query.get("group", "private-discovery")
+            safe_group = (
+                query_group
+                if query_group in {"mcp-directory-discovery", "reference-url-discovery"}
+                else "private-discovery"
+            )
             if page:
+                primary_pages_fetched += 1
                 observations.append((
                     page,
-                    {"id": "", "query": "", "group": "private-discovery"},
+                    {"id": "", "query": "", "group": safe_group},
                 ))
             else:
                 pages_not_retrieved += 1
+                # A page-fetch failure must not erase a URL returned for a
+                # targeted DIO/ODI reference query. Retain only the URL, and only
+                # after the same public-IP / credential safety checks.
+                if safe_group in {"mcp-directory-discovery", "reference-url-discovery"}:
+                    try:
+                        validate_public_http_url(locator)
+                    except DiscoveryError:
+                        pass
+                    else:
+                        observations.append(({
+                            "title": "External DIO/ODI reference URL — source page unavailable",
+                            "url": normalise_url(locator),
+                            "content": "",
+                            "public_description": (
+                                "URL-only lead; the original source page could not "
+                                "be retrieved automatically and requires manual review."
+                            ),
+                        }, {"id": "", "query": "", "group": safe_group}))
+                        url_only_candidates += 1
             time.sleep(0.1)
         time.sleep(0.2)
 
@@ -652,8 +685,10 @@ def search_brave_private(
         "enabled": True,
         "queries_attempted": len(queries),
         "requests_succeeded": successful_requests,
-        "primary_pages_fetched": len(observations),
+        "primary_pages_fetched": primary_pages_fetched,
         "primary_pages_not_retrieved": pages_not_retrieved,
+        "url_only_candidates": url_only_candidates,
+        "page_fetch_complete": pages_not_retrieved == 0,
         "first_party_urls_excluded": first_party_urls_excluded,
         "errors": errors,
         "complete": failed_requests == 0,
@@ -810,6 +845,63 @@ def build_search_queries(
         if not isinstance(query, str) or not query.strip():
             raise DiscoveryError("Each relationship query needs a non-empty query")
         add(query_id.strip(), query.strip(), "external-relationship")
+
+    # Query exact canonical artifact URLs as well as names and identifiers. This
+    # captures catalogue records that link to a DIO/ODI artifact without repeating
+    # its title or describing DIO/ODI in their page text.
+    reference_url_limit = profile.get("reference_url_query_limit", 25)
+    if not isinstance(reference_url_limit, int) or reference_url_limit < 0:
+        raise DiscoveryError("reference_url_query_limit must be a non-negative integer")
+    reference_urls: list[str] = []
+    url_fields = (
+        "canonical_url", "canonical_hub", "repository", "homepage",
+        "endpoint", "health_endpoint", "site_homepage", "namespace_document",
+        "reference_vocabulary_uri", "canonical_namespace",
+    )
+    for work in works.get("works", []):
+        if not isinstance(work, dict):
+            continue
+        for field in url_fields:
+            value = work.get(field)
+            if isinstance(value, str) and value.startswith(("http://", "https://")):
+                parsed = urlparse(value)
+                if (parsed.hostname or "").casefold() not in {"doi.org", "dx.doi.org"}:
+                    clean = normalise_url(value)
+                    if clean and clean not in reference_urls:
+                        reference_urls.append(clean)
+        arxiv = work.get("arxiv")
+        if isinstance(arxiv, dict):
+            for field in ("concept_url", "version_url"):
+                value = arxiv.get(field)
+                if isinstance(value, str) and value.startswith("https://"):
+                    clean = normalise_url(value)
+                    if clean and clean not in reference_urls:
+                        reference_urls.append(clean)
+        representations = work.get("web_representations", [])
+        if isinstance(representations, list):
+            for representation in representations:
+                if isinstance(representation, dict):
+                    value = representation.get("url")
+                    if isinstance(value, str) and value.startswith("https://"):
+                        clean = normalise_url(value)
+                        if clean and clean not in reference_urls:
+                            reference_urls.append(clean)
+    for index, value in enumerate(reference_urls[:reference_url_limit], start=1):
+        add(f"reference-url-{index}", f'"{value}"', "reference-url-discovery")
+
+    mcp_directory_queries = profile.get("mcp_directory_queries", [])
+    if not isinstance(mcp_directory_queries, list):
+        raise DiscoveryError("mcp_directory_queries must be an array")
+    for item in mcp_directory_queries:
+        if not isinstance(item, dict):
+            raise DiscoveryError("Each MCP directory query must be an object")
+        query_id = item.get("id")
+        query = item.get("query")
+        if not isinstance(query_id, str) or not query_id.strip():
+            raise DiscoveryError("Each MCP directory query needs a non-empty id")
+        if not isinstance(query, str) or not query.strip():
+            raise DiscoveryError("Each MCP directory query needs a non-empty query")
+        add(query_id.strip(), query.strip(), "mcp-directory-discovery")
 
     # Search for references to canonical research identifiers as well as titles.
     # Only the work's own DOI fields and version records are used here; cited DOIs
@@ -1317,6 +1409,10 @@ def resolve_result(
     ]
     if matched_identity_phrases:
         matched_signals.append("core-identity-phrase")
+    if query.get("group") == "mcp-directory-discovery":
+        matched_signals.append("mcp-directory-query")
+    elif query.get("group") == "reference-url-discovery":
+        matched_signals.append("canonical-reference-url-query")
     if any(
         normalise_text(phrase) != normalise_text("Digital Identity Optimization")
         for phrase in matched_identity_phrases
@@ -1443,6 +1539,10 @@ def resolve_result(
         or "known-arxiv-identifier" in matched_signals
     ):
         match_class, relevance = "known-work-reference", 95
+    elif "mcp-directory-query" in matched_signals:
+        match_class, relevance = "targeted-mcp-directory-result", 80
+    elif "canonical-reference-url-query" in matched_signals:
+        match_class, relevance = "canonical-reference-url-result", 80
     elif (
         "distinctive-identity-phrase" in matched_signals
         or "author-linked-identity" in matched_signals
@@ -1752,12 +1852,18 @@ def build_work_groups(candidates: list[dict[str, Any]], context: dict[str, Any])
 
 
 def search_tavily(
-    queries: list[dict[str, str]], api_key: str, max_results: int
+    queries: list[dict[str, str]], api_key: str, max_results: int,
+    mcp_max_results: int = 10,
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], dict[str, Any]]:
     observations: list[tuple[dict[str, Any], dict[str, str]]] = []
     errors: list[str] = []
     calls = 0
     for query in queries:
+        query_limit = (
+            mcp_max_results
+            if query.get("group") == "mcp-directory-discovery"
+            else max_results
+        )
         try:
             payload = fetch_json(
                 TAVILY_ENDPOINT,
@@ -1766,13 +1872,12 @@ def search_tavily(
                 payload={
                     "query": query["query"],
                     "search_depth": "basic",
-                    "max_results": max_results,
+                    "max_results": query_limit,
                     "topic": "general",
                     "include_answer": False,
                     "include_raw_content": False,
                     "include_published_date": True,
                     "include_usage": True,
-                    "language": "en",
                     "exclude_domains": [FIRST_PARTY_DOMAIN],
                 },
             )
@@ -1961,7 +2066,10 @@ def build_report(
 
     if tavily_api_key:
         found, check = search_tavily(
-            queries, tavily_api_key, int(profile.get("max_results_per_query", 5))
+            queries,
+            tavily_api_key,
+            int(profile.get("max_results_per_query", 5)),
+            int(profile.get("max_results_per_mcp_query", 10)),
         )
         raw_observations.extend((item, query, "Tavily Search") for item, query in found)
         provider_checks.append(check)
@@ -1976,7 +2084,10 @@ def build_report(
     if brave_api_key:
         brave_queries = queries + build_brave_only_queries(profile, queries)
         found, check = search_brave_private(
-            brave_queries, brave_api_key, int(profile.get("max_results_per_query", 5))
+            brave_queries,
+            brave_api_key,
+            int(profile.get("max_results_per_query", 5)),
+            int(profile.get("max_results_per_mcp_query", 10)),
         )
         raw_observations.extend(
             (item, query, "Primary source page") for item, query in found
