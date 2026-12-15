@@ -678,8 +678,10 @@ def check_metadata() -> dict[str, int | str]:
         and "10.5281/zenodo.23272897" not in json.dumps(vocabulary_reference, ensure_ascii=False),
         "Reference Model Concept DOI must not be assigned to the Reference Vocabulary",
     )
-    dio_mf_doi = "10.5281/zenodo.25141904"
-    dio_mf_doi_url = "https://doi.org/" + dio_mf_doi
+    dio_mf_concept_doi = "10.5281/zenodo.25141903"
+    dio_mf_version_doi = "10.5281/zenodo.25141904"
+    dio_mf_concept_url = "https://doi.org/" + dio_mf_concept_doi
+    dio_mf_version_url = "https://doi.org/" + dio_mf_version_doi
     dio_mf = next(
         (item for item in works.get("works", []) if item.get("id") == "dio-mf-preprint"),
         None,
@@ -687,11 +689,13 @@ def check_metadata() -> dict[str, int | str]:
     require(dio_mf is not None, "DIO-MF preprint is missing from works.json")
     require(
         dio_mf.get("version") == "0.1.0"
-        and dio_mf.get("version_doi") == dio_mf_doi
-        and dio_mf.get("canonical_url") == dio_mf_doi_url
+        and dio_mf.get("concept_doi") == dio_mf_concept_doi
+        and dio_mf.get("version_doi") == dio_mf_version_doi
+        and dio_mf.get("current_version_doi") == dio_mf_version_doi
+        and dio_mf.get("canonical_url") == dio_mf_concept_url
         and dio_mf.get("publication_date") == "2026-12-13"
         and dio_mf.get("license") == "CC-BY-4.0",
-        "DIO-MF 0.1.0 work identity, DOI, date, or licence is inconsistent",
+        "DIO-MF work identity, Concept DOI, Version DOI, date, or licence is inconsistent",
     )
     dio_mf_reference = next(
         (item for item in references.get("references", []) if item.get("id") == "dio-mf-preprint"),
@@ -699,9 +703,12 @@ def check_metadata() -> dict[str, int | str]:
     )
     require(
         dio_mf_reference is not None
-        and dio_mf_reference.get("doi") == dio_mf_doi
-        and dio_mf_doi in dio_mf_reference.get("citation", ""),
-        "DIO-MF 0.1.0 bibliographic citation is missing or inconsistent",
+        and dio_mf_reference.get("concept_doi") == dio_mf_concept_doi
+        and dio_mf_reference.get("version_doi") == dio_mf_version_doi
+        and dio_mf_reference.get("doi") == dio_mf_version_doi
+        and dio_mf_version_doi in dio_mf_reference.get("citation", "")
+        and dio_mf_reference.get("url") == dio_mf_version_url,
+        "DIO-MF 0.1.0 bibliographic citation must retain the exact Version DOI and record the Concept DOI separately",
     )
     expected_dio_mf_relations = {
         ("isDerivedFrom", "reference-model"),
