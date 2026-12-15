@@ -13,6 +13,8 @@ on:
       - "scripts/prepare_scf_discovery_candidates.py"
       - "scripts/scf_query_rotation.py"
       - "scripts/bing_webmaster_backlinks.py"
+      - "scripts/brave_admin_usage.py"
+      - "tests/test_brave_admin_usage.py"
       - "tests/test_bing_webmaster_backlinks.py"
       - "scripts/run_serper_one_off.py"
       - "scripts/deduplicate_serper_review.py"
@@ -63,6 +65,9 @@ jobs:
       - name: Run Bing Webmaster backlink adapter unit tests
         run: python -m unittest discover -s tests -p "test_bing_webmaster_backlinks.py" -v
 
+      - name: Run Brave usage telemetry unit tests
+        run: python -m unittest discover -s tests -p "test_brave_admin_usage.py" -v
+
       - name: Run local Serper audit unit tests
         run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
 
@@ -75,6 +80,7 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BRAVE_ADMIN_API_KEY: ${{ secrets.BRAVE_ADMIN_API_KEY }}
         run: |
           python scripts/prepare_scf_discovery_candidates.py \
             --output-dir scf-discovery-output \
