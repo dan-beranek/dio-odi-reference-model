@@ -2542,7 +2542,7 @@ def build_report(
         else "incomplete"
     )
     return {
-        "report_version": "0.3.0",
+        "report_version": "0.4.0",
         "generated_at": now.isoformat(),
         "query_profile_version": profile.get("profile_version"),
         "query_count": len(active_queries),
