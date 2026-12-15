@@ -2667,7 +2667,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"Already registered: **{report['stats']['already_registered']}**  ",
         f"Already cited: **{report['stats']['already_cited']}**",
         "",
-    ])
+    ]
     usage = report.get("usage_telemetry", {})
     tavily_usage = usage.get("tavily", {})
     brave_usage = usage.get("brave_search", {})
