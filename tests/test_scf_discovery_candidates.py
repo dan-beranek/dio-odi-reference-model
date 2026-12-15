@@ -750,6 +750,23 @@ class DiscoveryIntakeTests(unittest.TestCase):
         self.assertTrue(any("mcp.danielberanek.cz/mcp" in item["query"] for item in mcp_queries))
         self.assertEqual(brave_only, [])
 
+    def test_canonical_url_and_identifier_query_limits_cover_full_inventory(self):
+        profile = discovery.read_json("discovery/query-profile.json")
+        works = discovery.read_json("metadata/works.json")
+        queries = discovery.build_search_queries(profile, works)
+        reference_queries = [
+            item for item in queries
+            if item["group"] == "reference-url-discovery"
+        ]
+        identifier_queries = [
+            item for item in queries
+            if item["group"] == "work-identifier"
+        ]
+        self.assertGreater(len(reference_queries), 25)
+        self.assertGreater(len(identifier_queries), 25)
+        self.assertGreaterEqual(profile["reference_url_query_limit"], len(reference_queries))
+        self.assertGreaterEqual(profile["identifier_query_limit"], len(identifier_queries))
+
     def test_reference_url_queries_cover_canonical_repository_and_vocabulary_urls(self):
         profile = discovery.read_json("discovery/query-profile.json")
         works = discovery.read_json("metadata/works.json")
