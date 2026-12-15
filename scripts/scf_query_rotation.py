@@ -66,13 +66,24 @@ def select_due_queries(queries, state, provider, *, now=None, force_full_sweep=F
     return selected
 
 
-def record_provider_result(state, provider, attempted_queries, *, success, now=None, inventory_queries=None):
+def full_sweep_due(state, provider, *, now=None, interval_days=21):
+    """Check whether this provider is due for a periodic full inventory pass."""
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    pstate = _provider_state(state, provider)
+    if not pstate.get("inventory_initialized"):
+        return False
+    last = _parse_time(pstate.get("last_full_sweep"))
+    return last is None or now >= last + timedelta(days=interval_days)
+
+
+def record_provider_result(state, provider, attempted_queries, *, success, now=None, inventory_queries=None, full_sweep=False):
     """Advance only successful provider batches; failures leave all cursors unchanged."""
     updated = deepcopy(state)
     if not success:
         return updated
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     pstate = _provider_state(updated, provider)
+    was_initialized = bool(pstate.get("inventory_initialized"))
     grouped = {}
     for query in attempted_queries:
         grouped.setdefault(query["group"], []).append(query)
@@ -88,6 +99,10 @@ def record_provider_result(state, provider, attempted_queries, *, success, now=N
     if inventory_queries is not None:
         pstate["known_query_ids"] = sorted({item["id"] for item in inventory_queries})
         pstate["inventory_initialized"] = True
+        if not was_initialized:
+            pstate["last_full_sweep"] = now.isoformat().replace("+00:00", "Z")
+    if full_sweep:
+        pstate["last_full_sweep"] = now.isoformat().replace("+00:00", "Z")
     return updated
 
 
