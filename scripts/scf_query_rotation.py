@@ -39,12 +39,13 @@ def select_due_queries(queries, state, provider, *, now=None, force_full_sweep=F
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     pstate = _provider_state(state, provider)
     seen = set(pstate.get("seen_query_ids", []))
+    initialized = bool(pstate.get("inventory_initialized"))
     grouped = {}
     for query in queries:
         grouped.setdefault(query["group"], []).append(query)
     selected = []
     for group, items in grouped.items():
-        fresh = [item for item in items if item["id"] not in seen]
+        fresh = [item for item in items if item["id"] not in seen] if initialized else []
         if fresh:
             selected.extend(fresh)
             continue
@@ -84,6 +85,7 @@ def record_provider_result(state, provider, attempted_queries, *, success, now=N
             gstate["cursor"] = (int(gstate.get("cursor", 0)) + len(batch)) % size
         seen.update(item["id"] for item in batch)
     pstate["seen_query_ids"] = sorted(seen)
+    pstate["inventory_initialized"] = True
     return updated
 
 
