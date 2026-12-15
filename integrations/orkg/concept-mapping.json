@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.1",
+  "registry_version": "0.4.2",
   "vocabulary": {
     "version": "0.2.2",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -502,8 +502,10 @@
       "orkg_resource_id": "R2003153",
       "orkg_resource_uri": "https://orkg.org/resource/R2003153",
       "status": "verified",
-      "verified_at": "2026-12-13",
-      "resource_type": "Paper"
+      "verified_at": "2026-12-15",
+      "resource_type": "Paper",
+      "concept_doi": "10.5281/zenodo.25141903",
+      "version_doi": "10.5281/zenodo.25141904"
     }
   ],
   "relation_mappings": [
