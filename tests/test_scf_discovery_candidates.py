@@ -73,6 +73,29 @@ class DiscoveryIntakeTests(unittest.TestCase):
             "work_id_to_title": {"paper-a": "Digital Identity Optimization: A Test Framework"},
         }
 
+    def test_primary_page_parser_extracts_resolved_anchor_links(self):
+        html = """
+        <html><head><title>Directory</title></head>
+        <body><p><a href="/registry/dio-odi">DIO/ODI <strong>vocabulary</strong></a></p>
+        <a href="https://doi.org/10.5281/zenodo.24085589">Reference Model</a></body></html>
+        """
+        page = discovery.parse_primary_page_html(
+            html, "https://catalog.example.org/listing"
+        )
+        self.assertEqual(
+            page["links"],
+            [
+                {
+                    "url": "https://catalog.example.org/registry/dio-odi",
+                    "anchor_text": "DIO/ODI vocabulary",
+                },
+                {
+                    "url": "https://doi.org/10.5281/zenodo.24085589",
+                    "anchor_text": "Reference Model",
+                },
+            ],
+        )
+
     def test_research_genealogy_artifacts_are_resolved_as_author_corpus(self):
         source_url = (
             "https://de.slideshare.net/slideshow/semioticka-a-diskurzivni-dekonstrukce-"
