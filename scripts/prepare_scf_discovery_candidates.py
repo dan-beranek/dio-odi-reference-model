@@ -2270,6 +2270,45 @@ def build_report(
     # Verify actual outbound hyperlinks from independently fetched HTML. Search
     # snippets and URL mentions are never counted as backlinks.
     target_urls = canonical_link_targets(works, distributions, application_mappings)
+    bing_reported_links: list[dict[str, Any]] = []
+    if bing_webmaster_api_key:
+        bing_links, bing_check = bing_webmaster_backlinks.collect_inbound_links(
+            bing_webmaster_api_key, target_urls, now=now,
+        )
+        provider_checks.append(bing_check)
+        for link in bing_links:
+            source_url = link.get("source_url", "")
+            if not isinstance(source_url, str) or is_first_party_url(source_url):
+                continue
+            try:
+                validate_public_http_url(source_url)
+            except DiscoveryError:
+                continue
+            source_clean = normalise_url(source_url)
+            target_clean = normalise_url(link.get("target_url", ""))
+            if not source_clean or not target_clean:
+                continue
+            bing_reported_links.append({
+                "provider": "Bing Webmaster API",
+                "site_url": link.get("site_url", ""),
+                "source_url": source_clean,
+                "target_url": target_clean,
+                "anchor_text": str(link.get("anchor_text") or "")[:300],
+                "evidence_type": "bing-reported-inbound-link",
+                "html_href_verified": False,
+                "html_href_status": "not-checked",
+                "reported_at": link.get("reported_at", now.isoformat().replace("+00:00", "Z")),
+            })
+    else:
+        provider_checks.append({
+            "provider": "Bing Webmaster API",
+            "enabled": False,
+            "queries_attempted": 0,
+            "raw_results": 0,
+            "reason": "BING_WEBMASTER_API_KEY is not configured",
+            "complete": None,
+        })
+
     verified_external_links: list[dict[str, str]] = []
     seen_source_pages: set[str] = set()
     source_pages_checked = 0
