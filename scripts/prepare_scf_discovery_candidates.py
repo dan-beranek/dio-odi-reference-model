@@ -26,9 +26,10 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts import scf_query_rotation
+    from scripts import scf_query_rotation, bing_webmaster_backlinks
 except ModuleNotFoundError:  # direct execution from the scripts/ directory
     import scf_query_rotation
+    import bing_webmaster_backlinks
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
@@ -356,7 +357,7 @@ class PrimaryPageHTMLParser(HTMLParser):
             self.skip_depth -= 1
             return
         if tag.casefold() == "a" and self.active_anchor is not None:
-            anchor_text = re.sub(r"\\s+", " ", " ".join(self.active_anchor["text"])).strip()
+            anchor_text = re.sub(r"\s+", " ", " ".join(self.active_anchor["text"])).strip()
             self.links.append({"href": self.active_anchor["href"], "anchor_text": anchor_text[:300]})
             self.active_anchor = None
         if tag.casefold() == "title":
@@ -633,7 +634,7 @@ def verify_page_links(
         matches.append({
             "source_url": normalise_link_url(source_url),
             "target_url": target,
-            "anchor_text": re.sub(r"\\s+", " ", str(link.get("anchor_text") or "")).strip()[:300],
+            "anchor_text": re.sub(r"\s+", " ", str(link.get("anchor_text") or "")).strip()[:300],
             "provider": provider,
             "verification": "html-href-exact-match",
             "verified_at": verified_at,
@@ -2180,6 +2181,8 @@ def build_report(
     now: datetime | None = None,
     research_genealogy: dict[str, Any] | None = None,
     provider_queries: dict[str, list[dict[str, str]]] | None = None,
+    bing_webmaster_api_key: str | None = None,
+    bing_webmaster_targets: list[str] | None = None,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
@@ -2268,6 +2271,61 @@ def build_report(
     # Verify actual outbound hyperlinks from independently fetched HTML. Search
     # snippets and URL mentions are never counted as backlinks.
     target_urls = canonical_link_targets(works, distributions, application_mappings)
+    bing_reported_links: list[dict[str, Any]] = []
+    if bing_webmaster_api_key and bing_webmaster_targets == []:
+        provider_checks.append({
+            "provider": "Bing Webmaster API",
+            "enabled": True,
+            "skipped": True,
+            "queries_attempted": 0,
+            "requests_succeeded": 0,
+            "raw_results": 0,
+            "reason": "Bing target-page rotation is not due in this run",
+            "complete": True,
+        })
+    elif bing_webmaster_api_key:
+        selected_bing_targets = (
+            set(bing_webmaster_targets)
+            if bing_webmaster_targets is not None
+            else target_urls
+        )
+        bing_links, bing_check = bing_webmaster_backlinks.collect_inbound_links(
+            bing_webmaster_api_key, selected_bing_targets, now=now,
+        )
+        provider_checks.append(bing_check)
+        for link in bing_links:
+            source_url = link.get("source_url", "")
+            if not isinstance(source_url, str) or is_first_party_url(source_url):
+                continue
+            try:
+                validate_public_http_url(source_url)
+            except DiscoveryError:
+                continue
+            source_clean = normalise_url(source_url)
+            target_clean = normalise_url(link.get("target_url", ""))
+            if not source_clean or not target_clean:
+                continue
+            bing_reported_links.append({
+                "provider": "Bing Webmaster API",
+                "site_url": link.get("site_url", ""),
+                "source_url": source_clean,
+                "target_url": target_clean,
+                "anchor_text": str(link.get("anchor_text") or "")[:300],
+                "evidence_type": "bing-reported-inbound-link",
+                "html_href_verified": False,
+                "html_href_status": "not-checked",
+                "reported_at": link.get("reported_at", now.isoformat().replace("+00:00", "Z")),
+            })
+    else:
+        provider_checks.append({
+            "provider": "Bing Webmaster API",
+            "enabled": False,
+            "queries_attempted": 0,
+            "raw_results": 0,
+            "reason": "BING_WEBMASTER_API_KEY is not configured",
+            "complete": None,
+        })
+
     verified_external_links: list[dict[str, str]] = []
     seen_source_pages: set[str] = set()
     source_pages_checked = 0
@@ -2288,6 +2346,50 @@ def build_report(
                 page, source_url, target_urls, provider=provider,
                 verified_at=now.isoformat().replace("+00:00", "Z"),
             ))
+    unique_links = {
+        (item["source_url"], item["target_url"], item["anchor_text"]): item
+        for item in verified_external_links
+    }
+    verified_external_links = sorted(
+        unique_links.values(),
+        key=lambda item: (item["source_url"], item["target_url"], item["anchor_text"]),
+    )
+
+    # Bing is a separate backlink index. Keep its report distinct, then fetch
+    # a bounded sample of reported source pages to independently confirm hrefs.
+    bing_source_pages_attempted = 0
+    bing_page_cache: dict[str, dict[str, Any] | None] = {}
+    for link in bing_reported_links:
+        source_url = link["source_url"]
+        if source_url not in bing_page_cache and bing_source_pages_attempted < 50:
+            bing_source_pages_attempted += 1
+            bing_page_cache[source_url] = fetch_primary_page(source_url)
+        page = bing_page_cache.get(source_url)
+        if page is None:
+            link["html_href_status"] = (
+                "source-page-not-fetched-limit"
+                if source_url not in bing_page_cache
+                else "source-page-unavailable"
+            )
+            continue
+        if source_url not in seen_source_pages:
+            seen_source_pages.add(source_url)
+            source_pages_checked += 1
+        matches = verify_page_links(
+            page, source_url, {link["target_url"]},
+            provider="Bing Webmaster API + source HTML",
+            verified_at=now.isoformat().replace("+00:00", "Z"),
+        )
+        if matches:
+            link["html_href_verified"] = True
+            link["html_href_status"] = "exact-href-confirmed"
+            verified_external_links.extend(matches)
+        else:
+            link["html_href_status"] = "reported-by-bing-not-found-in-fetched-html"
+
+    bing_source_pages_checked = sum(
+        1 for page in bing_page_cache.values() if page is not None
+    )
     unique_links = {
         (item["source_url"], item["target_url"], item["anchor_text"]): item
         for item in verified_external_links
@@ -2380,7 +2482,7 @@ def build_report(
         else "incomplete"
     )
     return {
-        "report_version": "0.2.0",
+        "report_version": "0.3.0",
         "generated_at": now.isoformat(),
         "query_profile_version": profile.get("profile_version"),
         "query_count": len(active_queries),
@@ -2422,6 +2524,41 @@ def build_report(
             "source_pages_attempted_for_links": source_pages_attempted,
             "source_pages_checked_for_links": source_pages_checked,
             "verified_external_hyperlinks": len(verified_external_links),
+            "bing_inbound_links_reported": len(bing_reported_links),
+            "bing_source_pages_attempted": bing_source_pages_attempted,
+            "bing_source_pages_checked": bing_source_pages_checked,
+            "bing_inbound_links_html_confirmed": sum(
+                1 for link in bing_reported_links if link.get("html_href_verified")
+            ),
+            "external_source_domains_count": len({
+                (urlparse(link["source_url"]).hostname or "").casefold()
+                for link in verified_external_links
+                if urlparse(link["source_url"]).hostname
+            }),
+            "verified_links_by_provider": {
+                provider: sum(
+                    1 for link in verified_external_links
+                    if link.get("provider") == provider
+                )
+                for provider in sorted({
+                    link.get("provider", "") for link in verified_external_links
+                })
+            },
+            "provider_yield": {
+                provider: {
+                    "raw_observations": sum(1 for _, _, source in raw_observations if source == provider),
+                    "candidates": sum(1 for candidate in candidates if provider in candidate.get("observed_by", [])),
+                    "verified_hyperlinks": sum(1 for link in verified_external_links if link.get("provider") == provider),
+                    "reported_inbound_links": (
+                        len(bing_reported_links) if provider == "Bing Webmaster API" else 0
+                    ),
+                }
+                for provider in sorted(
+                    {source for _, _, source in raw_observations}
+                    | {link.get("provider", "") for link in verified_external_links}
+                    | {"Bing Webmaster API"}
+                )
+            },
             "review_required": sum(
                 1 for candidate in candidates
                 if candidate["reference_status"] == "review-required"
@@ -2441,6 +2578,7 @@ def build_report(
         },
         "provider_checks": provider_checks,
         "verified_external_links": verified_external_links,
+        "bing_reported_links": bing_reported_links,
         "candidates": candidates,
         "errors": errors,
         "scan_complete": scan_complete,
@@ -2500,6 +2638,24 @@ def render_markdown(report: dict[str, Any]) -> str:
     if coverage.get("limitation"):
         lines.extend([f"**Coverage limitation:** {coverage['limitation']}", ""])
     lines.extend([
+        "## Bing Webmaster API inbound-link reports",
+        "",
+        f"Links reported by Bing: **{report['stats'].get('bing_inbound_links_reported', 0)}**  ",
+        f"Reported source pages fetched: **{report['stats'].get('bing_source_pages_checked', 0)}**  ",
+        f"Reports independently confirmed in current HTML: **{report['stats'].get('bing_inbound_links_html_confirmed', 0)}**",
+        "",
+    ])
+    if report.get("bing_reported_links"):
+        for link in report["bing_reported_links"]:
+            lines.append(
+                f"- [{link['anchor_text'] or 'linked page'}]({link['target_url']}) "
+                f"from [{link['source_url']}]({link['source_url']}) "
+                f"(Bing report; HTML status: {link['html_href_status']})"
+            )
+    else:
+        lines.append("No Bing Webmaster inbound-link records were returned for verified site properties.")
+    lines.append("")
+    lines.extend([
         "## Verified external hyperlinks",
         "",
         f"Primary source pages fetched for link verification: **{report['stats'].get('source_pages_checked_for_links', 0)}**  ",
@@ -2516,7 +2672,25 @@ def render_markdown(report: dict[str, Any]) -> str:
     else:
         lines.append("No exact hyperlinks to the current canonical target inventory were verified in the fetched source pages.")
     lines.append("")
-    lines.extend(["## Provider checks", ""])
+    lines.extend([
+        "## Provider yield",
+        "",
+        "| Source | Raw observations | Review candidates | Reported inbound links | HTML-confirmed hyperlinks |",
+        "|---|---:|---:|---:|---:|",
+    ])
+    for provider, metrics in report["stats"].get("provider_yield", {}).items():
+        lines.append(
+            f"| {provider} | {metrics['raw_observations']} | "
+            f"{metrics['candidates']} | {metrics.get('reported_inbound_links', 0)} | "
+            f"{metrics['verified_hyperlinks']} |"
+        )
+    lines.extend([
+        "",
+        f"Distinct external source domains with verified hyperlinks: **{report['stats'].get('external_source_domains_count', 0)}**",
+        "",
+        "## Provider checks",
+        "",
+    ])
     for check in report["provider_checks"]:
         lines.append(
             f"- **{check['provider']}** — "
@@ -2605,9 +2779,27 @@ def main() -> int:
         all_queries = build_search_queries(profile, works)
         tavily_key = os.environ.get("TAVILY_API_KEY")
         brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
+        bing_key = os.environ.get("BING_WEBMASTER_API_KEY")
         provider_batches: dict[str, list[dict[str, str]]] = {}
         inventories: dict[str, list[dict[str, str]]] = {}
         provider_full_sweeps: dict[str, bool] = {}
+        bing_target_inventory: list[dict[str, str]] = []
+        if bing_key:
+            canonical_targets = canonical_link_targets(
+                works, distributions, application_mappings
+            )
+            first_party_targets = sorted({
+                normalise_url(target) for target in canonical_targets
+                if is_first_party_url(target) and normalise_url(target)
+            })
+            bing_target_inventory = [
+                {
+                    "id": f"bing-target-{stable_fingerprint(target)[:16]}",
+                    "query": target,
+                    "group": "bing-target-pages",
+                }
+                for target in first_party_targets
+            ]
         if tavily_key:
             provider = "Tavily Search"
             provider_full_sweeps[provider] = (
@@ -2631,6 +2823,21 @@ def main() -> int:
                 force_full_sweep=provider_full_sweeps[provider],
             )
             inventories[provider] = brave_inventory
+        if bing_key and bing_target_inventory:
+            provider = "Bing Webmaster API"
+            provider_full_sweeps[provider] = (
+                args.force_full_sweep
+                or scf_query_rotation.full_sweep_due(rotation_state, provider)
+            )
+            selected_bing_targets = scf_query_rotation.select_due_queries(
+                bing_target_inventory,
+                rotation_state,
+                provider,
+                force_full_sweep=provider_full_sweeps[provider],
+            )
+            inventories[provider] = bing_target_inventory
+            if selected_bing_targets:
+                provider_batches[provider] = selected_bing_targets
 
         report = build_report(
             profile, works, keywords, distributions, external_reception,
@@ -2639,6 +2846,11 @@ def main() -> int:
             tavily_api_key=tavily_key,
             brave_api_key=brave_key,
             provider_queries=provider_batches,
+            bing_webmaster_api_key=bing_key,
+            bing_webmaster_targets=(
+                [item["query"] for item in provider_batches.get("Bing Webmaster API", [])]
+                if bing_key else None
+            ),
         )
         for provider, attempted in provider_batches.items():
             rotation_state = scf_query_rotation.set_inventory_sizes(

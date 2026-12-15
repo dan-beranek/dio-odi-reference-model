@@ -22,9 +22,9 @@ The profile can be extended when the identity vocabulary or canonical work inven
 
 ## Query rotation and provider state
 
-The scheduled collector retains the full query inventory but runs only due groups. Rotation state is stored in `discovery/rotation-state.json` and is tracked independently for Tavily and Brave, so a successful provider does not advance the other provider's schedule. The current intervals are: identity and author-identifier anchors daily; concept anchors, work titles, relationship queries and MCP directories every seven days; canonical reference URLs in daily batches of five (a typical 25-URL inventory completes in five days); and DOI/arXiv identifiers in batches of eight every two days (a typical 37-item inventory completes in about ten days). The collector supports `--force-full-sweep` for an explicit complete pass.
+The scheduled collector retains the full query inventory but runs only due groups. Rotation state is stored in `discovery/rotation-state.json` and is tracked independently for Tavily and Brave, so a successful provider does not advance the other provider's schedule. The current intervals are: identity and author-identifier anchors daily; concept anchors, work titles, relationship queries and MCP directories every seven days; canonical reference URLs in daily batches of five (the current 26-URL inventory completes in about six days); and DOI/arXiv identifiers in batches of eight every two days (the current 35-query identifier inventory completes in about eight days). The collector supports `--force-full-sweep` for an explicit complete pass.
 
-New query IDs are prioritised immediately after the provider's initial inventory has been established. A failed provider batch does not update its last-success timestamp, inventory baseline or rotation cursor. Each provider also performs an automatic full-inventory sweep every 21 days; a manual full sweep can be requested with `--force-full-sweep`. Successful provider state is committed by the scheduled workflow; concurrent scheduled/manual runs are serialized to prevent state races. The state contains query IDs and scheduling metadata only, not search results, snippets, rankings or raw query observations.
+New query IDs are prioritised immediately after the provider's initial inventory has been established. Bing Webmaster checks use their own provider state and only target first-party DIO/ODI pages under the author's domains; they do not consume Tavily or Brave query batches. A failed provider batch does not update its last-success timestamp, inventory baseline or rotation cursor. Each provider also performs an automatic full-inventory sweep every 21 days; a manual full sweep can be requested with `--force-full-sweep`. Successful provider state is committed by the scheduled workflow; concurrent scheduled/manual runs are serialized to prevent state races. The state contains query IDs and scheduling metadata only, not search results, snippets, rankings or raw query observations.
 
 ## Search providers
 
@@ -43,6 +43,21 @@ The workflow runs daily at 07:17 UTC and can also be started manually. Search qu
 Each enabled general-web provider is evaluated independently; query counts, observations, completion state and errors remain visible in the report. The Brave report distinguishes successful search requests, successfully fetched source pages, URL-only candidates and pages that could not be fetched. A provider can therefore complete its search requests while still reporting incomplete source-page retrieval. At least one configured general-web provider must complete for the run to claim discovery coverage. If one web provider completes while another fails, the report marks the scan complete with provider gaps.
 
 If neither Tavily nor Brave is configured or completes, the scan is incomplete. OpenAlex and Crossref are explicitly disabled in this workflow and cannot make an otherwise empty discovery run appear successful. Their use is deferred to downstream bibliographic enrichment of already-discovered candidates.
+
+## Bing Webmaster direct inbound-link source
+
+An optional Bing Webmaster API adapter complements general-web search with direct inbound-link reports for DIO/ODI pages covered by a verified Bing Webmaster site property. It calls the JSON/HTTP endpoints `GetUserSites` and `GetUrlLinks`; only properties whose API response marks `IsVerified=true` are queried. The API reports the source URL and anchor text for links to a target page. Results are paginated and kept separate from general-web search observations.
+
+To enable the adapter, add the repository Actions secret `BING_WEBMASTER_API_KEY`. Microsoft documents API-key creation in Bing Webmaster Tools under Settings → API Access; the key is associated with the user account and can be used for that account's verified sites. No site is queried unless it is returned by `GetUserSites` as verified. See the [official access guide](https://learn.microsoft.com/en-us/bingwebmaster/getting-access), [GetUserSites API reference](https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.getusersites), and [GetUrlLinks API reference](https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.geturllinks).
+
+The adapter uses the JSON/HTTP API path. Microsoft's notice states that legacy SOAP and POX/HTTP endpoints were retired on 31 August 2026; JSON/HTTP remains supported. The API key is sent only in the HTTPS request and is not included in workflow output or discovery artifacts. See [Microsoft's protocol notice](https://learn.microsoft.com/en-us/bingwebmaster/api-protocols).
+
+Bing-reported inbound links are not automatically treated as HTML-verified backlinks. The collector keeps them in `bing_reported_links`, then fetches up to 50 distinct external source pages per run with the existing public-IP/redirect-safe page fetcher. A matching HTML `href` is separately recorded in `verified_external_links`. If a page cannot be fetched or the target link is absent from its current HTML, the report preserves the Bing observation with an explicit unverified status rather than silently promoting it to an exact hyperlink. Bing reports are therefore a discovery/index signal; source-page HTML remains the stronger verification layer.
+
+
+The Google Search Console API is not used as a parallel backlink source in this implementation: Google's current API reference documents Search Analytics, Sitemaps, Sites and URL Inspection services, but does not document a Links/backlink service. The UI Links report therefore remains a manual reference rather than an API integration. See the [Search Console API service reference](https://developers.google.com/webmaster-tools/v1/api_reference_index).
+
+Bing can report inbound links only for DIO/ODI targets that lie within one of the user's verified Bing site properties. It does not provide backlink data for arbitrary third-party DOI, Zenodo, arXiv, registry or catalogue pages unless those target pages are themselves covered by a verified property. This is a complementary first-party-web view, not a replacement for Tavily/Brave discovery.
 
 ## Ecosyste.ms structured software discovery
 
@@ -101,7 +116,7 @@ These are matching outcomes, not semantic judgments. A result may still be a dup
 Each run creates:
 
 - scf-discovery-candidates.json — structured candidate records, source URLs, identifiers, dates, relevance signals, provider observations, and a separate `verified_external_links` collection containing only exact HTML `href` matches to canonical DIO/ODI targets. Tavily observations retain the existing query/snippet fields; Brave-derived candidates contain only independently fetched source-page metadata and do not retain Brave result data or per-candidate queries;
-- scf-discovery-candidates.md — a human-readable triage report containing query and provider coverage.
+- scf-discovery-candidates.md — a human-readable triage report containing query and provider coverage, Bing-reported inbound-link observations, separately HTML-confirmed hyperlinks, per-provider yield and distinct external source-domain counts.
 
 Reports are uploaded as GitHub Actions artifacts for 30 days and the Markdown report is added to the workflow summary. An API error from an enabled provider is reported as an incomplete scan; missing Tavily credentials are not silently passed off as general-web coverage.
 

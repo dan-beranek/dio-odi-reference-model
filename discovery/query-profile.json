@@ -1,5 +1,5 @@
 {
-  "profile_version": "0.2.4",
+  "profile_version": "0.2.5",
   "purpose": "Discovery anchors for the DIO/ODI identity. Exact outbound query strings are explicitly configured so that phrase matching and operator use are deliberate. Search terms come from the canonical identity, work registry and keyword grammar; no publication platform or external registry is preferred.",
   "identity_phrases": [
     "Digital Identity Optimization",
@@ -46,7 +46,7 @@
     "generic_acronym_only_queries": false,
     "search_known_work_identifiers": true
   },
-  "identifier_query_limit": 25,
+  "identifier_query_limit": 100,
   "relationship_queries": [
     {
       "id": "external-registry",
@@ -62,7 +62,7 @@
     }
   ],
   "brave_only_queries": [],
-  "reference_url_query_limit": 25,
+  "reference_url_query_limit": 100,
   "max_results_per_mcp_query": 10,
   "mcp_directory_queries": [
     {

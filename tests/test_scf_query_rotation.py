@@ -102,6 +102,39 @@ class QueryRotationTests(unittest.TestCase):
             now=datetime(2027, 1, 5, 12, tzinfo=timezone.utc),
         ))
 
+    def test_bing_target_pages_are_weekly_and_new_targets_are_immediate(self):
+        bing_targets = [
+            {"id": f"bing-{i}", "query": f"https://danielberanek.cz/page-{i}", "group": "bing-target-pages"}
+            for i in range(3)
+        ]
+        state = rotation.empty_state()
+        first = rotation.select_due_queries(
+            bing_targets, state, "Bing Webmaster API", now=self.now
+        )
+        self.assertEqual(len(first), 3)
+        state = rotation.record_provider_result(
+            state, "Bing Webmaster API", first, success=True,
+            now=self.now, inventory_queries=bing_targets,
+        )
+        six_days = datetime(2026, 12, 21, 12, tzinfo=timezone.utc)
+        self.assertEqual(
+            rotation.select_due_queries(
+                bing_targets, state, "Bing Webmaster API", now=six_days
+            ),
+            [],
+        )
+        added = bing_targets + [{
+            "id": "bing-new",
+            "query": "https://method.danielberanek.cz/new-page",
+            "group": "bing-target-pages",
+        }]
+        self.assertEqual(
+            rotation.select_due_queries(
+                added, state, "Bing Webmaster API", now=six_days
+            ),
+            [added[-1]],
+        )
+
     def test_full_sweep_overrides_group_intervals_and_batches(self):
         state = rotation.empty_state()
         selected = rotation.select_due_queries(
