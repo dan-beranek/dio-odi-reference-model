@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.0",
+  "registry_version": "0.4.1",
   "vocabulary": {
     "version": "0.2.2",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -10,7 +10,7 @@
   "orkg": {
     "base_uri": "https://orkg.org/resource/"
   },
-  "last_reviewed": "2026-12-13",
+  "last_reviewed": "2026-12-15",
   "concept_mappings": [
     {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIO",
@@ -343,6 +343,18 @@
       ]
     },
     {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntityResolutionAnomaly",
+      "preferred_label": "Entity Resolution Anomaly",
+      "orkg_resource_id": "R2000525",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000525",
+      "status": "verified",
+      "verified_at": "2026-12-15",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.22257504",
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionFailureMode",
       "preferred_label": "Reconstruction Failure Mode",
       "orkg_resource_id": "R2000526",
@@ -417,6 +429,28 @@
       "verified_at": "2026-12-10",
       "source_artifacts": [
         "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#SemanticRobustness",
+      "preferred_label": "Semantic Robustness",
+      "orkg_resource_id": "R2000533",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000533",
+      "status": "verified",
+      "verified_at": "2026-12-15",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23269323"
+      ]
+    },
+    {
+      "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#ODI",
+      "preferred_label": "Ontology of Digital Identity",
+      "orkg_resource_id": "R2001034",
+      "orkg_resource_uri": "https://orkg.org/resource/R2001034",
+      "status": "verified",
+      "verified_at": "2026-12-15",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.21610934"
       ]
     }
   ],
