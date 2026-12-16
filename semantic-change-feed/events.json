@@ -1,10 +1,10 @@
 {
-  "feed_version": "0.1.23",
+  "feed_version": "0.1.24",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
-  "generated_on": "2026-12-14",
+  "generated_on": "2026-12-16",
   "title": "DIO/ODI Semantic Change Feed",
-  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 14 December 2026.",
+  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 16 December 2026.",
   "author": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 71,
+  "event_count": 72,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -4958,6 +4958,106 @@
         "related_to": [
           "SCF-2026-069",
           "SCF-2026-070"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-072",
+      "date": "2026-12-16",
+      "date_basis": "publication_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "DIO Measurement Methodology v0.1.1 is published as a revised preprint",
+      "summary": "DIO Measurement Methodology (DIO-MF) v0.1.1 is published as the revised successor to the v0.1.0 preprint. Zenodo assigns the canonical version DOI 10.5281/zenodo.25264409. The existing Figshare item 35308921 is retained and advanced to version 2 rather than recreated as a new item. ResearchGate provides a secondary publication page for v0.1.1 and uses the canonical Zenodo DOI; no separate ResearchGate DOI is asserted. The revision adds standardized author affiliation and contact information, restores the complete approved 19-term keyword profile, and adds an explicit methodological disclosure on AI use. The methodological scope, metric specifications, mathematical formulations, and synthetic CMPA demonstration remain unchanged.",
+      "scope": [
+        {
+          "component": "DIO Measurement Methodology v0.1.1 — canonical Zenodo preprint",
+          "component_type": "scholarly-preprint-archive-record",
+          "uri": "https://doi.org/10.5281/zenodo.25264409",
+          "role": "canonical-pdf-only-preprint-and-version-record"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.0 — previous Zenodo version",
+          "component_type": "scholarly-preprint-archive-record",
+          "uri": "https://doi.org/10.5281/zenodo.25141904",
+          "role": "previous-version-record"
+        },
+        {
+          "component": "DIO Measurement Methodology — Figshare item 35308921, version 2",
+          "component_type": "versioned-preprint-distribution-record",
+          "uri": "https://doi.org/10.6084/m9.figshare.35308921",
+          "role": "same-figshare-item-advanced-to-version-2"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.1 — ResearchGate publication page",
+          "component_type": "secondary-publication-page",
+          "uri": "https://www.researchgate.net/publication/419372315_From_Metric_Values_to_Configurations_A_Multi-Metric_Methodology_for_Observing_Digital_Identity_Representations_within_Digital_Identity_Optimization_DIO",
+          "role": "secondary-distribution-page-using-canonical-zenodo-doi"
+        }
+      ],
+      "before": "DIO-MF v0.1.0 was available as a PDF-only Zenodo preprint under DOI 10.5281/zenodo.25141904, with the corresponding Figshare item 35308921 and a ResearchGate publication page. No successor version 0.1.1 had yet been published.",
+      "after": "DIO-MF v0.1.1 is publicly available under the canonical Zenodo DOI 10.5281/zenodo.25264409. Figshare retains item ID 35308921 and exposes the revised publication as version 2. ResearchGate provides the v0.1.1 publication page using the Zenodo DOI as the work identifier; no independent ResearchGate DOI is recorded.",
+      "preserved_invariants": [
+        "Zenodo DOI 10.5281/zenodo.25264409 is the canonical scholarly preprint and version DOI for DIO-MF v0.1.1.",
+        "Zenodo DOI 10.5281/zenodo.25141904 remains the immutable archival record of DIO-MF v0.1.0; the new version does not replace or rewrite it.",
+        "Figshare item ID 35308921 is the same continuing item as in the v0.1.0 distribution. Its version 2 is not a newly created second item.",
+        "The Figshare DOI 10.6084/m9.figshare.35308921 is recorded as the item-level identifier supplied for the continuing item; no separate version-suffixed DOI is asserted here.",
+        "The ResearchGate page is a secondary distribution record and uses the canonical Zenodo DOI. No separate ResearchGate DOI or independent archival identity is asserted.",
+        "The v0.1.1 revision adds standardized author affiliation and contact information, the complete approved 19-term keyword profile, and an explicit methodological note on AI use.",
+        "The methodological scope, metric specifications, mathematical formulations, and synthetic CMPA demonstration remain unchanged; no empirical validation is newly claimed.",
+        "This publication does not modify the Reference Vocabulary, create a new Reference Model release, or change the DIO/ODI conceptual model."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "provenance-only",
+        "affected_components": [
+          "DIO-MF publication identity and version lineage",
+          "Zenodo preprint archive record",
+          "Figshare versioned distribution item",
+          "ResearchGate secondary publication page",
+          "DIO/ODI publication provenance",
+          "Semantic Change Feed"
+        ],
+        "notes": "Records the publication and cross-platform distribution of DIO-MF v0.1.1. Zenodo remains canonical; Figshare preserves one item across versions, and ResearchGate is recorded as a secondary page using the Zenodo DOI. No Reference Vocabulary or archived Reference Model change is asserted."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "primary-publication",
+          "archival-record",
+          "linked-publication-or-artifact",
+          "public-version-history"
+        ],
+        "temporal_note": "16 December 2026 is the publication date of the canonical Zenodo v0.1.1 preprint record. The event also records the Figshare item at version 2 and the ResearchGate page supplied for the same publication version; this date is not asserted as their independent publication or indexing timestamp.",
+        "sources": [
+          {
+            "label": "Zenodo — DIO Measurement Methodology v0.1.1",
+            "url": "https://doi.org/10.5281/zenodo.25264409",
+            "role": "canonical-pdf-only-preprint-record-and-version-doi"
+          },
+          {
+            "label": "Zenodo — DIO Measurement Methodology v0.1.0",
+            "url": "https://doi.org/10.5281/zenodo.25141904",
+            "role": "previous-archival-version-and-lineage-reference"
+          },
+          {
+            "label": "Figshare — DIO Measurement Methodology, item 35308921",
+            "url": "https://doi.org/10.6084/m9.figshare.35308921",
+            "role": "same-continuing-figshare-item-at-version-2"
+          },
+          {
+            "label": "ResearchGate — DIO Measurement Methodology v0.1.1 publication page",
+            "url": "https://www.researchgate.net/publication/419372315_From_Metric_Values_to_Configurations_A_Multi-Metric_Methodology_for_Observing_Digital_Identity_Representations_within_Digital_Identity_Optimization_DIO",
+            "role": "secondary-distribution-page-using-the-canonical-zenodo-doi"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-069",
+          "SCF-2026-071"
         ],
         "supersedes": [],
         "corrects": []
