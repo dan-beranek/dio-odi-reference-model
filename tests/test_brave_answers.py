@@ -75,6 +75,7 @@ class BraveAnswersTests(unittest.TestCase):
         result, request_at = run_brave_answers.request_answer(
             "Explain this DIO/ODI reference",
             "answers-secret",
+            country="ALL",
             opener=opener,
             clock=Mock(return_value=10.0),
         )
@@ -85,6 +86,7 @@ class BraveAnswersTests(unittest.TestCase):
             "role": "user",
             "content": "Explain this DIO/ODI reference",
         }])
+        self.assertEqual(body["country"], "ALL")
         self.assertTrue(body["stream"])
         self.assertTrue(body["enable_citations"])
         self.assertFalse(body["enable_research"])
