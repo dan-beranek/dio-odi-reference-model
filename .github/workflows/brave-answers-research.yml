@@ -9,9 +9,9 @@ on:
         default: "Find independently published third-party sources that explicitly reference or discuss Digital Identity Optimization (DIO) or Ontology of Digital Identity (ODI). Distinguish direct references from generic acronym matches and report source URLs with evidence."
         type: string
       country:
-        description: "Two-letter country code for Brave's grounded web search"
+        description: "Two-letter country code or ALL for a worldwide search"
         required: true
-        default: "CZ"
+        default: "ALL"
         type: string
 
 permissions:
