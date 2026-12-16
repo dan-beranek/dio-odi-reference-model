@@ -1,5 +1,5 @@
 {
-  "feed_version": "0.1.24",
+  "feed_version": "0.1.25",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
   "generated_on": "2026-12-16",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 72,
+  "event_count": 73,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -5072,6 +5072,101 @@
         ],
         "supersedes": [],
         "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-073",
+      "date": "2026-12-16",
+      "date_basis": "documentation_date",
+      "event_class": "Provenance",
+      "change_type": "corrected",
+      "title": "The Figshare version-specific DOI for DIO-MF v0.1.1 is recorded",
+      "summary": "This correction to SCF-2026-072 records the version-specific Figshare DOI for DIO-MF v0.1.1: 10.6084/m9.figshare.35308921.v2. The unsuffixed DOI 10.6084/m9.figshare.35308921 identifies the continuing Figshare item, while the `.v2` DOI identifies its second published version. The direct Figshare page remains item 35308921, version 2, with file 72626905. This clarifies the distinction between the item-level DOI and the version-specific DOI without changing the publication identity or creating another Figshare item.",
+      "scope": [
+        {
+          "component": "DIO Measurement Methodology — Figshare item 35308921",
+          "component_type": "versioned-preprint-distribution-record",
+          "uri": "https://doi.org/10.6084/m9.figshare.35308921",
+          "role": "continuing-item-level-doi"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.1 — Figshare version 2",
+          "component_type": "versioned-preprint-version-record",
+          "uri": "https://doi.org/10.6084/m9.figshare.35308921.v2",
+          "role": "version-specific-doi-for-the-second-published-item-version"
+        },
+        {
+          "component": "DIO Measurement Methodology v0.1.1 — Figshare full-text file 72626905",
+          "component_type": "versioned-publication-file",
+          "uri": "https://figshare.com/articles/preprint/From_Metric_Values_to_Configurations_A_Multi-Metric_Methodology_for_Observing_Digital_Identity_Representations_within_Digital_Identity_Optimization_DIO_/35308921/2?file=72626905",
+          "role": "full-text-file-served-by-figshare-item-version-2"
+        },
+        {
+          "component": "SCF-2026-072 — DIO-MF v0.1.1 publication event",
+          "component_type": "semantic-change-feed-event",
+          "uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
+          "role": "event-being-corrected"
+        }
+      ],
+      "before": "SCF-2026-072 recorded the unsuffixed Figshare item DOI 10.6084/m9.figshare.35308921 and the v2 item URL, but did not assert a separate version-specific DOI. Its preserved-invariants text explicitly stated that no version-suffixed DOI was asserted.",
+      "after": "The Figshare DOI distinction is now explicit: 10.6084/m9.figshare.35308921 identifies the continuing item, and 10.6084/m9.figshare.35308921.v2 identifies version 2 of that item, which carries DIO-MF v0.1.1. The item and version history remain continuous; no second Figshare item is created.",
+      "preserved_invariants": [
+        "The unsuffixed Figshare DOI 10.6084/m9.figshare.35308921 is retained as the item-level DOI for the continuing Figshare item 35308921.",
+        "The version-specific DOI 10.6084/m9.figshare.35308921.v2 identifies version 2 of the same item and is the version-specific Figshare DOI associated with DIO-MF v0.1.1.",
+        "The direct v2 item URL identifies item 35308921, version 2, and file 72626905; it is not a new Figshare item.",
+        "Zenodo DOI 10.5281/zenodo.25264409 remains the canonical scholarly preprint and version DOI for DIO-MF v0.1.1.",
+        "This correction clarifies identifier granularity only. It does not modify the PDF, publication content, the Figshare item history, or the DIO-MF methodological scope."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "provenance-only",
+        "affected_components": [
+          "DIO-MF v0.1.1 publication identifiers",
+          "Figshare item 35308921 and version 2",
+          "SCF-2026-072 publication provenance",
+          "Semantic Change Feed"
+        ],
+        "notes": "An append-only correction distinguishing the Figshare item DOI from the version-specific DOI for version 2. No publication item, scholarly work, or methodological version is added."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "archival-record",
+          "public-version-history",
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "16 December 2026 is the date on which the version-specific Figshare DOI was supplied and the distinction was added to the SCF. It is not asserted as an independent DOI registration or publication timestamp.",
+        "sources": [
+          {
+            "label": "Figshare — DIO Measurement Methodology, item-level DOI",
+            "url": "https://doi.org/10.6084/m9.figshare.35308921",
+            "role": "DOI for the continuing Figshare item"
+          },
+          {
+            "label": "Figshare — DIO Measurement Methodology, version 2 DOI",
+            "url": "https://doi.org/10.6084/m9.figshare.35308921.v2",
+            "role": "version-specific DOI for item version 2"
+          },
+          {
+            "label": "Figshare — DIO Measurement Methodology, item 35308921, version 2, file 72626905",
+            "url": "https://figshare.com/articles/preprint/From_Metric_Values_to_Configurations_A_Multi-Metric_Methodology_for_Observing_Digital_Identity_Representations_within_Digital_Identity_Optimization_DIO_/35308921/2?file=72626905",
+            "role": "direct v2 item and full-text file location"
+          },
+          {
+            "label": "Zenodo — DIO Measurement Methodology v0.1.1",
+            "url": "https://doi.org/10.5281/zenodo.25264409",
+            "role": "canonical preprint DOI; unchanged by this correction"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-072"
+        ],
+        "supersedes": [],
+        "corrects": [
+          "SCF-2026-072"
+        ]
       }
     }
   ]
