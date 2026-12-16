@@ -2,11 +2,11 @@
 <ns0:urlset xmlns:ns0="http://www.sitemaps.org/schemas/sitemap/0.9">
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/dio-odi/</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/vocabulary/dio-odi-skos.ttl</ns0:loc>
@@ -34,7 +34,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/mappings/</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/mappings/rag-pipeline/</ns0:loc>
@@ -114,19 +114,19 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/research-genealogy/</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/research-genealogy/foundations/</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/README.md</ns0:loc>
-    <ns0:lastmod>2026-12-15</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/works.json</ns0:loc>
@@ -146,7 +146,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata/keywords.json</ns0:loc>
-    <ns0:lastmod>2026-12-13</ns0:lastmod>
+    <ns0:lastmod>2026-12-16</ns0:lastmod>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://vocab.danielberanek.cz/metadata.json</ns0:loc>

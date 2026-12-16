@@ -9,9 +9,9 @@
   "keyword_registry": {
     "repository": "dan-beranek/dio-odi-reference-model",
     "file": "metadata/keywords.json",
-    "registry_version": "2.13.3",
+    "registry_version": "2.13.4",
     "status": "canonical-approved",
-    "sha256": "8f2579405462281f9a1f1dc24e2d703720e7b65a1e046af9f94fc5d4ec28bf2e"
+    "sha256": "7775fadf4e79dae525eaa618305d81ecb8d37363522c9750c3a38d2cc7e357e1"
   },
   "artifacts": [
     {
