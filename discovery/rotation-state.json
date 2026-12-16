@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "providers": {
+    "Tavily Search": {
+      "groups": {
+        "identity": {
+          "inventory_size": 5,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+        },
+        "author-identifier": {
+          "inventory_size": 1,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+        },
+        "concept-anchor": {
+          "inventory_size": 1,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+        },
+        "known-work-title": {
+          "inventory_size": 12,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+        },
+        "external-relationship": {
+          "inventory_size": 3,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+        },
+        "reference-url-discovery": {
+          "inventory_size": 23,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z",
+          "cursor": 5
+        },
+        "mcp-directory-discovery": {
+          "inventory_size": 7,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+        },
+        "work-identifier": {
+          "inventory_size": 35,
+          "last_successful_run": "2026-12-16T01:09:36.499879Z",
+          "cursor": 8
+        }
+      },
+      "seen_query_ids": [
+        "author-orcid",
+        "author-project",
+        "concept-1",
+        "external-application",
+        "external-reception",
+        "external-registry",
+        "identity-dio",
+        "identity-dio-odi",
+        "identity-odi",
+        "identity-slug",
+        "mcp-server-directory",
+        "mcp-server-endpoint",
+        "mcp-server-id",
+        "mcp-server-marketplace",
+        "mcp-server-name",
+        "mcp-server-repository",
+        "mcp-server-slug",
+        "reference-url-1",
+        "reference-url-2",
+        "reference-url-3",
+        "reference-url-4",
+        "reference-url-5",
+        "work-doi-1",
+        "work-doi-2",
+        "work-doi-3",
+        "work-doi-4",
+        "work-doi-5",
+        "work-doi-6",
+        "work-doi-7",
+        "work-doi-8",
+        "work-title-1",
+        "work-title-10",
+        "work-title-11",
+        "work-title-12",
+        "work-title-2",
+        "work-title-3",
+        "work-title-4",
+        "work-title-5",
+        "work-title-6",
+        "work-title-7",
+        "work-title-8",
+        "work-title-9"
+      ],
+      "known_query_ids": [
+        "author-orcid",
+        "author-project",
+        "concept-1",
+        "external-application",
+        "external-reception",
+        "external-registry",
+        "identity-dio",
+        "identity-dio-odi",
+        "identity-odi",
+        "identity-slug",
+        "mcp-server-directory",
+        "mcp-server-endpoint",
+        "mcp-server-id",
+        "mcp-server-marketplace",
+        "mcp-server-name",
+        "mcp-server-repository",
+        "mcp-server-slug",
+        "reference-url-1",
+        "reference-url-10",
+        "reference-url-11",
+        "reference-url-12",
+        "reference-url-13",
+        "reference-url-14",
+        "reference-url-15",
+        "reference-url-16",
+        "reference-url-17",
+        "reference-url-18",
+        "reference-url-19",
+        "reference-url-2",
+        "reference-url-20",
+        "reference-url-21",
+        "reference-url-22",
+        "reference-url-23",
+        "reference-url-3",
+        "reference-url-4",
+        "reference-url-5",
+        "reference-url-6",
+        "reference-url-7",
+        "reference-url-8",
+        "reference-url-9",
+        "work-arxiv-1",
+        "work-arxiv-abs-domain-1",
+        "work-arxiv-intext-1",
+        "work-arxiv-inurl-1",
+        "work-doi-1",
+        "work-doi-10",
+        "work-doi-11",
+        "work-doi-12",
+        "work-doi-13",
+        "work-doi-14",
+        "work-doi-15",
+        "work-doi-16",
+        "work-doi-17",
+        "work-doi-18",
+        "work-doi-19",
+        "work-doi-2",
+        "work-doi-20",
+        "work-doi-21",
+        "work-doi-22",
+        "work-doi-23",
+        "work-doi-24",
+        "work-doi-25",
+        "work-doi-26",
+        "work-doi-27",
+        "work-doi-28",
+        "work-doi-29",
+        "work-doi-3",
+        "work-doi-30",
+        "work-doi-31",
+        "work-doi-4",
+        "work-doi-5",
+        "work-doi-6",
+        "work-doi-7",
+        "work-doi-8",
+        "work-doi-9",
+        "work-title-1",
+        "work-title-10",
+        "work-title-11",
+        "work-title-12",
+        "work-title-2",
+        "work-title-3",
+        "work-title-4",
+        "work-title-5",
+        "work-title-6",
+        "work-title-7",
+        "work-title-8",
+        "work-title-9"
+      ],
+      "inventory_initialized": true,
+      "last_full_sweep": "2026-12-16T01:09:36.499879Z"
+    },
+    "Brave Search (private discovery)": {
+      "groups": {
+        "identity": {
+          "inventory_size": 5
+        },
+        "author-identifier": {
+          "inventory_size": 1
+        },
+        "concept-anchor": {
+          "inventory_size": 1
+        },
+        "known-work-title": {
+          "inventory_size": 12
+        },
+        "external-relationship": {
+          "inventory_size": 3
+        },
+        "reference-url-discovery": {
+          "inventory_size": 23
+        },
+        "mcp-directory-discovery": {
+          "inventory_size": 7
+        },
+        "work-identifier": {
+          "inventory_size": 35
+        }
+      },
+      "seen_query_ids": []
+    }
+  }
+}
