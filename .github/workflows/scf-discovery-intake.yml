@@ -68,6 +68,12 @@ jobs:
       - name: Run Brave usage telemetry unit tests
         run: python -m unittest discover -s tests -p "test_brave_admin_usage.py" -v
 
+      - name: Run Brave Answers client unit tests
+        run: python -m unittest discover -s tests -p "test_brave_answers.py" -v
+
+      - name: Run combined Bing and Answers pilot unit tests
+        run: python -m unittest discover -s tests -p "test_bing_answers_discovery.py" -v
+
       - name: Run local Serper audit unit tests
         run: python -m unittest discover -s tests -p "test_serper_one_off.py" -v
 
