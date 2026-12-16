@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded Bing Webmaster + Brave Answers discovery pilot; output is review-only."""
+"""Bounded Bing Webmaster + Brave Answers pilot; outputs remain review-only."""
 from __future__ import annotations
 
 import argparse
@@ -11,16 +11,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-ANSWERS_ENDPOINT = "https://api.search.brave.com/res/v1/chat/completions"
-USER_AGENT = "DIO-ODI-Bing-Answers-Pilot/0.1 (+https://vocab.danielberanek.cz/)"
-MAX_ANSWERS_BYTES = 8_000_000
-
 sys.path.insert(0, str(ROOT))
-from scripts import bing_webmaster_backlinks  # noqa: E402
+
+from scripts import bing_webmaster_backlinks, brave_admin_usage, run_brave_answers  # noqa: E402
 from scripts.prepare_scf_discovery_candidates import (  # noqa: E402
     canonical_link_targets,
     is_first_party_url,
@@ -45,147 +40,113 @@ RELEVANCE_PHRASES = (
 )
 
 
-class PilotError(RuntimeError):
-    pass
-
-
-def unwrap_bing(payload: Any) -> Any:
-    return payload.get("d") if isinstance(payload, dict) and "d" in payload else payload
-
-
 def is_relevant_bing_query(value: str) -> bool:
     folded = value.casefold()
     words = set(re.findall(r"[a-z0-9]+", folded))
     return any(term in folded for term in RELEVANCE_PHRASES) or bool(words & {"dio", "odi"})
 
 
-def parse_answers_stream(raw_stream: bytes) -> dict[str, Any]:
-    pieces = []
-    for line in raw_stream.decode("utf-8", errors="replace").splitlines():
-        if not line.startswith("data:"):
-            continue
-        data = line[5:].strip()
-        if not data or data == "[DONE]":
-            continue
+def unwrap_bing(payload: Any) -> Any:
+    return payload.get("d") if isinstance(payload, dict) and "d" in payload else payload
+
+
+def collect_answers(api_key: str) -> list[dict[str, Any]]:
+    """Use the existing, tested Answers client and retain per-question errors."""
+    results: list[dict[str, Any]] = []
+    last_request_at = None
+    for item in QUESTIONS:
         try:
-            event = json.loads(data)
-        except json.JSONDecodeError:
-            continue
-        choices = event.get("choices") if isinstance(event, dict) else None
-        if isinstance(choices, list) and choices:
-            delta = choices[0].get("delta", {})
-            content = delta.get("content") if isinstance(delta, dict) else None
-            if isinstance(content, str):
-                pieces.append(content)
-    combined = "".join(pieces)
-    citations = []
-    for match in re.finditer(r"<citation>(.*?)</citation>", combined, flags=re.DOTALL):
-        try:
-            item = json.loads(match.group(1))
-        except json.JSONDecodeError:
-            continue
-        if isinstance(item, dict) and isinstance(item.get("url"), str):
-            citations.append({
-                "number": item.get("number"),
-                "url": item["url"],
-                "snippet": str(item.get("snippet") or "")[:1200],
+            answer, last_request_at = run_brave_answers.request_answer(
+                item["question"],
+                api_key,
+                country="ALL",
+                last_request_at=last_request_at,
+            )
+            results.append({"id": item["id"], **answer, "status": "success"})
+        except run_brave_answers.BraveAnswersError as exc:
+            results.append({
+                "id": item["id"],
+                "question": item["question"],
+                "status": "error",
+                "error": str(exc),
+                "citations": [],
             })
-    usage = None
-    usage_matches = list(re.finditer(r"<usage>(.*?)</usage>", combined, flags=re.DOTALL))
-    if usage_matches:
-        try:
-            parsed = json.loads(usage_matches[-1].group(1))
-            usage = parsed if isinstance(parsed, dict) else None
-        except json.JSONDecodeError:
-            pass
-    answer = re.sub(r"<(?:citation|usage)>.*?</(?:citation|usage)>", "", combined, flags=re.DOTALL)
-    answer = re.sub(r"\n{3,}", "\n\n", answer).strip()
-    unique = {}
-    for citation in citations:
-        unique.setdefault(citation["url"], citation)
-    return {"answer": answer, "citations": list(unique.values()), "usage": usage}
+            # Preserve rate spacing if an answer request failed after reaching the API.
+            last_request_at = time.monotonic()
+    return results
 
 
-def call_brave_answers(question: str, api_key: str, *, timeout: int = 120, opener=urlopen) -> dict[str, Any]:
-    if not isinstance(api_key, str) or not api_key.strip():
-        raise PilotError("BRAVE_SEARCH_API_KEY is missing")
-    body = {
-        "model": "brave",
-        "stream": True,
-        "messages": [{"role": "user", "content": question}],
-        "country": "ALL",
-        "safesearch": "moderate",
-        "enable_citations": True,
-        "enable_research": False,
-    }
-    request = Request(
-        ANSWERS_ENDPOINT,
-        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "text/event-stream",
-            "X-Subscription-Token": api_key,
-            "User-Agent": USER_AGENT,
-        },
-        method="POST",
+def collect_bing_data(
+    api_key: str,
+    works: dict[str, Any],
+    distributions: dict[str, Any],
+    application_mappings: dict[str, Any],
+) -> dict[str, Any]:
+    sites = unwrap_bing(
+        bing_webmaster_backlinks.fetch_bing_json("GetUserSites", {}, api_key)
     )
-    try:
-        with opener(request, timeout=timeout) as response:
-            raw = response.read(MAX_ANSWERS_BYTES + 1)
-    except HTTPError as exc:
-        raise PilotError(f"Brave Answers returned HTTP {exc.code}") from None
-    except (URLError, TimeoutError, OSError):
-        raise PilotError("Brave Answers request failed") from None
-    if len(raw) > MAX_ANSWERS_BYTES:
-        raise PilotError("Brave Answers response exceeded the size limit")
-    parsed = parse_answers_stream(raw)
-    if not parsed["answer"] and not parsed["citations"]:
-        raise PilotError("Brave Answers returned no answer or citations")
-    return parsed
-
-
-def collect_bing_data(api_key: str, works: dict, distributions: dict, application_mappings: dict) -> dict[str, Any]:
-    if not isinstance(api_key, str) or not api_key.strip():
-        raise PilotError("BING_WEBMASTER_API_KEY is missing")
-    sites = unwrap_bing(bing_webmaster_backlinks.fetch_bing_json("GetUserSites", {}, api_key))
     if not isinstance(sites, list):
-        raise PilotError("Bing Webmaster GetUserSites response is malformed")
+        raise bing_webmaster_backlinks.BingWebmasterError(
+            "Bing Webmaster GetUserSites response is malformed"
+        )
     verified = [
         item for item in sites
-        if isinstance(item, dict) and item.get("IsVerified") is True
-        and isinstance(item.get("Url"), str) and item["Url"].strip()
+        if isinstance(item, dict)
+        and item.get("IsVerified") is True
+        and isinstance(item.get("Url"), str)
+        and item["Url"].strip()
     ]
     targets = canonical_link_targets(works, distributions, application_mappings)
-    targets = {normalise_url(url) for url in targets if is_first_party_url(url) and normalise_url(url)}
+    targets = {
+        normalise_url(url) for url in targets
+        if is_first_party_url(url) and normalise_url(url)
+    }
     relevant_sites = sorted({
-        item["Url"].strip() for item in verified
-        if any(bing_webmaster_backlinks._site_url_matches_target(item["Url"].strip(), target) for target in targets)
+        item["Url"].strip()
+        for item in verified
+        if any(
+            bing_webmaster_backlinks._site_url_matches_target(
+                item["Url"].strip(), target
+            )
+            for target in targets
+        )
     })
-    query_rows, query_errors = [], []
+
+    query_rows: list[dict[str, Any]] = []
+    query_errors: list[str] = []
     for site_url in relevant_sites:
         try:
-            rows = unwrap_bing(bing_webmaster_backlinks.fetch_bing_json(
-                "GetQueryStats", {"siteUrl": site_url}, api_key
-            ))
+            rows = unwrap_bing(
+                bing_webmaster_backlinks.fetch_bing_json(
+                    "GetQueryStats", {"siteUrl": site_url}, api_key
+                )
+            )
             if not isinstance(rows, list):
-                raise PilotError("GetQueryStats response is malformed")
+                raise bing_webmaster_backlinks.BingWebmasterError(
+                    "GetQueryStats response is malformed"
+                )
             for row in rows:
-                if isinstance(row, dict) and isinstance(row.get("Query"), str) and is_relevant_bing_query(row["Query"]):
-                    query_rows.append({
-                        "site_url": site_url,
-                        "query": row["Query"],
-                        "date": row.get("Date"),
-                        "impressions": row.get("Impressions"),
-                        "clicks": row.get("Clicks"),
-                        "average_impression_position": row.get("AvgImpressionPosition"),
-                        "average_click_position": row.get("AvgClickPosition"),
-                    })
-        except (PilotError, bing_webmaster_backlinks.BingWebmasterError) as exc:
+                if isinstance(row, dict) and isinstance(row.get("Query"), str):
+                    if is_relevant_bing_query(row["Query"]):
+                        query_rows.append({
+                            "site_url": site_url,
+                            "query": row["Query"],
+                            "date": row.get("Date"),
+                            "impressions": row.get("Impressions"),
+                            "clicks": row.get("Clicks"),
+                            "average_impression_position": row.get("AvgImpressionPosition"),
+                            "average_click_position": row.get("AvgClickPosition"),
+                        })
+        except bing_webmaster_backlinks.BingWebmasterError as exc:
             query_errors.append(f"{site_url}: {exc}")
-    links, link_check = bing_webmaster_backlinks.collect_inbound_links(api_key, targets)
+
+    links, link_check = bing_webmaster_backlinks.collect_inbound_links(
+        api_key, targets
+    )
     safe_links = []
     for link in links:
-        source, target = normalise_url(link.get("source_url", "")), normalise_url(link.get("target_url", ""))
+        source = normalise_url(link.get("source_url", ""))
+        target = normalise_url(link.get("target_url", ""))
         if source and target and not is_first_party_url(source):
             safe_links.append({
                 "source_url": source,
@@ -205,10 +166,11 @@ def collect_bing_data(api_key: str, works: dict, distributions: dict, applicatio
         "inbound_links_count": len(safe_links),
         "inbound_links_check": link_check,
         "interpretation": (
-            "GetQueryStats shows queries that generated traffic to verified first-party "
-            "properties; it is not a general Bing web search. GetUrlLinks reports inbound "
-            "links to canonical first-party pages. Neither proves independent reception "
-            "until the source page and its context are reviewed."
+            "GetQueryStats reports queries that generated traffic to verified "
+            "first-party properties; it is not a general Bing web search. "
+            "GetUrlLinks reports inbound links to canonical first-party pages. "
+            "Neither proves independent reception until the source page and its "
+            "context are reviewed."
         ),
     }
 
@@ -230,15 +192,16 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
     ]
     for item in answers:
-        lines.extend([f"### {item['id']}", "", f"**Question:** {item['question']}", ""])
+        lines.extend([f"### {item['id']}", "", f"**Question:** {item.get('question', '')}", ""])
         if item.get("status") == "success":
-            lines.extend([item.get("answer", "_No answer text returned._"), ""])
+            lines.extend([item.get("answer", "_No answer text returned._"), "", "Citations:"])
             for cite in item.get("citations", []):
-                lines.append(f"- [{cite['url']}]({cite['url']})" + (f" — {cite['snippet']}" if cite.get("snippet") else ""))
-            if item.get("citations"):
-                lines.append("")
-            if item.get("usage"):
-                lines.extend([f"Usage: {json.dumps(item['usage'], ensure_ascii=False)}", ""])
+                snippet = f" — {cite['snippet']}" if cite.get("snippet") else ""
+                lines.append(f"- [{cite['url']}]({cite['url']}){snippet}")
+            usage = item.get("usage", {})
+            if usage:
+                lines.extend(["", f"Usage: {json.dumps(usage, ensure_ascii=False, sort_keys=True)}"])
+            lines.append("")
         else:
             lines.extend([f"**Request error:** {item.get('error', 'unknown')}", ""])
     bing = report.get("bing")
@@ -251,19 +214,21 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"- Relevant query-stat rows: {bing.get('query_stats_relevant_rows_count', 0)}",
             f"- Inbound-link candidates: {bing.get('inbound_links_count', 0)}",
             "",
-            "| Property | Query | Date | Impressions | Clicks | Avg. impression position |",
+            "| Property | Query | Date | Impressions | Clicks | Average impression position |",
             "|---|---|---|---:|---:|---:|",
         ])
         for row in bing.get("query_stats_relevant_rows", []):
             lines.append(
                 f"| {row['site_url']} | {row['query']} | {row.get('date')} | "
-                f"{row.get('impressions')} | {row.get('clicks')} | {row.get('average_impression_position')} |"
+                f"{row.get('impressions')} | {row.get('clicks')} | "
+                f"{row.get('average_impression_position')} |"
             )
         lines.append("")
         if bing.get("inbound_links"):
             lines.extend(["### Inbound-link candidates", ""])
             for link in bing["inbound_links"]:
-                lines.append(f"- {link['source_url']} → {link['target_url']}" + (f" (anchor: {link['anchor_text']})" if link.get("anchor_text") else ""))
+                anchor = f" (anchor: {link['anchor_text']})" if link.get("anchor_text") else ""
+                lines.append(f"- {link['source_url']} → {link['target_url']}{anchor}")
             lines.append("")
         for error in bing.get("query_stats_errors", []):
             lines.append(f"- Query-stat error: {error}")
@@ -272,6 +237,22 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.extend(["", bing.get("interpretation", ""), ""])
     else:
         lines.extend([f"**Bing request error:** {bing.get('error') if isinstance(bing, dict) else 'not run'}", ""])
+
+    admin = report.get("brave_admin_usage")
+    if isinstance(admin, dict) and admin.get("usage_totals"):
+        totals = admin["usage_totals"]
+        lines.extend([
+            "## Brave Admin usage telemetry",
+            "",
+            f"- Period: {admin.get('period_start')} to {admin.get('period_end')}",
+            f"- Account-wide requests: {totals.get('requests')}",
+            f"- Account-wide queries: {totals.get('queries')}",
+            "- Scope: account/organisation-wide, not attributable to this pilot alone.",
+            "",
+        ])
+    elif report.get("brave_admin_usage_error"):
+        lines.extend(["## Brave Admin usage telemetry", "", report["brave_admin_usage_error"], ""])
+
     if report.get("errors"):
         lines.extend(["## Request errors", ""])
         for error in report["errors"]:
@@ -295,50 +276,67 @@ def run_pilot(output_dir: Path) -> dict[str, Any]:
     }
     answers_key = os.environ.get("BRAVE_SEARCH_API_KEY", "")
     bing_key = os.environ.get("BING_WEBMASTER_API_KEY", "")
+    admin_key = os.environ.get("BRAVE_ADMIN_API_KEY", "")
     works = json.loads((ROOT / "metadata/works.json").read_text(encoding="utf-8"))
     distributions = json.loads((ROOT / "metadata/distributions.json").read_text(encoding="utf-8"))
     mappings = json.loads((ROOT / "metadata/application-mappings.json").read_text(encoding="utf-8"))
+
     if answers_key:
-        for index, item in enumerate(QUESTIONS):
-            try:
-                report["answers"].append({
-                    "id": item["id"], "question": item["question"],
-                    **call_brave_answers(item["question"], answers_key),
-                    "status": "success",
+        report["answers"] = collect_answers(answers_key)
+        for item in report["answers"]:
+            if item.get("status") != "success":
+                report["errors"].append({
+                    "provider": "Brave Answers",
+                    "query_id": item["id"],
+                    "error": item.get("error", "unknown error"),
                 })
-            except PilotError as exc:
-                report["answers"].append({
-                    "id": item["id"], "question": item["question"],
-                    "status": "error", "error": str(exc), "citations": [],
-                })
-                report["errors"].append({"provider": "Brave Answers", "query_id": item["id"], "error": str(exc)})
-            if index < len(QUESTIONS) - 1:
-                time.sleep(0.75)
     else:
-        report["errors"].append({"provider": "Brave Answers", "error": "BRAVE_SEARCH_API_KEY is not configured"})
+        report["errors"].append({
+            "provider": "Brave Answers",
+            "error": "BRAVE_SEARCH_API_KEY is not configured",
+        })
+
     if bing_key:
         try:
-            report["bing"] = collect_bing_data(bing_key, works, distributions, mappings)
-        except (PilotError, bing_webmaster_backlinks.BingWebmasterError) as exc:
-            report["bing"] = {"status": "error", "error": str(exc)}
+            report["bing"] = collect_bing_data(
+                bing_key, works, distributions, mappings
+            )
+        except bing_webmaster_backlinks.BingWebmasterError as exc:
+            report["bing"] = {"error": str(exc)}
             report["errors"].append({"provider": "Bing Webmaster", "error": str(exc)})
     else:
-        report["errors"].append({"provider": "Bing Webmaster", "error": "BING_WEBMASTER_API_KEY is not configured"})
-    citations = {}
+        report["errors"].append({
+            "provider": "Bing Webmaster",
+            "error": "BING_WEBMASTER_API_KEY is not configured",
+        })
+
+    if admin_key:
+        try:
+            report["brave_admin_usage"] = brave_admin_usage.fetch_monthly_usage(admin_key)
+        except brave_admin_usage.BraveAdminUsageError as exc:
+            report["brave_admin_usage_error"] = str(exc)
+
+    citation_map: dict[str, dict[str, Any]] = {}
     for answer in report["answers"]:
         for citation in answer.get("citations", []):
             url = citation.get("url")
-            if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+            if not isinstance(url, str):
                 continue
-            entry = citations.setdefault(url, {"url": url, "query_ids": [], "snippets": []})
+            entry = citation_map.setdefault(url, {"url": url, "query_ids": [], "snippets": []})
             if answer["id"] not in entry["query_ids"]:
                 entry["query_ids"].append(answer["id"])
-            if citation.get("snippet") and citation["snippet"] not in entry["snippets"]:
-                entry["snippets"].append(citation["snippet"])
-    report["unique_answer_citations"] = list(citations.values())
+            snippet = citation.get("snippet")
+            if snippet and snippet not in entry["snippets"]:
+                entry["snippets"].append(snippet)
+    report["unique_answer_citations"] = list(citation_map.values())
+
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "bing-answers-discovery.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (output_dir / "bing-answers-discovery.md").write_text(render_markdown(report), encoding="utf-8")
+    (output_dir / "bing-answers-discovery.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (output_dir / "bing-answers-discovery.md").write_text(
+        render_markdown(report), encoding="utf-8"
+    )
     return report
 
 
@@ -348,13 +346,20 @@ def main() -> int:
     args = parser.parse_args()
     try:
         report = run_pilot(Path(args.output_dir))
-    except (OSError, json.JSONDecodeError, PilotError) as exc:
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"Pilot failed: {exc}", file=sys.stderr)
         return 1
-    successful = sum(item.get("status") == "success" for item in report["answers"])
+    success = sum(item.get("status") == "success" for item in report["answers"])
     bing = report.get("bing") or {}
-    print(f"Answers: {successful}/{len(QUESTIONS)} successful; unique citations: {len(report.get('unique_answer_citations', []))}")
-    print(f"Bing: {bing.get('properties_visible', 0)} visible properties; {bing.get('query_stats_relevant_rows_count', 0)} relevant queries; {bing.get('inbound_links_count', 0)} inbound-link candidates")
+    print(
+        f"Answers: {success}/{len(QUESTIONS)} successful; "
+        f"{len(report.get('unique_answer_citations', []))} unique citations"
+    )
+    print(
+        f"Bing: {bing.get('properties_visible', 0)} visible properties; "
+        f"{bing.get('query_stats_relevant_rows_count', 0)} relevant queries; "
+        f"{bing.get('inbound_links_count', 0)} inbound-link candidates"
+    )
     print(f"Review report: {args.output_dir}")
     return 0 if not report["errors"] else 2
 
