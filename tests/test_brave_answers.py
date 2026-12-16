@@ -1,6 +1,6 @@
 import json
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 from urllib.error import HTTPError
 
 from scripts import run_brave_answers
@@ -97,7 +97,7 @@ class BraveAnswersTests(unittest.TestCase):
         response_one = FakeResponse([sse("First answer"), "data: [DONE]\n\n"])
         response_two = FakeResponse([sse("Second answer"), "data: [DONE]\n\n"])
         opener = Mock(side_effect=[response_one, response_two])
-        clock = Mock(side_effect=[0.0, 0.0, 0.2, 0.6])
+        clock = Mock(side_effect=[0.0, 0.2, 0.6])
         sleeper = Mock()
         report = run_brave_answers.run_answers(
             ["first", "second"], "answers-secret",
@@ -130,9 +130,9 @@ class BraveAnswersTests(unittest.TestCase):
         quota.read = lambda size=-1: json.dumps({
             "error": {"code": "QUOTA_LIMITED"}
         }).encode("utf-8")
-        with patch.object(run_brave_answers, "urlopen", side_effect=quota):
-            with self.assertRaises(run_brave_answers.BraveAnswersError) as raised:
-                run_brave_answers.request_answer("question", secret)
+        quota_opener = Mock(side_effect=quota)
+        with self.assertRaises(run_brave_answers.BraveAnswersError) as raised:
+            run_brave_answers.request_answer("question", secret, opener=quota_opener)
         self.assertIn("quota", str(raised.exception).lower())
         self.assertNotIn(secret, str(raised.exception))
 
