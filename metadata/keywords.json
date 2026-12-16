@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.13.5",
+  "registry_version": "2.13.6",
   "status": "canonical-approved",
-  "approved_on": "2026-12-16",
+  "approved_on": "2026-12-17",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
   "principles": [
     "Keywords are an ordered metadata grammar, not an unordered bag of tags.",
@@ -2079,10 +2079,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "brave-ai",
         "paths": [
-          "analyses/brave-ai.html"
+          "sources/pdf/brave-ai.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/brave-ai.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/brave-ai.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2176,10 +2176,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "chatgpt",
         "paths": [
-          "analyses/chatgpt.html"
+          "sources/pdf/chatgpt.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/chatgpt.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/chatgpt.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2273,10 +2273,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "deepseek",
         "paths": [
-          "analyses/deepseek.html"
+          "sources/pdf/deepseek.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/deepseek.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/deepseek.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2362,10 +2362,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "gemini-deep-research",
         "paths": [
-          "analyses/gemini-deep-research.html"
+          "sources/pdf/gemini-deep-research.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-deep-research.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/gemini-deep-research.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2425,10 +2425,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "gemini-pro-latest",
         "paths": [
-          "analyses/gemini-pro-latest.html"
+          "sources/pdf/gemini-pro-latest.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-pro-latest.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/gemini-pro-latest.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2600,10 +2600,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "lumo",
         "paths": [
-          "analyses/lumo.html"
+          "sources/pdf/lumo.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/lumo.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/lumo.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2697,10 +2697,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "mistral",
         "paths": [
-          "analyses/mistral.html"
+          "sources/pdf/mistral.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/mistral.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/mistral.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2783,10 +2783,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "qwen",
         "paths": [
-          "analyses/qwen.html"
+          "sources/pdf/qwen.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/qwen.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/qwen.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2880,10 +2880,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "grok",
         "paths": [
-          "analyses/grok.html"
+          "sources/pdf/grok.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/grok.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/grok.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2977,10 +2977,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "claude",
         "paths": [
-          "analyses/claude.html"
+          "sources/pdf/claude.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/claude.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/claude.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
