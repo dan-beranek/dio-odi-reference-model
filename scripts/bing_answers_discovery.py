@@ -54,7 +54,7 @@ def collect_answers(api_key: str) -> list[dict[str, Any]]:
     """Use the existing, tested Answers client and retain per-question errors."""
     results: list[dict[str, Any]] = []
     last_request_at = None
-    for item in QUESTIONS:
+    for index, item in enumerate(QUESTIONS):
         try:
             answer, last_request_at = run_brave_answers.request_answer(
                 item["question"],
@@ -73,6 +73,20 @@ def collect_answers(api_key: str) -> list[dict[str, Any]]:
             })
             # Preserve rate spacing if an answer request failed after reaching the API.
             last_request_at = time.monotonic()
+            failure = str(exc).casefold()
+            if any(marker in failure for marker in (
+                "http 400", "http 401", "http 403", "quota has been exhausted",
+                "spending or credit limit",
+            )):
+                for skipped in QUESTIONS[index + 1:]:
+                    results.append({
+                        "id": skipped["id"],
+                        "question": skipped["question"],
+                        "status": "not-attempted",
+                        "error": "Stopped after a preceding authentication, plan, or quota error.",
+                        "citations": [],
+                    })
+                break
     return results
 
 
