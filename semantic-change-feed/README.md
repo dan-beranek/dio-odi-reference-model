@@ -1,6 +1,6 @@
 # DIO/ODI Semantic Change Feed
 
-**Feed version:** 0.1.24  
+**Feed version:** 0.1.25  
 **Schema version:** 0.2.1  
 **Status:** Live append-only maintenance after archived Reference Model v0.9.0; no new Reference Model release  
 **Maintainer:** Daniel Beránek  
@@ -20,7 +20,7 @@ The Semantic Change Feed is a structured, reflexive artefact within this cycle. 
 
 ## Coverage
 
-Version 0.1.24 is the current live feed and covers:
+Version 0.1.25 is the current live feed and covers:
 
 - Every dated entry in the DIO/ODI Hub Changelog from **25 March through 25 October 2026**.
 - The appearance of a Google Search Knowledge Panel for Daniel Beránek on **21 September 2026** (SCF-2026-062), recorded as an externally visible structural outcome associated with DIO. Contemporaneous author announcements across Instagram, LinkedIn, Pinterest, X, Facebook, Tumblr, Mastodon, Bluesky, Witter, and Threads are treated as multiple records of one observation; Witter's 33-minute approval interval is identified as an author-reported elapsed time, not a Google processing timestamp. The public panel is not conflated with direct access to Google's internal Knowledge Graph record.
@@ -37,6 +37,7 @@ Version 0.1.24 is the current live feed and covers:
 - Synchronization of DIO Measurement Methodology v0.1.0 into ORKG on **13 December 2026** (SCF-2026-070): Paper R2003153, Contribution R2003155 and versioned Methodology resource R2003156 have been read back and verified. ORKG is a structured research-graph representation, not a second archival deposit or repository mirror; the Reference Model stores the Paper link under publication mappings, not concept mappings.
 - Synchronization of the additional DIO-MF v0.1.0 DOI identifiers into ORKG on **14 December 2026** (SCF-2026-071): Paper R2003153 now carries the canonical Zenodo DOI **10.5281/zenodo.25141904** together with Figshare **10.6084/m9.figshare.35308921** and ResearchGate **10.13140/RG.2.2.13999.37285**. The production read-back verified the native DOI list and corresponding DOI URL graph statements; Zenodo remains the canonical preprint/version DOI, and the additional identifiers do not create new publication versions.
 - Publication of DIO Measurement Methodology v0.1.1 as a revised PDF-only Zenodo preprint on **16 December 2026** (SCF-2026-072), DOI [10.5281/zenodo.25264409](https://doi.org/10.5281/zenodo.25264409). Zenodo remains the canonical scholarly preprint and version record; v0.1.0 remains available under DOI 10.5281/zenodo.25141904. The existing Figshare item **35308921** is retained and advanced to **version 2**, rather than recreated as a new item, with item DOI [10.6084/m9.figshare.35308921](https://doi.org/10.6084/m9.figshare.35308921). The ResearchGate publication page is a secondary distribution record for v0.1.1 and uses the canonical Zenodo DOI; no independent ResearchGate DOI is asserted. The revision adds standardized author affiliation and contact information, restores the complete approved 19-term keyword profile, and adds an explicit methodological disclosure on AI use. The methodological scope, metric specifications, mathematical formulations, and synthetic CMPA demonstration remain unchanged; no new empirical validation is claimed.
+- Correction to the Figshare identifier detail in **SCF-2026-072** was added on **16 December 2026** as **SCF-2026-073**. The unsuffixed DOI [10.6084/m9.figshare.35308921](https://doi.org/10.6084/m9.figshare.35308921) identifies the continuing item **35308921**; the version-specific DOI [10.6084/m9.figshare.35308921.v2](https://doi.org/10.6084/m9.figshare.35308921.v2) identifies its **version 2**, which carries DIO-MF v0.1.1. The direct v2 file URL remains [item 35308921, version 2, file 72626905](https://figshare.com/articles/preprint/From_Metric_Values_to_Configurations_A_Multi-Metric_Methodology_for_Observing_Digital_Identity_Representations_within_Digital_Identity_Optimization_DIO_/35308921/2?file=72626905). The correction is append-only and does not create another Figshare item or alter the publication.
 - Initial publication of the public **DIO to DIO** portfolio with ten author-led, model-specific reconstruction analyses, followed by a separate event recording the addition of the eleventh report (Claude Sonnet 5.5) on 7 November 2026.
 - Compound Changelog bullets split into separate records where they describe distinct conceptual, publication, distribution, mapping, or archival events.
 - The live Reference Vocabulary v0.2.2 metadata-only prefix-alignment update on 9 November 2026.
