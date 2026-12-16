@@ -182,8 +182,8 @@ def request_answer(
     if not isinstance(question, str) or not question.strip():
         raise BraveAnswersError("Question must be non-empty")
     country = country.strip().upper()
-    if not re.fullmatch(r"[A-Z]{2}", country):
-        raise BraveAnswersError("Country must be a two-letter ISO country code")
+    if country != "ALL" and not re.fullmatch(r"[A-Z]{2}", country):
+        raise BraveAnswersError("Country must be a two-letter ISO country code or ALL")
 
     now = clock()
     if last_request_at is not None:
