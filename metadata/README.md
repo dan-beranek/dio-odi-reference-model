@@ -263,3 +263,6 @@ The primary research object is the living professional ethnography at https://da
 SlideShare is represented as an archive and distribution surface. Individual records distinguish AI-assisted readings, model-generated conceptual notes, related exploratory material, and presentation layers for registered works. Uploader attribution, model attribution, source context, and the research role of each item are stored separately.
 
 The registry complements the Works and Distribution registries. It records research-process provenance and intermediate artefacts rather than treating every artefact as a separate canonical publication or vocabulary concept.
+
+
+The DIO to DIO surface profiles identify the eleven model-specific full-text HTML report pages published beside their corresponding PDF files under the portfolio's `/sources/pdf/` path. The earlier `/analyses/*.html` URLs remain navigation redirects and are not the canonical report-page identifiers. These HTML pages are derived web representations of the existing reports, not additional publication works.
