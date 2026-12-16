@@ -1,5 +1,5 @@
 {
-  "registry_version": "2.13.4",
+  "registry_version": "2.13.5",
   "status": "canonical-approved",
   "approved_on": "2026-12-16",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
@@ -2079,10 +2079,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "brave-ai",
         "paths": [
-          "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
+          "analyses/brave-ai.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/brave-ai.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2176,10 +2176,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "chatgpt",
         "paths": [
-          "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
+          "analyses/chatgpt.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/chatgpt.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2273,10 +2273,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "deepseek",
         "paths": [
-          "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
+          "analyses/deepseek.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/deepseek.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2362,10 +2362,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "gemini-deep-research",
         "paths": [
-          "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
+          "analyses/gemini-deep-research.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-deep-research.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2425,10 +2425,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "gemini-pro-latest",
         "paths": [
-          "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
+          "analyses/gemini-pro-latest.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-pro-latest.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2600,10 +2600,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "lumo",
         "paths": [
-          "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
+          "analyses/lumo.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/lumo.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2697,10 +2697,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "mistral",
         "paths": [
-          "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
+          "analyses/mistral.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/mistral.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2783,10 +2783,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "qwen",
         "paths": [
-          "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
+          "analyses/qwen.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/qwen.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2880,10 +2880,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "grok",
         "paths": [
-          "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
+          "analyses/grok.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/grok.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2977,10 +2977,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "claude",
         "paths": [
-          "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
+          "analyses/claude.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
+          "https://dan-beranek.github.io/dio-to-dio/analyses/claude.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
