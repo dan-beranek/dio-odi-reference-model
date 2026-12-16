@@ -1,0 +1,64 @@
+name: Brave Answers manual research
+
+on:
+  workflow_dispatch:
+    inputs:
+      questions:
+        description: "One research question per line (maximum five; run only when needed)"
+        required: true
+        default: "Find independently published third-party sources that explicitly reference or discuss Digital Identity Optimization (DIO) or Ontology of Digital Identity (ODI). Distinguish direct references from generic acronym matches and report source URLs with evidence."
+        type: string
+      country:
+        description: "Two-letter country code for Brave's grounded web search"
+        required: true
+        default: "CZ"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brave-answers-manual-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    name: Run bounded Brave Answers research
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out canonical DIO/ODI repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test Answers parsing and rate-limit handling
+        run: python -m unittest discover -s tests -p "test_brave_answers.py" -v
+
+      - name: Run manual Brave Answers research
+        env:
+          BRAVE_ANSWERS_API_KEY: ${{ secrets.BRAVE_ANSWERS_API_KEY }}
+          ANSWERS_QUESTIONS: ${{ inputs.questions }}
+          ANSWERS_COUNTRY: ${{ inputs.country }}
+        run: |
+          python scripts/run_brave_answers.py \
+            --country "$ANSWERS_COUNTRY" \
+            --output-dir brave-answers-output
+
+      - name: Upload Answers research report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brave-answers-research-${{ github.run_id }}
+          path: brave-answers-output/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Add report to workflow summary
+        if: always() && hashFiles('brave-answers-output/brave-answers-research.md') != ''
+        run: cat brave-answers-output/brave-answers-research.md >> "$GITHUB_STEP_SUMMARY"
