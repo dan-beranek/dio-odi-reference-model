@@ -265,4 +265,4 @@ SlideShare is represented as an archive and distribution surface. Individual rec
 The registry complements the Works and Distribution registries. It records research-process provenance and intermediate artefacts rather than treating every artefact as a separate canonical publication or vocabulary concept.
 
 
-The DIO to DIO surface profiles identify the eleven model-specific full-text HTML report pages published beside their corresponding PDF files under the portfolio's `/sources/pdf/` path. The earlier `/analyses/*.html` URLs remain navigation redirects and are not the canonical report-page identifiers. These HTML pages are derived web representations of the existing reports, not additional publication works.
+The DIO to DIO surface profiles identify the canonical HTML page for each portfolio report. The Leo AI report is currently the pilot full-text scholarly HTML page, published beside its unchanged PDF under `/sources/pdf/`. The remaining reports continue to use their existing `/analyses/*.html` pages pending evaluation of the pilot. The HTML representation is a derived web representation of an existing report, not an additional publication work.
