@@ -7,6 +7,7 @@
 <https://vocab.danielberanek.cz/mappings/commit-boundary-policy/> rdfs:seeAlso <https://vocab.danielberanek.cz/external-reception/>,
         <https://vocab.danielberanek.cz/external-reception/#aichronos-commit-boundary-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
+        <https://vocab.danielberanek.cz/external-reception/#alphaxiv-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#cho-commit-boundary-analysis>,
         <https://vocab.danielberanek.cz/external-reception/#dblp-arxiv-commit-boundary-bibliographic-record>,
@@ -275,6 +276,7 @@
         <https://vocab.danielberanek.cz/external-reception/#aidb-commit-boundary-japanese-profile>,
         <https://vocab.danielberanek.cz/external-reception/#aipowered-dio-odi-mcp-directory-listing>,
         <https://vocab.danielberanek.cz/external-reception/#aitn-dio-odi-mcp-directory-listing>,
+        <https://vocab.danielberanek.cz/external-reception/#alphaxiv-commit-boundary-paper-profile>,
         <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary>,
         <https://vocab.danielberanek.cz/external-reception/#bartoc-dio-odi-vocabulary>,
         <https://vocab.danielberanek.cz/external-reception/#bioregistry-dio-odi-prefix>,
@@ -337,6 +339,13 @@
     schema:genre "ai-summary" ;
     schema:name "Constraining the Commit Boundary — AIDB paper profile"@en ;
     schema:url <https://ai-data-base.com/paper/2610-37407> .
+
+<https://vocab.danielberanek.cz/external-reception/#alphaxiv-commit-boundary-paper-profile> a schema:CreativeWork ;
+    schema:about <https://arxiv.org/abs/2610.37407> ;
+    schema:description "AlphaXiv provides a directly addressable page for arXiv:2610.37407, matching the paper title and author and exposing a platform-generated AI Overview. This documents a platform profile and generated secondary representation, not independent scholarly assessment, endorsement, adoption, or a confirmed citation."@en ;
+    schema:genre "ai-summary" ;
+    schema:name "Constraining the Commit Boundary — AlphaXiv paper profile and AI Overview"@en ;
+    schema:url <https://www.alphaxiv.org/abs/2610.37407> .
 
 <https://vocab.danielberanek.cz/external-reception/#arxivdaily-commit-boundary-ai-summary> a schema:CreativeWork ;
     cito:cites <https://arxiv.org/abs/2610.37407> ;
