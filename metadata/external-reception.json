@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.25",
+  "registry_version": "0.1.26",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-15",
+  "generated_on": "2026-12-16",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, scholarly catalogue records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception and discovery visibility without modifying the canonical Reference Vocabulary; canonical bibliographic metadata for research products is maintained separately.",
   "maintainer": {
@@ -2569,6 +2569,41 @@
       "provenance": {
         "basis": "The public VerifyMCP endpoint record and its displayed check summary were retrieved and reviewed on 15 December 2026. The page identifies the endpoint, score, last scan date, last-reached date and number/scope of checks.",
         "review_date": "2026-12-15",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "alphaxiv-commit-boundary-paper-profile",
+      "title": "Constraining the Commit Boundary — AlphaXiv paper profile and AI Overview",
+      "url": "https://www.alphaxiv.org/abs/2610.37407",
+      "platform": "AlphaXiv",
+      "category": "ai-summary",
+      "content_kind": "platform-generated-paper-profile-and-ai-overview",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexed-and-summarized-as-arxiv-paper",
+      "citation_status": "Author-reported AlphaXiv profile counters: 2 citations and H-index 1; citing records are not exposed or identified, so no independent citation is confirmed.",
+      "content_origin": "platform-generated",
+      "authors": [
+        {
+          "name": "AlphaXiv",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "partially-reviewed",
+      "summary": "AlphaXiv provides a directly addressable page for arXiv:2610.37407, matching the paper title and author and exposing a platform-generated AI Overview. This documents a platform profile and generated secondary representation, not independent scholarly assessment, endorsement, adoption, or a confirmed citation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "arXiv:2610.37407 (v2)",
+        "submitted_on": "2026-11-05",
+        "language": "en"
+      },
+      "notes": "The author reports that the AlphaXiv researcher profile displays 2 citations and H-index 1; the counters are not clickable. The H-index is a separate metric, not an additional citation. The underlying citing works and their relationship to the DIO/ODI corpus remain unidentified. The paper's own bibliography includes earlier DIO/ODI works by the same author; those are outgoing references and do not establish that AlphaXiv counts them as incoming profile citations.",
+      "provenance": {
+        "basis": "The public AlphaXiv paper page was retrieved through web search on 2026-12-16; the indexed content exposes the exact title, Daniel Beránek as author, arXiv identifier 2610.37407, submission date 5 November 2026, and an AI Overview. The profile-level counters (2 citations and H-index 1) are an author-reported frontend observation because the counters are not clickable and the individual citing records were not available for inspection. No citation identity or external/within-corpus classification is inferred from those counters.",
+        "review_date": "2026-12-16",
         "reviewed_by": "author-assisted-curation"
       }
     }
