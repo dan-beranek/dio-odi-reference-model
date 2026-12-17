@@ -576,6 +576,48 @@ def check_metadata() -> dict[str, int | str]:
     candidate_registry["publication_mappings"] = [candidate_mapping]
     validate_json_schema(instance=candidate_registry, schema=orkg_registry_schema)
 
+    invalid_candidate_registry = dict(orkg_registry)
+    invalid_candidate_mapping = dict(orkg_publications[0])
+    invalid_candidate_mapping["status"] = "candidate"
+    invalid_candidate_mapping["verified_at"] = "2026-12-17"
+    invalid_candidate_registry["publication_mappings"] = [invalid_candidate_mapping]
+    try:
+        validate_json_schema(instance=invalid_candidate_registry, schema=orkg_registry_schema)
+    except ValidationError:
+        pass
+    else:
+        raise AssertionError(
+            "ORKG publication mapping schema accepted a candidate with verified_at"
+        )
+
+    for publication in orkg_publications:
+        history = publication.get("version_history", [])
+        versions = [entry.get("version") for entry in history]
+        version_dois = [entry.get("version_doi") for entry in history]
+        require(
+            len(versions) == len(set(versions)) and all(versions),
+            f"ORKG publication version history has duplicate or empty versions: {publication.get('publication_key')}",
+        )
+        require(
+            len(version_dois) == len(set(version_dois)) and all(version_dois),
+            f"ORKG publication version history has duplicate or empty DOIs: {publication.get('publication_key')}",
+        )
+        if publication.get("version_doi"):
+            require(
+                publication.get("doi") == publication["version_doi"],
+                f"ORKG publication DOI must identify the mapped version: {publication.get('publication_key')}",
+            )
+            if history:
+                require(
+                    publication["version_doi"] in version_dois,
+                    f"ORKG publication current version DOI is absent from version_history: {publication.get('publication_key')}",
+                )
+        if publication.get("status") == "candidate":
+            require(
+                "verified_at" not in publication,
+                f"ORKG publication candidate must not carry verified_at: {publication.get('publication_key')}",
+            )
+
     invalid_verified_registry = dict(orkg_registry)
     invalid_verified_mapping = dict(orkg_publications[0])
     invalid_verified_mapping["status"] = "verified"
