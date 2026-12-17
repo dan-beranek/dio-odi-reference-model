@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.2",
+  "registry_version": "0.4.3",
   "vocabulary": {
     "version": "0.2.2",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -10,7 +10,7 @@
   "orkg": {
     "base_uri": "https://orkg.org/resource/"
   },
-  "last_reviewed": "2026-12-15",
+  "last_reviewed": "2026-12-17",
   "concept_mappings": [
     {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIO",
@@ -478,12 +478,28 @@
     {
       "publication_key": "crisis-entity-resolution-paper",
       "title": "The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions",
-      "doi": "10.5281/zenodo.22257503",
+      "doi": "10.5281/zenodo.22416026",
       "orkg_resource_id": "R2000463",
       "orkg_resource_uri": "https://orkg.org/resource/R2000463",
       "status": "verified",
-      "verified_at": "2026-12-09",
-      "resource_type": "Paper"
+      "verified_at": "2026-12-17",
+      "resource_type": "Paper",
+      "concept_doi": "10.5281/zenodo.22257503",
+      "version_doi": "10.5281/zenodo.22416026",
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "version_doi": "10.5281/zenodo.22257504",
+          "publication_date": "2026-09-02",
+          "url": "https://zenodo.org/records/22257504"
+        },
+        {
+          "version": "1.1.0",
+          "version_doi": "10.5281/zenodo.22416026",
+          "url": "https://doi.org/10.5281/zenodo.22416026"
+        }
+      ],
+      "notes": "Live ORKG Paper metadata for R2000463 contains the all-version DOI 10.5281/zenodo.22257503 and version DOI identifiers 10.5281/zenodo.22257504 and 10.5281/zenodo.22416026. Zenodo record 22257504 is Version 1.0.0 (published 2026-09-02). Reference Model record 23643845 cites 22416026 as Version 1.1.0. The mapping points to the latest version represented in the live Paper identifiers; the full version history is retained here."
     },
     {
       "publication_key": "mvdio-preprint",
@@ -505,7 +521,37 @@
       "verified_at": "2026-12-15",
       "resource_type": "Paper",
       "concept_doi": "10.5281/zenodo.25141903",
-      "version_doi": "10.5281/zenodo.25141904"
+      "version_doi": "10.5281/zenodo.25141904",
+      "version_history": [
+        {
+          "version": "0.1.0",
+          "version_doi": "10.5281/zenodo.25141904",
+          "url": "https://zenodo.org/records/25141904"
+        }
+      ]
+    },
+    {
+      "publication_key": "reconstruction-failures-taxonomic-note",
+      "title": "From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable Digital Identity Optimization (DIO)",
+      "doi": "10.5281/zenodo.23269323",
+      "orkg_resource_id": "R2000524",
+      "orkg_resource_uri": "https://orkg.org/resource/R2000524",
+      "status": "verified",
+      "verified_at": "2026-12-17",
+      "resource_type": "Paper",
+      "concept_doi": "10.5281/zenodo.23269323",
+      "version_doi": "10.5281/zenodo.23269323",
+      "notes": "Live preflight verified the exact title on Paper R2000524 and the Paper metadata endpoint lists 10.5281/zenodo.23269323 as an identifier. This publication mapping is distinct from taxonomy_mappings, where the same DOI separately records provenance for the Reconstruction Failures taxonomy."
+    },
+    {
+      "publication_key": "constraining-commit-boundary-zenodo-record",
+      "title": "Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution",
+      "doi": "10.5281/zenodo.23580733",
+      "orkg_resource_id": "R2001008",
+      "orkg_resource_uri": "https://orkg.org/resource/R2001008",
+      "status": "candidate",
+      "resource_type": "Paper",
+      "notes": "Candidate only. The Zenodo record title matches ORKG Paper R2001008, but live ORKG Paper metadata currently lists only arXiv DOI 10.48550/arXiv.2610.37407. Zenodo record 23580733 lists SSRN 10.2139/ssrn.7659038, ResearchGate 10.13140/RG.2.2.36724.72320 and Figshare 10.6084/m9.figshare.34751127 as 'Is identical to'; it cites the arXiv DOI rather than identifying it as an identical manifestation. Do not promote this candidate until an explicit work/version relationship is independently established."
     }
   ],
   "relation_mappings": [
