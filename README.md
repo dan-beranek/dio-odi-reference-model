@@ -27,6 +27,12 @@ The [Semantic Change Feed](https://vocab.danielberanek.cz/semantic-change-feed/)
 
 The live Reference Vocabulary is v0.2.2. The current archived Reference Model package is v0.9.0 (https://doi.org/10.5281/zenodo.24085589); its predecessor is v0.8.0 (https://doi.org/10.5281/zenodo.24056601).
 
+## Project website identity and H1 guidance
+
+For maintainers of project, product, research, and application landing pages, see the [Project Landing-Page Identity and H1 Guidance](docs/project-landing-page-identity-and-h1-guidance.md). It treats the presence of a recognisable focal identity in the primary H1 as an editorial principle, not as a rule that the H1 must exactly equal an entity name. It separates deterministic source-to-output validation from semantic review and explicitly avoids imposing the homepage convention on child resources or individual reports.
+
+This is operational implementation guidance for project websites. It does not modify the canonical Reference Vocabulary, introduce a new ontology axiom, or make every site's metadata fields interchangeable.
+
 ## External research-graph integration
 
 The [ORKG integration registry](integrations/orkg/README.md) maintains reviewed mappings between canonical DIO/ODI concept URIs and ORKG resources. The registry separates concept mappings from publication-resource mappings and records verification status and provenance. The Reference Vocabulary remains authoritative for concept identity; ORKG remains authoritative for ORKG resource identifiers and research-graph statements. New concepts discovered through ORKG work return to the Reference Vocabulary only after semantic review.
