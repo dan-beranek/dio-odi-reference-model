@@ -539,8 +539,6 @@
       "status": "verified",
       "verified_at": "2026-12-17",
       "resource_type": "Paper",
-      "concept_doi": "10.5281/zenodo.23269323",
-      "version_doi": "10.5281/zenodo.23269323",
       "notes": "Live preflight verified the exact title on Paper R2000524 and the Paper metadata endpoint lists 10.5281/zenodo.23269323 as an identifier. This publication mapping is distinct from taxonomy_mappings, where the same DOI separately records provenance for the Reconstruction Failures taxonomy."
     },
     {
