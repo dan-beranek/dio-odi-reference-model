@@ -244,7 +244,7 @@
               },
               "version_doi": {
                 "type": "string",
-                "pattern": "^10\\\\.\\\\d{4,9}/\\\\S+$"
+                "pattern": "^10\\.\\d{4,9}/\\S+$"
               },
               "publication_date": {
                 "type": "string",
@@ -277,6 +277,25 @@
             "required": [
               "verified_at"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "candidate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "verified_at"
+              ]
+            }
           }
         }
       ]
