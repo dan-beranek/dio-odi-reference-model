@@ -226,6 +226,39 @@
           "type": "string",
           "pattern": "^10\\.\\d{4,9}/\\S+$",
           "description": "Optional DOI identifying the exact archived version represented by this ORKG publication mapping."
+        },
+        "version_history": {
+          "type": "array",
+          "description": "Version-specific DOI history for a versioned scholarly work; the DOI field and version_doi identify the mapped version, while concept_doi identifies the work across versions.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "version_doi"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version_doi": {
+                "type": "string",
+                "pattern": "^10\\\\.\\\\d{4,9}/\\\\S+$"
+              },
+              "publication_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
         }
       },
       "allOf": [
