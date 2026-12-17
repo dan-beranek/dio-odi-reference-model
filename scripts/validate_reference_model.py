@@ -19,6 +19,7 @@ from urllib.parse import unquote, urlparse
 
 import yaml
 from jsonschema import validate as validate_json_schema
+from jsonschema.exceptions import ValidationError
 from rdflib import Graph, Namespace, RDF, URIRef
 from rdflib.namespace import DCAT, DCTERMS, RDFS, SKOS
 
@@ -561,6 +562,34 @@ def check_metadata() -> dict[str, int | str]:
     validate_json_schema(instance=research_genealogy, schema=research_genealogy_schema)
     metadata_projection = load_json("metadata.json")
 
+    orkg_registry = load_json("integrations/orkg/concept-mapping.json")
+    orkg_registry_schema = load_json("integrations/orkg/concept-mapping.schema.json")
+    validate_json_schema(instance=orkg_registry, schema=orkg_registry_schema)
+    orkg_publications = orkg_registry.get("publication_mappings", [])
+    require(bool(orkg_publications), "ORKG mapping registry has no publication mappings")
+    # Exercise the status-dependent rule explicitly: an unverified candidate may
+    # omit verified_at, while a verified publication must carry it.
+    candidate_registry = dict(orkg_registry)
+    candidate_mapping = dict(orkg_publications[0])
+    candidate_mapping["status"] = "candidate"
+    candidate_mapping.pop("verified_at", None)
+    candidate_registry["publication_mappings"] = [candidate_mapping]
+    validate_json_schema(instance=candidate_registry, schema=orkg_registry_schema)
+
+    invalid_verified_registry = dict(orkg_registry)
+    invalid_verified_mapping = dict(orkg_publications[0])
+    invalid_verified_mapping["status"] = "verified"
+    invalid_verified_mapping.pop("verified_at", None)
+    invalid_verified_registry["publication_mappings"] = [invalid_verified_mapping]
+    try:
+        validate_json_schema(instance=invalid_verified_registry, schema=orkg_registry_schema)
+    except ValidationError:
+        pass
+    else:
+        raise AssertionError(
+            "ORKG publication mapping schema accepted a verified record without verified_at"
+        )
+
     citation = yaml.safe_load(read_text("CITATION.cff"))
     require(zenodo.get("version") == citation.get("version"), ".zenodo.json and CITATION.cff versions do not match")
     require(zenodo.get("license") == "cc-by-4.0", "Zenodo projection must preserve CC BY 4.0")
@@ -1085,6 +1114,9 @@ def check_metadata() -> dict[str, int | str]:
         "commit_boundary_keywords": len(paper_profile),
         "works_registry": works["registry_version"],
         "references_registry": references.get("registry_version", "n/a"),
+        "orkg_mapping_registry": orkg_registry["registry_version"],
+        "orkg_concept_mappings": len(orkg_registry.get("concept_mappings", [])),
+        "orkg_publication_mappings": len(orkg_publications),
         "relations_registry": relations.get("registry_version", "n/a"),
         "distributions_registry": distributions["registry_version"],
         "application_mappings_registry": application_mappings["registry_version"],
