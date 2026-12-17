@@ -5,11 +5,11 @@
       "groups": {
         "identity": {
           "inventory_size": 5,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+          "last_successful_run": "2026-12-17T14:25:55.965444Z"
         },
         "author-identifier": {
           "inventory_size": 1,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+          "last_successful_run": "2026-12-17T14:25:55.965444Z"
         },
         "concept-anchor": {
           "inventory_size": 1,
@@ -25,8 +25,8 @@
         },
         "reference-url-discovery": {
           "inventory_size": 23,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z",
-          "cursor": 5
+          "last_successful_run": "2026-12-17T14:25:55.965444Z",
+          "cursor": 10
         },
         "mcp-directory-discovery": {
           "inventory_size": 7,
@@ -57,10 +57,15 @@
         "mcp-server-repository",
         "mcp-server-slug",
         "reference-url-1",
+        "reference-url-10",
         "reference-url-2",
         "reference-url-3",
         "reference-url-4",
         "reference-url-5",
+        "reference-url-6",
+        "reference-url-7",
+        "reference-url-8",
+        "reference-url-9",
         "work-doi-1",
         "work-doi-2",
         "work-doi-3",
