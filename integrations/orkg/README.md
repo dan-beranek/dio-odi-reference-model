@@ -35,6 +35,13 @@ Publication resources are recorded separately from concept mappings. A paper res
 
 Each publication mapping records a stable `publication_key`, exact title, DOI identifier, the ORKG Paper resource ID and URI, a verification status, and the ORKG resource type. `verified_at` is optional for `candidate` records and required for `verified` records; a candidate must not carry a verification date that implies a successful read-back. The legacy `doi` field is retained for compatibility and identifies the exact version represented by the mapped Paper when a version-specific DOI is available. `concept_doi` identifies the work across versions, while `version_doi` identifies the exact archived version. `version_history` retains the version number and version DOI for each confirmed or source-verified release, optionally with its publication date and landing-page URL. The current Crisis of Entity Resolution mapping records concept DOI `10.5281/zenodo.22257503`, version DOI `10.5281/zenodo.22416026` (v1.1.0), and its earlier v1.0.0 DOI `10.5281/zenodo.22257504`. The DIO-MF mapping records concept DOI `10.5281/zenodo.25141903` and version DOI `10.5281/zenodo.25141904`. A publication mapping becomes `verified` only after the Paper and its identifying metadata have been read back from ORKG; title-only or citation-only matches remain candidates. A source publication may simultaneously be provenance for a taxonomy, but the publication mapping and taxonomy provenance entry are separate relationships. Related ORKG Contribution and methodology nodes remain distinct from Paper and DIO/ODI concept mappings unless a separate vocabulary concept decision warrants that step.
 
+Lexical annotation mappings are recorded in `annotation_mappings`. The registry distinguishes:
+- `semantic_correspondence`: an ORKG predicate has a reviewed, compatible meaning but a different identifier. This is not a formal property-equivalence assertion.
+- `exact_uri_identity`: ORKG uses the exact same predicate URI as the source vocabulary. The identity follows from the shared URI; it does not mint an `owl:equivalentProperty` axiom.
+
+A `candidate` annotation mapping may record the source and target URI and intended label without an ORKG predicate ID. It must not include `verified_at`. An ID and verification date are required only after the predicate has been imported or resolved in ORKG and read back with its exact URI. English SKOS lexical values are projected as `xsd:string` Literals because the current ORKG Literal model does not preserve the source `@en` language tag.
+
+
 ## Bidirectional workflow
 
 ### Vocabulary → ORKG
