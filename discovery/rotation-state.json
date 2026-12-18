@@ -34,8 +34,8 @@
         },
         "work-identifier": {
           "inventory_size": 35,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z",
-          "cursor": 8
+          "last_successful_run": "2026-12-18T13:56:37.348005Z",
+          "cursor": 16
         }
       },
       "seen_query_ids": [
@@ -66,7 +66,14 @@
         "reference-url-7",
         "reference-url-8",
         "reference-url-9",
+        "work-arxiv-1",
         "work-doi-1",
+        "work-doi-10",
+        "work-doi-11",
+        "work-doi-12",
+        "work-doi-13",
+        "work-doi-14",
+        "work-doi-15",
         "work-doi-2",
         "work-doi-3",
         "work-doi-4",
@@ -74,6 +81,7 @@
         "work-doi-6",
         "work-doi-7",
         "work-doi-8",
+        "work-doi-9",
         "work-title-1",
         "work-title-10",
         "work-title-11",
