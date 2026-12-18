@@ -589,7 +589,6 @@
       "required": [
         "source_property_uri",
         "source_property_label",
-        "orkg_predicate_id",
         "orkg_predicate_label",
         "mapping_relation",
         "formal_property_equivalence",
@@ -597,7 +596,6 @@
         "object_kind",
         "object_datatype",
         "status",
-        "verified_at",
         "evidence",
         "language_policy",
         "notes"
@@ -620,7 +618,10 @@
           "minLength": 1
         },
         "mapping_relation": {
-          "const": "semantic_correspondence"
+          "enum": [
+            "semantic_correspondence",
+            "exact_uri_identity"
+          ]
         },
         "formal_property_equivalence": {
           "const": false
@@ -703,6 +704,10 @@
         "notes": {
           "type": "string",
           "minLength": 1
+        },
+        "orkg_predicate_uri": {
+          "type": "string",
+          "format": "uri"
         }
       },
       "allOf": [
@@ -719,7 +724,53 @@
           },
           "then": {
             "required": [
-              "verified_at"
+              "verified_at",
+              "orkg_predicate_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "candidate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "verified_at"
+                  ]
+                },
+                {
+                  "required": [
+                    "orkg_predicate_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapping_relation": {
+                "const": "exact_uri_identity"
+              }
+            },
+            "required": [
+              "mapping_relation"
+            ]
+          },
+          "then": {
+            "required": [
+              "orkg_predicate_uri"
             ]
           }
         }
