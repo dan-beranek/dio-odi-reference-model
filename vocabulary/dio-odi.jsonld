@@ -25,13 +25,13 @@
         "@language": "en"
       },
       "dcterms:modified": {
-        "@value": "2026-11-09",
+        "@value": "2026-12-18",
         "@type": "xsd:date"
       },
       "skos:hasTopConcept": {
         "@id": "dio-odi:ReconstructionFailureMode"
       },
-      "owl:versionInfo": "0.2.2",
+      "owl:versionInfo": "0.2.3",
       "dcterms:title": {
         "@value": "DIO/ODI Reference Vocabulary",
         "@language": "en"
@@ -218,15 +218,11 @@
         "@id": "dio-odi:ReferenceVocabulary"
       },
       "skos:prefLabel": {
-        "@value": "K6 Semantic Connectome",
-        "@language": "en"
-      },
-      "skos:altLabel": {
         "@value": "Semantic Connectome",
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "A finer-grained candidate model of digital identity comprising six analytically distinguishable dimensions within a single semantic field.",
+        "@value": "A model of digital identity comprising six analytically distinguishable dimensions within a single semantic field.",
         "@language": "en"
       },
       "skos:related": [
@@ -264,7 +260,11 @@
         {
           "@id": "dio-odi:ReconstructionDimension"
         }
-      ]
+      ],
+      "skos:historyNote": {
+        "@value": "The former editorial designation “K6 Semantic Connectome” is retained only as historical context. “Semantic Connectome” is the current preferred name; the former designation is not an alternative label.",
+        "@language": "en"
+      }
     },
     {
       "@id": "dio-odi:EntityDimension",
