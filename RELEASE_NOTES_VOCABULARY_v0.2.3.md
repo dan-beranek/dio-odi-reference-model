@@ -16,7 +16,7 @@ Version 0.2.3 establishes **Semantic Connectome** as the preferred public design
 - Records the former designation in `skos:historyNote`, without promoting it as a searchable synonym.
 - Removes the obsolete “candidate model” wording from the concept definition.
 - Preserves the existing concept URI, six dimension concepts, `hasPart` structure, related-concept links, and source provenance.
-- Updates the ORKG mapping registry to the canonical label and marks the K6 mapping as `candidate` until the live ORKG Resource label is separately updated and verified.
+- Updates the ORKG mapping registry to the canonical label and records the K6 mapping as `verified` after the separately approved live ORKG label update and successful read-back verification (api-integr-runner workflow run `50201367759`).
 - Synchronizes Turtle, JSON-LD, DCAT metadata, the public vocabulary page, and release metadata.
 
 ## Identifier and ORKG boundary
@@ -25,7 +25,7 @@ The stable concept URI remains:
 
 `https://vocab.danielberanek.cz/dio-odi/#K6`
 
-The local identifier is retained for referential continuity; it is not the public concept label. The corresponding ORKG Resource is `R2000486`. Its existing label is not changed by this vocabulary release. A separate, explicitly approved ORKG update and read-back verification are required before the mapping can return to `verified`.
+The local identifier is retained for referential continuity; it is not the public concept label. The corresponding ORKG Resource is `R2000486`. Its label was separately updated from `K6 Semantic Connectome` to `Semantic Connectome` after explicit approval. The production workflow read the resource back and verified the new label together with preservation of its canonical URI and identity/metadata fields. The mapping is therefore recorded as `verified` (`verified_at: 2026-12-18`).
 
 ## Preservation statement
 
