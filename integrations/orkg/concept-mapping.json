@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.5",
+  "registry_version": "0.4.6",
   "vocabulary": {
     "version": "0.2.3",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -723,6 +723,76 @@
         "constraint": "DIO/ODI annotations are maintained and projected in English only; the canonical concept URI and Reference Vocabulary remain authoritative."
       },
       "notes": "This is an operational semantic correspondence, not an assertion of formal owl:equivalentProperty between the predicates. It applies only to alternative lexical labels, including abbreviations and shortened forms. It does not map skos:scopeNote or skos:historyNote. The former designation 'K6 Semantic Connectome' remains historical context only and must not be added as an altLabel; the three current candidates are DIO, ODI, and MVDIO."
+    },
+    {
+      "source_property_uri": "http://www.w3.org/2004/02/skos/core#scopeNote",
+      "source_property_label": "scope note",
+      "orkg_predicate_uri": "http://www.w3.org/2004/02/skos/core#scopeNote",
+      "orkg_predicate_label": "scope note",
+      "mapping_relation": "exact_uri_identity",
+      "formal_property_equivalence": false,
+      "direction": "resource-to-literal",
+      "object_kind": "literal",
+      "object_datatype": "xsd:string",
+      "status": "candidate",
+      "evidence": [
+        {
+          "evidence_type": "source_vocabulary_semantics",
+          "source_url": "https://www.w3.org/TR/skos-reference/#notes",
+          "finding": "SKOS defines scopeNote as a distinct concept note property used to clarify the intended meaning or scope of a concept."
+        },
+        {
+          "evidence_type": "live_exact_uri_lookup",
+          "source_url": "https://github.com/dan-beranek/api-integr-runner/actions/runs/50211378957",
+          "finding": "The live ORKG predicate lookup used the documented exact `uri` filter and returned an empty collection; the separate read-only audit independently confirmed zero matches. The predicate is therefore recorded as a candidate and must be imported/read back before this mapping can become verified."
+        },
+        {
+          "evidence_type": "independent_exact_uri_audit",
+          "source_url": "https://github.com/dan-beranek/api-integr-runner/actions/runs/50211859707",
+          "finding": "The focused read-only audit queried the exact URI and returned 0 matching ORKG predicates. No production writes were performed."
+        }
+      ],
+      "language_policy": {
+        "source": "Preserve the English language tag in the canonical SKOS source as @en.",
+        "projection": "Project the English lexical value to an ORKG xsd:string Literal. The language tag is not represented in the current ORKG Literal model.",
+        "constraint": "DIO/ODI annotations are maintained and projected in English only; the canonical concept URI and Reference Vocabulary remain authoritative."
+      },
+      "notes": "Candidate mapping by exact URI identity: the intended ORKG predicate must carry this exact SKOS URI. This is identity of the same URI, not an owl:equivalentProperty axiom. No substitute such as generic Scope, Description or Has definition is permitted. Import and read-back verification are pending; this candidate does not authorize production writes."
+    },
+    {
+      "source_property_uri": "http://www.w3.org/2004/02/skos/core#historyNote",
+      "source_property_label": "history note",
+      "orkg_predicate_uri": "http://www.w3.org/2004/02/skos/core#historyNote",
+      "orkg_predicate_label": "history note",
+      "mapping_relation": "exact_uri_identity",
+      "formal_property_equivalence": false,
+      "direction": "resource-to-literal",
+      "object_kind": "literal",
+      "object_datatype": "xsd:string",
+      "status": "candidate",
+      "evidence": [
+        {
+          "evidence_type": "source_vocabulary_semantics",
+          "source_url": "https://www.w3.org/TR/skos-reference/#notes",
+          "finding": "SKOS defines historyNote as a distinct concept note property for significant changes in the meaning, form or state of a concept."
+        },
+        {
+          "evidence_type": "live_exact_uri_lookup",
+          "source_url": "https://github.com/dan-beranek/api-integr-runner/actions/runs/50211378957",
+          "finding": "The live ORKG predicate lookup used the documented exact `uri` filter and returned an empty collection; the separate read-only audit independently confirmed zero matches. The predicate is therefore recorded as a candidate and must be imported/read back before this mapping can become verified."
+        },
+        {
+          "evidence_type": "independent_exact_uri_audit",
+          "source_url": "https://github.com/dan-beranek/api-integr-runner/actions/runs/50211859707",
+          "finding": "The focused read-only audit queried the exact URI and returned 0 matching ORKG predicates. No production writes were performed."
+        }
+      ],
+      "language_policy": {
+        "source": "Preserve the English language tag in the canonical SKOS source as @en.",
+        "projection": "Project the English lexical value to an ORKG xsd:string Literal. The language tag is not represented in the current ORKG Literal model.",
+        "constraint": "DIO/ODI annotations are maintained and projected in English only; the canonical concept URI and Reference Vocabulary remain authoritative."
+      },
+      "notes": "Candidate mapping by exact URI identity: the intended ORKG predicate must carry this exact SKOS URI. This is identity of the same URI, not an owl:equivalentProperty axiom. No substitute such as generic Scope, Description or Has definition is permitted. Import and read-back verification are pending; this candidate does not authorize production writes."
     }
   ]
 }
