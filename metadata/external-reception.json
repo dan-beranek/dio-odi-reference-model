@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.26",
+  "registry_version": "0.1.27",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-16",
+  "generated_on": "2026-12-18",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, scholarly catalogue records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception and discovery visibility without modifying the canonical Reference Vocabulary; canonical bibliographic metadata for research products is maintained separately.",
   "maintainer": {
@@ -54,7 +54,7 @@
       "title": "DIO/ODI Reference Vocabulary (SKOS ConceptScheme)",
       "url": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
       "homepage": "https://vocab.danielberanek.cz/dio-odi/",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "parent_work_id": "reference-model",
       "parent_work_doi": "https://doi.org/10.5281/zenodo.23272897",
       "note": "A canonical component of the DIO/ODI Reference Model, not a separately archived work with its own version-specific DOI."
