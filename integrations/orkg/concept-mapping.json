@@ -1,8 +1,8 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.3",
+  "registry_version": "0.4.4",
   "vocabulary": {
-    "version": "0.2.2",
+    "version": "0.2.3",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
     "namespace": "https://vocab.danielberanek.cz/dio-odi/#",
     "source_file": "vocabulary/dio-odi-skos.ttl"
@@ -10,7 +10,7 @@
   "orkg": {
     "base_uri": "https://orkg.org/resource/"
   },
-  "last_reviewed": "2026-12-17",
+  "last_reviewed": "2026-12-18",
   "concept_mappings": [
     {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIO",
@@ -47,14 +47,14 @@
     },
     {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#K6",
-      "preferred_label": "K6 Semantic Connectome",
+      "preferred_label": "Semantic Connectome",
       "orkg_resource_id": "R2000486",
       "orkg_resource_uri": "https://orkg.org/resource/R2000486",
-      "status": "verified",
-      "verified_at": "2026-12-10",
+      "status": "candidate",
       "source_artifacts": [
         "https://doi.org/10.5281/zenodo.23226205"
-      ]
+      ],
+      "notes": "Canonical preferred label updated in Reference Vocabulary v0.2.3. The live ORKG Resource currently retains the historical label and requires a separately approved label update and read-back verification before this mapping can return to verified status."
     },
     {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#EntityDimension",
