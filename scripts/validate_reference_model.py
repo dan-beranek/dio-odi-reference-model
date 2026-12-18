@@ -565,6 +565,25 @@ def check_metadata() -> dict[str, int | str]:
     orkg_registry = load_json("integrations/orkg/concept-mapping.json")
     orkg_registry_schema = load_json("integrations/orkg/concept-mapping.schema.json")
     validate_json_schema(instance=orkg_registry, schema=orkg_registry_schema)
+    orkg_annotation_mappings = orkg_registry.get("annotation_mappings", [])
+    require(
+        len(orkg_annotation_mappings) == 1,
+        "ORKG mapping registry must contain the reviewed SKOS alternative-label mapping",
+    )
+    alt_label_mapping = orkg_annotation_mappings[0]
+    require(
+        alt_label_mapping.get("source_property_uri") == "http://www.w3.org/2004/02/skos/core#altLabel"
+        and alt_label_mapping.get("orkg_predicate_id") == "P36018"
+        and alt_label_mapping.get("orkg_predicate_label") == "alternative label"
+        and alt_label_mapping.get("mapping_relation") == "semantic_correspondence"
+        and alt_label_mapping.get("formal_property_equivalence") is False
+        and alt_label_mapping.get("direction") == "resource-to-literal"
+        and alt_label_mapping.get("object_kind") == "literal"
+        and alt_label_mapping.get("object_datatype") == "xsd:string"
+        and alt_label_mapping.get("status") == "verified"
+        and alt_label_mapping.get("verified_at") == "2026-12-18",
+        "ORKG SKOS alternative-label mapping identity, scope, or status is inconsistent",
+    )
     orkg_publications = orkg_registry.get("publication_mappings", [])
     require(bool(orkg_publications), "ORKG mapping registry has no publication mappings")
     # Exercise the status-dependent rule explicitly: an unverified candidate may
