@@ -567,12 +567,20 @@ def check_metadata() -> dict[str, int | str]:
     validate_json_schema(instance=orkg_registry, schema=orkg_registry_schema)
     orkg_annotation_mappings = orkg_registry.get("annotation_mappings", [])
     require(
-        len(orkg_annotation_mappings) == 1,
-        "ORKG mapping registry must contain the reviewed SKOS alternative-label mapping",
+        len(orkg_annotation_mappings) == 3,
+        "ORKG mapping registry must contain one verified altLabel mapping and two SKOS note candidates",
     )
-    alt_label_mapping = orkg_annotation_mappings[0]
+
+    annotation_by_uri = {
+        item.get("source_property_uri"): item
+        for item in orkg_annotation_mappings
+        if isinstance(item, dict)
+    }
+    alt_label_mapping = annotation_by_uri.get(
+        "http://www.w3.org/2004/02/skos/core#altLabel"
+    )
     require(
-        alt_label_mapping.get("source_property_uri") == "http://www.w3.org/2004/02/skos/core#altLabel"
+        isinstance(alt_label_mapping, dict)
         and alt_label_mapping.get("orkg_predicate_id") == "P36018"
         and alt_label_mapping.get("orkg_predicate_label") == "alternative label"
         and alt_label_mapping.get("mapping_relation") == "semantic_correspondence"
@@ -584,6 +592,26 @@ def check_metadata() -> dict[str, int | str]:
         and alt_label_mapping.get("verified_at") == "2026-12-18",
         "ORKG SKOS alternative-label mapping identity, scope, or status is inconsistent",
     )
+
+    for property_name in ("scopeNote", "historyNote"):
+        property_uri = f"http://www.w3.org/2004/02/skos/core#{property_name}"
+        note_mapping = annotation_by_uri.get(property_uri)
+        require(
+            isinstance(note_mapping, dict)
+            and note_mapping.get("orkg_predicate_uri") == property_uri
+            and note_mapping.get("orkg_predicate_label") == (
+                "scope note" if property_name == "scopeNote" else "history note"
+            )
+            and note_mapping.get("mapping_relation") == "exact_uri_identity"
+            and note_mapping.get("formal_property_equivalence") is False
+            and note_mapping.get("direction") == "resource-to-literal"
+            and note_mapping.get("object_kind") == "literal"
+            and note_mapping.get("object_datatype") == "xsd:string"
+            and note_mapping.get("status") == "candidate"
+            and "orkg_predicate_id" not in note_mapping
+            and "verified_at" not in note_mapping,
+            f"ORKG SKOS {property_name} mapping must remain an exact-URI candidate pending import and read-back",
+        )
     orkg_publications = orkg_registry.get("publication_mappings", [])
     require(bool(orkg_publications), "ORKG mapping registry has no publication mappings")
     # Exercise the status-dependent rule explicitly: an unverified candidate may
