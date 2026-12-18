@@ -12,6 +12,7 @@
     "last_reviewed",
     "concept_mappings",
     "publication_mappings",
+    "annotation_mappings",
     "relation_mappings",
     "taxonomy_mappings"
   ],
@@ -88,6 +89,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/taxonomyMapping"
+      }
+    },
+    "annotation_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/annotationMapping"
       }
     }
   },
@@ -554,6 +561,148 @@
         },
         "notes": {
           "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_at"
+            ]
+          }
+        }
+      ]
+    },
+    "annotationMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_property_uri",
+        "source_property_label",
+        "orkg_predicate_id",
+        "orkg_predicate_label",
+        "mapping_relation",
+        "formal_property_equivalence",
+        "direction",
+        "object_kind",
+        "object_datatype",
+        "status",
+        "verified_at",
+        "evidence",
+        "language_policy",
+        "notes"
+      ],
+      "properties": {
+        "source_property_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_property_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orkg_predicate_id": {
+          "type": "string",
+          "pattern": "^P[0-9]+$"
+        },
+        "orkg_predicate_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_relation": {
+          "const": "semantic_correspondence"
+        },
+        "formal_property_equivalence": {
+          "const": false
+        },
+        "direction": {
+          "const": "resource-to-literal"
+        },
+        "object_kind": {
+          "const": "literal"
+        },
+        "object_datatype": {
+          "const": "xsd:string"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_type",
+              "source_url",
+              "finding"
+            ],
+            "properties": {
+              "evidence_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sample_size": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "finding": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "language_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "projection",
+            "constraint"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "projection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "constraint": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "allOf": [
