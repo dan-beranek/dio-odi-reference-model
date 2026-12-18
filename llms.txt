@@ -24,7 +24,7 @@
 
 - Current archived Reference Model release: 0.9.0 — https://doi.org/10.5281/zenodo.24085589
 - Previous archived Reference Model release: 0.8.0 — https://doi.org/10.5281/zenodo.24056601
-- Live Reference Vocabulary: 0.2.2
+- Live Reference Vocabulary: 0.2.3
 - Vocabulary included in archived v0.9.0: 0.2.2
 - Vocabulary included in previous archived v0.8.0: 0.2.1
 - Vocabulary included in archived v0.6.0: 0.2.0

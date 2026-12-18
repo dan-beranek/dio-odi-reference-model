@@ -15,7 +15,7 @@
     "email": "dan@danielberanek.cz"
   },
   "reference_model_version": "0.9.0",
-  "reference_vocabulary_version": "0.2.2",
+  "reference_vocabulary_version": "0.2.3",
   "derived_application_mappings": [
     {
       "title": "Application Mapping: DIO Reconstruction Failure Modes × RAG Pipeline",
@@ -194,7 +194,7 @@
     "publication_date": "2026-11-09"
   },
   "current_archived_reference_vocabulary_version": "0.2.2",
-  "live_reference_vocabulary_version": "0.2.2",
+  "live_reference_vocabulary_version": "0.2.3",
   "semantic_change_feed": {
     "title": "DIO/ODI Semantic Change Feed",
     "frontend": "https://vocab.danielberanek.cz/semantic-change-feed/",

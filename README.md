@@ -2,7 +2,7 @@
 
 **Current archived Reference Model release:** v0.9.0 — https://doi.org/10.5281/zenodo.24085589
 **Previous archived Reference Model release:** v0.8.0 — https://doi.org/10.5281/zenodo.24056601
-**Live Reference Vocabulary:** v0.2.2
+**Live Reference Vocabulary:** v0.2.3
 **Vocabulary included in archived v0.9.0:** 0.2.2
 
 **Author:** Daniel Beránek (ORCID: 0009-0004-0050-0264)  
@@ -25,7 +25,7 @@ The [Research Genealogy frontend](https://vocab.danielberanek.cz/research-geneal
 
 The [Semantic Change Feed](https://vocab.danielberanek.cz/semantic-change-feed/) records documented semantic, structural, provenance, mapping, deployment, and artifact-state changes across the reference system. Its event registry is append-only and separate from the current component authorities. Archived Reference Model releases retain the feed and schema versions included in each immutable package. The live feed advances independently, recording later SPARQL, archive-reconciliation, MCP, external registry, and Agentic ER product-publication milestones. These are live maintenance updates only: archived packages remain immutable and no new Reference Model release is created. SCF is a Reference Model component, not a separately DOI-identified work.
 
-The live Reference Vocabulary is v0.2.2. The current archived Reference Model package is v0.9.0 (https://doi.org/10.5281/zenodo.24085589); its predecessor is v0.8.0 (https://doi.org/10.5281/zenodo.24056601).
+The live Reference Vocabulary is v0.2.3. The current archived Reference Model package is v0.9.0 (https://doi.org/10.5281/zenodo.24085589); its predecessor is v0.8.0 (https://doi.org/10.5281/zenodo.24056601).
 
 ## Project website identity and H1 guidance
 
