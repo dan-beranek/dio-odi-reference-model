@@ -14,7 +14,8 @@
     "publication_mappings",
     "annotation_mappings",
     "relation_mappings",
-    "taxonomy_mappings"
+    "taxonomy_mappings",
+    "application_relation_type_mappings"
   ],
   "properties": {
     "registry": {
@@ -95,6 +96,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/annotationMapping"
+      }
+    },
+    "application_relation_type_mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/applicationRelationTypeMapping"
       }
     }
   },
@@ -327,8 +334,7 @@
         "direction": {
           "enum": [
             "parent-to-child",
-            "child-to-parent",
-            "source-to-target"
+            "child-to-parent"
           ]
         },
         "orkg_predicate_id": {
@@ -773,6 +779,85 @@
           "then": {
             "required": [
               "orkg_predicate_uri"
+            ]
+          }
+        }
+      ]
+    },
+    "applicationRelationTypeMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_type_uri",
+        "relation_type_label",
+        "direction",
+        "orkg_predicate_id",
+        "orkg_predicate_label",
+        "status",
+        "verified_at",
+        "source_artifacts"
+      ],
+      "properties": {
+        "relation_type_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "relation_type_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "source-to-target"
+          ]
+        },
+        "orkg_predicate_id": {
+          "type": "string",
+          "pattern": "^P[0-9]+$"
+        },
+        "orkg_predicate_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "verified",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_at"
             ]
           }
         }
