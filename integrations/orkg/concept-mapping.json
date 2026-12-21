@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.7",
+  "registry_version": "0.4.8",
   "vocabulary": {
     "version": "0.2.3",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -10,7 +10,7 @@
   "orkg": {
     "base_uri": "https://orkg.org/resource/"
   },
-  "last_reviewed": "2026-12-20",
+  "last_reviewed": "2026-12-21",
   "concept_mappings": [
     {
       "concept_uri": "https://vocab.danielberanek.cz/dio-odi/#DIO",
@@ -579,6 +579,32 @@
         "https://doi.org/10.5281/zenodo.23269323"
       ],
       "notes": "Operational mapping for hierarchy edges only. The ORKG predicate subject is the broader parent and its object is the narrower child. This record does not assert formal equivalence between SKOS narrower and the ORKG predicate."
+    },
+    {
+      "vocabulary_property_uri": "http://purl.org/dc/terms/hasPart",
+      "direction": "parent-to-child",
+      "orkg_predicate_id": "P17",
+      "orkg_predicate_label": "has part",
+      "status": "verified",
+      "verified_at": "2026-12-21",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23272897",
+        "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/vocabulary/dio-odi-skos.ttl"
+      ],
+      "notes": "Semantic correspondence: the Reference Vocabulary asserts dcterms:hasPart from Semantic Connectome to its six dimensions. ORKG P17 is used in the same parent-to-child direction. The six edges were read-back verified. This mapping does not assert owl:equivalentProperty."
+    },
+    {
+      "vocabulary_property_uri": "http://purl.org/dc/terms/isPartOf",
+      "direction": "child-to-parent",
+      "orkg_predicate_id": "P49028",
+      "orkg_predicate_label": "is part of",
+      "status": "verified",
+      "verified_at": "2026-12-21",
+      "source_artifacts": [
+        "https://doi.org/10.5281/zenodo.23272897",
+        "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/vocabulary/dio-odi-skos.ttl"
+      ],
+      "notes": "Semantic correspondence: the Reference Vocabulary asserts dcterms:isPartOf from each of the six Semantic Connectome dimensions to the parent concept. ORKG P49028 is used in the same child-to-parent direction. The six inverse edges were read-back verified. This mapping does not assert owl:equivalentProperty."
     }
   ],
   "taxonomy_mappings": [
