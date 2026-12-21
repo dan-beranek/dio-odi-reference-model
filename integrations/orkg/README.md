@@ -78,6 +78,8 @@ The first two mappings mirror the six-part Semantic Connectome structure in `voc
 
 The ORKG-local predicate `P234002 operationalizes` currently connects the DIO concept to the ODI concept. It expresses an authorial interpretation of the applied-discipline / theoretical-meta-layer distinction, but it is not a property in Reference Vocabulary v0.2.3 and is intentionally not listed as a vocabulary relation mapping. It must not be projected into the canonical vocabulary or Zenodo metadata unless that property is added through a reviewed vocabulary change.
 
+The ORKG-local predicate `P234003 formalizes architecture specified in` links the Agentic ER architecture mapping to the source paper whose architecture it formalizes. Its direction is mapping → source paper. It records the distinction already stated in the mapping's own RDF metadata; it is not a property in Reference Vocabulary v0.2.3 and is intentionally not listed as a vocabulary relation mapping. Neither `P234002` nor `P234003` should be projected into the canonical vocabulary or Zenodo metadata without a reviewed vocabulary change.
+
 ## Status semantics
 
 - `candidate`: possible match, not yet accepted as identity.
