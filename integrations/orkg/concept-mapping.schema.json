@@ -327,7 +327,8 @@
         "direction": {
           "enum": [
             "parent-to-child",
-            "child-to-parent"
+            "child-to-parent",
+            "source-to-target"
           ]
         },
         "orkg_predicate_id": {
