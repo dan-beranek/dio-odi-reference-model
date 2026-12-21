@@ -12,7 +12,7 @@ A matching label is not sufficient to establish identity. A mapping is recorded 
 
 ## Files
 
-- `concept-mapping.json`: canonical concept URI ↔ ORKG resource mapping.
+- `concept-mapping.json`: canonical concept URI ↔ ORKG resource mapping, publication mappings, RDF relation mappings and application relation-type mappings.
 - `concept-mapping.schema.json`: JSON Schema for the mapping registry.
 - `README.md`: policy and workflow.
 
@@ -76,9 +76,15 @@ The `relation_mappings` array records the direction of each reviewed corresponde
 
 The first two mappings mirror the six-part Semantic Connectome structure in `vocabulary/dio-odi-skos.ttl`. Their ORKG statements have been read-back verified. The mapping records semantic correspondence and direction; it does not assert `owl:equivalentProperty`.
 
+Application Mapping relation types are recorded separately in `application_relation_type_mappings`. These entries map a qualified relation-type concept (for example a SKOS Concept) to an ORKG-local predicate used to materialize that relation in an application graph. They are not canonical Reference Vocabulary properties and must not be interpreted as `owl:equivalentProperty` assertions.
+
+The RAG application mapping defines `map:MayContributeTo` as a SKOS Concept with a non-deterministic meaning. Its ORKG projection is local predicate `P234004 may contribute to`, directed from a RAG process stage to a DIO reconstruction failure mode. All 26 such stage-to-failure statements were read-back verified. The relation expresses a possible contribution under some conditions; it does not state necessary or sufficient causation, entailment, implication, or deterministic production of a failure.
+
 The ORKG-local predicate `P234002 operationalizes` currently connects the DIO concept to the ODI concept. It expresses an authorial interpretation of the applied-discipline / theoretical-meta-layer distinction, but it is not a property in Reference Vocabulary v0.2.3 and is intentionally not listed as a vocabulary relation mapping. It must not be projected into the canonical vocabulary or Zenodo metadata unless that property is added through a reviewed vocabulary change.
 
 The ORKG-local predicate `P234003 formalizes architecture specified in` links the Agentic ER architecture mapping to the source paper whose architecture it formalizes. Its direction is mapping → source paper. It records the distinction already stated in the mapping's own RDF metadata; it is not a property in Reference Vocabulary v0.2.3 and is intentionally not listed as a vocabulary relation mapping. Neither `P234002` nor `P234003` should be projected into the canonical vocabulary or Zenodo metadata without a reviewed vocabulary change.
+
+The ORKG-local predicate `P234004 may contribute to` is the ORKG projection of the application relation-type concept `map:MayContributeTo` in `mappings/rag-pipeline-mapping.ttl`. Its direction is RAG process stage → DIO reconstruction failure mode. Unlike `P234002` and `P234003`, this mapping is recorded under `application_relation_type_mappings`, not `relation_mappings`, because the source is a SKOS Concept describing a relation type rather than an RDF property. It is local to the RAG application mapping and is not part of the canonical DIO/ODI Reference Vocabulary.
 
 ## Status semantics
 
