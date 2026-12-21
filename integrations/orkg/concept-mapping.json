@@ -1,6 +1,6 @@
 {
   "registry": "DIO/ODI–ORKG Concept Mapping Registry",
-  "registry_version": "0.4.9",
+  "registry_version": "0.4.10",
   "vocabulary": {
     "version": "0.2.3",
     "concept_scheme_uri": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary",
@@ -605,21 +605,6 @@
         "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/vocabulary/dio-odi-skos.ttl"
       ],
       "notes": "Semantic correspondence: the Reference Vocabulary asserts dcterms:isPartOf from each of the six Semantic Connectome dimensions to the parent concept. ORKG P49028 is used in the same child-to-parent direction. The six inverse edges were read-back verified. This mapping does not assert owl:equivalentProperty."
-    },
-    {
-      "vocabulary_property_uri": "https://vocab.danielberanek.cz/mappings/#MayContributeTo",
-      "direction": "source-to-target",
-      "orkg_predicate_id": "P234004",
-      "orkg_predicate_label": "may contribute to",
-      "status": "verified",
-      "verified_at": "2026-12-21",
-      "source_artifacts": [
-        "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/mappings/rag-pipeline-mapping.ttl",
-        "https://vocab.danielberanek.cz/mappings/rag-pipeline/",
-        "https://github.com/dan-beranek/api-integr-runner/blob/main/scripts/orkg_materialize_rag_pipeline_mapping.py",
-        "https://orkg.org/resource/R2005099"
-      ],
-      "notes": "Application-mapping correspondence, not a canonical DIO/ODI vocabulary property. The source mapping defines map:MayContributeTo as a SKOS Concept with a non-deterministic definition and an explicit scope note excluding causes, entails, implies, necessarily produces, and equivalence. In ORKG, the local predicate P234004 is used directionally from a RAG process stage to a DIO reconstruction failure mode. All 26 source-to-target statements were read-back verified. This is a semantic mapping of an application relation type, not an assertion of owl:equivalentProperty."
     }
   ],
   "taxonomy_mappings": [
@@ -848,6 +833,24 @@
         "constraint": "DIO/ODI annotations are maintained and projected in English only; the canonical concept URI and Reference Vocabulary remain authoritative."
       },
       "notes": "Candidate mapping by exact URI identity: the intended ORKG predicate must carry this exact SKOS URI. This is identity of the same URI, not an owl:equivalentProperty axiom. No substitute such as generic Scope, Description or Has definition is permitted. Import and read-back verification are pending; this candidate does not authorize production writes."
+    }
+  ],
+  "application_relation_type_mappings": [
+    {
+      "relation_type_uri": "https://vocab.danielberanek.cz/mappings/#MayContributeTo",
+      "relation_type_label": "may contribute to",
+      "direction": "source-to-target",
+      "orkg_predicate_id": "P234004",
+      "orkg_predicate_label": "may contribute to",
+      "status": "verified",
+      "verified_at": "2026-12-21",
+      "source_artifacts": [
+        "https://github.com/dan-beranek/dio-odi-reference-model/blob/main/mappings/rag-pipeline-mapping.ttl",
+        "https://vocab.danielberanek.cz/mappings/rag-pipeline/",
+        "https://github.com/dan-beranek/api-integr-runner/blob/main/scripts/orkg_materialize_rag_pipeline_mapping.py",
+        "https://orkg.org/resource/R2005099"
+      ],
+      "notes": "Application-mapping relation type, not a canonical DIO/ODI vocabulary property. The source defines map:MayContributeTo as a SKOS Concept with a non-deterministic definition and explicit scope note excluding causes, entails, implies, necessarily produces, and equivalence. ORKG-local predicate P234004 is used directionally from a RAG process stage to a DIO reconstruction failure mode. All 26 source-to-target statements were read-back verified. This record maps a relation-type concept to an ORKG-local predicate; it does not assert owl:equivalentProperty or causal determinism."
     }
   ]
 }
