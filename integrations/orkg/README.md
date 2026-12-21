@@ -68,6 +68,16 @@ The mapping registry is the primary cross-system identity link. Do not add `owl:
 
 Likewise, ORKG relations such as `addresses`, `has part`, `based on` and `cites` must not be substituted for one another. Each predicate must be resolved by exact label, checked for direction and read back after writing.
 
+The `relation_mappings` array records the direction of each reviewed correspondence. It supports both `parent-to-child` and `child-to-parent` mappings. Current verified mappings include:
+
+- `dcterms:hasPart` → ORKG `P17 has part` (`parent-to-child`).
+- `dcterms:isPartOf` → ORKG `P49028 is part of` (`child-to-parent`).
+- `skos:narrower` → ORKG `P231048 has subcategory` (`parent-to-child`).
+
+The first two mappings mirror the six-part Semantic Connectome structure in `vocabulary/dio-odi-skos.ttl`. Their ORKG statements have been read-back verified. The mapping records semantic correspondence and direction; it does not assert `owl:equivalentProperty`.
+
+The ORKG-local predicate `P234002 operationalizes` currently connects the DIO concept to the ODI concept. It expresses an authorial interpretation of the applied-discipline / theoretical-meta-layer distinction, but it is not a property in Reference Vocabulary v0.2.3 and is intentionally not listed as a vocabulary relation mapping. It must not be projected into the canonical vocabulary or Zenodo metadata unless that property is added through a reviewed vocabulary change.
+
 ## Status semantics
 
 - `candidate`: possible match, not yet accepted as identity.
