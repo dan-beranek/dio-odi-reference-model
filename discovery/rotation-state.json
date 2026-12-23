@@ -5,32 +5,32 @@
       "groups": {
         "identity": {
           "inventory_size": 5,
-          "last_successful_run": "2026-12-21T16:58:14.656418Z"
+          "last_successful_run": "2026-12-23T15:00:30.866929Z"
         },
         "author-identifier": {
           "inventory_size": 1,
-          "last_successful_run": "2026-12-21T16:58:14.656418Z"
+          "last_successful_run": "2026-12-23T15:00:30.866929Z"
         },
         "concept-anchor": {
           "inventory_size": 1,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+          "last_successful_run": "2026-12-23T15:00:30.866929Z"
         },
         "known-work-title": {
           "inventory_size": 12,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+          "last_successful_run": "2026-12-23T15:00:30.866929Z"
         },
         "external-relationship": {
           "inventory_size": 3,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+          "last_successful_run": "2026-12-23T15:00:30.866929Z"
         },
         "reference-url-discovery": {
           "inventory_size": 23,
-          "last_successful_run": "2026-12-21T16:58:14.656418Z",
-          "cursor": 2
+          "last_successful_run": "2026-12-23T15:00:30.866929Z",
+          "cursor": 7
         },
         "mcp-directory-discovery": {
           "inventory_size": 7,
-          "last_successful_run": "2026-12-16T01:09:36.499879Z"
+          "last_successful_run": "2026-12-23T15:00:30.866929Z"
         },
         "work-identifier": {
           "inventory_size": 35,
