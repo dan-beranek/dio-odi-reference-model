@@ -6,16 +6,16 @@ It is deliberately **not an event generator**. It does not allocate SCF IDs, cha
 
 ## Inputs and schedule
 
-The scheduled workflow runs daily at 10:17 UTC, after the three scheduled intake collectors. It downloads the most recent available report artifact from:
+The scheduled workflow runs daily at 10:17 UTC, after the three scheduled intake collectors. It downloads up to the latest 20 scheduled artifacts from each daily collector (within the 30-day artifact-retention window), plus up to 20 push-triggered review-intake artifacts. The triage merges repeated candidate identities and keeps the newest candidate state while preserving dates and source observations. This means a lead is not forgotten simply because a search provider does not return it again the next day.
 
 - SCF discovery intake — broad external-web discovery;
 - SCF external evidence intake — known registry and publication-source changes;
 - SCF operational intake — releases and deployment observations;
 - SCF review intake — the most recent tracked source-registry delta, when an artifact exists.
 
-The current External Reception Registry is also read so records marked link-only or partially reviewed remain visible even when a fresh search does not return them. If a required intake source is unavailable, the workflow reports the missing artifact as an error rather than interpreting the missing input as an empty queue. Review intake is optional because it runs only when tracked registry files change.
+The current External Reception Registry is also read so records marked link-only or partially reviewed remain visible even when a fresh search does not return them. A candidate matching a record already marked reviewed is not reopened; partially reviewed AI summaries and presentations remain derivative support rather than independent adoption signals. If a required intake source is unavailable, the workflow reports the missing artifact as an error rather than interpreting the missing input as an empty queue. Review intake is optional because it runs only when tracked registry files change.
 
-The JSON and Markdown outputs are uploaded as a GitHub Actions artifact for 30 days and the Markdown report is added to the Actions run summary.
+The JSON and Markdown outputs are uploaded as a GitHub Actions artifact for 30 days and the Markdown report is added to the Actions run summary. Historical report errors are retained as provenance; current input report timestamps and scan-completeness fields identify the most recent source state.
 
 ## Disposition model
 
