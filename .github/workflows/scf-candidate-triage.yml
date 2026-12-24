@@ -1,0 +1,132 @@
+name: SCF candidate triage
+
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/triage_scf_candidates.py"
+      - "scripts/scf_triage_*.py"
+      - "tests/test_scf_candidate_triage.py"
+      - ".github/workflows/scf-candidate-triage.yml"
+      - "docs/scf-candidate-triage.md"
+      - "metadata/external-reception.json"
+      - "semantic-change-feed/events.json"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  candidate-triage:
+    name: Classify pending SCF intake observations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out canonical SCF repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run candidate-triage unit tests
+        run: python -m unittest discover -s tests -p "test_scf_candidate_triage.py" -v
+
+      - name: Download latest available intake artifacts
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p scf-triage-input/{discovery,external,operational,review}
+
+          fetch_latest_artifact() {
+            local workflow_file="$1"
+            local artifact_prefix="$2"
+            local destination="$3"
+            local required="$4"
+            local run_id
+
+            while IFS= read -r run_id; do
+              [ -n "$run_id" ] || continue
+              if gh run download "$run_id" \
+                --repo "$GITHUB_REPOSITORY" \
+                --name "${artifact_prefix}-${run_id}" \
+                --dir "$destination"; then
+                echo "Downloaded ${artifact_prefix} from run ${run_id}."
+                return 0
+              fi
+            done < <(
+              gh run list \
+                --repo "$GITHUB_REPOSITORY" \
+                --workflow "$workflow_file" \
+                --limit 20 \
+                --json databaseId \
+                --jq '.[].databaseId'
+            )
+
+            if [ "$required" = "true" ]; then
+              echo "::error::No downloadable ${artifact_prefix} artifact found in the latest 20 runs of ${workflow_file}."
+              return 1
+            fi
+            echo "::warning::No downloadable ${artifact_prefix} artifact found; review-intake history is optional."
+            return 0
+          }
+
+          fetch_latest_artifact \
+            ".github/workflows/scf-discovery-intake.yml" \
+            "scf-discovery-candidates" \
+            "scf-triage-input/discovery" true
+          fetch_latest_artifact \
+            ".github/workflows/scf-external-intake.yml" \
+            "scf-external-candidates" \
+            "scf-triage-input/external" true
+          fetch_latest_artifact \
+            ".github/workflows/scf-operational-intake.yml" \
+            "scf-operational-candidates" \
+            "scf-triage-input/operational" true
+          fetch_latest_artifact \
+            ".github/workflows/scf-review-intake.yml" \
+            "scf-review-candidates" \
+            "scf-triage-input/review" false
+
+      - name: Generate deterministic triage report
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(
+            --external-reception metadata/external-reception.json
+            --output-dir scf-triage-output
+          )
+
+          discovery_report="$(find scf-triage-input/discovery -name 'scf-discovery-candidates.json' -print -quit)"
+          external_report="$(find scf-triage-input/external -name 'scf-external-candidates.json' -print -quit)"
+          operational_report="$(find scf-triage-input/operational -name 'scf-operational-candidates.json' -print -quit)"
+          review_report="$(find scf-triage-input/review -name 'scf-review-candidates.json' -print -quit)"
+
+          [ -n "$discovery_report" ] && args+=(--discovery-report "$discovery_report")
+          [ -n "$external_report" ] && args+=(--external-report "$external_report")
+          [ -n "$operational_report" ] && args+=(--operational-report "$operational_report")
+          [ -n "$review_report" ] && args+=(--review-report "$review_report")
+
+          python scripts/triage_scf_candidates.py "${args[@]}"
+
+      - name: Upload candidate-triage report
+        if: always() && github.event_name != 'pull_request' && hashFiles('scf-triage-output/scf-candidate-triage.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: scf-candidate-triage-${{ github.run_id }}
+          path: scf-triage-output/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Add candidate-triage report to workflow summary
+        if: always() && github.event_name != 'pull_request' && hashFiles('scf-triage-output/scf-candidate-triage.md') != ''
+        run: cat scf-triage-output/scf-candidate-triage.md >> "$GITHUB_STEP_SUMMARY"
