@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import Any
 from urllib.parse import urlsplit
-from scripts.scf_triage_common import make_row, normalise_url, pending_reception_match
+from scripts.scf_triage_common import make_row, normalise_url, reception_match
 
 def triage_discovery(item: dict[str, Any], index: dict[str, dict[str, Any]]) -> dict[str, Any]:
     ref = item.get("reference_status")
@@ -10,18 +10,38 @@ def triage_discovery(item: dict[str, Any], index: dict[str, dict[str, Any]]) -> 
     match = item.get("match_class")
     signals = set(item.get("matched_signals") or [])
     related = item.get("related_work_ids") or []
-    pending = pending_reception_match(item, index)
+    reception = reception_match(item, index)
 
-    if pending:
-        record = {**item, "title": pending.get("title") or item.get("title"),
-                  "source_url": pending.get("url") or item.get("source_url")}
+    if reception and reception.get("review_status") == "reviewed":
+        record = {**item, "title": reception.get("title") or item.get("title"),
+                  "source_url": reception.get("url") or item.get("source_url")}
+        return make_row("discovery", record, "existing-reception-record-already-reviewed",
+                        "none", "high", False,
+                        "The exact source URL already has an External Reception record marked reviewed.",
+                        "Do not reopen or duplicate the completed review. Reassess only if a new source delta is independently detected.",
+                        external_reception_record_id=reception.get("id"),
+                        external_reception_review_status="reviewed")
+
+    if reception and reception.get("review_status") == "partially-reviewed" and reception.get("category") in {"ai-summary", "ai-explanation", "ai-presentation"}:
+        record = {**item, "title": reception.get("title") or item.get("title"),
+                  "source_url": reception.get("url") or item.get("source_url")}
+        return make_row("discovery", record, "partial-supporting-representation-no-event",
+                        "none", "high", False,
+                        "The exact source URL already has a partially reviewed AI-generated supporting representation; it is not evidence of independent adoption by itself.",
+                        "Keep the derivative nature explicit; do not create an SCF event from the summary or presentation alone.",
+                        external_reception_record_id=reception.get("id"),
+                        external_reception_review_status="partially-reviewed")
+
+    if reception and reception.get("review_status") in {"link-only", "partially-reviewed"}:
+        record = {**item, "title": reception.get("title") or item.get("title"),
+                  "source_url": reception.get("url") or item.get("source_url")}
         return make_row("discovery", record, "existing-reception-record-needs-completion",
-                        "medium" if pending.get("review_status") == "partially-reviewed" else "high",
+                        "medium" if reception.get("review_status") == "partially-reviewed" else "high",
                         "high", True,
-                        f"This URL already has an External Reception record marked {pending.get('review_status')!r}.",
+                        f"This URL already has an External Reception record marked {reception.get('review_status')!r}.",
                         "Complete or explicitly close the existing record review; do not create a duplicate record.",
-                        external_reception_record_id=pending.get("id"),
-                        external_reception_review_status=pending.get("review_status"))
+                        external_reception_record_id=reception.get("id"),
+                        external_reception_review_status=reception.get("review_status"))
 
     url = normalise_url(item.get("source_url"))
     host = urlsplit(url).hostname or ""
