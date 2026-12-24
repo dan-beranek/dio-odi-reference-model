@@ -109,18 +109,47 @@ def triage_operational(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def triage_registry_change(item: dict[str, Any]) -> dict[str, Any]:
-    fields = changed_paths(item.get("before"), item.get("after"))
+    """Suppress author-maintained inventory diffs; review the current external record instead."""
+    source_path = str(item.get("source_path") or "")
     record_id = str(item.get("source_record_id") or "")
-    if record_id == "__registry_metadata__":
-        material = [x for x in fields if x.split(".")[-1] not in {"registry_version", "generated_on", "updated_at", "last_updated"}]
+    before, after = item.get("before"), item.get("after")
+    fields = changed_paths(before, after) if before is not None and after is not None else []
+    context = {
+        "changed_fields": fields,
+        "source_path": source_path or None,
+        "source_record_id": record_id or None,
+        "change_kind": item.get("change_kind"),
+    }
+
+    if source_path == "metadata/external-reception.json" and record_id != "__registry_metadata__":
+        return make_row("source-registry-change", item, "author-maintained-reception-inventory-edit",
+                        "none", "high", False,
+                        "This is a change to the author's own External Reception curation file, not a change made by an external source. The current record's review_status is the authoritative review state.",
+                        "Do not create a separate SCF item from this file diff. The current External Reception Registry is checked separately; link-only and partially-reviewed records remain in the human queue.",
+                        **context)
+
+    if source_path in {"metadata/works.json", "metadata/distributions.json", "discovery/catalog-source.json"}:
+        return make_row("source-registry-change", item, "author-maintained-canonical-inventory-edit",
+                        "none", "high", False,
+                        "This is a change to an author-maintained work, distribution, or discovery inventory. It records the author's own metadata state, not independent external reception.",
+                        "Do not treat the inventory diff itself as an SCF event. External publication, registry, and operational changes are evaluated through their dedicated intake sources.",
+                        **context)
+
+    if source_path == "metadata/external-reception.json" and record_id == "__registry_metadata__":
+        material = [x for x in fields if x.split(".")[-1] not in {"registry_version", "generated_on", "updated_at", "last_updated", "categories", "description"}]
         if not material:
             return make_row("source-registry-change", item, "registry-maintenance-metadata-only", "none", "high", False,
-                            "Only registry bookkeeping fields changed; no source record payload changed.",
-                            "Do not create an SCF event for registry version/date maintenance.", changed_fields=fields)
-    return make_row("source-registry-change", item, "human-review-source-registry-delta", "medium", "high", True,
-                    "A tracked canonical source-registry record changed; the JSON diff does not establish semantic materiality or event date.",
-                    "Review the before/after record and decide whether the evidenced change belongs in the SCF.",
-                    changed_fields=fields, source_path=item.get("source_path"), source_record_id=record_id)
+                            "Only registry-level bookkeeping or descriptive metadata changed; no external source payload changed.",
+                            "Do not create an SCF event for registry metadata maintenance.", **context)
+        return make_row("source-registry-change", item, "registry-maintenance-structure-change", "none", "high", False,
+                        "The change affects the author's own External Reception registry structure or target-work index, not an external source record.",
+                        "Do not create an SCF event from this registry diff. Verify any corresponding publication or server release through its primary external source intake.",
+                        **context)
+
+    return make_row("source-registry-change", item, "human-review-unknown-source-registry-delta", "low", "low", True,
+                    "The review-intake candidate does not map to a known author-maintained inventory path, so its origin and relevance cannot be safely inferred.",
+                    "Inspect the source path, record identifier, and before/after evidence before deciding whether this is an external event.",
+                    **context)
 
 
 def pending_reception_records(registry: dict[str, Any], exclude_ids: set[str] | None = None) -> list[dict[str, Any]]:
