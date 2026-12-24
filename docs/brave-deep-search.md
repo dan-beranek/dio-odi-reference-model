@@ -2,6 +2,8 @@
 
 This is a manual, review-only deep-search tool for one focused query. It is separate from the scheduled SCF Discovery workflow and does not change that workflow's small per-query Brave result limit.
 
+**Temporary budget guard:** manual runs do not call Brave Search through 31 December 2026 (`Europe/Prague` time). The script exits successfully with a pause notice and automatically becomes available again on 1 January 2027.
+
 ## Run
 
 1. Open **Actions → Brave manual deep search** in the repository.
