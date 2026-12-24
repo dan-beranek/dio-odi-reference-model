@@ -80,19 +80,19 @@ jobs:
           }
 
           fetch_latest_artifact \
-            ".github/workflows/scf-discovery-intake.yml" \
+            "scf-discovery-intake.yml" \
             "scf-discovery-candidates" \
             "scf-triage-input/discovery" true
           fetch_latest_artifact \
-            ".github/workflows/scf-external-intake.yml" \
+            "scf-external-intake.yml" \
             "scf-external-candidates" \
             "scf-triage-input/external" true
           fetch_latest_artifact \
-            ".github/workflows/scf-operational-intake.yml" \
+            "scf-operational-intake.yml" \
             "scf-operational-candidates" \
             "scf-triage-input/operational" true
           fetch_latest_artifact \
-            ".github/workflows/scf-review-intake.yml" \
+            "scf-review-intake.yml" \
             "scf-review-candidates" \
             "scf-triage-input/review" false
 
