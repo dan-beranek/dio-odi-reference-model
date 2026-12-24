@@ -9,10 +9,9 @@ from typing import Any
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.scf_triage_common import load_json, changed_paths
-from scripts.scf_triage_discovery import triage_discovery
-from scripts.scf_triage_pipeline import (build_report, triage_external, triage_operational,
-    triage_registry_change, pending_reception_records, deduplicate_candidates)
+from scripts.scf_triage_common import load_json
+from scripts.scf_triage_pipeline import build_report, merge_intake_reports
+
 
 def render_markdown(report: dict[str, Any]) -> str:
     stats = report["stats"]
@@ -31,6 +30,8 @@ def render_markdown(report: dict[str, Any]) -> str:
             lines.append(f"- Existing SCF event(s): {', '.join(row['existing_event_ids'])}")
         if row.get("changed_fields"):
             lines.append(f"- Changed fields: {', '.join(row['changed_fields'])}")
+        if row.get("historical_report_count", 1) > 1:
+            lines.append(f"- Observed in **{row['historical_report_count']}** historical intake reports")
         lines.append("")
     if not report["review_queue"]:
         lines.extend(["No unresolved items require human review.", ""])
@@ -48,22 +49,28 @@ def render_markdown(report: dict[str, Any]) -> str:
                   "- Candidate triage is not an editorial decision that a new SCF event exists.",
                   "- Search-result pages, acronym collisions, author-corpus traces, routine deployments, and duplicate citations are not promoted to events.",
                   "- Existing-source updates remain reviewable even when their URL already appears in the feed.",
+                  "- Historical intake reports are aggregated; the newest state for a recurring candidate is retained.",
                   "- No event IDs are allocated and no canonical registry or SCF file is modified.", ""])
     return "\n".join(lines)
 
 
+def _merged(paths: list[str] | None) -> dict[str, Any]:
+    reports = [load_json(path, required=True) for path in (paths or [])]
+    return merge_intake_reports(reports)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--discovery-report")
-    parser.add_argument("--external-report")
-    parser.add_argument("--operational-report")
-    parser.add_argument("--review-report")
+    parser.add_argument("--discovery-report", action="append", default=[])
+    parser.add_argument("--external-report", action="append", default=[])
+    parser.add_argument("--operational-report", action="append", default=[])
+    parser.add_argument("--review-report", action="append", default=[])
     parser.add_argument("--external-reception", default="metadata/external-reception.json")
     parser.add_argument("--output-dir", default="scf-triage-output")
     args = parser.parse_args()
     try:
-        report = build_report(discovery=load_json(args.discovery_report), external=load_json(args.external_report),
-                              operational=load_json(args.operational_report), review=load_json(args.review_report),
+        report = build_report(discovery=_merged(args.discovery_report), external=_merged(args.external_report),
+                              operational=_merged(args.operational_report), review=_merged(args.review_report),
                               reception=load_json(args.external_reception, required=True))
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
