@@ -62,13 +62,19 @@ def reception_index(registry: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return out
 
 
-def pending_reception_match(item: dict[str, Any], index: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+def reception_match(item: dict[str, Any], index: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """Find a canonical External Reception record regardless of its review status."""
     urls = [item.get("source_url"), *(item.get("source_urls") or []), *(item.get("evidence_urls") or [])]
     for url in urls:
         match = index.get(normalise_url(url))
-        if match and match.get("review_status") in {"link-only", "partially-reviewed"}:
+        if match:
             return match
     return None
+
+
+def pending_reception_match(item: dict[str, Any], index: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    match = reception_match(item, index)
+    return match if match and match.get("review_status") in {"link-only", "partially-reviewed"} else None
 
 
 def make_row(source: str, item: dict[str, Any], disposition: str, priority: str,
