@@ -37,9 +37,9 @@ class BraveDeepSearchTests(unittest.TestCase):
     def test_main_skips_all_search_calls_during_budget_pause(self):
         with patch.object(
             deep_search.discovery, "brave_search_is_paused", return_value=True
-        ), patch("sys.argv", ["run_brave_deep_search.py", "--query", "budget check"]), patch.object(
-            deep_search.discovery, "fetch_json"
-        ) as api_call:
+        ), patch("sys.argv", ["run_brave_deep_search.py", "--query", "budget check"]), patch.dict(
+            deep_search.os.environ, {"GITHUB_STEP_SUMMARY": ""}
+        ), patch.object(deep_search.discovery, "fetch_json") as api_call:
             self.assertEqual(deep_search.main(), 0)
         api_call.assert_not_called()
 
