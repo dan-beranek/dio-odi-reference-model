@@ -1,10 +1,15 @@
 import unittest
+from datetime import date
 from unittest.mock import patch
 
 from scripts import prepare_scf_discovery_candidates as discovery
 
 
 class DiscoveryIntakeTests(unittest.TestCase):
+    def test_brave_search_budget_pause_ends_on_2027_01_01_prague_date(self):
+        self.assertTrue(discovery.brave_search_is_paused(date(2026, 12, 31)))
+        self.assertFalse(discovery.brave_search_is_paused(date(2027, 1, 1)))
+
     def setUp(self):
         self.profile = {
             "profile_version": "0.1.0",
