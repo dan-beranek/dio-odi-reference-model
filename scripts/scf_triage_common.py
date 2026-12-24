@@ -85,7 +85,7 @@ def make_row(source: str, item: dict[str, Any], disposition: str, priority: str,
     url = item.get("source_url") or item.get("url") or item.get("record_url")
     row = {
         "source": source, "kind": item.get("kind"),
-        "candidate_id": str(item.get("candidate_id") or item.get("id") or ""),
+        "candidate_id": str(item.get("candidate_id") or item.get("candidate_key") or item.get("id") or ""),
         "candidate_fingerprint": item.get("candidate_fingerprint") or item.get("change_fingerprint"),
         "title": str(title), "source_url": url if isinstance(url, str) else None,
         "date_candidate": item.get("date_candidate") or item.get("published_date") or item.get("published_at"),
