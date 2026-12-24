@@ -34,8 +34,8 @@
         },
         "work-identifier": {
           "inventory_size": 35,
-          "last_successful_run": "2026-12-21T16:58:14.656418Z",
-          "cursor": 24
+          "last_successful_run": "2026-12-24T14:55:26.217549Z",
+          "cursor": 32
         }
       },
       "seen_query_ids": [
@@ -96,6 +96,14 @@
         "work-doi-19",
         "work-doi-2",
         "work-doi-20",
+        "work-doi-21",
+        "work-doi-22",
+        "work-doi-23",
+        "work-doi-24",
+        "work-doi-25",
+        "work-doi-26",
+        "work-doi-27",
+        "work-doi-28",
         "work-doi-3",
         "work-doi-4",
         "work-doi-5",
