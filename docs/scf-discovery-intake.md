@@ -28,6 +28,8 @@ New query IDs are prioritised immediately after the provider's initial inventory
 
 ## Search providers
 
+**Temporary budget guard:** Brave Search API calls are blocked through 31 December 2026, using the `Europe/Prague` calendar date. The collector automatically resumes Brave Search on 1 January 2027. Tavily, Bing Webmaster, and the separate read-only Brave Admin usage endpoint are not disabled by this guard. The central API Integration Runner uses this same canonical collector, so the guard applies there as well.
+
 The collector uses adapters rather than a platform allowlist:
 
 - **Tavily Search** provides general indexed-web discovery and retains its current review-candidate metadata path. Configure the repository Actions secret TAVILY_API_KEY to enable it. The API request does not force English-only language filtering.
