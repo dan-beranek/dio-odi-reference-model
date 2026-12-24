@@ -1,0 +1,153 @@
+"""Triage rules and report aggregation for non-discovery SCF inputs."""
+from __future__ import annotations
+from collections import Counter
+from datetime import datetime, timezone
+from typing import Any
+from scripts.scf_triage_common import changed_paths, make_row, reception_index
+from scripts.scf_triage_discovery import triage_discovery
+
+def triage_external(item: dict[str, Any]) -> dict[str, Any]:
+    status = item.get("reference_status")
+    ids = sorted(set(item.get("existing_event_ids") or []))
+    before, after = item.get("before_record"), item.get("after_record")
+    fields = changed_paths(before, after) if before is not None or after is not None else []
+    if status == "previously-cited-source-updated" or (ids and fields):
+        return make_row("external", item, "human-review-existing-event-delta", "high", "high", True,
+                        "An already-cited external source changed; URL reuse does not establish that the delta is immaterial.",
+                        "Compare the changed fields with the existing event; decide whether to update that event or record a distinct one.",
+                        changed_fields=fields)
+    if status in {"already-cited", "already-registered"}:
+        return make_row("external", item, "already-covered-or-registered", "none", "high", False,
+                        "The external observation is already represented and no new payload delta was identified.",
+                        "Do not create a duplicate SCF event.", changed_fields=fields)
+    return make_row("external", item, "human-review-new-external-source-observation", "medium", "medium", True,
+                    "A new external registry/publication observation was detected; a timestamp or payload change is not proof of semantic significance.",
+                    "Inspect the primary source, compare before/after content, and establish event date and materiality.",
+                    changed_fields=fields)
+
+
+def triage_operational(item: dict[str, Any]) -> dict[str, Any]:
+    if item.get("kind") == "deployment":
+        return make_row("operational", item, "deployment-observation-not-an-event-by-itself", "none", "high", False,
+                        "A successful deployment workflow does not by itself prove a material public or semantic change.",
+                        "Correlate with a material registry delta, public version change, or separately verified behavior change.",
+                        repository=item.get("repository"), head_sha=item.get("head_sha"), run_id=item.get("run_id"))
+    if item.get("kind") == "release":
+        return make_row("operational", item, "human-review-release-publication", "medium", "high", True,
+                        "A published release is a real milestone, but may be routine packaging rather than a material change.",
+                        "Compare release notes, tag contents, and existing SCF coverage before deciding.",
+                        repository=item.get("repository"), tag_name=item.get("tag_name"))
+    return make_row("operational", item, "human-review-operational-observation", "low", "low", True,
+                    "This operational observation type has no safe automatic exclusion rule.",
+                    "Inspect its source and correlate it with a material change.")
+
+
+def triage_registry_change(item: dict[str, Any]) -> dict[str, Any]:
+    fields = changed_paths(item.get("before"), item.get("after"))
+    record_id = str(item.get("source_record_id") or "")
+    if record_id == "__registry_metadata__":
+        material = [x for x in fields if x.split(".")[-1] not in {"registry_version", "generated_on", "updated_at", "last_updated"}]
+        if not material:
+            return make_row("source-registry-change", item, "registry-maintenance-metadata-only", "none", "high", False,
+                            "Only registry bookkeeping fields changed; no source record payload changed.",
+                            "Do not create an SCF event for registry version/date maintenance.", changed_fields=fields)
+    return make_row("source-registry-change", item, "human-review-source-registry-delta", "medium", "high", True,
+                    "A tracked canonical source-registry record changed; the JSON diff does not establish semantic materiality or event date.",
+                    "Review the before/after record and decide whether the evidenced change belongs in the SCF.",
+                    changed_fields=fields, source_path=item.get("source_path"), source_record_id=record_id)
+
+
+def pending_reception_records(registry: dict[str, Any], exclude_ids: set[str] | None = None) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    exclude_ids = exclude_ids or set()
+    for item in registry.get("entries", []):
+        if not isinstance(item, dict) or item.get("review_status") == "reviewed" or str(item.get("id")) in exclude_ids:
+            continue
+        status, category = item.get("review_status"), str(item.get("category") or "")
+        if status == "link-only":
+            rows.append(make_row("external-reception-registry", item, "human-review-link-only-record", "medium", "high", True,
+                                 "The External Reception record has only a URL and has not been substantively reviewed.",
+                                 "Inspect the direct page and complete the source evidence, or keep the limitation explicit.",
+                                 external_reception_record_id=item.get("id"), review_status=status))
+        elif status == "partially-reviewed":
+            support = category in {"ai-summary", "ai-explanation", "ai-presentation"}
+            rows.append(make_row("external-reception-registry", item,
+                                 "partial-supporting-representation-no-event" if support else "human-review-partial-record",
+                                 "none" if support else "low", "medium", not support,
+                                 "This AI-generated summary/explanation/presentation is a derivative representation, not by itself evidence of independent adoption." if support else
+                                 "The existing reception record is only partially reviewed and its remaining source evidence is unresolved.",
+                                 "Keep the derivative nature explicit; revisit only if a distinct independent use is verified." if support else
+                                 "Complete the source review before changing its status or using it as SCF evidence.",
+                                 external_reception_record_id=item.get("id"), review_status=status))
+        else:
+            rows.append(make_row("external-reception-registry", item, "human-review-unknown-record-status", "low", "low", True,
+                                 f"Unrecognized review status: {status!r}.", "Inspect and normalize the status; do not infer that the record is reviewed.",
+                                 external_reception_record_id=item.get("id"), review_status=status))
+    return rows
+
+
+def deduplicate_candidates(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    merged: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows:
+        source = str(row.get("source"))
+        identity = str(row.get("candidate_fingerprint") or row.get("candidate_id") or row.get("source_url") or row.get("title"))
+        if source == "operational" and row.get("kind") == "deployment":
+            identity = f"deployment:{row.get('repository')}:{row.get('head_sha')}"
+        key = (source, identity)
+        current = merged.get(key)
+        if current is None:
+            merged[key] = row
+            continue
+        ids = set(current.get("source_candidate_ids") or [current.get("candidate_id")])
+        if row.get("candidate_id"):
+            ids.add(row["candidate_id"])
+        current["source_candidate_ids"] = sorted(x for x in ids if x)
+        current["observed_in_reports"] = int(current.get("observed_in_reports", 1)) + 1
+    for row in merged.values():
+        row.setdefault("source_candidate_ids", [row.get("candidate_id")] if row.get("candidate_id") else [])
+        row.setdefault("observed_in_reports", 1)
+    return sorted(merged.values(), key=lambda x: ({"high": 0, "medium": 1, "low": 2, "none": 3}.get(x.get("priority"), 4), x.get("source", ""), x.get("title", "")))
+
+
+def build_report(*, discovery: dict[str, Any] | None = None, external: dict[str, Any] | None = None,
+                 operational: dict[str, Any] | None = None, review: dict[str, Any] | None = None,
+                 reception: dict[str, Any] | None = None, generated_at: str | None = None) -> dict[str, Any]:
+    discovery, external, operational, review, reception = discovery or {}, external or {}, operational or {}, review or {}, reception or {}
+    index = reception_index(reception)
+    rows: list[dict[str, Any]] = []
+    consumed: set[str] = set()
+    for item in discovery.get("candidates", []):
+        if isinstance(item, dict):
+            row = triage_discovery(item, index)
+            rows.append(row)
+            if row.get("external_reception_record_id"):
+                consumed.add(str(row["external_reception_record_id"]))
+    for report, fn in ((external, triage_external), (operational, triage_operational), (review, triage_registry_change)):
+        for item in report.get("candidates", []):
+            if isinstance(item, dict):
+                rows.append(fn(item))
+    rows.extend(pending_reception_records(reception, consumed))
+    rows = deduplicate_candidates(rows)
+    review_queue = [x for x in rows if x.get("requires_human_review")]
+    source_errors = [{"source": name, **(e if isinstance(e, dict) else {"error": str(e)})}
+                     for name, report in (("discovery", discovery), ("external", external), ("operational", operational))
+                     for e in report.get("errors", [])]
+    return {
+        "report_version": "0.1.0", "generated_at": generated_at or datetime.now(timezone.utc).isoformat(),
+        "policy": {"triage_mode": "deterministic-rules", "automatic_scf_writes": False,
+                   "automatic_external_reception_writes": False,
+                   "human_review_required_only_for_unresolved_or_high-value_evidence": True,
+                   "source_reports_are_not_silently_treated_as_complete": True},
+        "input_reports": {"discovery_generated_at": discovery.get("generated_at"),
+                          "discovery_scan_status": discovery.get("scan_status"),
+                          "external_generated_at": external.get("generated_at"),
+                          "external_scan_complete": external.get("scan_complete"),
+                          "operational_generated_at": operational.get("generated_at"),
+                          "operational_scan_complete": operational.get("scan_complete"),
+                          "review_generated_at": review.get("generated_at")},
+        "stats": {"triaged_observations": len(rows), "requires_human_review": len(review_queue),
+                  "auto_triaged_without_scf_action": len(rows) - len(review_queue),
+                  "by_source": dict(sorted(Counter(x["source"] for x in rows).items())),
+                  "by_disposition": dict(sorted(Counter(x["triage_disposition"] for x in rows).items()))},
+        "source_errors": source_errors, "review_queue": review_queue, "observations": rows,
+    }
