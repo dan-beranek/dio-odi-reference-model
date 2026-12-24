@@ -51,7 +51,7 @@ The report provides a reason and a concrete next action for each item. It does n
 - A direct MCP directory record is different from a directory search page, an archive snapshot, a GitHub pull request, or an upstream registry mirror. Only the direct record can be considered a listing candidate, and it still requires verification.
 - An update to an already cited source is routed to a delta review; it is not silently discarded as a duplicate.
 - A successful deployment is operational evidence, not proof of a material semantic change.
-- A changed registry JSON record is a candidate delta, not automatic evidence of an SCF event. Field-level changes, event date basis, and materiality remain reviewable.
+- Diffs to author-maintained files (External Reception, works, distributions, and discovery catalog inventories) are not treated as independent external events. The current External Reception record state is authoritative: link-only and partially reviewed records are queued once, while reviewed records are not reopened. Unknown source paths remain in the human queue.
 - All external-source errors are retained in the report. An incomplete upstream scan is not presented as complete coverage.
 
 The implementation is deterministic Python logic, not an LLM-based semantic decision. Its rules are tested against fixtures and historical intake artifacts. The test suite verifies that SCF and External Reception write policies remain disabled.
