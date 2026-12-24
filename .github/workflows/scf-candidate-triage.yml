@@ -1,0 +1,139 @@
+name: SCF candidate triage
+
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/triage_scf_candidates.py"
+      - "scripts/scf_triage_*.py"
+      - "tests/test_scf_candidate_triage.py"
+      - ".github/workflows/scf-candidate-triage.yml"
+      - "docs/scf-candidate-triage.md"
+      - "metadata/external-reception.json"
+      - "semantic-change-feed/events.json"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  candidate-triage:
+    name: Classify pending SCF intake observations
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out canonical SCF repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run candidate-triage unit tests
+        run: python -m unittest discover -s tests -p "test_scf_candidate_triage.py" -v
+
+      - name: Download historical intake artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p scf-triage-input/{discovery,external,operational,review}
+
+          fetch_history() {
+            local workflow_file="$1"
+            local artifact_prefix="$2"
+            local destination="$3"
+            local event="$4"
+            local required="$5"
+            local downloaded=0
+            local run_id
+            local target
+
+            while IFS= read -r run_id; do
+              [ -n "$run_id" ] || continue
+              target="$destination/$run_id"
+              mkdir -p "$target"
+              if gh run download "$run_id" \
+                --repo "$GITHUB_REPOSITORY" \
+                --name "${artifact_prefix}-${run_id}" \
+                --dir "$target"; then
+                downloaded=$((downloaded + 1))
+              else
+                rm -rf "$target"
+                echo "::warning::No usable ${artifact_prefix} artifact for run ${run_id}."
+              fi
+            done < <(
+              gh run list \
+                --repo "$GITHUB_REPOSITORY" \
+                --workflow "$workflow_file" \
+                --event "$event" \
+                --limit 20 \
+                --json databaseId \
+                --jq '.[].databaseId'
+            )
+
+            echo "Downloaded ${downloaded} historical ${artifact_prefix} report(s)."
+            if [ "$required" = "true" ] && [ "$downloaded" -eq 0 ]; then
+              echo "::error::No downloadable ${artifact_prefix} artifacts found in the latest 20 ${event} runs of ${workflow_file}."
+              return 1
+            fi
+          }
+
+          fetch_history "scf-discovery-intake.yml" \
+            "scf-discovery-candidates" \
+            "scf-triage-input/discovery" schedule true
+          fetch_history "scf-external-intake.yml" \
+            "scf-external-candidates" \
+            "scf-triage-input/external" schedule true
+          fetch_history "scf-operational-intake.yml" \
+            "scf-operational-candidates" \
+            "scf-triage-input/operational" schedule true
+          fetch_history "scf-review-intake.yml" \
+            "scf-review-candidates" \
+            "scf-triage-input/review" push false
+
+      - name: Generate deterministic triage report
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(
+            --external-reception metadata/external-reception.json
+            --output-dir scf-triage-output
+          )
+
+          while IFS= read -r report; do
+            [ -n "$report" ] && args+=(--discovery-report "$report")
+          done < <(find scf-triage-input/discovery -name 'scf-discovery-candidates.json' -type f | sort)
+
+          while IFS= read -r report; do
+            [ -n "$report" ] && args+=(--external-report "$report")
+          done < <(find scf-triage-input/external -name 'scf-external-candidates.json' -type f | sort)
+
+          while IFS= read -r report; do
+            [ -n "$report" ] && args+=(--operational-report "$report")
+          done < <(find scf-triage-input/operational -name 'scf-operational-candidates.json' -type f | sort)
+
+          while IFS= read -r report; do
+            [ -n "$report" ] && args+=(--review-report "$report")
+          done < <(find scf-triage-input/review -name 'scf-review-candidates.json' -type f | sort)
+
+          python scripts/triage_scf_candidates.py "${args[@]}"
+
+      - name: Upload candidate-triage report
+        if: always() && hashFiles('scf-triage-output/scf-candidate-triage.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: scf-candidate-triage-${{ github.run_id }}
+          path: scf-triage-output/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Add candidate-triage report to workflow summary
+        if: always() && hashFiles('scf-triage-output/scf-candidate-triage.md') != ''
+        run: cat scf-triage-output/scf-candidate-triage.md >> "$GITHUB_STEP_SUMMARY"
