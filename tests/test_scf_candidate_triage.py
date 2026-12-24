@@ -3,6 +3,7 @@ import unittest
 from scripts.triage_scf_candidates import (
     build_report,
     changed_paths,
+    merge_intake_reports,
     triage_discovery,
     triage_external,
     triage_operational,
@@ -227,6 +228,53 @@ class TestScfCandidateTriage(unittest.TestCase):
         report = build_report()
         self.assertFalse(report["policy"]["automatic_scf_writes"])
         self.assertFalse(report["policy"]["automatic_external_reception_writes"])
+
+    def test_historical_discovery_reports_keep_candidates_missing_from_latest_run(self):
+        older = {
+            "generated_at": "2026-12-20T10:00:00Z",
+            "scan_status": "complete",
+            "candidates": [
+                {"candidate_id": "candidate-a", "candidate_fingerprint": "fp-a",
+                 "title": "Historical lead", "source_url": "https://example.org/a",
+                 "reference_status": "review-required"}
+            ],
+        }
+        newer = {
+            "generated_at": "2026-12-21T10:00:00Z",
+            "scan_status": "complete",
+            "candidates": [
+                {"candidate_id": "candidate-b", "candidate_fingerprint": "fp-b",
+                 "title": "New lead", "source_url": "https://example.org/b",
+                 "reference_status": "review-required"}
+            ],
+        }
+        merged = merge_intake_reports([older, newer])
+        self.assertEqual({x["candidate_id"] for x in merged["candidates"]}, {"candidate-a", "candidate-b"})
+        self.assertEqual(merged["history_report_count"], 2)
+
+    def test_historical_duplicate_uses_latest_candidate_state_and_keeps_provenance(self):
+        older = {
+            "generated_at": "2026-12-20T10:00:00Z",
+            "candidates": [
+                {"candidate_id": "candidate-a", "candidate_fingerprint": "fp-a",
+                 "title": "Old title", "source_url": "https://example.org/a",
+                 "reference_status": "review-required", "matched_signals": ["identity-phrase"]}
+            ],
+        }
+        newer = {
+            "generated_at": "2026-12-21T10:00:00Z",
+            "candidates": [
+                {"candidate_id": "candidate-a", "candidate_fingerprint": "fp-a",
+                 "title": "Updated title", "source_url": "https://example.org/a",
+                 "reference_status": "already-registered", "matched_signals": ["known-doi"]}
+            ],
+        }
+        merged = merge_intake_reports([newer, older])
+        candidate = merged["candidates"][0]
+        self.assertEqual(candidate["title"], "Updated title")
+        self.assertEqual(candidate["reference_status"], "already-registered")
+        self.assertEqual(candidate["historical_report_count"], 2)
+        self.assertEqual(candidate["matched_signals"], ["identity-phrase", "known-doi"])
 
 
 if __name__ == "__main__":
