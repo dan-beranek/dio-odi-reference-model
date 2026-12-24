@@ -2,9 +2,75 @@
 from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timezone
+import json
 from typing import Any
 from scripts.scf_triage_common import changed_paths, make_row, reception_index
 from scripts.scf_triage_discovery import triage_discovery
+
+
+def merge_intake_reports(reports: list[dict[str, Any]] | None) -> dict[str, Any]:
+    """Merge a history of intake reports, keeping the newest state per stable candidate."""
+    valid = [item for item in (reports or []) if isinstance(item, dict)]
+    if not valid:
+        return {}
+    ordered = sorted(valid, key=lambda x: str(x.get("generated_at") or ""), reverse=False)
+    merged: dict[str, dict[str, Any]] = {}
+    seen: dict[str, list[str]] = {}
+    errors: list[dict[str, Any]] = []
+    for report in ordered:
+        stamp = str(report.get("generated_at") or "unknown")
+        for item in report.get("candidates", []):
+            if not isinstance(item, dict):
+                continue
+            identity = str(item.get("candidate_fingerprint") or item.get("candidate_id") or
+                           item.get("change_fingerprint") or item.get("source_url") or
+                           item.get("url") or json.dumps(item, sort_keys=True))
+            prior = merged.get(identity)
+            seen.setdefault(identity, []).append(stamp)
+            if prior is None:
+                merged[identity] = dict(item)
+                continue
+            updated = dict(prior)
+            updated.update(item)
+            for field in ("observed_by", "source_urls", "matched_signals", "evidence_urls",
+                          "existing_event_ids", "related_work_ids", "doi_values",
+                          "referenced_doi_values", "primary_arxiv_ids",
+                          "referenced_arxiv_ids"):
+                values = list(prior.get(field) or []) + list(item.get(field) or [])
+                if values:
+                    updated[field] = sorted(set(values))
+            for field in ("queries", "observations"):
+                values = list(prior.get(field) or []) + list(item.get(field) or [])
+                if values:
+                    unique: dict[str, Any] = {}
+                    for value in values:
+                        unique[json.dumps(value, sort_keys=True, ensure_ascii=False)] = value
+                    updated[field] = [unique[key] for key in sorted(unique)]
+            merged[identity] = updated
+        for error in report.get("errors", []):
+            if isinstance(error, dict):
+                errors.append(error)
+            else:
+                errors.append({"error": str(error)})
+    for identity, item in merged.items():
+        stamps = sorted(set(seen.get(identity, [])))
+        item["historical_report_count"] = len(stamps)
+        item["observed_in_reports"] = len(stamps)
+        item["observed_report_dates"] = stamps
+    latest = dict(ordered[-1])
+    latest["candidates"] = sorted(
+        merged.values(),
+        key=lambda x: (str(x.get("candidate_id") or ""), str(x.get("source_url") or x.get("url") or "")),
+    )
+    latest["errors"] = list({json.dumps(x, sort_keys=True, ensure_ascii=False): x for x in errors}.values())
+    latest["history_reports"] = [
+        {"generated_at": x.get("generated_at"), "candidate_count": len(x.get("candidates", [])),
+         "scan_complete": x.get("scan_complete"), "scan_status": x.get("scan_status")}
+        for x in ordered
+    ]
+    latest["history_report_count"] = len(ordered)
+    return latest
+
 
 def triage_external(item: dict[str, Any]) -> dict[str, Any]:
     status = item.get("reference_status")
@@ -103,6 +169,9 @@ def deduplicate_candidates(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             ids.add(row["candidate_id"])
         current["source_candidate_ids"] = sorted(x for x in ids if x)
         current["observed_in_reports"] = int(current.get("observed_in_reports", 1)) + 1
+        if row.get("historical_report_count"):
+            current["historical_report_count"] = max(int(current.get("historical_report_count", 1)), int(row["historical_report_count"]))
+            current["observed_report_dates"] = sorted(set(current.get("observed_report_dates", [])) | set(row.get("observed_report_dates", [])))
     for row in merged.values():
         row.setdefault("source_candidate_ids", [row.get("candidate_id")] if row.get("candidate_id") else [])
         row.setdefault("observed_in_reports", 1)
@@ -119,6 +188,8 @@ def build_report(*, discovery: dict[str, Any] | None = None, external: dict[str,
     for item in discovery.get("candidates", []):
         if isinstance(item, dict):
             row = triage_discovery(item, index)
+            row["historical_report_count"] = int(item.get("historical_report_count", 1))
+            row["observed_report_dates"] = item.get("observed_report_dates", [])
             rows.append(row)
             if row.get("external_reception_record_id"):
                 consumed.add(str(row["external_reception_record_id"]))
@@ -137,14 +208,19 @@ def build_report(*, discovery: dict[str, Any] | None = None, external: dict[str,
         "policy": {"triage_mode": "deterministic-rules", "automatic_scf_writes": False,
                    "automatic_external_reception_writes": False,
                    "human_review_required_only_for_unresolved_or_high-value_evidence": True,
-                   "source_reports_are_not_silently_treated_as_complete": True},
+                   "source_reports_are_not_silently_treated_as_complete": True,
+                   "historical_intake_reports_are_aggregated": True},
         "input_reports": {"discovery_generated_at": discovery.get("generated_at"),
+                          "discovery_history_report_count": discovery.get("history_report_count", 1 if discovery else 0),
                           "discovery_scan_status": discovery.get("scan_status"),
                           "external_generated_at": external.get("generated_at"),
+                          "external_history_report_count": external.get("history_report_count", 1 if external else 0),
                           "external_scan_complete": external.get("scan_complete"),
                           "operational_generated_at": operational.get("generated_at"),
+                          "operational_history_report_count": operational.get("history_report_count", 1 if operational else 0),
                           "operational_scan_complete": operational.get("scan_complete"),
-                          "review_generated_at": review.get("generated_at")},
+                          "review_generated_at": review.get("generated_at"),
+                          "review_history_report_count": review.get("history_report_count", 1 if review else 0)},
         "stats": {"triaged_observations": len(rows), "requires_human_review": len(review_queue),
                   "auto_triaged_without_scf_action": len(rows) - len(review_queue),
                   "by_source": dict(sorted(Counter(x["source"] for x in rows).items())),
