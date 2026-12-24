@@ -22,7 +22,7 @@ def merge_intake_reports(reports: list[dict[str, Any]] | None) -> dict[str, Any]
         for item in report.get("candidates", []):
             if not isinstance(item, dict):
                 continue
-            identity = str(item.get("candidate_fingerprint") or item.get("candidate_id") or
+            identity = str(item.get("candidate_key") or item.get("candidate_fingerprint") or item.get("candidate_id") or
                            item.get("change_fingerprint") or item.get("source_url") or
                            item.get("url") or json.dumps(item, sort_keys=True))
             prior = merged.get(identity)
@@ -32,6 +32,26 @@ def merge_intake_reports(reports: list[dict[str, Any]] | None) -> dict[str, Any]
                 continue
             updated = dict(prior)
             updated.update(item)
+            if item.get("candidate_key") and ("before" in prior or "after" in prior):
+                # For a source-record diff, retain the earliest baseline and the
+                # newest snapshot. Repeated commits touching one record are one
+                # pending review, not a separate ticket per commit.
+                updated["before"] = prior.get("before")
+                updated["after"] = item.get("after")
+                baseline, current = updated.get("before"), updated.get("after")
+                if baseline is None and current is not None:
+                    updated["change_kind"] = "added"
+                elif baseline is not None and current is None:
+                    updated["change_kind"] = "removed"
+                elif baseline == current:
+                    updated["change_kind"] = "net-no-change"
+                else:
+                    updated["change_kind"] = "modified"
+                history = list(prior.get("history_change_fingerprints") or [])
+                for fingerprint in (prior.get("change_fingerprint"), item.get("change_fingerprint")):
+                    if fingerprint:
+                        history.append(fingerprint)
+                updated["history_change_fingerprints"] = sorted(set(history))
             for field in ("observed_by", "source_urls", "matched_signals", "evidence_urls",
                           "existing_event_ids", "related_work_ids", "doi_values",
                           "referenced_doi_values", "primary_arxiv_ids",
