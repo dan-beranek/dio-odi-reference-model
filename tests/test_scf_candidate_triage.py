@@ -343,7 +343,7 @@ class TestScfCandidateTriage(unittest.TestCase):
         self.assertEqual(row["triage_disposition"], "author-maintained-reception-inventory-edit")
         self.assertFalse(row["requires_human_review"])
 
-    def test_work_and_distribution_inventory_diffs_are_not_external_reception_events(self):
+    def test_authoritative_work_and_distribution_diffs_remain_reviewable(self):
         for path in ("metadata/works.json", "metadata/distributions.json", "discovery/catalog-source.json"):
             with self.subTest(path=path):
                 row = triage_registry_change({
@@ -354,8 +354,21 @@ class TestScfCandidateTriage(unittest.TestCase):
                     "before": {"version": "0.1.0"},
                     "after": {"version": "0.1.1"},
                 })
-                self.assertEqual(row["triage_disposition"], "author-maintained-canonical-inventory-edit")
-                self.assertFalse(row["requires_human_review"])
+                self.assertEqual(row["triage_disposition"], "human-review-source-registry-record-delta")
+                self.assertTrue(row["requires_human_review"])
+
+    def test_added_authoritative_work_record_exposes_added_fields(self):
+        row = triage_registry_change({
+            "candidate_key": "metadata/works.json::new-work",
+            "source_path": "metadata/works.json",
+            "source_record_id": "new-work",
+            "change_kind": "added",
+            "before": None,
+            "after": {"id": "new-work", "title": "New DIO/ODI work", "doi": "10.0000/example"},
+        })
+        self.assertEqual(row["priority"], "high")
+        self.assertEqual(row["changed_fields"], ["doi", "id", "title"])
+        self.assertTrue(row["requires_human_review"])
 
     def test_unknown_registry_change_origin_remains_for_human_review(self):
         row = triage_registry_change({
