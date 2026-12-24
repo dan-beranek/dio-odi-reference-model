@@ -277,5 +277,55 @@ class TestScfCandidateTriage(unittest.TestCase):
         self.assertEqual(candidate["matched_signals"], ["identity-phrase", "known-doi"])
 
 
+
+    def test_completed_reception_review_suppresses_historical_discovery_candidate(self):
+        reception = {
+            "entries": [{
+                "id": "mcp-listing-reviewed",
+                "title": "DIO/ODI MCP directory listing",
+                "url": "https://example.org/mcp/dio-odi",
+                "review_status": "reviewed",
+                "category": "mcp-directory-discovery",
+            }]
+        }
+        discovery = {"candidates": [{
+            "candidate_id": "discovery:mcp-listing-reviewed",
+            "source_url": "https://example.org/mcp/dio-odi",
+            "title": "Old discovery title",
+            "reference_status": "review-required",
+            "discovery_class": "external-registry-or-application",
+            "match_class": "targeted-mcp-directory-result",
+            "matched_signals": ["mcp-directory-query"],
+        }]}
+        report = build_report(discovery=discovery, reception=reception)
+        row = report["observations"][0]
+        self.assertEqual(row["triage_disposition"], "existing-reception-record-already-reviewed")
+        self.assertFalse(row["requires_human_review"])
+        self.assertEqual(row["external_reception_record_id"], "mcp-listing-reviewed")
+
+    def test_partial_ai_support_record_is_not_promoted_to_human_review(self):
+        reception = {
+            "entries": [{
+                "id": "summary-reviewed-partial",
+                "title": "Paper AI summary",
+                "url": "https://example.org/paper-summary",
+                "review_status": "partially-reviewed",
+                "category": "ai-summary",
+            }]
+        }
+        discovery = {"candidates": [{
+            "candidate_id": "discovery:summary",
+            "source_url": "https://example.org/paper-summary",
+            "title": "Paper summary",
+            "reference_status": "review-required",
+            "discovery_class": "unattributed-or-ambiguous",
+            "match_class": "identity-linked-identity",
+            "matched_signals": ["distinctive-identity-phrase"],
+        }]}
+        report = build_report(discovery=discovery, reception=reception)
+        row = report["observations"][0]
+        self.assertEqual(row["triage_disposition"], "partial-supporting-representation-no-event")
+        self.assertFalse(row["requires_human_review"])
+
 if __name__ == "__main__":
     unittest.main()
