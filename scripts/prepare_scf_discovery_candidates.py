@@ -24,6 +24,7 @@ from html.parser import HTMLParser
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 try:
     from scripts import scf_query_rotation, bing_webmaster_backlinks, brave_admin_usage
@@ -44,6 +45,15 @@ CROSSREF_ENDPOINT = "https://api.crossref.org/works"
 USER_AGENT = "DIO-ODI-SCF-Discovery/0.1 (+https://vocab.danielberanek.cz/)"
 MAX_RESPONSE_BYTES = 12_000_000
 TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid"}
+
+BRAVE_SEARCH_RESUMES_ON = date(2027, 1, 1)
+BRAVE_SEARCH_TIMEZONE = ZoneInfo("Europe/Prague")
+
+
+def brave_search_is_paused(today: date | None = None) -> bool:
+    """Block billable Brave Search calls through 2026-12-31 in Prague local time."""
+    current_date = today or datetime.now(BRAVE_SEARCH_TIMEZONE).date()
+    return current_date < BRAVE_SEARCH_RESUMES_ON
 DOI_RE = re.compile(r"(?<![\w])10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
 ARXIV_ID_RE = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE)
 ARXIV_LABELLED_RE = re.compile(r"\barxiv\s*:\s*(\d{4}\.\d{4,5})(?:v\d+)?\b", re.IGNORECASE)
@@ -2195,6 +2205,7 @@ def build_report(
     bing_webmaster_api_key: str | None = None,
     bing_webmaster_targets: list[str] | None = None,
     brave_admin_api_key: str | None = None,
+    brave_search_paused: bool = False,
 ) -> dict[str, Any]:
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     queries = build_search_queries(profile, works)
@@ -2263,7 +2274,10 @@ def build_report(
         provider_checks.append({
             "provider": "Brave Search (private discovery)",
             "enabled": False,
-            "reason": "BRAVE_SEARCH_API_KEY is not configured",
+            "reason": (
+                "Brave Search API temporarily paused through 2026-12-31 (Europe/Prague)"
+                if brave_search_paused else "BRAVE_SEARCH_API_KEY is not configured"
+            ),
             "complete": None,
         })
 
@@ -2888,7 +2902,8 @@ def main() -> int:
 
         all_queries = build_search_queries(profile, works)
         tavily_key = os.environ.get("TAVILY_API_KEY")
-        brave_key = os.environ.get("BRAVE_SEARCH_API_KEY")
+        brave_search_paused = brave_search_is_paused()
+        brave_key = None if brave_search_paused else os.environ.get("BRAVE_SEARCH_API_KEY")
         brave_admin_key = os.environ.get("BRAVE_ADMIN_API_KEY")
         bing_key = os.environ.get("BING_WEBMASTER_API_KEY")
         provider_batches: dict[str, list[dict[str, str]]] = {}
@@ -2963,6 +2978,7 @@ def main() -> int:
                 if bing_key else None
             ),
             brave_admin_api_key=brave_admin_key,
+            brave_search_paused=brave_search_paused,
         )
         for provider, attempted in provider_batches.items():
             rotation_state = scf_query_rotation.set_inventory_sizes(
