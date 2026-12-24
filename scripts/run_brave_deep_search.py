@@ -299,6 +299,18 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=Path("brave-deep-search-output"))
     args = parser.parse_args()
 
+    if discovery.brave_search_is_paused():
+        message = (
+            "Brave Search API usage is paused through 2026-12-31 "
+            "(Europe/Prague); manual deep search resumes on 2027-01-01."
+        )
+        print(message)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as summary:
+                summary.write(f"## Brave Search budget pause\\n\\n{message}\\n")
+        return 0
+
     api_key = os.environ.get("BRAVE_SEARCH_API_KEY")
     if not api_key:
         print("BRAVE_SEARCH_API_KEY is not configured.", file=sys.stderr)
