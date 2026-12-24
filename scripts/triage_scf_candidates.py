@@ -5,6 +5,10 @@ import json
 import sys
 from pathlib import Path
 from typing import Any
+
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from scripts.scf_triage_common import load_json, changed_paths
 from scripts.scf_triage_discovery import triage_discovery
 from scripts.scf_triage_pipeline import (build_report, triage_external, triage_operational,
