@@ -308,7 +308,7 @@ def main() -> int:
         summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write(f"## Brave Search budget pause\\n\\n{message}\\n")
+                summary.write(f"## Brave Search budget pause\n\n{message}\n")
         return 0
 
     api_key = os.environ.get("BRAVE_SEARCH_API_KEY")
