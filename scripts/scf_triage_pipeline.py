@@ -146,6 +146,8 @@ def triage_registry_change(item: dict[str, Any]) -> dict[str, Any]:
         "source_path": source_path or None,
         "source_record_id": record_id or None,
         "change_kind": item.get("change_kind"),
+        "source_change_fingerprints": item.get("history_change_fingerprints") or
+                                      ([item["change_fingerprint"]] if item.get("change_fingerprint") else []),
     }
 
     # This file is the curator's own reception inventory. Actual items that
