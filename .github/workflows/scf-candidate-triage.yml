@@ -38,7 +38,6 @@ jobs:
         run: python -m unittest discover -s tests -p "test_scf_candidate_triage.py" -v
 
       - name: Download historical intake artifacts
-        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -100,7 +99,6 @@ jobs:
             "scf-triage-input/review" push false
 
       - name: Generate deterministic triage report
-        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
@@ -128,7 +126,7 @@ jobs:
           python scripts/triage_scf_candidates.py "${args[@]}"
 
       - name: Upload candidate-triage report
-        if: always() && github.event_name != 'pull_request' && hashFiles('scf-triage-output/scf-candidate-triage.json') != ''
+        if: always() && hashFiles('scf-triage-output/scf-candidate-triage.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: scf-candidate-triage-${{ github.run_id }}
@@ -137,5 +135,5 @@ jobs:
           retention-days: 30
 
       - name: Add candidate-triage report to workflow summary
-        if: always() && github.event_name != 'pull_request' && hashFiles('scf-triage-output/scf-candidate-triage.md') != ''
+        if: always() && hashFiles('scf-triage-output/scf-candidate-triage.md') != ''
         run: cat scf-triage-output/scf-candidate-triage.md >> "$GITHUB_STEP_SUMMARY"
