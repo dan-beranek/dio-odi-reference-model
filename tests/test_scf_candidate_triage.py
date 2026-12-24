@@ -7,6 +7,7 @@ from scripts.triage_scf_candidates import (
     triage_discovery,
     triage_external,
     triage_operational,
+    triage_registry_change,
 )
 
 
@@ -326,6 +327,45 @@ class TestScfCandidateTriage(unittest.TestCase):
         row = report["observations"][0]
         self.assertEqual(row["triage_disposition"], "partial-supporting-representation-no-event")
         self.assertFalse(row["requires_human_review"])
+
+
+
+    def test_external_reception_inventory_diff_uses_current_review_status_instead_of_new_scf_item(self):
+        row = triage_registry_change({
+            "candidate_key": "metadata/external-reception.json::mcp-listing",
+            "source_path": "metadata/external-reception.json",
+            "source_record_id": "mcp-listing",
+            "change_kind": "modified",
+            "title": "MCP directory listing",
+            "before": {"review_status": "link-only"},
+            "after": {"review_status": "reviewed"},
+        })
+        self.assertEqual(row["triage_disposition"], "author-maintained-reception-inventory-edit")
+        self.assertFalse(row["requires_human_review"])
+
+    def test_work_and_distribution_inventory_diffs_are_not_external_reception_events(self):
+        for path in ("metadata/works.json", "metadata/distributions.json", "discovery/catalog-source.json"):
+            with self.subTest(path=path):
+                row = triage_registry_change({
+                    "candidate_key": path + "::some-record",
+                    "source_path": path,
+                    "source_record_id": "some-record",
+                    "change_kind": "modified",
+                    "before": {"version": "0.1.0"},
+                    "after": {"version": "0.1.1"},
+                })
+                self.assertEqual(row["triage_disposition"], "author-maintained-canonical-inventory-edit")
+                self.assertFalse(row["requires_human_review"])
+
+    def test_unknown_registry_change_origin_remains_for_human_review(self):
+        row = triage_registry_change({
+            "candidate_key": "unknown/path.json::record",
+            "source_path": "unknown/path.json",
+            "source_record_id": "record",
+            "change_kind": "modified",
+        })
+        self.assertEqual(row["triage_disposition"], "human-review-unknown-source-registry-delta")
+        self.assertTrue(row["requires_human_review"])
 
 if __name__ == "__main__":
     unittest.main()
