@@ -109,11 +109,18 @@ def triage_operational(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def triage_registry_change(item: dict[str, Any]) -> dict[str, Any]:
-    """Suppress author-maintained inventory diffs; review the current external record instead."""
+    """Triage internal registry diffs without mistaking editorial status updates for events."""
     source_path = str(item.get("source_path") or "")
     record_id = str(item.get("source_record_id") or "")
     before, after = item.get("before"), item.get("after")
-    fields = changed_paths(before, after) if before is not None and after is not None else []
+    if before is None and isinstance(after, dict):
+        fields = sorted(str(key) for key in after)
+    elif after is None and isinstance(before, dict):
+        fields = sorted(str(key) for key in before)
+    elif before is not None and after is not None:
+        fields = changed_paths(before, after)
+    else:
+        fields = []
     context = {
         "changed_fields": fields,
         "source_path": source_path or None,
@@ -121,6 +128,9 @@ def triage_registry_change(item: dict[str, Any]) -> dict[str, Any]:
         "change_kind": item.get("change_kind"),
     }
 
+    # This file is the curator's own reception inventory. Actual items that
+    # remain incomplete are surfaced from the current registry below; diffs
+    # to the file must not create parallel SCF review entries.
     if source_path == "metadata/external-reception.json" and record_id != "__registry_metadata__":
         return make_row("source-registry-change", item, "author-maintained-reception-inventory-edit",
                         "none", "high", False,
@@ -128,26 +138,55 @@ def triage_registry_change(item: dict[str, Any]) -> dict[str, Any]:
                         "Do not create a separate SCF item from this file diff. The current External Reception Registry is checked separately; link-only and partially-reviewed records remain in the human queue.",
                         **context)
 
-    if source_path in {"metadata/works.json", "metadata/distributions.json", "discovery/catalog-source.json"}:
-        return make_row("source-registry-change", item, "author-maintained-canonical-inventory-edit",
-                        "none", "high", False,
-                        "This is a change to an author-maintained work, distribution, or discovery inventory. It records the author's own metadata state, not independent external reception.",
-                        "Do not treat the inventory diff itself as an SCF event. External publication, registry, and operational changes are evaluated through their dedicated intake sources.",
+    # Version/date/description changes to a registry envelope are maintenance.
+    # Record-level changes in the other authoritative collections remain
+    # reviewable because they can affect works, distributions, mappings or
+    # public discovery infrastructure.
+    if record_id == "__registry_metadata__":
+        maintenance_fields = {
+            "registry_version", "schema_version", "generated_on", "updated_at",
+            "last_updated", "description", "title", "uri", "homepage", "frontend_uri",
+        }
+        if fields and all(field.split(".")[0] in maintenance_fields for field in fields):
+            return make_row("source-registry-change", item, "registry-maintenance-metadata-only",
+                            "none", "high", False,
+                            "Only registry-envelope bookkeeping or descriptive metadata changed; no individual source record changed.",
+                            "Do not create an SCF event for registry metadata maintenance.", **context)
+        if source_path == "metadata/external-reception.json":
+            return make_row("source-registry-change", item, "reception-registry-structure-change",
+                            "none", "high", False,
+                            "The change affects the author's own External Reception registry envelope or its target-work index, not an external source record.",
+                            "Do not create a separate SCF item from this registry diff. Check the current reception records and their review_status instead.",
+                            **context)
+        return make_row("source-registry-change", item, "human-review-source-registry-envelope-delta",
+                        "medium", "medium", True,
+                        "A non-routine field changed in an authoritative source-registry envelope.",
+                        "Review the registry-level before/after state and determine whether it reflects a material DIO/ODI system change.",
                         **context)
 
-    if source_path == "metadata/external-reception.json" and record_id == "__registry_metadata__":
-        material = [x for x in fields if x.split(".")[-1] not in {"registry_version", "generated_on", "updated_at", "last_updated", "categories", "description"}]
-        if not material:
-            return make_row("source-registry-change", item, "registry-maintenance-metadata-only", "none", "high", False,
-                            "Only registry-level bookkeeping or descriptive metadata changed; no external source payload changed.",
-                            "Do not create an SCF event for registry metadata maintenance.", **context)
-        return make_row("source-registry-change", item, "registry-maintenance-structure-change", "none", "high", False,
-                        "The change affects the author's own External Reception registry structure or target-work index, not an external source record.",
-                        "Do not create an SCF event from this registry diff. Verify any corresponding publication or server release through its primary external source intake.",
+    if source_path in {
+        "metadata/works.json",
+        "metadata/distributions.json",
+        "metadata/application-mappings.json",
+        "discovery/catalog-source.json",
+    }:
+        if not fields:
+            return make_row("source-registry-change", item, "human-review-source-registry-delta",
+                            "low", "low", True,
+                            "The authoritative source registry changed, but before/after field detail is unavailable.",
+                            "Inspect the source record diff and decide whether the change is material to the SCF.",
+                            **context)
+        priority = "medium"
+        if item.get("change_kind") in {"added", "removed"}:
+            priority = "high"
+        return make_row("source-registry-change", item, "human-review-source-registry-record-delta",
+                        priority, "high", True,
+                        "An individual record changed in an authoritative works, distributions, application-mappings, or discovery-catalog registry. These are candidate signals, not proof of an SCF event.",
+                        "Review the changed fields and primary evidence; determine whether the update changes a publication, distribution, mapping, or public infrastructure state materially enough for the SCF.",
                         **context)
 
     return make_row("source-registry-change", item, "human-review-unknown-source-registry-delta", "low", "low", True,
-                    "The review-intake candidate does not map to a known author-maintained inventory path, so its origin and relevance cannot be safely inferred.",
+                    "The review-intake candidate does not map to a known source-registry path, so its origin and relevance cannot be safely inferred.",
                     "Inspect the source path, record identifier, and before/after evidence before deciding whether this is an external event.",
                     **context)
 
