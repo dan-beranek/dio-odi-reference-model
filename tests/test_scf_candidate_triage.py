@@ -380,5 +380,40 @@ class TestScfCandidateTriage(unittest.TestCase):
         self.assertEqual(row["triage_disposition"], "human-review-unknown-source-registry-delta")
         self.assertTrue(row["requires_human_review"])
 
+
+
+    def test_historical_review_diffs_merge_by_stable_record_key(self):
+        older = {
+            "generated_at": "2026-12-20T10:00:00Z",
+            "candidates": [{
+                "candidate_key": "metadata/works.json::reference-model",
+                "source_path": "metadata/works.json",
+                "source_record_id": "reference-model",
+                "change_kind": "modified",
+                "change_fingerprint": "fingerprint-old",
+                "before": {"version": "0.9.0", "status": "draft"},
+                "after": {"version": "0.9.1", "status": "draft"},
+            }],
+        }
+        newer = {
+            "generated_at": "2026-12-21T10:00:00Z",
+            "candidates": [{
+                "candidate_key": "metadata/works.json::reference-model",
+                "source_path": "metadata/works.json",
+                "source_record_id": "reference-model",
+                "change_kind": "modified",
+                "change_fingerprint": "fingerprint-new",
+                "before": {"version": "0.9.1", "status": "draft"},
+                "after": {"version": "0.9.2", "status": "released"},
+            }],
+        }
+        merged = merge_intake_reports([older, newer])
+        self.assertEqual(len(merged["candidates"]), 1)
+        candidate = merged["candidates"][0]
+        self.assertEqual(candidate["before"], {"version": "0.9.0", "status": "draft"})
+        self.assertEqual(candidate["after"], {"version": "0.9.2", "status": "released"})
+        self.assertEqual(candidate["change_kind"], "modified")
+        self.assertEqual(candidate["history_change_fingerprints"], ["fingerprint-new", "fingerprint-old"])
+
 if __name__ == "__main__":
     unittest.main()
