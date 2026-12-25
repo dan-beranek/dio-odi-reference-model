@@ -5,11 +5,11 @@
       "groups": {
         "identity": {
           "inventory_size": 5,
-          "last_successful_run": "2026-12-23T15:00:30.866929Z"
+          "last_successful_run": "2026-12-25T14:46:47.640274Z"
         },
         "author-identifier": {
           "inventory_size": 1,
-          "last_successful_run": "2026-12-23T15:00:30.866929Z"
+          "last_successful_run": "2026-12-25T14:46:47.640274Z"
         },
         "concept-anchor": {
           "inventory_size": 1,
@@ -25,8 +25,8 @@
         },
         "reference-url-discovery": {
           "inventory_size": 23,
-          "last_successful_run": "2026-12-23T15:00:30.866929Z",
-          "cursor": 7
+          "last_successful_run": "2026-12-25T14:46:47.640274Z",
+          "cursor": 12
         },
         "mcp-directory-discovery": {
           "inventory_size": 7,
