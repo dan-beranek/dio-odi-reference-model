@@ -33,6 +33,11 @@ The IDs below are provisional labels for this review document only. They are not
 | R-11 | 14 | **Mapping Digital Optimizations in AI-Mediated Environments** — Artifact / published (derivative) | Include as a public derivative artefact if its repository has a stable public release. State that it is an author-curated synthesis derived from an AI-assisted Qwen Studio draft; do not treat as independent research or canonical DIO/ODI ontology change. https://github.com/dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments |
 | R-12 | 58 | **Thermodynamic stabilization of digital identity** — Conceptual / elaborated | Explicitly retain this social post because it states the formulation “DIO is the thermodynamic stabilization of the digital construct.” Treat it as a dated public articulation/interpretive elaboration, not proof that the underlying concept originated on that date. Compare its wording with the Manifest, conceptual framework and Semantic Connectome before deciding whether it merits a standalone event or should be added as evidence to an existing conceptual event. https://instagram.com/p/DeCLZ6BABPS |
 | R-13 | 63 | **Merge Failure / Reconstruction Failure explanatory example** — Distribution / elaborated | Retain only if the Facebook post contains a distinct example, graphic, or explanatory material not already present in the Taxonomic Note or its visualizations. If it only repeats the taxonomy labels, use as supporting evidence for SCF-2026-019 and PR #189 CAND-03, not as a separate event. https://facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3 |
+| R-14 | 25 | **DIO Manifest dataset on Kaggle** — Distribution / distributed | Verified interactive distribution of the Manifest corpus: 16 multilingual HTML documents plus one hub document. Treat Kaggle as an access/browsing layer, not the canonical bibliographic source; canonical citation remains Zenodo DOI 10.5281/zenodo.21610934. https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest |
+| R-15 | 4 | **Commit Boundary paper on Bytez** — Distribution / mirrored or reader-hosted | Verified secondary reader/hosting manifestation of the existing arXiv paper. Record as an access/distribution endpoint only; do not count as a new paper, independent review, or validation unless the page contains additional editorial analysis. https://bytez.com/docs/arxiv/2610.37407/paper |
+| R-16 | 5 | **DIO/ODI MCP in Lazaretto registry** — ExternalReception / listed | Verified third-party MCP registry/index listing. Complete the existing link-only External Reception record rather than creating a duplicate. Record listing/discoverability only; do not imply endorsement, deployment, or security audit. https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp |
+| R-17 | 30 | **Commit Boundary record in TIB scholarly catalogue** — Distribution / indexed | Verified bibliographic catalogue record for arXiv:2610.37407. This is distinct from the DIO/ODI Terminology Service vocabulary listing in SCF-2026-064. Record as scholarly discovery/indexing, not as a new publication or ontology registration. https://www.tib.eu/en/search/id/arxiv:d96489bb63ef30500a2b5edd68fa2911004937b5 |
+| R-18 | 69 | **Franklin AI editorial profile of Commit Boundary** — ExternalReception / editorially profiled | Verified editorial research/profile page. Record as external editorial coverage of the existing Commit Boundary paper; preserve authorship and editorial-independence details exactly as shown on the page. Do not inflate this into peer review, formal validation, or adoption. https://franklineh.com/learn/research/editorial-research-b952aa6eca85093b383b4ed956e3c141 |
 
 ## Supporting social material — do not create separate events by default
 
@@ -50,14 +55,9 @@ These author-owned posts are not new events on current evidence:
 
 | Residual row | Candidate | Next verification |
 |---:|---|---|
-| 4 | Bytez Commit Boundary page | Establish whether it is only a reader/mirror of arXiv v2 or contains independent editorial/review content. |
-| 5 | Lazaretto MCP registry | Complete existing link-only External Reception record or close it; no duplicate record. |
-| 25 | Kaggle Manifest dataset | Verify direct file identity, contents, licence and equivalence to the canonical Manifest before adding a distribution. |
-| 30 | TIB catalogue record for arXiv:2610.37407 | Verify direct record identity and whether it is distinct from the TIB Terminology Service listing in SCF-2026-064. |
 | 42 | Cool Papers Commit Boundary profile | Treat as indexing/mirroring only unless it adds substantive independent content. |
 | 51 | Unlabelled Instagram item | Inspect the actual post before classifying. |
 | 52 | Právě dnes Internet page | Identify the exact item and ownership; current evidence does not establish a DIO/ODI record. |
-| 69 | Franklin AI Commit Boundary profile | Complete the existing partially-reviewed External Reception record; verify authorship and actual content before using as evidence. |
 
 ## Explicit exclusions
 
@@ -78,9 +78,10 @@ Exclude:
 ## Editorial recommendation
 
 Use the broad inclusion set above as the review pool, but preserve evidence levels:
-1. **Ready to draft after a quick date/source check:** R-01, R-02, R-04, R-05, R-06, R-07, R-08 (v0.1.6), R-10.
-2. **Potential event, needs exact chronology or content inspection:** R-03, R-09, R-11, R-12, R-13, and MCP v0.1.5.
-3. **Do not create a new event yet:** unresolved records table.
-4. **Do not add:** explicit exclusions table.
+1. **Ready to draft:** R-01, R-04, R-05, R-06, R-07, R-08 (especially v0.1.6), R-10, R-14, R-16, R-17.
+2. **Include with qualified event semantics:** R-15 (secondary reader/host), R-18 (editorial profile; preserve independence/authorship), R-02, R-09, R-11, R-12.
+3. **Requires content/date decision:** R-03, R-13 and MCP v0.1.5.
+4. **Do not create a new event yet:** remaining unresolved records table.
+5. **Do not add:** explicit exclusions table.
 
 No canonical SCF events are appended by this document. It is an expanded editorial candidate inventory for review.
