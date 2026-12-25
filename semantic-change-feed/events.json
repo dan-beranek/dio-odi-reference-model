@@ -1,10 +1,10 @@
 {
-  "feed_version": "0.1.25",
+  "feed_version": "0.1.26",
   "schema_version": "0.2.1",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
-  "generated_on": "2026-12-16",
+  "generated_on": "2026-12-25",
   "title": "DIO/ODI Semantic Change Feed",
-  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, and agent-discovery milestones through 16 December 2026.",
+  "description": "A curated, append-only record covering the complete DIO/ODI Hub Changelog from 25 March to 25 October 2026, together with subsequently documented vocabulary, mapping, publication, research-portfolio, external identity-outcome, Reference Model release, deployment, external registry, research-indexing, agent-discovery, and verified distribution milestones through 25 December 2026.",
   "author": {
     "name": "Daniel Beránek",
     "person_uri": "https://danielberanek.cz/#person",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 73,
+  "event_count": 86,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -5167,6 +5167,791 @@
         "corrects": [
           "SCF-2026-072"
         ]
+      }
+    },
+    {
+      "id": "SCF-2026-074",
+      "date": "2026-08-12",
+      "date_basis": "repository_metadata_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "DIO for Open-Source Projects is published as an applied implementation artifact",
+      "summary": "The public repository and Pages presentation apply DIO to open-source project contexts. This is a first-party application artifact, not a new theoretical model or a change to the canonical DIO/ODI vocabulary.",
+      "scope": [
+        {
+          "component": "Digital Identity Optimization for Open-Source Projects",
+          "component_type": "applied-dio-project",
+          "uri": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
+          "role": "public-source-repository"
+        },
+        {
+          "component": "Project presentation",
+          "component_type": "project-web-publication",
+          "uri": "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/",
+          "role": "public-presentation"
+        }
+      ],
+      "before": "No dedicated open-source-project application artifact was represented in the feed.",
+      "after": "A public first-party project artifact presents DIO applied to open-source projects.",
+      "preserved_invariants": [
+        "This is an applied presentation of DIO, not a new conceptual definition.",
+        "The artifact remains first-party and is not independent validation or adoption."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Digital Identity Optimization for Open-Source Projects",
+          "Project presentation"
+        ],
+        "notes": "Records a distinct application artifact and its public presentation; it does not assert empirical validation."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "12 August 2026 is the repository metadata date supplied in the intake review; it is not asserted as a first commit timestamp.",
+        "sources": [
+          {
+            "label": "GitHub — DIO for Open-Source Projects",
+            "url": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
+            "role": "public-source-repository"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-075",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "Beyond Buzzwords extends DIO's interpretation across adjacent optimization domains",
+      "summary": "The Czech original and English reader edition present an author-side, AI-assisted interpretive synthesis relating DIO to GEO, AIO, Brand SEO and SEvO. The material is a derivative explanatory artifact based on public DIO/ODI materials, not independent research, independent validation, or a canonical change to the model.",
+      "scope": [
+        {
+          "component": "Beyond Buzzwords — Czech original",
+          "component_type": "interpretive-presentation",
+          "uri": "https://www.slideshare.net/slideshow/beyond-buzzwords-digital-identity-optimization-as-the-foundational-framework-for-geo-aio-brand-seo-and-sevo-czech-original/288361863",
+          "role": "public-presentation"
+        }
+      ],
+      "before": "No dedicated SCF record identified this interpretive presentation.",
+      "after": "The interpretive presentation is publicly available and articulates relationships between DIO and GEO/AIO/Brand SEO/SEvO.",
+      "preserved_invariants": [
+        "The work is an author-side derivative generated with Qwen3.7-Max from public DIO/ODI materials.",
+        "It is not independent research or external validation.",
+        "It does not amend canonical DIO/ODI definitions."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "interpretive-only",
+        "affected_components": [
+          "Beyond Buzzwords — Czech original"
+        ],
+        "notes": "Records substantive explanatory material while preserving its derivative and AI-assisted provenance."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date this verified candidate was documented for SCF inclusion; it is not asserted as the original upload date.",
+        "sources": [
+          {
+            "label": "SlideShare — Beyond Buzzwords",
+            "url": "https://www.slideshare.net/slideshow/beyond-buzzwords-digital-identity-optimization-as-the-foundational-framework-for-geo-aio-brand-seo-and-sevo-czech-original/288361863",
+            "role": "public-derivative-presentation"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-076",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "distributed",
+      "title": "The DIO Manifest dataset is distributed through Hugging Face",
+      "summary": "A 435-row text dataset provides a secondary machine-readable distribution of the DIO Manifest corpus under CC BY 4.0. Zenodo remains the canonical archival Manifest record; the dataset is a derivative access format.",
+      "scope": [
+        {
+          "component": "DIO Manifest dataset — Hugging Face",
+          "component_type": "dataset-distribution",
+          "uri": "https://huggingface.co/datasets/danielberanek/manifest-digital-identity-optimization",
+          "role": "secondary-machine-readable-distribution"
+        },
+        {
+          "component": "DIO/ODI Manifest — canonical Zenodo record",
+          "component_type": "archival-publication",
+          "uri": "https://doi.org/10.5281/zenodo.21610934",
+          "role": "canonical-archival-record"
+        }
+      ],
+      "before": "The Manifest had a canonical Zenodo record, but this dataset distribution was not represented in SCF.",
+      "after": "A 435-row CC BY 4.0 dataset makes Manifest material available through Hugging Face.",
+      "preserved_invariants": [
+        "Zenodo DOI 10.5281/zenodo.21610934 remains the canonical archival citation.",
+        "The Hugging Face dataset is a secondary distribution and does not create a new Manifest edition."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "DIO Manifest dataset — Hugging Face",
+          "DIO/ODI Manifest — canonical Zenodo record"
+        ],
+        "notes": "Records a machine-readable derivative distribution, not a new scholarly work."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the documentation date for this SCF entry; the dataset's original creation or upload timestamp is not asserted.",
+        "sources": [
+          {
+            "label": "Hugging Face — DIO Manifest dataset",
+            "url": "https://huggingface.co/datasets/danielberanek/manifest-digital-identity-optimization",
+            "role": "dataset-record"
+          },
+          {
+            "label": "Zenodo — DIO/ODI Manifest",
+            "url": "https://doi.org/10.5281/zenodo.21610934",
+            "role": "canonical-archival-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-077",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "listed",
+      "title": "DIO/ODI MCP is accepted into the Awesome MCP Servers catalogue",
+      "summary": "The DIO/ODI MCP server is listed in the Awesome MCP Servers repository following an author-submitted pull request that disclosed the author's project affiliation. This is a third-party catalogue listing, not an independent endorsement, technical audit, or evidence of adoption.",
+      "scope": [
+        {
+          "component": "Awesome MCP Servers — accepted DIO/ODI MCP listing",
+          "component_type": "third-party-catalogue-entry",
+          "uri": "https://github.com/Sagargupta16/awesome-mcp-servers/pull/689",
+          "role": "accepted-catalogue-listing"
+        },
+        {
+          "component": "DIO/ODI MCP server",
+          "component_type": "software-server",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "listed-software"
+        }
+      ],
+      "before": "The accepted third-party catalogue listing was not represented in SCF.",
+      "after": "The DIO/ODI MCP server is discoverable in the Awesome MCP Servers catalogue.",
+      "preserved_invariants": [
+        "The listing originated from an author-submitted PR with affiliation disclosed.",
+        "Listing is not equivalent to endorsement, audit, deployment, or adoption."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Awesome MCP Servers — accepted DIO/ODI MCP listing",
+          "DIO/ODI MCP server"
+        ],
+        "notes": "Records catalogue discoverability with explicit provenance qualification."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date the accepted listing was verified for SCF; the exact merge/publication date is not asserted.",
+        "sources": [
+          {
+            "label": "Awesome MCP Servers — PR #689",
+            "url": "https://github.com/Sagargupta16/awesome-mcp-servers/pull/689",
+            "role": "accepted-listing-change"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-078",
+      "date": "2026-12-03",
+      "date_basis": "registry_publication_date",
+      "event_class": "Distribution",
+      "change_type": "registered",
+      "title": "DIO/ODI MCP is registered in the official MCP Registry",
+      "summary": "The official MCP Registry publishes an active server record for io.github.dan-beranek/dio-odi-mcp. The record establishes registry-level discoverability and version metadata; it does not imply endorsement, security audit, or operational certification.",
+      "scope": [
+        {
+          "component": "Official MCP Registry — DIO/ODI MCP",
+          "component_type": "official-mcp-registry-record",
+          "uri": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+          "role": "official-registry-entry"
+        },
+        {
+          "component": "DIO/ODI MCP v0.1.5",
+          "component_type": "registered-software-version",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
+          "role": "version-identified-in-registry"
+        }
+      ],
+      "before": "The server was distributed through its source repository and deployment, but had no official MCP Registry record represented in SCF.",
+      "after": "The official MCP Registry exposes an active record for the DIO/ODI MCP server, with v0.1.5 shown as the latest registered version at verification.",
+      "preserved_invariants": [
+        "This is registry registration/discoverability, not endorsement or security certification.",
+        "MCPtry is treated as a mirror/interface, not a separate registry event."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Official MCP Registry — DIO/ODI MCP",
+          "DIO/ODI MCP v0.1.5"
+        ],
+        "notes": "Records the official registry endpoint as a distinct distribution channel."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "3 December 2026 is the published timestamp recorded for the official registry version record.",
+        "sources": [
+          {
+            "label": "Official MCP Registry — DIO/ODI MCP latest version",
+            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+            "role": "official-registry-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-079",
+      "date": "2026-12-06",
+      "date_basis": "release_date",
+      "event_class": "Artifact",
+      "change_type": "extended",
+      "title": "DIO/ODI MCP v0.1.5 extends server discovery and tool documentation",
+      "summary": "Release v0.1.5 advances the MCP server's discovery metadata, tool documentation, and verification surface. It is recorded as a software release milestone, while avoiding a claim that metadata synchronization alone constitutes a new capability.",
+      "scope": [
+        {
+          "component": "DIO/ODI MCP v0.1.5",
+          "component_type": "software-release",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
+          "role": "published-release"
+        },
+        {
+          "component": "DIO/ODI MCP source repository",
+          "component_type": "software-repository",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "release-source"
+        }
+      ],
+      "before": "The server's preceding published release did not include the v0.1.5 discovery/documentation updates.",
+      "after": "Version v0.1.5 is publicly released with updated discovery metadata, tool documentation, and verification.",
+      "preserved_invariants": [
+        "This is a software release/provenance milestone.",
+        "Metadata and documentation updates are not represented as a new ontology or conceptual-model change."
+      ],
+      "impact": {
+        "level": "software",
+        "compatibility": "compatible-extension",
+        "affected_components": [
+          "DIO/ODI MCP v0.1.5",
+          "DIO/ODI MCP source repository"
+        ],
+        "notes": "Retains the release in version chronology without overstating its capability delta."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "6 December 2026 is the release date shown by the GitHub release.",
+        "sources": [
+          {
+            "label": "GitHub — DIO/ODI MCP v0.1.5 release",
+            "url": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
+            "role": "release-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-080",
+      "date": "2026-12-10",
+      "date_basis": "release_date",
+      "event_class": "Artifact",
+      "change_type": "extended",
+      "title": "DIO/ODI MCP v0.1.6 adds bounded ORKG search and one-hop graph traversal",
+      "summary": "Release v0.1.6 adds the search_orkg_records and get_orkg_record_graph tools, enabling bounded ORKG record search and one-hop graph traversal. The release includes unit and smoke/compatibility checks documented in its release evidence.",
+      "scope": [
+        {
+          "component": "DIO/ODI MCP v0.1.6",
+          "component_type": "software-release",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.6",
+          "role": "published-release"
+        },
+        {
+          "component": "DIO/ODI MCP source repository",
+          "component_type": "software-repository",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "release-source"
+        }
+      ],
+      "before": "The MCP server did not expose these bounded ORKG search and graph-traversal tools.",
+      "after": "Version v0.1.6 exposes bounded ORKG record search and one-hop graph traversal through dedicated MCP tools.",
+      "preserved_invariants": [
+        "Search and graph traversal are bounded capabilities; they do not imply unrestricted ORKG access or multi-hop reasoning.",
+        "The release does not itself modify the DIO/ODI ontology or Reference Model."
+      ],
+      "impact": {
+        "level": "software",
+        "compatibility": "compatible-extension",
+        "affected_components": [
+          "DIO/ODI MCP v0.1.6",
+          "DIO/ODI MCP source repository"
+        ],
+        "notes": "Records a material application-layer capability extension."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "10 December 2026 is the release date shown by the GitHub release.",
+        "sources": [
+          {
+            "label": "GitHub — DIO/ODI MCP v0.1.6 release",
+            "url": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.6",
+            "role": "release-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-081",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Conceptual",
+      "change_type": "elaborated",
+      "title": "DIO is publicly articulated as thermodynamic stabilization of the digital construct",
+      "summary": "An author-owned public post articulates DIO as “the thermodynamic stabilization of the digital construct.” This is retained as a substantive interpretive formulation that extends the public explanation of DIO, not as evidence that the underlying concept originated on the post date or as an independently established theoretical result.",
+      "scope": [
+        {
+          "component": "DIO thermodynamic-stabilization formulation",
+          "component_type": "public-conceptual-articulation",
+          "uri": "https://instagram.com/p/DeCLZ6BABPS",
+          "role": "author-public-articulation"
+        },
+        {
+          "component": "Digital Identity Optimization",
+          "component_type": "concept",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#DIO",
+          "role": "interpreted-concept"
+        }
+      ],
+      "before": "The formulation was not separately represented as an explicit public articulation in SCF.",
+      "after": "The public post records the formulation of DIO as thermodynamic stabilization of the digital construct.",
+      "preserved_invariants": [
+        "The post is first-party interpretive material, not independent validation.",
+        "The wording is preserved as “digital construct”; it is not silently rewritten as “meaning”.",
+        "The post date is not treated as the origin date of the concept."
+      ],
+      "impact": {
+        "level": "conceptual-model",
+        "compatibility": "interpretive-only",
+        "affected_components": [
+          "DIO thermodynamic-stabilization formulation",
+          "Digital Identity Optimization"
+        ],
+        "notes": "Records a meaningful interpretive elaboration while preserving the distinction between public articulation and conceptual origin."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date the post was documented for this feed; no original post timestamp is asserted.",
+        "sources": [
+          {
+            "label": "Instagram — DIO thermodynamic-stabilization formulation",
+            "url": "https://instagram.com/p/DeCLZ6BABPS",
+            "role": "author-public-articulation"
+          },
+          {
+            "label": "DIO/ODI Reference Vocabulary",
+            "url": "https://vocab.danielberanek.cz/dio-odi/",
+            "role": "canonical-conceptual-reference"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-082",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "distributed",
+      "title": "The DIO Manifest corpus is distributed through Kaggle",
+      "summary": "The Manifest corpus is made available as a Kaggle dataset containing sixteen multilingual HTML documents and a hub document. Kaggle provides a secondary interactive access and browsing layer; the canonical scholarly citation remains the Zenodo Manifest record.",
+      "scope": [
+        {
+          "component": "DIO Manifest dataset — Kaggle",
+          "component_type": "dataset-distribution",
+          "uri": "https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest",
+          "role": "secondary-interactive-distribution"
+        },
+        {
+          "component": "DIO/ODI Manifest — canonical Zenodo record",
+          "component_type": "archival-publication",
+          "uri": "https://doi.org/10.5281/zenodo.21610934",
+          "role": "canonical-archival-record"
+        }
+      ],
+      "before": "The Manifest's canonical Zenodo record existed without this Kaggle distribution represented in SCF.",
+      "after": "The multilingual Manifest corpus is available through Kaggle as a secondary browsing/distribution layer.",
+      "preserved_invariants": [
+        "Zenodo DOI 10.5281/zenodo.21610934 remains the canonical archival citation.",
+        "Kaggle is not treated as a new publication version or canonical source."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "DIO Manifest dataset — Kaggle",
+          "DIO/ODI Manifest — canonical Zenodo record"
+        ],
+        "notes": "Records the secondary dataset channel without duplicating the Manifest publication."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the documentation date for this verified dataset listing; its original upload timestamp is not asserted.",
+        "sources": [
+          {
+            "label": "Kaggle — DIO Manifest dataset",
+            "url": "https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest",
+            "role": "dataset-record"
+          },
+          {
+            "label": "Zenodo — DIO/ODI Manifest",
+            "url": "https://doi.org/10.5281/zenodo.21610934",
+            "role": "canonical-archival-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-083",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "distributed",
+      "title": "Commit Boundary gains a secondary reader-hosting manifestation on Bytez",
+      "summary": "Bytez provides a secondary reader/hosting manifestation of the existing arXiv paper Constraining the Commit Boundary. The record extends access and discovery but does not constitute a new paper, independent review, or validation.",
+      "scope": [
+        {
+          "component": "Constraining the Commit Boundary — Bytez reader page",
+          "component_type": "secondary-reader-hosting-record",
+          "uri": "https://bytez.com/docs/arxiv/2610.37407/paper",
+          "role": "secondary-access-endpoint"
+        },
+        {
+          "component": "Constraining the Commit Boundary — arXiv",
+          "component_type": "scholarly-preprint",
+          "uri": "https://arxiv.org/abs/2610.37407",
+          "role": "existing-canonical-preprint"
+        }
+      ],
+      "before": "The arXiv paper was published and recorded in SCF without the Bytez reader endpoint represented.",
+      "after": "The existing Commit Boundary paper is additionally accessible through Bytez.",
+      "preserved_invariants": [
+        "Bytez is recorded as a secondary reader/hosting endpoint only.",
+        "No new scholarly work, peer review, or independent validation is asserted."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Constraining the Commit Boundary — Bytez reader page",
+          "Constraining the Commit Boundary — arXiv"
+        ],
+        "notes": "Adds a distinct access endpoint to the existing paper's distribution history."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date the Bytez record was verified and documented for SCF; the hosting start date is not asserted.",
+        "sources": [
+          {
+            "label": "Bytez — Constraining the Commit Boundary",
+            "url": "https://bytez.com/docs/arxiv/2610.37407/paper",
+            "role": "secondary-reader-hosting-page"
+          },
+          {
+            "label": "arXiv — Constraining the Commit Boundary",
+            "url": "https://arxiv.org/abs/2610.37407",
+            "role": "existing-preprint"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-038"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-084",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "listed",
+      "title": "DIO/ODI MCP is listed in the Lazaretto MCP registry",
+      "summary": "The DIO/ODI MCP server has a third-party listing in the Lazaretto MCP registry. This records registry discoverability only; it is not treated as endorsement, deployment, or security audit. The existing External Reception record is to be completed rather than duplicated.",
+      "scope": [
+        {
+          "component": "Lazaretto — DIO/ODI MCP registry entry",
+          "component_type": "third-party-mcp-registry-entry",
+          "uri": "https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp",
+          "role": "third-party-registry-listing"
+        },
+        {
+          "component": "DIO/ODI MCP server",
+          "component_type": "software-server",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "listed-software"
+        }
+      ],
+      "before": "The Lazaretto listing was not represented as a distinct SCF distribution event.",
+      "after": "The DIO/ODI MCP server is discoverable through the Lazaretto MCP registry.",
+      "preserved_invariants": [
+        "Listing is not equivalent to endorsement, audit, deployment, or adoption.",
+        "The existing External Reception record is the canonical place for the registry relation; this event documents the newly verified listing."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Lazaretto — DIO/ODI MCP registry entry",
+          "DIO/ODI MCP server"
+        ],
+        "notes": "Records a third-party registry listing without duplicating the underlying software artifact."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date the Lazaretto listing was verified for SCF; the original listing timestamp is not asserted.",
+        "sources": [
+          {
+            "label": "Lazaretto — DIO/ODI MCP registry entry",
+            "url": "https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp",
+            "role": "third-party-registry-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-085",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "indexed",
+      "title": "Commit Boundary is indexed in the TIB scholarly catalogue",
+      "summary": "The TIB scholarly catalogue exposes a bibliographic record for the Commit Boundary arXiv paper. This is scholarly catalogue indexing, distinct from the TIB Terminology Service listing of the DIO/ODI Reference Vocabulary; it is not a new publication or terminology registration.",
+      "scope": [
+        {
+          "component": "TIB scholarly catalogue — Commit Boundary record",
+          "component_type": "scholarly-catalogue-record",
+          "uri": "https://www.tib.eu/en/search/id/arxiv:d96489bb63ef30500a2b5edd68fa2911004937b5",
+          "role": "bibliographic-index-record"
+        },
+        {
+          "component": "Constraining the Commit Boundary — arXiv",
+          "component_type": "scholarly-preprint",
+          "uri": "https://arxiv.org/abs/2610.37407",
+          "role": "indexed-preprint"
+        }
+      ],
+      "before": "The arXiv paper was published and recorded in SCF without this TIB scholarly catalogue record represented.",
+      "after": "The Commit Boundary paper is discoverable through the TIB scholarly catalogue.",
+      "preserved_invariants": [
+        "This is bibliographic indexing, not a new paper or peer-review event.",
+        "It is distinct from SCF-2026-064, which records TIB Terminology Service indexing of the DIO/ODI vocabulary."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "TIB scholarly catalogue — Commit Boundary record",
+          "Constraining the Commit Boundary — arXiv"
+        ],
+        "notes": "Records a separate scholarly discovery/indexing channel."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date the TIB catalogue record was verified for SCF; the catalogue's original ingestion timestamp is not asserted.",
+        "sources": [
+          {
+            "label": "TIB — Commit Boundary scholarly catalogue record",
+            "url": "https://www.tib.eu/en/search/id/arxiv:d96489bb63ef30500a2b5edd68fa2911004937b5",
+            "role": "catalogue-record"
+          },
+          {
+            "label": "arXiv — Constraining the Commit Boundary",
+            "url": "https://arxiv.org/abs/2610.37407",
+            "role": "indexed-preprint"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-038"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-086",
+      "date": "2026-12-25",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "distributed",
+      "title": "Commit Boundary receives an external editorial research profile from Franklin AI",
+      "summary": "Franklin AI publishes an editorial research/profile page about the existing Commit Boundary paper. The record captures external editorial coverage and must preserve the page's actual authorship and editorial-independence details. It is not peer review, formal validation, or evidence of adoption.",
+      "scope": [
+        {
+          "component": "Franklin AI — Commit Boundary editorial research profile",
+          "component_type": "external-editorial-profile",
+          "uri": "https://franklineh.com/learn/research/editorial-research-b952aa6eca85093b383b4ed956e3c141",
+          "role": "external-editorial-coverage"
+        },
+        {
+          "component": "Constraining the Commit Boundary — arXiv",
+          "component_type": "scholarly-preprint",
+          "uri": "https://arxiv.org/abs/2610.37407",
+          "role": "profiled-preprint"
+        }
+      ],
+      "before": "The Commit Boundary paper had no Franklin AI editorial profile represented in SCF.",
+      "after": "Franklin AI's editorial research/profile page provides an additional external coverage and discovery surface for the existing paper.",
+      "preserved_invariants": [
+        "This is editorial coverage, not peer review or formal validation.",
+        "No adoption, endorsement, or independent empirical verification is inferred."
+      ],
+      "impact": {
+        "level": "provenance",
+        "compatibility": "external-coverage-only",
+        "affected_components": [
+          "Franklin AI — Commit Boundary editorial research profile",
+          "Constraining the Commit Boundary — arXiv"
+        ],
+        "notes": "Records external editorial coverage while avoiding stronger claims than the source supports."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "25 December 2026 is the date the Franklin AI profile was verified for SCF; the page's original publication date is not asserted.",
+        "sources": [
+          {
+            "label": "Franklin AI — Commit Boundary editorial research profile",
+            "url": "https://franklineh.com/learn/research/editorial-research-b952aa6eca85093b383b4ed956e3c141",
+            "role": "external-editorial-profile"
+          },
+          {
+            "label": "arXiv — Constraining the Commit Boundary",
+            "url": "https://arxiv.org/abs/2610.37407",
+            "role": "profiled-preprint"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-038"
+        ],
+        "supersedes": [],
+        "corrects": []
       }
     }
   ]
