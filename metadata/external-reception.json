@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.27",
+  "registry_version": "0.1.28",
   "schema_version": "0.1.1",
   "uri": "https://vocab.danielberanek.cz/metadata/external-reception.json",
   "frontend_uri": "https://vocab.danielberanek.cz/external-reception/",
-  "generated_on": "2026-12-18",
+  "generated_on": "2026-12-28",
   "title": "DIO/ODI External Reception Registry",
   "description": "A manually curated register of external technical analyses, conceptual uptake, agent-authored discussions, AI-mediated summaries, research editorials, scholarly catalogue records, registry and interoperability integrations, MCP runtime monitoring, and secondary representations linked to specific DIO/ODI research works and canonical reference artifacts. It documents external reception and discovery visibility without modifying the canonical Reference Vocabulary; canonical bibliographic metadata for research products is maintained separately.",
   "maintainer": {
@@ -369,20 +369,33 @@
           "kind": "platform"
         }
       ],
-      "review_status": "partially-reviewed",
-      "summary": "An editorial-style research explainer associated with the Commit Boundary paper, listed under the Franklin AI platform attribution.",
+      "review_status": "reviewed",
+      "summary": "Franklin AI Newsroom publishes an editorial explainer titled “Entity-resolution proposal limits authority at commit time” about the Commit Boundary paper. It explains the separation between evidence available for agent reasoning and evidence eligible to authorize persistent identity changes, including a two-phase supervisor and deferral when evidence or policy conditions are insufficient. The page explicitly presents the paper as a conceptual architecture without implementation or empirical validation, not a theorem.",
       "implementation_status": "not-claimed",
-      "cited_sources": [],
+      "cited_sources": [
+        {
+          "title": "Constraining the Commit Boundary — arXiv",
+          "url": "https://arxiv.org/abs/2610.37407",
+          "role": "profiled-primary-paper"
+        }
+      ],
       "publication": {
         "date": "2026-10-28",
-        "date_basis": "prior-reviewed-publication-date",
+        "date_basis": "page-publication-date",
         "language": "en"
       },
       "provenance": {
-        "basis": "User-supplied source URL and available metadata were reviewed; page-specific content may be incomplete.",
-        "review_date": "2026-11-14",
+        "basis": "The complete public Franklin AI page was opened and reviewed on 28 December 2026. Its title, Franklin AI Newsroom attribution, 28 October 2026 publication date, arXiv link, editorial explanation, and explicit limits (no implementation, no empirical validation, not a theorem) were checked.",
+        "review_date": "2026-12-28",
         "reviewed_by": "author-assisted-curation"
-      }
+      },
+      "key_points": [
+        "The page is attributed to Franklin AI Newsroom and displays a publication date of 28 October 2026.",
+        "It explains a boundary between evidence usable for reasoning and evidence eligible to authorize a persistent identity-changing mutation.",
+        "It describes a two-phase supervisory process and deferral when support, conflicts, scope or state/policy conditions are insufficient.",
+        "It explicitly states that the paper presents a conceptual architecture without implementation or empirical validation and is not a theorem.",
+        "The page includes a first-page paper preview credited to the paper authors via arXiv:2610.37407."
+      ]
     },
     {
       "id": "moltbook-evil-robot-identity-permanent",
@@ -2502,29 +2515,35 @@
     },
     {
       "id": "lazaretto-dio-odi-mcp-registry-candidate",
-      "title": "DIO/ODI MCP — Lazaretto MCP registry candidate",
+      "title": "DIO/ODI MCP — Lazaretto registry listing",
       "url": "https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp",
       "platform": "Lazaretto",
       "category": "mcp-directory-discovery",
-      "content_kind": "mcp-registry-listing-candidate",
+      "content_kind": "external-mcp-registry-listing",
       "target_work_ids": [
         "mcp-server"
       ],
-      "relation_to_work": "candidate-registry-listing",
-      "citation_status": "URL-only discovery lead; page content not verified",
-      "content_origin": "external-mcp-registry-candidate",
-      "authors": [],
-      "review_status": "link-only",
-      "summary": "The Lazaretto MCP registry URL is recorded as a discovery lead, but the listing is not verified: its page content could not be retrieved during review. No listing metadata, server status, version, or endpoint details are asserted.",
+      "relation_to_work": "listed-as-public-mcp-server-in-external-registry",
+      "citation_status": "directory-listing; no endorsement asserted",
+      "content_origin": "external-registry-record",
+      "authors": [
+        {
+          "name": "Lazaretto",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "The author confirmed that the Lazaretto page lists the DIO/ODI MCP server. This records third-party registry discoverability only. No provider version, runtime status, endpoint details, validation, endorsement, deployment, security audit or adoption claim is inferred from the listing.",
       "implementation_status": "not-claimed",
       "cited_sources": [],
       "key_points": [
-        "Direct URL uses the Lazaretto /mcp-registry/ route.",
-        "Listing content and its relation to the canonical MCP server remain unverified."
+        "Author-confirmed public Lazaretto MCP registry listing for the DIO/ODI MCP server.",
+        "The record is treated as a directory/registry listing only.",
+        "No additional provider metadata or endorsement claim is asserted."
       ],
       "provenance": {
-        "basis": "The direct URL was supplied by the user on 15 December 2026. Automated page retrieval returned an internal fetch error; no listing metadata, status, version, or endpoint details are asserted.",
-        "review_date": "2026-12-15",
+        "basis": "The author confirmed direct inspection of the Lazaretto listing and its identity as the DIO/ODI MCP registry entry on 28 December 2026. The page was not independently retrievable in this review, so no additional page-level fields are inferred.",
+        "review_date": "2026-12-28",
         "reviewed_by": "author-assisted-curation"
       }
     },
