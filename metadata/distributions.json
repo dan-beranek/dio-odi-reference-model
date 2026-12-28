@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.3.15",
+  "registry_version": "1.3.16",
   "status": "operational",
   "semantics": "External distribution and supplementary representations of canonical DIO/ODI works. Existing relation types observed on Zenodo are evidence of prior metadata choices, not automatically authoritative semantic classifications.",
   "relation_rule": "Treat existing Zenodo Related Works relation types as observed metadata until independently verified. IsIdenticalTo requires the exact same research output in two locations. IsSupplementedBy requires the related resource to be a genuine supplement, not merely another distribution copy. Where exact equivalence is not established, keep the relation under semantic review.",
@@ -433,7 +433,7 @@
     },
     {
       "work": "taxonomic-note",
-      "audit_status": "primary-metadata-reviewed; relation review pending",
+      "audit_status": "canonical Zenodo record identified; ResearchGate version identity author-confirmed; SSRN and Figshare source relations remain recorded separately",
       "representations": [
         {
           "id": "distribution:taxonomic-note:ssrn",
@@ -475,9 +475,11 @@
           "url": "https://www.researchgate.net/publication/415499566_From_Entity_Resolution_Anomalies_to_Reconstruction_Failure_Modes_A_Taxonomic_Note_Following_Minimum_Viable_Digital_Identity_Optimization_DIO",
           "resource_type": "publication-preprint",
           "applies_to_version_doi": "10.5281/zenodo.23269323",
-          "semantic_status": "pending-author-confirmation",
-          "evidence": "A public index result associates this ResearchGate DOI with the Taxonomic Note title and links it to the same SSRN and Zenodo records. The ResearchGate page itself was not directly readable in this review, and full-file equivalence or exact version identity has not been author-confirmed.",
-          "verification_basis": "Tumgik's indexed post lists the ResearchGate DOI alongside SSRN 10.2139/ssrn.7590979, Zenodo 10.5281/zenodo.23269323 and Figshare 10.6084/m9.figshare.34327851; direct ResearchGate content remains unverified."
+          "semantic_status": "author-verified-identical-version",
+          "evidence": "The author confirms that the ResearchGate record for the Taxonomic Note is the same version as canonical Zenodo DOI 10.5281/zenodo.23269323. ResearchGate is treated as an identical secondary publication manifestation, not as a separate version or work.",
+          "verification_basis": "Author confirmation on 2026-12-28 that the ResearchGate record represents the same version as Zenodo 10.5281/zenodo.23269323. No independent file-hash comparison is claimed.",
+          "canonical_relation": "isIdenticalTo",
+          "observed_relation_on_zenodo": "isIdenticalTo"
         }
       ]
     },
@@ -592,7 +594,7 @@
     },
     {
       "work": "merge-failure-john-smith-example",
-      "audit_status": "first-party fictional illustration; Bluesky author feed and Tumblr indexed copy match the same visual example; original post-specific permalinks not fully exposed",
+      "audit_status": "first-party fictional illustration; Bluesky author feed, Tumblr indexed copy and Facebook author-confirmed cross-post represent the same visual asset",
       "representations": [
         {
           "id": "distribution:merge-failure-john-smith-example:bluesky",
@@ -617,6 +619,17 @@
           "semantic_status": "partially-documented-cross-post",
           "evidence": "The Tumgik EntityResolution tag page reproduces the same fictional John Smith/Merge Failure wording and an image description matching the Bluesky feed capture. It is treated as a copy of the same asset, not a separate event.",
           "verification_basis": "Public Tumgik tag page reviewed on 2026-12-28; original Tumblr post permalink not exposed."
+        },
+        {
+          "id": "distribution:merge-failure-john-smith-example:facebook",
+          "platform": "Facebook",
+          "identifier_type": "url",
+          "identifier": "https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3",
+          "url": "https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3",
+          "resource_type": "social-media-post-with-visual",
+          "semantic_status": "author-confirmed-cross-post-of-same-asset",
+          "evidence": "The author confirmed that this Facebook post contains the same fictional John Smith/Merge Failure illustration already indexed from Bluesky and Tumblr. It is an additional distribution channel for one asset, not a distinct example or event.",
+          "verification_basis": "Author confirmation on 2026-12-28."
         }
       ]
     }
