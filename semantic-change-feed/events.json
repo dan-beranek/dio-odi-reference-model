@@ -1,5 +1,5 @@
 {
-  "feed_version": "0.1.27",
+  "feed_version": "0.1.28",
   "schema_version": "0.3.0",
   "feed_uri": "https://vocab.danielberanek.cz/semantic-change-feed/",
   "generated_on": "2026-12-28",
@@ -16,7 +16,7 @@
     "git_diffs_are_not_authoritative": true,
     "correction_rule": "Corrections are new events linked to earlier records; published event records are not silently overwritten."
   },
-  "event_count": 93,
+  "event_count": 94,
   "events": [
     {
       "id": "SCF-2026-001",
@@ -2277,14 +2277,20 @@
           "component_type": "vocabulary-concept",
           "uri": "https://vocab.danielberanek.cz/dio-odi/#MergeFailure",
           "role": "illustrated-concept"
+        },
+        {
+          "component": "Merge Failure — two John Smiths example",
+          "component_type": "social-illustration",
+          "uri": "https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3",
+          "role": "Facebook-cross-post-of-the-same-illustrative-asset"
         }
       ],
       "before": "Merge Failure was represented in the Reconstruction Failure Modes taxonomy, but the feed did not yet capture this concrete example showing the misattribution of individually true facts to one reconstructed person.",
       "after": "A fictional John Smith example visualizes the distinction between factual accuracy at the statement level and correct referential assignment at the identity level.",
       "preserved_invariants": [
         "John Smith, the architect and the doctor are explicitly a fictional illustration, not real persons or an observed incident.",
-        "The Bluesky and Tumblr appearances are treated as distribution channels for one underlying explanatory asset, not as separate events.",
-        "No causal or empirical claim about a specific AI system is inferred."
+        "No causal or empirical claim about a specific AI system is inferred.",
+        "The Bluesky, Tumblr and Facebook appearances are distribution channels for one underlying explanatory asset, not separate events. The Facebook copy is author-confirmed as the same illustration."
       ],
       "impact": {
         "level": "conceptual-model",
@@ -2301,7 +2307,7 @@
         "basis": [
           "linked-publication-or-artifact"
         ],
-        "temporal_note": "The LiveQuote Bluesky-author archive renders the text and attached-image description with the timestamp 22 October 2026, 5:15 PM. Tumgik indexes a Tumblr copy of the same text and image description. The exact Bluesky post permalink and original Tumblr post permalink were not exposed in the retrieved pages; the archive and index URLs are retained as source locators.",
+        "temporal_note": "The LiveQuote Bluesky-author archive renders the text and attached-image description with the timestamp 22 October 2026, 5:15 PM. Tumgik indexes a Tumblr copy of the same text and image description. The exact Bluesky post permalink and original Tumblr post permalink were not exposed in the retrieved pages; the archive and index URLs are retained as source locators. The author confirmed on 28 December 2026 that the Facebook item is the same John Smith/Merge Failure illustration; it is therefore added as a channel for this event and does not create a second occurrence.",
         "sources": [
           {
             "label": "LiveQuote — Bluesky author archive for @danielberanek.cz",
@@ -2312,6 +2318,11 @@
             "label": "Tumgik — EntityResolution tag result containing the John Smith illustration",
             "url": "https://www.tumgik.com/tag/EntityResolution",
             "role": "Tumblr-indexed-copy-of-the-same-illustration"
+          },
+          {
+            "label": "Facebook — Merge Failure / two John Smiths illustration (author-confirmed cross-post)",
+            "url": "https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3",
+            "role": "author-confirmed-copy-of-the-same-illustrative-asset"
           }
         ]
       },
@@ -6458,6 +6469,73 @@
       "lineage": {
         "related_to": [
           "SCF-2026-016"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-094",
+      "date": "2026-12-28",
+      "date_basis": "documentation_date",
+      "event_class": "Distribution",
+      "change_type": "distributed",
+      "title": "The Taxonomic Note is confirmed as an identical ResearchGate distribution",
+      "summary": "The author confirms that the ResearchGate record for From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note is the same version as the canonical Zenodo record 10.5281/zenodo.23269323. ResearchGate is therefore recorded as an additional persistent publication manifestation of the existing work, not as a separate paper or a new version.",
+      "scope": [
+        {
+          "component": "ResearchGate — Taxonomic Note publication record",
+          "component_type": "secondary-publication-manifestation",
+          "uri": "https://www.researchgate.net/publication/415499566_From_Entity_Resolution_Anomalies_to_Reconstruction_Failure_Modes_A_Taxonomic_Note_Following_Minimum_Viable_Digital_Identity_Optimization_DIO",
+          "role": "author-confirmed-identical-version"
+        },
+        {
+          "component": "From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note",
+          "component_type": "canonical-archival-publication",
+          "uri": "https://doi.org/10.5281/zenodo.23269323",
+          "role": "canonical-version"
+        }
+      ],
+      "before": "The ResearchGate record was identified as a likely manifestation of the Taxonomic Note, but the relation to its canonical Zenodo version remained unconfirmed.",
+      "after": "The author confirms that the ResearchGate record represents the same version as Zenodo 10.5281/zenodo.23269323; it is now classified as an identical secondary publication manifestation.",
+      "preserved_invariants": [
+        "ResearchGate is a secondary manifestation of the existing Taxonomic Note, not a separate work or independent version.",
+        "Zenodo DOI 10.5281/zenodo.23269323 remains the canonical archival version identifier.",
+        "The confirmation establishes version identity by author attestation; no independent file-hash comparison is claimed."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Taxonomic Note",
+          "ResearchGate publication record",
+          "Zenodo canonical version"
+        ],
+        "notes": "Records an author-confirmed identical distribution manifestation. It does not create a new paper, version, DOI family or independent validation."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "archival-record"
+        ],
+        "temporal_note": "28 December 2026 is the date of the author's confirmation of version identity and documentation in SCF; it is not asserted as the original ResearchGate upload date.",
+        "sources": [
+          {
+            "label": "ResearchGate — From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note",
+            "url": "https://www.researchgate.net/publication/415499566_From_Entity_Resolution_Anomalies_to_Reconstruction_Failure_Modes_A_Taxonomic_Note_Following_Minimum_Viable_Digital_Identity_Optimization_DIO",
+            "role": "author-confirmed-identical-secondary-manifestation"
+          },
+          {
+            "label": "Zenodo — Taxonomic Note v1.0",
+            "url": "https://doi.org/10.5281/zenodo.23269323",
+            "role": "canonical-archival-version"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-019"
         ],
         "supersedes": [],
         "corrects": []
