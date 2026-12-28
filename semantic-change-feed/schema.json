@@ -203,7 +203,8 @@
             "deprecated",
             "published",
             "documented",
-            "distributed"
+            "distributed",
+            "indexed"
           ]
         },
         "title": {
