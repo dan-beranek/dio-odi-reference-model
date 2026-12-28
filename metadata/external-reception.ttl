@@ -146,9 +146,9 @@
 
 <https://vocab.danielberanek.cz/external-reception/#lazaretto-dio-odi-mcp-registry-candidate> a schema:CreativeWork ;
     schema:about <https://mcp.danielberanek.cz/> ;
-    schema:description "The Lazaretto MCP registry URL is recorded as a discovery lead, but the listing is not verified: its page content could not be retrieved during review. No listing metadata, server status, version, or endpoint details are asserted."@en ;
+    schema:description "The author confirmed that the Lazaretto page lists the DIO/ODI MCP server. This records third-party registry discoverability only. No provider version, runtime status, endpoint details, validation, endorsement, deployment, security audit or adoption claim is inferred from the listing."@en ;
     schema:genre "mcp-directory-discovery" ;
-    schema:name "DIO/ODI MCP — Lazaretto MCP registry candidate"@en ;
+    schema:name "DIO/ODI MCP — Lazaretto registry listing"@en ;
     schema:url <https://lazaretto.dev/mcp-registry/io-github-dan-beranek-dio-odi-mcp> .
 
 <https://vocab.danielberanek.cz/external-reception/#lobehub-dio-odi-mcp-directory-listing> a schema:CreativeWork ;
@@ -379,9 +379,10 @@
     schema:url <https://arxiv.deeppaper.ai/papers/2610.37407v2> .
 
 <https://vocab.danielberanek.cz/external-reception/#franklin-ai-commit-boundary-editorial> a schema:CreativeWork ;
+    cito:cites <https://arxiv.org/abs/2610.37407> ;
     schema:about <https://arxiv.org/abs/2610.37407> ;
     schema:datePublished "2026-10-28"^^xsd:date ;
-    schema:description "An editorial-style research explainer associated with the Commit Boundary paper, listed under the Franklin AI platform attribution."@en ;
+    schema:description "Franklin AI Newsroom publishes an editorial explainer titled “Entity-resolution proposal limits authority at commit time” about the Commit Boundary paper. It explains the separation between evidence available for agent reasoning and evidence eligible to authorize persistent identity changes, including a two-phase supervisor and deferral when evidence or policy conditions are insufficient. The page explicitly presents the paper as a conceptual architecture without implementation or empirical validation, not a theorem."@en ;
     schema:genre "research-editorial" ;
     schema:name "Franklin AI — editorial research profile for Commit Boundary"@en ;
     schema:url <https://franklineh.com/learn/research/editorial-research-b952aa6eca85093b383b4ed956e3c141> .
