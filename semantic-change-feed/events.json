@@ -599,6 +599,143 @@
       }
     },
     {
+      "id": "SCF-2026-074",
+      "date": "2026-08-12",
+      "date_basis": "repository_metadata_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "DIO for Open-Source Projects is published as an applied implementation artifact",
+      "summary": "The public repository and Pages presentation apply DIO to open-source project contexts. This is a first-party application artifact, not a new theoretical model or a change to the canonical DIO/ODI vocabulary.",
+      "scope": [
+        {
+          "component": "Digital Identity Optimization for Open-Source Projects",
+          "component_type": "applied-dio-project",
+          "uri": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
+          "role": "public-source-repository"
+        },
+        {
+          "component": "Project presentation",
+          "component_type": "project-web-publication",
+          "uri": "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/",
+          "role": "public-presentation"
+        }
+      ],
+      "before": "No dedicated open-source-project application artifact was represented in the feed.",
+      "after": "A public first-party project artifact presents DIO applied to open-source projects.",
+      "preserved_invariants": [
+        "This is an applied presentation of DIO, not a new conceptual definition.",
+        "The artifact remains first-party and is not independent validation or adoption."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Digital Identity Optimization for Open-Source Projects",
+          "Project presentation"
+        ],
+        "notes": "Records a distinct application artifact and its public presentation; it does not assert empirical validation."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "12 August 2026 is the repository metadata date supplied in the intake review; it is not asserted as a first commit timestamp.",
+        "sources": [
+          {
+            "label": "GitHub — DIO for Open-Source Projects",
+            "url": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
+            "role": "public-source-repository"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-088",
+      "date": "2026-08-12",
+      "date_basis": "repository_metadata_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "The DIO Terminology Paradox is published as a self-referential case study",
+      "summary": "The DIO Terminology Paradox applies DIO's identity-coherence problem reflexively to the DIO/ODI corpus itself. It examines how three distinct ontological planes sharing overlapping terminology can be collapsed by readers and AI systems, then proposes canonical naming, explicit relational encoding and self-audit as structural remedies. It is a first-party case study, not a revision of the canonical Reference Vocabulary.",
+      "scope": [
+        {
+          "component": "The DIO Terminology Paradox — source repository",
+          "component_type": "case-study-repository",
+          "uri": "https://github.com/dan-beranek/dio-terminology-paradox",
+          "role": "public-source-artifact"
+        },
+        {
+          "component": "The DIO Terminology Paradox — presentation",
+          "component_type": "web-presentation",
+          "uri": "https://dan-beranek.github.io/dio-terminology-paradox/",
+          "role": "public-presentation"
+        },
+        {
+          "component": "The DIO Terminology Paradox — text version",
+          "component_type": "text-publication",
+          "uri": "https://dan-beranek.github.io/dio-terminology-paradox/dio-terminology-paradox-text.html",
+          "role": "accessible-text-version"
+        }
+      ],
+      "before": "DIO/ODI had discussed identity collapse and semantic ambiguity in external digital entities, but the self-referential terminology-overlap case had not yet been represented as a separate public case-study artifact.",
+      "after": "A public presentation and text version make DIO/ODI itself the subject of a terminology-governance stress test, distinguishing ODI theory, DIO meta-theory and DIO as an applied framework.",
+      "preserved_invariants": [
+        "The artifact is a first-party self-referential case study, not an independently validated experiment.",
+        "Its proposed identifiers and governance remedies are case-study recommendations, not automatically canonical vocabulary changes.",
+        "The repository creation date is used as a public-record date proxy; it is not asserted as the exact first deployment timestamp."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "DIO Terminology Paradox",
+          "DIO/ODI terminology governance",
+          "AI-readable identity coherence"
+        ],
+        "notes": "Adds a public self-audit artifact and explanatory case; canonical DIO/ODI definitions remain unchanged."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-version-history"
+        ],
+        "temporal_note": "The repository metadata records creation on 12 August 2026. The presentation and text companion are currently public; the source does not establish the exact initial GitHub Pages deployment time.",
+        "sources": [
+          {
+            "label": "GitHub — The DIO Terminology Paradox",
+            "url": "https://github.com/dan-beranek/dio-terminology-paradox",
+            "role": "source-repository"
+          },
+          {
+            "label": "The DIO Terminology Paradox — presentation",
+            "url": "https://dan-beranek.github.io/dio-terminology-paradox/",
+            "role": "public-presentation"
+          },
+          {
+            "label": "The DIO Terminology Paradox — text version",
+            "url": "https://dan-beranek.github.io/dio-terminology-paradox/dio-terminology-paradox-text.html",
+            "role": "text-companion"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-002",
+          "SCF-2026-016"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
       "id": "SCF-2026-012",
       "date": "2026-08-20",
       "date_basis": "hub_changelog_date",
@@ -657,6 +794,72 @@
       "lineage": {
         "related_to": [
           "SCF-2026-004"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-091",
+      "date": "2026-08-23",
+      "date_basis": "publication_date",
+      "event_class": "Conceptual",
+      "change_type": "extended",
+      "title": "The Algorithmic Saboteur post illustrates Identity Collapse in enterprise AI",
+      "summary": "An author-authored LinkedIn post gives an enterprise AI example of Identity Collapse: an assistant swaps two clients' confidential profiles, merges a New York headquarters with an Ohio warehouse, or combines mutually exclusive compliance directives. The examples show that an AI system can construct a coherent-looking but referentially corrupted result from information belonging to different entities or contexts.",
+      "scope": [
+        {
+          "component": "Identity Collapse — The Algorithmic Saboteur example",
+          "component_type": "social-explanatory-example",
+          "uri": "https://www.linkedin.com/posts/danielberanek_identitycollapse-digitalidentityoptimization-activity-7497372205241167872-TM2t",
+          "role": "first-party-explanatory-post"
+        },
+        {
+          "component": "Identity Collapse",
+          "component_type": "concept",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
+          "role": "illustrated-concept"
+        }
+      ],
+      "before": "The Crisis of Entity Resolution had already introduced Identity Collapse, but this particular enterprise-agent example had not yet been represented as a distinct explanatory case in SCF.",
+      "after": "The public post makes Identity Collapse concrete through profile substitution, location/entity merging and incompatible compliance-context combination.",
+      "preserved_invariants": [
+        "The scenarios are illustrative examples, not verified reports of an actual enterprise AI incident.",
+        "This is one explanatory post, not a new definition or a new publication of The Crisis of Entity Resolution.",
+        "The event is linked to the existing Identity Collapse framing rather than counted as separate events for its individual examples."
+      ],
+      "impact": {
+        "level": "conceptual-model",
+        "compatibility": "not-assessed",
+        "affected_components": [
+          "Identity Collapse",
+          "enterprise Entity Resolution",
+          "AI-generated entity reconstruction"
+        ],
+        "notes": "Adds a first-party explanatory example; the canonical anomaly definition remains unchanged."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "The post is identified in the current public LinkedIn record and in the existing distribution registry as dated 23 August 2026. The post's current page rendering gives a relative edit age rather than a full timestamp.",
+        "sources": [
+          {
+            "label": "LinkedIn — Identity Collapse: The Algorithmic Saboteur",
+            "url": "https://www.linkedin.com/posts/danielberanek_identitycollapse-digitalidentityoptimization-activity-7497372205241167872-TM2t",
+            "role": "first-party-explanatory-post"
+          },
+          {
+            "label": "The Crisis of Entity Resolution — SSRN",
+            "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7396398",
+            "role": "referenced-research-work"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-016"
         ],
         "supersedes": [],
         "corrects": []
@@ -936,6 +1139,74 @@
       }
     },
     {
+      "id": "SCF-2026-089",
+      "date": "2026-09-14",
+      "date_basis": "repository_metadata_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "Mapping Digital Optimizations in AI-Mediated Environments is published as a secondary visual synthesis",
+      "summary": "The public repository and Pages presentation map SEO, AEO, GEO, LLMO, AIO, Entity SEO and DIO across AI-mediated environments. The author describes the site as a curated, revised visual presentation derived from an AI-assisted Qwen Studio analytical draft. It is a secondary interpretive map, not a primary DIO publication, a replacement for the conceptual framework, or empirical validation.",
+      "scope": [
+        {
+          "component": "Mapping Digital Optimizations in AI-Mediated Environments — repository",
+          "component_type": "interpretive-map-repository",
+          "uri": "https://github.com/dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments",
+          "role": "public-source-artifact"
+        },
+        {
+          "component": "Mapping Digital Optimizations in AI-Mediated Environments — website",
+          "component_type": "interpretive-map-website",
+          "uri": "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/",
+          "role": "public-presentation"
+        }
+      ],
+      "before": "The DIO/ODI corpus had publications describing DIO, but no dedicated visual map comparing DIO with adjacent optimization approaches in AI-mediated environments was represented in SCF.",
+      "after": "A public secondary map presents a comparative taxonomy of SEO, AEO, GEO, LLMO, AIO, Entity SEO and DIO, with links back to canonical DIO/ODI sources.",
+      "preserved_invariants": [
+        "The artifact is an author-curated secondary synthesis derived from an AI-assisted Qwen Studio draft.",
+        "It is not a new primary research paper, a canonical definition of DIO, or empirical validation.",
+        "The repository creation date is used as the documented public-record date proxy; it is not asserted as the exact Pages deployment timestamp.",
+        "The README identifies the website and original graphics as CC BY 4.0."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "DIO comparative interpretation",
+          "SEO/AEO/GEO/LLMO/AIO/Entity SEO taxonomy"
+        ],
+        "notes": "Adds an interpretive and visual distribution artifact; it does not change the DIO/ODI reference model."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-version-history"
+        ],
+        "temporal_note": "The repository metadata records creation on 14 September 2026. The README identifies the work as a curated, revised visual presentation from an AI-assisted Qwen Studio draft and states CC BY 4.0 for website content and original graphics.",
+        "sources": [
+          {
+            "label": "GitHub — Mapping Digital Optimizations in AI-Mediated Environments",
+            "url": "https://github.com/dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments",
+            "role": "source-repository"
+          },
+          {
+            "label": "Mapping Digital Optimizations in AI-Mediated Environments",
+            "url": "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/",
+            "role": "public-presentation"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-002",
+          "SCF-2026-012"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
       "id": "SCF-2026-062",
       "date": "2026-09-21",
       "date_basis": "publication_date",
@@ -1048,6 +1319,78 @@
       "lineage": {
         "related_to": [
           "SCF-2026-002"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-090",
+      "date": "2026-10-04",
+      "date_basis": "publication_date",
+      "event_class": "Artifact",
+      "change_type": "published",
+      "title": "A DIO model case study maps post-merger brand collapse in AI search",
+      "summary": "The English and Czech LinkedIn editions present one model case study in which a post-merger corporate identity is fragmented across the legacy brand LogiXtra, the combined Initas-LogiXtra label and the parent Initas Group. The narrative uses the scenario to explain how AI systems may fail to reconstruct a coherent merged entity and how DIO's Entity, Representation, Interpretation, Trust, Relationship and Reconstruction dimensions can be used to address it.",
+      "scope": [
+        {
+          "component": "How a $40M Merger Almost Erased a Billion-Dollar Brand from AI’s Latent Space",
+          "component_type": "model-case-study-en",
+          "uri": "https://www.linkedin.com/pulse/how-40m-merger-almost-erased-billion-dollar-brand-from-daniel-ber%C3%A1nek-dmt7f/",
+          "role": "English-edition"
+        },
+        {
+          "component": "Jak fúze za 40 milionů USD bezmála smazala miliardový brand z latentního prostoru AI",
+          "component_type": "model-case-study-cs",
+          "uri": "https://cz.linkedin.com/pulse/jak-f%C3%BAze-za-40-milion%C5%AF-bezm%C3%A1la-smazala-miliardov%C3%BD-brand-ber%C3%A1nek-xnvaf",
+          "role": "Czech-edition"
+        },
+        {
+          "component": "Identity Collapse",
+          "component_type": "concept",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
+          "role": "illustrated-concept"
+        }
+      ],
+      "before": "Identity Collapse had been introduced as an Entity Resolution anomaly, but the feed did not yet contain a concrete corporate post-merger model case mapping the phenomenon to fragmented entity representations.",
+      "after": "One English/Czech model case study illustrates post-merger identity fragmentation, AI omission and the restoration of explicit entity relationships. Both language editions are recorded as one underlying case-study event.",
+      "preserved_invariants": [
+        "The LinkedIn article explicitly describes the scenario as a model case study; Initas Group, LogiXtra, the 42% lead decline and the reported recovery metrics are not treated here as independently verified real-world facts.",
+        "The English and Czech editions are language projections of one case study, not two independent events.",
+        "The case study is explanatory material, not empirical validation of DIO."
+      ],
+      "impact": {
+        "level": "cross-layer",
+        "compatibility": "not-assessed",
+        "affected_components": [
+          "Identity Collapse",
+          "post-merger entity reconstruction",
+          "DIO Semantic Connectome dimensions"
+        ],
+        "notes": "Adds a first-party model case study and a concrete application narrative without asserting a real company engagement or measured implementation result."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "Both LinkedIn editions display 4 October 2026 as the publication date. Both explicitly label the narrative as a model case study; the Czech article states this at its conclusion.",
+        "sources": [
+          {
+            "label": "LinkedIn — How a $40M Merger Almost Erased a Billion-Dollar Brand from AI’s Latent Space",
+            "url": "https://www.linkedin.com/pulse/how-40m-merger-almost-erased-billion-dollar-brand-from-daniel-ber%C3%A1nek-dmt7f/",
+            "role": "English-model-case-study"
+          },
+          {
+            "label": "LinkedIn — Jak fúze za 40 milionů USD bezmála smazala miliardový brand z latentního prostoru AI",
+            "url": "https://cz.linkedin.com/pulse/jak-f%C3%BAze-za-40-milion%C5%AF-bezm%C3%A1la-smazala-miliardov%C3%BD-brand-ber%C3%A1nek-xnvaf",
+            "role": "Czech-model-case-study"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-016"
         ],
         "supersedes": [],
         "corrects": []
@@ -1909,6 +2252,72 @@
       "lineage": {
         "related_to": [
           "SCF-2026-015"
+        ],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-092",
+      "date": "2026-10-22",
+      "date_basis": "publication_date",
+      "event_class": "Conceptual",
+      "change_type": "extended",
+      "title": "A fictional John Smith example illustrates Merge Failure",
+      "summary": "A first-party illustrative post describes two people named John Smith: a Manchester architect and a London doctor. An AI assistant attributes the doctor's hospital employment to the architect while retaining the architect's real housing work. Every individual fact can be true while the reconstructed person is fictional. The accompanying visual labels this as Merge Failure, a Referential Reconstruction Failure.",
+      "scope": [
+        {
+          "component": "Merge Failure — two John Smiths example",
+          "component_type": "social-illustration",
+          "uri": "https://www.tumgik.com/tag/EntityResolution",
+          "role": "indexed-social-illustration"
+        },
+        {
+          "component": "Merge Failure",
+          "component_type": "vocabulary-concept",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#MergeFailure",
+          "role": "illustrated-concept"
+        }
+      ],
+      "before": "Merge Failure was represented in the Reconstruction Failure Modes taxonomy, but the feed did not yet capture this concrete example showing the misattribution of individually true facts to one reconstructed person.",
+      "after": "A fictional John Smith example visualizes the distinction between factual accuracy at the statement level and correct referential assignment at the identity level.",
+      "preserved_invariants": [
+        "John Smith, the architect and the doctor are explicitly a fictional illustration, not real persons or an observed incident.",
+        "The Bluesky and Tumblr appearances are treated as distribution channels for one underlying explanatory asset, not as separate events.",
+        "No causal or empirical claim about a specific AI system is inferred."
+      ],
+      "impact": {
+        "level": "conceptual-model",
+        "compatibility": "not-assessed",
+        "affected_components": [
+          "Merge Failure",
+          "Referential Reconstruction Failures",
+          "DIO/ODI explanatory examples"
+        ],
+        "notes": "Adds a reusable first-party illustration of Merge Failure; taxonomy and concept definition are unchanged."
+      },
+      "evidence": {
+        "status": "partially-documented",
+        "basis": [
+          "linked-publication-or-artifact"
+        ],
+        "temporal_note": "The LiveQuote Bluesky-author archive renders the text and attached-image description with the timestamp 22 October 2026, 5:15 PM. Tumgik indexes a Tumblr copy of the same text and image description. The exact Bluesky post permalink and original Tumblr post permalink were not exposed in the retrieved pages; the archive and index URLs are retained as source locators.",
+        "sources": [
+          {
+            "label": "LiveQuote — Bluesky author archive for @danielberanek.cz",
+            "url": "https://www.livequote.org/author?bsky_handle=danielberanek.cz",
+            "role": "Bluesky-post-archive-and-timestamp"
+          },
+          {
+            "label": "Tumgik — EntityResolution tag result containing the John Smith illustration",
+            "url": "https://www.tumgik.com/tag/EntityResolution",
+            "role": "Tumblr-indexed-copy-of-the-same-illustration"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-019"
         ],
         "supersedes": [],
         "corrects": []
@@ -4201,6 +4610,122 @@
       }
     },
     {
+      "id": "SCF-2026-078",
+      "date": "2026-12-03",
+      "date_basis": "registry_publication_date",
+      "event_class": "Distribution",
+      "change_type": "registered",
+      "title": "DIO/ODI MCP is registered in the official MCP Registry",
+      "summary": "The official MCP Registry publishes an active server record for io.github.dan-beranek/dio-odi-mcp. The record establishes registry-level discoverability and version metadata; it does not imply endorsement, security audit, or operational certification.",
+      "scope": [
+        {
+          "component": "Official MCP Registry — DIO/ODI MCP",
+          "component_type": "official-mcp-registry-record",
+          "uri": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+          "role": "official-registry-entry"
+        },
+        {
+          "component": "DIO/ODI MCP v0.1.5",
+          "component_type": "registered-software-version",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
+          "role": "version-identified-in-registry"
+        }
+      ],
+      "before": "The server was distributed through its source repository and deployment, but had no official MCP Registry record represented in SCF.",
+      "after": "The official MCP Registry exposes an active record for the DIO/ODI MCP server, with v0.1.5 shown as the latest registered version at verification.",
+      "preserved_invariants": [
+        "This is registry registration/discoverability, not endorsement or security certification.",
+        "MCPtry is treated as a mirror/interface, not a separate registry event."
+      ],
+      "impact": {
+        "level": "distribution",
+        "compatibility": "distribution-only",
+        "affected_components": [
+          "Official MCP Registry — DIO/ODI MCP",
+          "DIO/ODI MCP v0.1.5"
+        ],
+        "notes": "Records the official registry endpoint as a distinct distribution channel."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "3 December 2026 is the published timestamp recorded for the official registry version record.",
+        "sources": [
+          {
+            "label": "Official MCP Registry — DIO/ODI MCP latest version",
+            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
+            "role": "official-registry-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-079",
+      "date": "2026-12-06",
+      "date_basis": "release_date",
+      "event_class": "Artifact",
+      "change_type": "extended",
+      "title": "DIO/ODI MCP v0.1.5 extends server discovery and tool documentation",
+      "summary": "Release v0.1.5 advances the MCP server's discovery metadata, tool documentation, and verification surface. It is recorded as a software release milestone, while avoiding a claim that metadata synchronization alone constitutes a new capability.",
+      "scope": [
+        {
+          "component": "DIO/ODI MCP v0.1.5",
+          "component_type": "software-release",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
+          "role": "published-release"
+        },
+        {
+          "component": "DIO/ODI MCP source repository",
+          "component_type": "software-repository",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "release-source"
+        }
+      ],
+      "before": "The server's preceding published release did not include the v0.1.5 discovery/documentation updates.",
+      "after": "Version v0.1.5 is publicly released with updated discovery metadata, tool documentation, and verification.",
+      "preserved_invariants": [
+        "This is a software release/provenance milestone.",
+        "Metadata and documentation updates are not represented as a new ontology or conceptual-model change."
+      ],
+      "impact": {
+        "level": "software",
+        "compatibility": "compatible-extension",
+        "affected_components": [
+          "DIO/ODI MCP v0.1.5",
+          "DIO/ODI MCP source repository"
+        ],
+        "notes": "Retains the release in version chronology without overstating its capability delta."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "6 December 2026 is the release date shown by the GitHub release.",
+        "sources": [
+          {
+            "label": "GitHub — DIO/ODI MCP v0.1.5 release",
+            "url": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
+            "role": "release-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
       "id": "SCF-2026-064",
       "date": "2026-12-09",
       "date_basis": "documentation_date",
@@ -4543,6 +5068,64 @@
       }
     },
     {
+      "id": "SCF-2026-080",
+      "date": "2026-12-10",
+      "date_basis": "release_date",
+      "event_class": "Artifact",
+      "change_type": "extended",
+      "title": "DIO/ODI MCP v0.1.6 adds bounded ORKG search and one-hop graph traversal",
+      "summary": "Release v0.1.6 adds the search_orkg_records and get_orkg_record_graph tools, enabling bounded ORKG record search and one-hop graph traversal. The release includes unit and smoke/compatibility checks documented in its release evidence.",
+      "scope": [
+        {
+          "component": "DIO/ODI MCP v0.1.6",
+          "component_type": "software-release",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.6",
+          "role": "published-release"
+        },
+        {
+          "component": "DIO/ODI MCP source repository",
+          "component_type": "software-repository",
+          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
+          "role": "release-source"
+        }
+      ],
+      "before": "The MCP server did not expose these bounded ORKG search and graph-traversal tools.",
+      "after": "Version v0.1.6 exposes bounded ORKG record search and one-hop graph traversal through dedicated MCP tools.",
+      "preserved_invariants": [
+        "Search and graph traversal are bounded capabilities; they do not imply unrestricted ORKG access or multi-hop reasoning.",
+        "The release does not itself modify the DIO/ODI ontology or Reference Model."
+      ],
+      "impact": {
+        "level": "software",
+        "compatibility": "compatible-extension",
+        "affected_components": [
+          "DIO/ODI MCP v0.1.6",
+          "DIO/ODI MCP source repository"
+        ],
+        "notes": "Records a material application-layer capability extension."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "linked-publication-or-artifact",
+          "public-record"
+        ],
+        "temporal_note": "10 December 2026 is the release date shown by the GitHub release.",
+        "sources": [
+          {
+            "label": "GitHub — DIO/ODI MCP v0.1.6 release",
+            "url": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.6",
+            "role": "release-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
       "id": "SCF-2026-068",
       "date": "2026-12-11",
       "date_basis": "documentation_date",
@@ -4643,6 +5226,86 @@
       },
       "lineage": {
         "related_to": [],
+        "supersedes": [],
+        "corrects": []
+      }
+    },
+    {
+      "id": "SCF-2026-087",
+      "date": "2026-12-12",
+      "date_basis": "registry_publication_date",
+      "event_class": "Mapping",
+      "change_type": "synchronized",
+      "title": "BioRegistry maps the DIO/ODI prefix to the TIB Terminology Service identifier",
+      "summary": "BioRegistry adds a metaregistry cross-map from its DIO/ODI prefix dio-odi to the TIB Terminology Service identifier tib.ts:dioodi. This connects the BioRegistry vocabulary record to the TIB TS record and improves cross-registry resolution. It is distinct from the original BioRegistry prefix registration and from the TIB Terminology Service catalogue listing.",
+      "scope": [
+        {
+          "component": "BioRegistry metaregistry mapping tib.ts → dioodi",
+          "component_type": "cross-registry-identifier-mapping",
+          "uri": "https://bioregistry.io/registry/dio-odi",
+          "role": "external-mapping-record"
+        },
+        {
+          "component": "TIB Terminology Service record — DIO/ODI Reference Vocabulary",
+          "component_type": "terminology-service-record",
+          "uri": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
+          "role": "mapped-target"
+        },
+        {
+          "component": "DIO/ODI Reference Vocabulary",
+          "component_type": "reference-vocabulary",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/",
+          "role": "mapped-vocabulary"
+        }
+      ],
+      "before": "BioRegistry had registered the dio-odi prefix and TIB Terminology Service had listed the vocabulary, but the BioRegistry metaregistry record did not yet expose a tib.ts → dioodi mapping in the 5 December 2026 source snapshot.",
+      "after": "The 12 December 2026 BioRegistry data snapshot contains the explicit mapping tib.ts → dioodi, linking the BioRegistry prefix record to the DIO/ODI ontology identifier in TIB Terminology Service.",
+      "preserved_invariants": [
+        "This is a cross-registry identifier mapping, not a second prefix registration.",
+        "It does not alter the DIO/ODI vocabulary, its concept identifiers or definitions.",
+        "The event is dated to the first public source snapshot in which the mapping was observed, not an asserted exact edit timestamp.",
+        "The mapping is distinct from SCF-2026-051 (BioRegistry prefix registration) and SCF-2026-064 (TIB Terminology Service listing)."
+      ],
+      "impact": {
+        "level": "mapping",
+        "compatibility": "metadata-only",
+        "affected_components": [
+          "BioRegistry",
+          "TIB Terminology Service",
+          "DIO/ODI Reference Vocabulary"
+        ],
+        "notes": "A cross-registry interoperability mapping; no new ontology adoption or vocabulary revision is implied."
+      },
+      "evidence": {
+        "status": "documented",
+        "basis": [
+          "registry",
+          "public-version-history"
+        ],
+        "temporal_note": "The BioRegistry record had no tib.ts mapping in the 5 December 2026 snapshot. The mapping is present in the 12 December 2026 data update (commit 167e0ec4); the current record retains it. The snapshot date is the first observed public date, not necessarily the exact upstream edit time.",
+        "sources": [
+          {
+            "label": "BioRegistry — dio-odi prefix and metaregistry record",
+            "url": "https://bioregistry.io/registry/dio-odi",
+            "role": "current-registry-record"
+          },
+          {
+            "label": "BioRegistry — 12 December 2026 data refresh",
+            "url": "https://github.com/biopragmatics/bioregistry/commit/167e0ec4d8708e50614ce5e9cbc41a7dffe44966",
+            "role": "first-public-snapshot-containing-mapping"
+          },
+          {
+            "label": "TIB Terminology Service — DIO/ODI Reference Vocabulary",
+            "url": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
+            "role": "mapped-target-record"
+          }
+        ]
+      },
+      "lineage": {
+        "related_to": [
+          "SCF-2026-051",
+          "SCF-2026-064"
+        ],
         "supersedes": [],
         "corrects": []
       }
@@ -5170,64 +5833,6 @@
       }
     },
     {
-      "id": "SCF-2026-074",
-      "date": "2026-08-12",
-      "date_basis": "repository_metadata_date",
-      "event_class": "Artifact",
-      "change_type": "published",
-      "title": "DIO for Open-Source Projects is published as an applied implementation artifact",
-      "summary": "The public repository and Pages presentation apply DIO to open-source project contexts. This is a first-party application artifact, not a new theoretical model or a change to the canonical DIO/ODI vocabulary.",
-      "scope": [
-        {
-          "component": "Digital Identity Optimization for Open-Source Projects",
-          "component_type": "applied-dio-project",
-          "uri": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
-          "role": "public-source-repository"
-        },
-        {
-          "component": "Project presentation",
-          "component_type": "project-web-publication",
-          "uri": "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/",
-          "role": "public-presentation"
-        }
-      ],
-      "before": "No dedicated open-source-project application artifact was represented in the feed.",
-      "after": "A public first-party project artifact presents DIO applied to open-source projects.",
-      "preserved_invariants": [
-        "This is an applied presentation of DIO, not a new conceptual definition.",
-        "The artifact remains first-party and is not independent validation or adoption."
-      ],
-      "impact": {
-        "level": "cross-layer",
-        "compatibility": "distribution-only",
-        "affected_components": [
-          "Digital Identity Optimization for Open-Source Projects",
-          "Project presentation"
-        ],
-        "notes": "Records a distinct application artifact and its public presentation; it does not assert empirical validation."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact",
-          "public-record"
-        ],
-        "temporal_note": "12 August 2026 is the repository metadata date supplied in the intake review; it is not asserted as a first commit timestamp.",
-        "sources": [
-          {
-            "label": "GitHub — DIO for Open-Source Projects",
-            "url": "https://github.com/dan-beranek/digital-identity-optimization-for-open-source-projects",
-            "role": "public-source-repository"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
       "id": "SCF-2026-075",
       "date": "2026-12-25",
       "date_basis": "documentation_date",
@@ -5391,180 +5996,6 @@
             "label": "Awesome MCP Servers — PR #689",
             "url": "https://github.com/Sagargupta16/awesome-mcp-servers/pull/689",
             "role": "accepted-listing-change"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-078",
-      "date": "2026-12-03",
-      "date_basis": "registry_publication_date",
-      "event_class": "Distribution",
-      "change_type": "registered",
-      "title": "DIO/ODI MCP is registered in the official MCP Registry",
-      "summary": "The official MCP Registry publishes an active server record for io.github.dan-beranek/dio-odi-mcp. The record establishes registry-level discoverability and version metadata; it does not imply endorsement, security audit, or operational certification.",
-      "scope": [
-        {
-          "component": "Official MCP Registry — DIO/ODI MCP",
-          "component_type": "official-mcp-registry-record",
-          "uri": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
-          "role": "official-registry-entry"
-        },
-        {
-          "component": "DIO/ODI MCP v0.1.5",
-          "component_type": "registered-software-version",
-          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
-          "role": "version-identified-in-registry"
-        }
-      ],
-      "before": "The server was distributed through its source repository and deployment, but had no official MCP Registry record represented in SCF.",
-      "after": "The official MCP Registry exposes an active record for the DIO/ODI MCP server, with v0.1.5 shown as the latest registered version at verification.",
-      "preserved_invariants": [
-        "This is registry registration/discoverability, not endorsement or security certification.",
-        "MCPtry is treated as a mirror/interface, not a separate registry event."
-      ],
-      "impact": {
-        "level": "distribution",
-        "compatibility": "distribution-only",
-        "affected_components": [
-          "Official MCP Registry — DIO/ODI MCP",
-          "DIO/ODI MCP v0.1.5"
-        ],
-        "notes": "Records the official registry endpoint as a distinct distribution channel."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact",
-          "public-record"
-        ],
-        "temporal_note": "3 December 2026 is the published timestamp recorded for the official registry version record.",
-        "sources": [
-          {
-            "label": "Official MCP Registry — DIO/ODI MCP latest version",
-            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dan-beranek%2Fdio-odi-mcp/versions/latest",
-            "role": "official-registry-record"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-079",
-      "date": "2026-12-06",
-      "date_basis": "release_date",
-      "event_class": "Artifact",
-      "change_type": "extended",
-      "title": "DIO/ODI MCP v0.1.5 extends server discovery and tool documentation",
-      "summary": "Release v0.1.5 advances the MCP server's discovery metadata, tool documentation, and verification surface. It is recorded as a software release milestone, while avoiding a claim that metadata synchronization alone constitutes a new capability.",
-      "scope": [
-        {
-          "component": "DIO/ODI MCP v0.1.5",
-          "component_type": "software-release",
-          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
-          "role": "published-release"
-        },
-        {
-          "component": "DIO/ODI MCP source repository",
-          "component_type": "software-repository",
-          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
-          "role": "release-source"
-        }
-      ],
-      "before": "The server's preceding published release did not include the v0.1.5 discovery/documentation updates.",
-      "after": "Version v0.1.5 is publicly released with updated discovery metadata, tool documentation, and verification.",
-      "preserved_invariants": [
-        "This is a software release/provenance milestone.",
-        "Metadata and documentation updates are not represented as a new ontology or conceptual-model change."
-      ],
-      "impact": {
-        "level": "software",
-        "compatibility": "compatible-extension",
-        "affected_components": [
-          "DIO/ODI MCP v0.1.5",
-          "DIO/ODI MCP source repository"
-        ],
-        "notes": "Retains the release in version chronology without overstating its capability delta."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact",
-          "public-record"
-        ],
-        "temporal_note": "6 December 2026 is the release date shown by the GitHub release.",
-        "sources": [
-          {
-            "label": "GitHub — DIO/ODI MCP v0.1.5 release",
-            "url": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.5",
-            "role": "release-record"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-080",
-      "date": "2026-12-10",
-      "date_basis": "release_date",
-      "event_class": "Artifact",
-      "change_type": "extended",
-      "title": "DIO/ODI MCP v0.1.6 adds bounded ORKG search and one-hop graph traversal",
-      "summary": "Release v0.1.6 adds the search_orkg_records and get_orkg_record_graph tools, enabling bounded ORKG record search and one-hop graph traversal. The release includes unit and smoke/compatibility checks documented in its release evidence.",
-      "scope": [
-        {
-          "component": "DIO/ODI MCP v0.1.6",
-          "component_type": "software-release",
-          "uri": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.6",
-          "role": "published-release"
-        },
-        {
-          "component": "DIO/ODI MCP source repository",
-          "component_type": "software-repository",
-          "uri": "https://github.com/dan-beranek/dio-odi-mcp",
-          "role": "release-source"
-        }
-      ],
-      "before": "The MCP server did not expose these bounded ORKG search and graph-traversal tools.",
-      "after": "Version v0.1.6 exposes bounded ORKG record search and one-hop graph traversal through dedicated MCP tools.",
-      "preserved_invariants": [
-        "Search and graph traversal are bounded capabilities; they do not imply unrestricted ORKG access or multi-hop reasoning.",
-        "The release does not itself modify the DIO/ODI ontology or Reference Model."
-      ],
-      "impact": {
-        "level": "software",
-        "compatibility": "compatible-extension",
-        "affected_components": [
-          "DIO/ODI MCP v0.1.6",
-          "DIO/ODI MCP source repository"
-        ],
-        "notes": "Records a material application-layer capability extension."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact",
-          "public-record"
-        ],
-        "temporal_note": "10 December 2026 is the release date shown by the GitHub release.",
-        "sources": [
-          {
-            "label": "GitHub — DIO/ODI MCP v0.1.6 release",
-            "url": "https://github.com/dan-beranek/dio-odi-mcp/releases/tag/v0.1.6",
-            "role": "release-record"
           }
         ]
       },
@@ -5949,437 +6380,6 @@
       "lineage": {
         "related_to": [
           "SCF-2026-038"
-        ],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-087",
-      "date": "2026-12-12",
-      "date_basis": "registry_publication_date",
-      "event_class": "Mapping",
-      "change_type": "synchronized",
-      "title": "BioRegistry maps the DIO/ODI prefix to the TIB Terminology Service identifier",
-      "summary": "BioRegistry adds a metaregistry cross-map from its DIO/ODI prefix dio-odi to the TIB Terminology Service identifier tib.ts:dioodi. This connects the BioRegistry vocabulary record to the TIB TS record and improves cross-registry resolution. It is distinct from the original BioRegistry prefix registration and from the TIB Terminology Service catalogue listing.",
-      "scope": [
-        {
-          "component": "BioRegistry metaregistry mapping tib.ts → dioodi",
-          "component_type": "cross-registry-identifier-mapping",
-          "uri": "https://bioregistry.io/registry/dio-odi",
-          "role": "external-mapping-record"
-        },
-        {
-          "component": "TIB Terminology Service record — DIO/ODI Reference Vocabulary",
-          "component_type": "terminology-service-record",
-          "uri": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
-          "role": "mapped-target"
-        },
-        {
-          "component": "DIO/ODI Reference Vocabulary",
-          "component_type": "reference-vocabulary",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/",
-          "role": "mapped-vocabulary"
-        }
-      ],
-      "before": "BioRegistry had registered the dio-odi prefix and TIB Terminology Service had listed the vocabulary, but the BioRegistry metaregistry record did not yet expose a tib.ts → dioodi mapping in the 5 December 2026 source snapshot.",
-      "after": "The 12 December 2026 BioRegistry data snapshot contains the explicit mapping tib.ts → dioodi, linking the BioRegistry prefix record to the DIO/ODI ontology identifier in TIB Terminology Service.",
-      "preserved_invariants": [
-        "This is a cross-registry identifier mapping, not a second prefix registration.",
-        "It does not alter the DIO/ODI vocabulary, its concept identifiers or definitions.",
-        "The event is dated to the first public source snapshot in which the mapping was observed, not an asserted exact edit timestamp.",
-        "The mapping is distinct from SCF-2026-051 (BioRegistry prefix registration) and SCF-2026-064 (TIB Terminology Service listing)."
-      ],
-      "impact": {
-        "level": "mapping",
-        "compatibility": "metadata-only",
-        "affected_components": [
-          "BioRegistry",
-          "TIB Terminology Service",
-          "DIO/ODI Reference Vocabulary"
-        ],
-        "notes": "A cross-registry interoperability mapping; no new ontology adoption or vocabulary revision is implied."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "registry",
-          "public-version-history"
-        ],
-        "temporal_note": "The BioRegistry record had no tib.ts mapping in the 5 December 2026 snapshot. The mapping is present in the 12 December 2026 data update (commit 167e0ec4); the current record retains it. The snapshot date is the first observed public date, not necessarily the exact upstream edit time.",
-        "sources": [
-          {
-            "label": "BioRegistry — dio-odi prefix and metaregistry record",
-            "url": "https://bioregistry.io/registry/dio-odi",
-            "role": "current-registry-record"
-          },
-          {
-            "label": "BioRegistry — 12 December 2026 data refresh",
-            "url": "https://github.com/biopragmatics/bioregistry/commit/167e0ec4d8708e50614ce5e9cbc41a7dffe44966",
-            "role": "first-public-snapshot-containing-mapping"
-          },
-          {
-            "label": "TIB Terminology Service — DIO/ODI Reference Vocabulary",
-            "url": "https://terminology.tib.eu/ts/ontologies/dioodi?lang=en",
-            "role": "mapped-target-record"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [
-          "SCF-2026-051",
-          "SCF-2026-064"
-        ],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-088",
-      "date": "2026-08-12",
-      "date_basis": "repository_metadata_date",
-      "event_class": "Artifact",
-      "change_type": "published",
-      "title": "The DIO Terminology Paradox is published as a self-referential case study",
-      "summary": "The DIO Terminology Paradox applies DIO's identity-coherence problem reflexively to the DIO/ODI corpus itself. It examines how three distinct ontological planes sharing overlapping terminology can be collapsed by readers and AI systems, then proposes canonical naming, explicit relational encoding and self-audit as structural remedies. It is a first-party case study, not a revision of the canonical Reference Vocabulary.",
-      "scope": [
-        {
-          "component": "The DIO Terminology Paradox — source repository",
-          "component_type": "case-study-repository",
-          "uri": "https://github.com/dan-beranek/dio-terminology-paradox",
-          "role": "public-source-artifact"
-        },
-        {
-          "component": "The DIO Terminology Paradox — presentation",
-          "component_type": "web-presentation",
-          "uri": "https://dan-beranek.github.io/dio-terminology-paradox/",
-          "role": "public-presentation"
-        },
-        {
-          "component": "The DIO Terminology Paradox — text version",
-          "component_type": "text-publication",
-          "uri": "https://dan-beranek.github.io/dio-terminology-paradox/dio-terminology-paradox-text.html",
-          "role": "accessible-text-version"
-        }
-      ],
-      "before": "DIO/ODI had discussed identity collapse and semantic ambiguity in external digital entities, but the self-referential terminology-overlap case had not yet been represented as a separate public case-study artifact.",
-      "after": "A public presentation and text version make DIO/ODI itself the subject of a terminology-governance stress test, distinguishing ODI theory, DIO meta-theory and DIO as an applied framework.",
-      "preserved_invariants": [
-        "The artifact is a first-party self-referential case study, not an independently validated experiment.",
-        "Its proposed identifiers and governance remedies are case-study recommendations, not automatically canonical vocabulary changes.",
-        "The repository creation date is used as a public-record date proxy; it is not asserted as the exact first deployment timestamp."
-      ],
-      "impact": {
-        "level": "cross-layer",
-        "compatibility": "distribution-only",
-        "affected_components": [
-          "DIO Terminology Paradox",
-          "DIO/ODI terminology governance",
-          "AI-readable identity coherence"
-        ],
-        "notes": "Adds a public self-audit artifact and explanatory case; canonical DIO/ODI definitions remain unchanged."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact",
-          "public-version-history"
-        ],
-        "temporal_note": "The repository metadata records creation on 12 August 2026. The presentation and text companion are currently public; the source does not establish the exact initial GitHub Pages deployment time.",
-        "sources": [
-          {
-            "label": "GitHub — The DIO Terminology Paradox",
-            "url": "https://github.com/dan-beranek/dio-terminology-paradox",
-            "role": "source-repository"
-          },
-          {
-            "label": "The DIO Terminology Paradox — presentation",
-            "url": "https://dan-beranek.github.io/dio-terminology-paradox/",
-            "role": "public-presentation"
-          },
-          {
-            "label": "The DIO Terminology Paradox — text version",
-            "url": "https://dan-beranek.github.io/dio-terminology-paradox/dio-terminology-paradox-text.html",
-            "role": "text-companion"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [
-          "SCF-2026-002",
-          "SCF-2026-016"
-        ],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-089",
-      "date": "2026-09-14",
-      "date_basis": "repository_metadata_date",
-      "event_class": "Artifact",
-      "change_type": "published",
-      "title": "Mapping Digital Optimizations in AI-Mediated Environments is published as a secondary visual synthesis",
-      "summary": "The public repository and Pages presentation map SEO, AEO, GEO, LLMO, AIO, Entity SEO and DIO across AI-mediated environments. The author describes the site as a curated, revised visual presentation derived from an AI-assisted Qwen Studio analytical draft. It is a secondary interpretive map, not a primary DIO publication, a replacement for the conceptual framework, or empirical validation.",
-      "scope": [
-        {
-          "component": "Mapping Digital Optimizations in AI-Mediated Environments — repository",
-          "component_type": "interpretive-map-repository",
-          "uri": "https://github.com/dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments",
-          "role": "public-source-artifact"
-        },
-        {
-          "component": "Mapping Digital Optimizations in AI-Mediated Environments — website",
-          "component_type": "interpretive-map-website",
-          "uri": "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/",
-          "role": "public-presentation"
-        }
-      ],
-      "before": "The DIO/ODI corpus had publications describing DIO, but no dedicated visual map comparing DIO with adjacent optimization approaches in AI-mediated environments was represented in SCF.",
-      "after": "A public secondary map presents a comparative taxonomy of SEO, AEO, GEO, LLMO, AIO, Entity SEO and DIO, with links back to canonical DIO/ODI sources.",
-      "preserved_invariants": [
-        "The artifact is an author-curated secondary synthesis derived from an AI-assisted Qwen Studio draft.",
-        "It is not a new primary research paper, a canonical definition of DIO, or empirical validation.",
-        "The repository creation date is used as the documented public-record date proxy; it is not asserted as the exact Pages deployment timestamp.",
-        "The README identifies the website and original graphics as CC BY 4.0."
-      ],
-      "impact": {
-        "level": "cross-layer",
-        "compatibility": "distribution-only",
-        "affected_components": [
-          "DIO comparative interpretation",
-          "SEO/AEO/GEO/LLMO/AIO/Entity SEO taxonomy"
-        ],
-        "notes": "Adds an interpretive and visual distribution artifact; it does not change the DIO/ODI reference model."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact",
-          "public-version-history"
-        ],
-        "temporal_note": "The repository metadata records creation on 14 September 2026. The README identifies the work as a curated, revised visual presentation from an AI-assisted Qwen Studio draft and states CC BY 4.0 for website content and original graphics.",
-        "sources": [
-          {
-            "label": "GitHub — Mapping Digital Optimizations in AI-Mediated Environments",
-            "url": "https://github.com/dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments",
-            "role": "source-repository"
-          },
-          {
-            "label": "Mapping Digital Optimizations in AI-Mediated Environments",
-            "url": "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/",
-            "role": "public-presentation"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [
-          "SCF-2026-002",
-          "SCF-2026-012"
-        ],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-090",
-      "date": "2026-10-04",
-      "date_basis": "publication_date",
-      "event_class": "Artifact",
-      "change_type": "published",
-      "title": "A DIO model case study maps post-merger brand collapse in AI search",
-      "summary": "The English and Czech LinkedIn editions present one model case study in which a post-merger corporate identity is fragmented across the legacy brand LogiXtra, the combined Initas-LogiXtra label and the parent Initas Group. The narrative uses the scenario to explain how AI systems may fail to reconstruct a coherent merged entity and how DIO's Entity, Representation, Interpretation, Trust, Relationship and Reconstruction dimensions can be used to address it.",
-      "scope": [
-        {
-          "component": "How a $40M Merger Almost Erased a Billion-Dollar Brand from AI’s Latent Space",
-          "component_type": "model-case-study-en",
-          "uri": "https://www.linkedin.com/pulse/how-40m-merger-almost-erased-billion-dollar-brand-from-daniel-ber%C3%A1nek-dmt7f/",
-          "role": "English-edition"
-        },
-        {
-          "component": "Jak fúze za 40 milionů USD bezmála smazala miliardový brand z latentního prostoru AI",
-          "component_type": "model-case-study-cs",
-          "uri": "https://cz.linkedin.com/pulse/jak-f%C3%BAze-za-40-milion%C5%AF-bezm%C3%A1la-smazala-miliardov%C3%BD-brand-ber%C3%A1nek-xnvaf",
-          "role": "Czech-edition"
-        },
-        {
-          "component": "Identity Collapse",
-          "component_type": "concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
-          "role": "illustrated-concept"
-        }
-      ],
-      "before": "Identity Collapse had been introduced as an Entity Resolution anomaly, but the feed did not yet contain a concrete corporate post-merger model case mapping the phenomenon to fragmented entity representations.",
-      "after": "One English/Czech model case study illustrates post-merger identity fragmentation, AI omission and the restoration of explicit entity relationships. Both language editions are recorded as one underlying case-study event.",
-      "preserved_invariants": [
-        "The LinkedIn article explicitly describes the scenario as a model case study; Initas Group, LogiXtra, the 42% lead decline and the reported recovery metrics are not treated here as independently verified real-world facts.",
-        "The English and Czech editions are language projections of one case study, not two independent events.",
-        "The case study is explanatory material, not empirical validation of DIO."
-      ],
-      "impact": {
-        "level": "cross-layer",
-        "compatibility": "not-assessed",
-        "affected_components": [
-          "Identity Collapse",
-          "post-merger entity reconstruction",
-          "DIO Semantic Connectome dimensions"
-        ],
-        "notes": "Adds a first-party model case study and a concrete application narrative without asserting a real company engagement or measured implementation result."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact"
-        ],
-        "temporal_note": "Both LinkedIn editions display 4 October 2026 as the publication date. Both explicitly label the narrative as a model case study; the Czech article states this at its conclusion.",
-        "sources": [
-          {
-            "label": "LinkedIn — How a $40M Merger Almost Erased a Billion-Dollar Brand from AI’s Latent Space",
-            "url": "https://www.linkedin.com/pulse/how-40m-merger-almost-erased-billion-dollar-brand-from-daniel-ber%C3%A1nek-dmt7f/",
-            "role": "English-model-case-study"
-          },
-          {
-            "label": "LinkedIn — Jak fúze za 40 milionů USD bezmála smazala miliardový brand z latentního prostoru AI",
-            "url": "https://cz.linkedin.com/pulse/jak-f%C3%BAze-za-40-milion%C5%AF-bezm%C3%A1la-smazala-miliardov%C3%BD-brand-ber%C3%A1nek-xnvaf",
-            "role": "Czech-model-case-study"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [
-          "SCF-2026-016"
-        ],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-091",
-      "date": "2026-08-23",
-      "date_basis": "publication_date",
-      "event_class": "Conceptual",
-      "change_type": "extended",
-      "title": "The Algorithmic Saboteur post illustrates Identity Collapse in enterprise AI",
-      "summary": "An author-authored LinkedIn post gives an enterprise AI example of Identity Collapse: an assistant swaps two clients' confidential profiles, merges a New York headquarters with an Ohio warehouse, or combines mutually exclusive compliance directives. The examples show that an AI system can construct a coherent-looking but referentially corrupted result from information belonging to different entities or contexts.",
-      "scope": [
-        {
-          "component": "Identity Collapse — The Algorithmic Saboteur example",
-          "component_type": "social-explanatory-example",
-          "uri": "https://www.linkedin.com/posts/danielberanek_identitycollapse-digitalidentityoptimization-activity-7497372205241167872-TM2t",
-          "role": "first-party-explanatory-post"
-        },
-        {
-          "component": "Identity Collapse",
-          "component_type": "concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
-          "role": "illustrated-concept"
-        }
-      ],
-      "before": "The Crisis of Entity Resolution had already introduced Identity Collapse, but this particular enterprise-agent example had not yet been represented as a distinct explanatory case in SCF.",
-      "after": "The public post makes Identity Collapse concrete through profile substitution, location/entity merging and incompatible compliance-context combination.",
-      "preserved_invariants": [
-        "The scenarios are illustrative examples, not verified reports of an actual enterprise AI incident.",
-        "This is one explanatory post, not a new definition or a new publication of The Crisis of Entity Resolution.",
-        "The event is linked to the existing Identity Collapse framing rather than counted as separate events for its individual examples."
-      ],
-      "impact": {
-        "level": "conceptual-model",
-        "compatibility": "not-assessed",
-        "affected_components": [
-          "Identity Collapse",
-          "enterprise Entity Resolution",
-          "AI-generated entity reconstruction"
-        ],
-        "notes": "Adds a first-party explanatory example; the canonical anomaly definition remains unchanged."
-      },
-      "evidence": {
-        "status": "documented",
-        "basis": [
-          "linked-publication-or-artifact"
-        ],
-        "temporal_note": "The post is identified in the current public LinkedIn record and in the existing distribution registry as dated 23 August 2026. The post's current page rendering gives a relative edit age rather than a full timestamp.",
-        "sources": [
-          {
-            "label": "LinkedIn — Identity Collapse: The Algorithmic Saboteur",
-            "url": "https://www.linkedin.com/posts/danielberanek_identitycollapse-digitalidentityoptimization-activity-7497372205241167872-TM2t",
-            "role": "first-party-explanatory-post"
-          },
-          {
-            "label": "The Crisis of Entity Resolution — SSRN",
-            "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7396398",
-            "role": "referenced-research-work"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [
-          "SCF-2026-016"
-        ],
-        "supersedes": [],
-        "corrects": []
-      }
-    },
-    {
-      "id": "SCF-2026-092",
-      "date": "2026-10-22",
-      "date_basis": "publication_date",
-      "event_class": "Conceptual",
-      "change_type": "extended",
-      "title": "A fictional John Smith example illustrates Merge Failure",
-      "summary": "A first-party illustrative post describes two people named John Smith: a Manchester architect and a London doctor. An AI assistant attributes the doctor's hospital employment to the architect while retaining the architect's real housing work. Every individual fact can be true while the reconstructed person is fictional. The accompanying visual labels this as Merge Failure, a Referential Reconstruction Failure.",
-      "scope": [
-        {
-          "component": "Merge Failure — two John Smiths example",
-          "component_type": "social-illustration",
-          "uri": "https://www.tumgik.com/tag/EntityResolution",
-          "role": "indexed-social-illustration"
-        },
-        {
-          "component": "Merge Failure",
-          "component_type": "vocabulary-concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#MergeFailure",
-          "role": "illustrated-concept"
-        }
-      ],
-      "before": "Merge Failure was represented in the Reconstruction Failure Modes taxonomy, but the feed did not yet capture this concrete example showing the misattribution of individually true facts to one reconstructed person.",
-      "after": "A fictional John Smith example visualizes the distinction between factual accuracy at the statement level and correct referential assignment at the identity level.",
-      "preserved_invariants": [
-        "John Smith, the architect and the doctor are explicitly a fictional illustration, not real persons or an observed incident.",
-        "The Bluesky and Tumblr appearances are treated as distribution channels for one underlying explanatory asset, not as separate events.",
-        "No causal or empirical claim about a specific AI system is inferred."
-      ],
-      "impact": {
-        "level": "conceptual-model",
-        "compatibility": "not-assessed",
-        "affected_components": [
-          "Merge Failure",
-          "Referential Reconstruction Failures",
-          "DIO/ODI explanatory examples"
-        ],
-        "notes": "Adds a reusable first-party illustration of Merge Failure; taxonomy and concept definition are unchanged."
-      },
-      "evidence": {
-        "status": "partially-documented",
-        "basis": [
-          "linked-publication-or-artifact"
-        ],
-        "temporal_note": "The LiveQuote Bluesky-author archive renders the text and attached-image description with the timestamp 22 October 2026, 5:15 PM. Tumgik indexes a Tumblr copy of the same text and image description. The exact Bluesky post permalink and original Tumblr post permalink were not exposed in the retrieved pages; the archive and index URLs are retained as source locators.",
-        "sources": [
-          {
-            "label": "LiveQuote — Bluesky author archive for @danielberanek.cz",
-            "url": "https://www.livequote.org/author?bsky_handle=danielberanek.cz",
-            "role": "Bluesky-post-archive-and-timestamp"
-          },
-          {
-            "label": "Tumgik — EntityResolution tag result containing the John Smith illustration",
-            "url": "https://www.tumgik.com/tag/EntityResolution",
-            "role": "Tumblr-indexed-copy-of-the-same-illustration"
-          }
-        ]
-      },
-      "lineage": {
-        "related_to": [
-          "SCF-2026-019"
         ],
         "supersedes": [],
         "corrects": []
