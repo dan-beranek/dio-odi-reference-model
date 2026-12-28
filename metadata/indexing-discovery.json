@@ -1,9 +1,9 @@
 {
-  "registry_version": "0.1.2",
+  "registry_version": "0.1.3",
   "schema_version": "0.1.0",
   "uri": "https://vocab.danielberanek.cz/metadata/indexing-discovery.json",
   "frontend_uri": "https://vocab.danielberanek.cz/metadata/",
-  "generated_on": "2026-12-11",
+  "generated_on": "2026-12-28",
   "title": "DIO/ODI Indexing & Discovery Registry",
   "description": "A curated register of third-party research-product indexing, bibliographic discovery profiles, and catalogue records linked to canonical DIO/ODI works. It records where works are indexed and how providers represent them; indexing status is not evidence of independent reception, citation, peer review, validation, endorsement, or adoption.",
   "maintainer": {
@@ -116,6 +116,16 @@
       "id": "papersgate",
       "label": "PapersGate",
       "description": "Third-party bibliographic or repository-metadata pages; repository-mirror status is not assumed without direct verification."
+    },
+    {
+      "id": "tib-scholarly-catalogue",
+      "label": "TIB Scholarly Catalogue",
+      "description": "TIB bibliographic catalogue records for scholarly publications, distinct from the TIB Terminology Service."
+    },
+    {
+      "id": "cool-papers",
+      "label": "Cool Papers",
+      "description": "Third-party paper-discovery profiles and abstract presentations."
     }
   ],
   "records": [
@@ -1355,6 +1365,87 @@
       "provenance": {
         "basis": "User-supplied URL and matching numeric record identifier. Direct page retrieval and independent platform verification were unavailable; no claim is made that this site mirrors Zenodo or is affiliated with CERN.",
         "review_date": "2026-12-11",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "tib-commit-boundary-catalogue-record",
+      "title": "Constraining the Commit Boundary — TIB scholarly catalogue record",
+      "url": "https://www.tib.eu/en/search/id/arxiv:d96489bb63ef30500a2b5edd68fa2911004937b5",
+      "platform": "TIB",
+      "source_system": "tib-scholarly-catalogue",
+      "record_kind": "bibliographic-catalogue-record",
+      "content_kind": "scholarly-bibliographic-index-record",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "institutional-catalogue-record",
+      "authors": [
+        {
+          "name": "TIB",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "TIB scholarly catalogue record for the existing arXiv Commit Boundary paper. It is a bibliographic discovery/index entry, distinct from the TIB Terminology Service listing of the DIO/ODI Reference Vocabulary. It does not represent a second publication or independent validation.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "version_scope": "Identifies arXiv:2610.37407; the catalogue record is not explicitly pinned to a separate version.",
+        "language": "en"
+      },
+      "source_record": {
+        "arxiv_id": "2610.37407",
+        "verification_basis": "Author-confirmed direct catalogue record and work identity on 2026-12-28."
+      },
+      "provenance": {
+        "basis": "The author directly confirmed the TIB catalogue record as the Commit Boundary paper's bibliographic index entry on 28 December 2026. It is kept separate from the TIB Terminology Service vocabulary record.",
+        "review_date": "2026-12-28",
+        "reviewed_by": "author-assisted-curation"
+      }
+    },
+    {
+      "id": "cool-papers-commit-boundary-profile",
+      "title": "Constraining the Commit Boundary — Cool Papers profile",
+      "url": "https://papers.cool/arxiv/2610.37407",
+      "platform": "Cool Papers",
+      "source_system": "cool-papers",
+      "record_kind": "paper-index-record",
+      "content_kind": "paper-discovery-and-abstract-profile",
+      "target_work_ids": [
+        "commit-boundary-paper"
+      ],
+      "relation_to_work": "indexes",
+      "citation_status": "target-identification-only",
+      "content_origin": "platform-profile",
+      "authors": [
+        {
+          "name": "Cool Papers",
+          "kind": "platform"
+        }
+      ],
+      "review_status": "reviewed",
+      "summary": "Cool Papers maintains a discoverable profile for the Commit Boundary paper, displaying its title, author, abstract and 27 October 2026 publication date. It is a paper-discovery profile only; the page does not provide evidence of implementation, peer review, empirical validation, adoption or endorsement.",
+      "implementation_status": "not-claimed",
+      "cited_sources": [],
+      "publication": {
+        "date": "2026-10-27",
+        "date_basis": "platform-displayed-date",
+        "version_scope": "Identifies arXiv:2610.37407 without pinning a specific version.",
+        "language": "en"
+      },
+      "source_record": {
+        "observed_on": "2026-12-28",
+        "arxiv_id": "2610.37407",
+        "author_display": "Daniel Beránek",
+        "displayed_publication_date": "2026-10-27",
+        "content_scope": "title, abstract and bibliographic profile"
+      },
+      "provenance": {
+        "basis": "The full public Cool Papers profile was opened and reviewed on 28 December 2026. The displayed title, author, abstract, publication date and arXiv identifier were checked against the canonical paper record.",
+        "review_date": "2026-12-28",
         "reviewed_by": "author-assisted-curation"
       }
     }

@@ -175,7 +175,10 @@
             "hub_changelog_date",
             "activity_period",
             "deployment_date",
-            "documentation_date"
+            "documentation_date",
+            "repository_metadata_date",
+            "registry_publication_date",
+            "release_date"
           ]
         },
         "event_class": {
@@ -203,7 +206,11 @@
             "deprecated",
             "published",
             "documented",
-            "distributed"
+            "distributed",
+            "indexed",
+            "listed",
+            "registered",
+            "elaborated"
           ]
         },
         "title": {
@@ -250,7 +257,8 @@
                 "archive",
                 "cross-layer",
                 "distribution",
-                "provenance"
+                "provenance",
+                "software"
               ]
             },
             "compatibility": {
@@ -261,7 +269,10 @@
                 "provenance-only",
                 "archive-only",
                 "not-assessed",
-                "distribution-only"
+                "distribution-only",
+                "interpretive-only",
+                "compatible-extension",
+                "external-coverage-only"
               ]
             },
             "affected_components": {
@@ -303,7 +314,8 @@
                   "archival-record",
                   "hub-changelog",
                   "linked-publication-or-artifact",
-                  "public-version-history"
+                  "public-version-history",
+                  "public-record"
                 ]
               }
             },

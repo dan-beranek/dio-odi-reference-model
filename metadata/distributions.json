@@ -1,12 +1,12 @@
 {
-  "registry_version": "1.3.14",
+  "registry_version": "1.3.16",
   "status": "operational",
   "semantics": "External distribution and supplementary representations of canonical DIO/ODI works. Existing relation types observed on Zenodo are evidence of prior metadata choices, not automatically authoritative semantic classifications.",
   "relation_rule": "Treat existing Zenodo Related Works relation types as observed metadata until independently verified. IsIdenticalTo requires the exact same research output in two locations. IsSupplementedBy requires the related resource to be a genuine supplement, not merely another distribution copy. Where exact equivalence is not established, keep the relation under semantic review.",
   "works": [
     {
       "work": "manifest-v1",
-      "audit_status": "canonical Zenodo record identified; Hugging Face secondary-distribution notice source-verified; Kaggle listing observed with direct content review pending",
+      "audit_status": "Canonical Zenodo record identified; Hugging Face secondary-distribution notice source-verified; Kaggle secondary dataset identity and contents author-verified.",
       "representations": [
         {
           "id": "distribution:manifest-v1:huggingface",
@@ -29,10 +29,10 @@
           "identifier": "https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest",
           "url": "https://www.kaggle.com/datasets/seocopydanielberanek/digital-identity-optimization-dio-manifest",
           "resource_type": "dataset-distribution",
-          "semantic_status": "listing-metadata-observed;direct-content-and-identity-review-pending",
+          "semantic_status": "author-verified-secondary-distribution",
           "approved_for_zenodo": false,
-          "evidence": "The alternative-engine pilot returned a public Kaggle dataset listing with the title 'Digital Identity Optimization (DIO) Manifest' and a description identifying it as the DIO/ODI Manifest. The direct Kaggle page did not expose readable content during this review; file-level identity, licence, and its exact relation to the canonical Zenodo record have not been independently checked.",
-          "verification_basis": "Search-index listing and URL observed in the SerpApi Yandex pilot on 2026-12-05; direct page content unavailable."
+          "evidence": "The author confirmed that the Kaggle dataset contains the DIO/ODI Manifest corpus: sixteen multilingual HTML documents and one hub document. The canonical archival and citation record remains Zenodo DOI 10.5281/zenodo.21610934; Kaggle is a secondary access/browsing layer, not a new canonical publication.",
+          "verification_basis": "Author confirmation of the Kaggle page, corpus identity and file set on 2026-12-28."
         }
       ]
     },
@@ -248,6 +248,17 @@
           "semantic_status": "pending-author-confirmation",
           "evidence": "The Zenodo v1.0.0 record 10.5281/zenodo.23580733 lists arXiv:2610.37407v1 under Related works as Is identical to, and lists arXiv v2 separately under Is previous version of. The arXiv version history identifies v1 as submitted on 27 October 2026 and v2 as the current version. The observed Zenodo relation is recorded here without asserting a separately verified canonical relation.",
           "verification_basis": "Primary Zenodo record and arXiv v1 version history checked on 2026-11-23. The arXiv v1/v2 distinction is preserved; the v1 equivalence relation remains pending author confirmation."
+        },
+        {
+          "id": "distribution:commit-boundary-paper:bytez",
+          "platform": "Bytez",
+          "identifier_type": "url",
+          "identifier": "https://bytez.com/docs/arxiv/2610.37407/paper",
+          "url": "https://bytez.com/docs/arxiv/2610.37407/paper",
+          "resource_type": "secondary-reader-hosting",
+          "semantic_status": "author-verified-secondary-reader",
+          "evidence": "The author confirmed that the Bytez page resolves to the existing Commit Boundary paper. It is recorded as a reader/hosting access point only; it is not a new publication, independent review, formal validation or adoption.",
+          "verification_basis": "Author confirmation on 2026-12-28; the source page was not independently retrievable in this review."
         }
       ]
     },
@@ -372,8 +383,8 @@
           "canonical_relation": "isReferencedBy",
           "semantic_status": "source-verified",
           "approved_for_zenodo": false,
-          "evidence": "Daniel Beránek's LinkedIn post uses Identity Collapse as a DIO case and links to the SSRN record for The Crisis of Entity Resolution (DOI 10.2139/ssrn.7396398).",
-          "verification_basis": "Public LinkedIn post content, author attribution, displayed publication date, and outbound SSRN link reviewed on 2026-12-05."
+          "evidence": "The LinkedIn post presents the Algorithmic Saboteur case: an enterprise AI assistant swaps confidential profiles of two clients, merges a New York headquarters with an Ohio warehouse, or combines mutually exclusive compliance directives. It links the examples to Identity Collapse and The Crisis of Entity Resolution.",
+          "verification_basis": "Public LinkedIn post content, author attribution, displayed post date and outbound SSRN reference were reviewed."
         },
         {
           "id": "distribution:crisis-entity-resolution:slideshare-en",
@@ -404,12 +415,25 @@
           "approved_for_zenodo": false,
           "evidence": "The Czech SlideShare page identifies itself as the Czech-language version and explicitly links the English edition. Both pages identify Daniel Beránek as author/uploader and share the 17 August 2026 document date, title-level subject, abstract, four-anomaly structure, and concluding DIO/ODI discussion. The Czech deck is a language manifestation of the same underlying research work, not a separate work.",
           "verification_basis": "Direct Czech and English SlideShare page descriptions, language-version link, title-slide content, and uploader attribution reviewed on 2026-12-05."
+        },
+        {
+          "id": "distribution:crisis-entity-resolution:tumblr-intellectual-hijack",
+          "platform": "Tumblr (indexed via Tumgik)",
+          "identifier_type": "url",
+          "identifier": "https://www.tumblr.com/seo-copywriter-daniel-beranek",
+          "url": "https://www.tumblr.com/seo-copywriter-daniel-beranek",
+          "resource_type": "social-media-post-with-visual",
+          "semantic_status": "partially-documented-first-party-post",
+          "evidence": "A Tumgik index capture of the author-attributed Tumblr blog reproduces a distinct Identity Collapse post titled The Intellectual Hijack. Its example concerns indexing systems assigning a researcher's citations to an unrelated person; the post credits Daniel Beránek for the conceptual model and visual specification, ChatGPT for image generation, and Gemini Pro for creative supervision and QA. This is separate from the Algorithmic Saboteur example.",
+          "source_index_url": "https://www.tumgik.com/tag/Gemini%20citations%20tracking",
+          "image_url": "https://64.media.tumblr.com/a0aeb80579eda1761235c2792ac70744/8802520f4b2871e7-6c/s540x810/72fe4ab0904bebe16a75a9711ed176de2b69caed.pnj",
+          "verification_basis": "Author-attributed Tumgik index capture and media reference reviewed on 2026-12-28; original Tumblr permalink and original post date not exposed."
         }
       ]
     },
     {
       "work": "taxonomic-note",
-      "audit_status": "primary-metadata-reviewed; relation review pending",
+      "audit_status": "canonical Zenodo record identified; ResearchGate version identity author-confirmed; SSRN and Figshare source relations remain recorded separately",
       "representations": [
         {
           "id": "distribution:taxonomic-note:ssrn",
@@ -442,6 +466,20 @@
           "semantic_status": "pending-author-confirmation",
           "evidence": "The Figshare API metadata matches the Taxonomic Note title and author and identifies one PDF file. Zenodo record 10.5281/zenodo.23269323 lists the Figshare DOI under Related works as Is identical to.",
           "verification_basis": "Zenodo related-identifiers metadata and Figshare API metadata checked on 2026-11-27. File-level equivalence was not independently hash-verified; canonical relation remains pending author confirmation."
+        },
+        {
+          "id": "distribution:taxonomic-note:researchgate",
+          "platform": "ResearchGate",
+          "identifier_type": "doi",
+          "identifier": "10.13140/RG.2.2.12094.65603",
+          "url": "https://www.researchgate.net/publication/415499566_From_Entity_Resolution_Anomalies_to_Reconstruction_Failure_Modes_A_Taxonomic_Note_Following_Minimum_Viable_Digital_Identity_Optimization_DIO",
+          "resource_type": "publication-preprint",
+          "applies_to_version_doi": "10.5281/zenodo.23269323",
+          "semantic_status": "author-verified-identical-version",
+          "evidence": "The author confirms that the ResearchGate record for the Taxonomic Note is the same version as canonical Zenodo DOI 10.5281/zenodo.23269323. ResearchGate is treated as an identical secondary publication manifestation, not as a separate version or work.",
+          "verification_basis": "Author confirmation on 2026-12-28 that the ResearchGate record represents the same version as Zenodo 10.5281/zenodo.23269323. No independent file-hash comparison is claimed.",
+          "canonical_relation": "isIdenticalTo",
+          "observed_relation_on_zenodo": "isIdenticalTo"
         }
       ]
     },
@@ -492,6 +530,106 @@
           "approved_for_zenodo": true,
           "evidence": "The repository maintains the canonical machine-readable metric and method specifications, JSON Schemas, tests, validation and generation tooling, and publication workflow for DIO-MF. It is a software companion to the scholarly paper, not the PDF-only preprint itself.",
           "verification_basis": "DIO-MF project README, repository architecture, publication manifest, and publishing guide."
+        }
+      ]
+    },
+    {
+      "work": "identity-collapse-initas-model-case",
+      "audit_status": "first-party model case study; English and Czech LinkedIn editions source-verified; social excerpt indexed",
+      "representations": [
+        {
+          "id": "distribution:identity-collapse-initas-model-case:linkedin-en",
+          "platform": "LinkedIn",
+          "identifier_type": "url",
+          "identifier": "https://www.linkedin.com/pulse/how-40m-merger-almost-erased-billion-dollar-brand-from-daniel-ber%C3%A1nek-dmt7f/",
+          "url": "https://www.linkedin.com/pulse/how-40m-merger-almost-erased-billion-dollar-brand-from-daniel-ber%C3%A1nek-dmt7f/",
+          "resource_type": "model-case-study",
+          "language": "en",
+          "publication_date": "2026-10-04",
+          "semantic_status": "source-verified-model-case-study",
+          "evidence": "The article maps a model post-merger case involving Initas Group and LogiXtra to Identity Collapse. It describes fragmented entity traces, AI omission and a DIO-oriented remediation path.",
+          "caveat": "The article explicitly labels the scenario a model case study. The companies, lead decline and recovery figures are not treated as independently verified real-world facts.",
+          "verification_basis": "Full article text and publication date reviewed on 2026-12-28."
+        },
+        {
+          "id": "distribution:identity-collapse-initas-model-case:linkedin-cs",
+          "platform": "LinkedIn",
+          "identifier_type": "url",
+          "identifier": "https://cz.linkedin.com/pulse/jak-f%C3%BAze-za-40-milion%C5%AF-bezm%C3%A1la-smazala-miliardov%C3%BD-brand-ber%C3%A1nek-xnvaf",
+          "url": "https://cz.linkedin.com/pulse/jak-f%C3%BAze-za-40-milion%C5%AF-bezm%C3%A1la-smazala-miliardov%C3%BD-brand-ber%C3%A1nek-xnvaf",
+          "resource_type": "model-case-study",
+          "language": "cs",
+          "publication_date": "2026-10-04",
+          "semantic_status": "source-verified-language-edition",
+          "evidence": "The Czech LinkedIn article explicitly labels the same Initas Group/LogiXtra scenario a model case study and gives the same publication date as the English edition.",
+          "caveat": "A language edition of one model case study; scenario figures are not independent real-world evidence.",
+          "verification_basis": "Full Czech article text and publication date reviewed on 2026-12-28."
+        },
+        {
+          "id": "distribution:identity-collapse-initas-model-case:linkedin-social-post-cs",
+          "platform": "LinkedIn",
+          "identifier_type": "url",
+          "identifier": "https://cz.linkedin.com/posts/danielberanek_jak-f%C3%BAze-za-40-milion%C5%AF-usd-bezm%C3%A1la-smazala-activity-7512330378419032064-fKyg",
+          "url": "https://cz.linkedin.com/posts/danielberanek_jak-f%C3%BAze-za-40-milion%C5%AF-usd-bezm%C3%A1la-smazala-activity-7512330378419032064-fKyg",
+          "resource_type": "social-media-post",
+          "language": "cs",
+          "semantic_status": "indexed-cross-post-of-the-same-case",
+          "evidence": "The Czech LinkedIn post repeats the Initas Group/LogiXtra Identity Collapse case narrative and links it to the research work. It is treated as a distribution trace of the same underlying case, not a separate event.",
+          "verification_basis": "Public search-index result containing the post body, author attribution and activity URL; publication date not independently pinned."
+        },
+        {
+          "id": "distribution:identity-collapse-initas-model-case:tumblr-indexed",
+          "platform": "Tumblr (indexed via Tumgik)",
+          "identifier_type": "url",
+          "identifier": "https://www.tumblr.com/seo-copywriter-daniel-beranek",
+          "url": "https://www.tumblr.com/seo-copywriter-daniel-beranek",
+          "resource_type": "social-media-post-indexed-copy",
+          "language": "en",
+          "semantic_status": "partially-documented-cross-post",
+          "evidence": "Tumgik's EntityResolution tag index reproduces the same Initas/LogiXtra model-case narrative on the author-attributed Tumblr blog. The direct Tumblr post permalink and exact post date were not exposed, so this is recorded as an indexed channel observation only.",
+          "source_index_url": "https://www.tumgik.com/tag/EntityResolution",
+          "verification_basis": "Public Tumgik tag page and text match reviewed on 2026-12-28."
+        }
+      ]
+    },
+    {
+      "work": "merge-failure-john-smith-example",
+      "audit_status": "first-party fictional illustration; Bluesky author feed, Tumblr indexed copy and Facebook author-confirmed cross-post represent the same visual asset",
+      "representations": [
+        {
+          "id": "distribution:merge-failure-john-smith-example:bluesky",
+          "platform": "Bluesky (indexed via LiveQuote)",
+          "identifier_type": "url",
+          "identifier": "https://www.livequote.org/author?bsky_handle=danielberanek.cz",
+          "url": "https://www.livequote.org/author?bsky_handle=danielberanek.cz",
+          "resource_type": "social-media-post-with-visual",
+          "publication_date": "2026-10-22",
+          "semantic_status": "partially-documented-author-post",
+          "evidence": "The Bluesky author-feed archive reproduces the 22 October 2026 post describing two fictional John Smiths, a Manchester architect and a London doctor, whose real facts are mistakenly combined into one identity. The attached-image description identifies the visual as a Merge Failure example.",
+          "caveat": "The feed archive is a third-party capture and did not expose the original post-specific Bluesky permalink.",
+          "verification_basis": "LiveQuote author archive text, image description and displayed timestamp reviewed on 2026-12-28."
+        },
+        {
+          "id": "distribution:merge-failure-john-smith-example:tumblr-indexed",
+          "platform": "Tumblr (indexed via Tumgik)",
+          "identifier_type": "url",
+          "identifier": "https://www.tumgik.com/tag/EntityResolution",
+          "url": "https://www.tumgik.com/tag/EntityResolution",
+          "resource_type": "social-media-post-with-visual-indexed-copy",
+          "semantic_status": "partially-documented-cross-post",
+          "evidence": "The Tumgik EntityResolution tag page reproduces the same fictional John Smith/Merge Failure wording and an image description matching the Bluesky feed capture. It is treated as a copy of the same asset, not a separate event.",
+          "verification_basis": "Public Tumgik tag page reviewed on 2026-12-28; original Tumblr post permalink not exposed."
+        },
+        {
+          "id": "distribution:merge-failure-john-smith-example:facebook",
+          "platform": "Facebook",
+          "identifier_type": "url",
+          "identifier": "https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3",
+          "url": "https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3",
+          "resource_type": "social-media-post-with-visual",
+          "semantic_status": "author-confirmed-cross-post-of-same-asset",
+          "evidence": "The author confirmed that this Facebook post contains the same fictional John Smith/Merge Failure illustration already indexed from Bluesky and Tumblr. It is an additional distribution channel for one asset, not a distinct example or event.",
+          "verification_basis": "Author confirmation on 2026-12-28."
         }
       ]
     }
