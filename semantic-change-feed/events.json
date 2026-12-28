@@ -6205,7 +6205,7 @@
         {
           "component": "Identity Collapse",
           "component_type": "concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#identity-collapse",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
           "role": "illustrated-concept"
         }
       ],
@@ -6271,7 +6271,7 @@
         {
           "component": "Identity Collapse",
           "component_type": "concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#identity-collapse",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
           "role": "illustrated-concept"
         }
       ],
@@ -6337,7 +6337,7 @@
         {
           "component": "Merge Failure",
           "component_type": "vocabulary-concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#merge-failure",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#MergeFailure",
           "role": "illustrated-concept"
         }
       ],
@@ -6409,7 +6409,7 @@
         {
           "component": "Identity Collapse",
           "component_type": "concept",
-          "uri": "https://vocab.danielberanek.cz/dio-odi/#identity-collapse",
+          "uri": "https://vocab.danielberanek.cz/dio-odi/#IdentityCollapse",
           "role": "illustrated-concept"
         }
       ],
