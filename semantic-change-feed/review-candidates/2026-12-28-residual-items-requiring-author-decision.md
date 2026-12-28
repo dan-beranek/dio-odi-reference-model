@@ -1,52 +1,37 @@
-# SCF — residual items requiring author decision
+# SCF — author decisions resolved
 
 **Review date:** 2026-12-28  
 **Branch:** `scf/record-verified-residuals-2026-12-28`
 
-This note records only items that could not be resolved from accessible public evidence. The verified and independently researched items have already been recorded in the SCF feed and metadata registries in this branch.
+All three author decisions from the residual-candidate review have been resolved and applied in this branch.
 
-## Decisions needed
+## Resolved decisions
 
-### 1. Facebook — Merge Failure / Reconstruction Failure post
+### 1. Facebook — Merge Failure / John Smith illustration
 
-Direct item: https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3
+[Facebook post](https://www.facebook.com/photo.php?fbid=1615355887274382&set=a=415616313915018&type=3)
 
-The public page was not retrievable in this review.
+**Decision:** Same illustration as the Bluesky and Tumblr appearances.
 
-**Decision:** Is this the same John Smith / Merge Failure illustration already recorded as one asset across Bluesky and Tumblr, or does it contain a different, new example/graphic?
+**Applied:** Added Facebook as an additional representation of `merge-failure-john-smith-example` and as a source/channel in SCF-2026-092. It remains one underlying explanatory asset and one SCF event.
 
-### 2. Instagram — unlabelled post
+### 2. Instagram — Skill promotion
 
-Direct item: https://www.instagram.com/p/Df2VbTBgHm6/
+[Instagram post](https://www.instagram.com/p/Df2VbTBgHm6/)
 
-The public page was not retrievable and the indexed result did not expose its text or media.
+**Decision:** The post promotes a Skill; it does not add a new DIO/ODI example, concept or explanatory visual.
 
-**Decision:** Does this post contain a new DIO/ODI example or explanatory graphic worth recording, or is it only a repost/promotion of material already represented?
+**Applied:** Excluded from SCF. No event or distribution record was created.
 
-### 3. ResearchGate — Taxonomic Note identity
+### 3. ResearchGate — Taxonomic Note version identity
 
-Direct item: https://www.researchgate.net/publication/415499566_From_Entity_Resolution_Anomalies_to_Reconstruction_Failure_Modes_A_Taxonomic_Note_Following_Minimum_Viable_Digital_Identity_Optimization_DIO
+[ResearchGate record](https://www.researchgate.net/publication/415499566_From_Entity_Resolution_Anomalies_to_Reconstruction_Failure_Modes_A_Taxonomic_Note_Following_Minimum_Viable_Digital_Identity_Optimization_DIO)  
+[Canonical Zenodo version 10.5281/zenodo.23269323](https://doi.org/10.5281/zenodo.23269323)
 
-Linked DOI: https://doi.org/10.13140/RG.2.2.12094.65603  
-Canonical Zenodo version: https://doi.org/10.5281/zenodo.23269323
+**Decision:** Same version as Zenodo 10.5281/zenodo.23269323.
 
-The ResearchGate title and identifiers are associated with the Taxonomic Note, but the direct ResearchGate content was not accessible and the file/version identity has not been confirmed.
+**Applied:** Changed the ResearchGate relation from pending to author-verified identical-version in `metadata/distributions.json`; appended SCF-2026-094 as a distribution event dated by author confirmation/documentation on 28 December 2026. No independent file-hash comparison is claimed.
 
-**Decision:** Is the ResearchGate record the same version as Zenodo 10.5281/zenodo.23269323? Until confirmed, it remains a pending representation, not a verified identical copy.
+## Result
 
-## Items deliberately not left for author review
-
-- BioRegistry `tib.ts → dioodi` cross-registry mapping: source history establishes its first observed public snapshot on 12 December 2026.
-- DIO Terminology Paradox: repository and public presentation/text version were verified.
-- Mapping Digital Optimizations in AI-Mediated Environments: repository, public page, AI-assisted derivative status and licence statement were verified.
-- Initas Group / LogiXtra: English and Czech LinkedIn articles were verified as one model case study, not a real-world validated deployment.
-- Identity Collapse — Algorithmic Saboteur: LinkedIn post content and its illustrative examples were verified.
-- Merge Failure — John Smith: Bluesky archive and Tumblr indexed copy contain the same fictional example and image description; treated as one artifact, not separate channel events.
-- Identity Collapse — Intellectual Hijack: Tumblr indexed copy, media reference and AI-production credits were captured; missing original permalink and date are explicitly documented rather than guessed.
-- Cool Papers: paper profile content was directly reviewed.
-- TIB scholarly catalogue, Kaggle, Bytez and Lazaretto: user-confirmed; only the claims supported by that confirmation were upgraded.
-- Franklin AI: full editorial page, authorship, publication date and caveats were reviewed; its status is now `reviewed`.
-
-## Production boundary
-
-The SCF events appended in this branch are new records only. No existing event was silently rewritten. The branch does not claim that any unresolved Facebook, Instagram or ResearchGate detail is verified.
+There are no remaining author decisions from this residual-candidate batch. The three outcomes are reflected in the SCF feed and distribution registry; the Instagram Skill promotion is explicitly excluded.
