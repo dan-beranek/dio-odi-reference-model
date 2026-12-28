@@ -1612,9 +1612,18 @@ def check_external_reception() -> dict[str, int]:
                 and entry.get("url", "").startswith("https://"),
                 f"{entry_id} must remain a separately addressable MCP server reference")
     lazaretto = next((e for e in entries if e.get("id") == "lazaretto-dio-odi-mcp-registry-candidate"), None)
-    require(lazaretto.get("review_status") == "link-only"
-            and "not verified" in lazaretto.get("summary", "").casefold(),
-            "Lazaretto must remain explicitly unverified until its registry page is inspected")
+    lazaretto_unverified = (
+        lazaretto.get("review_status") == "link-only"
+        and "not verified" in lazaretto.get("summary", "").casefold()
+    )
+    lazaretto_author_confirmed = (
+        lazaretto.get("review_status") == "reviewed"
+        and "author confirmed" in lazaretto.get("summary", "").casefold()
+        and "author confirmed direct inspection" in
+            lazaretto.get("provenance", {}).get("basis", "").casefold()
+    )
+    require(lazaretto_unverified or lazaretto_author_confirmed,
+            "Lazaretto must remain unverified until direct inspection, or carry explicit author-confirmed inspection provenance")
     runtime_monitoring = [e for e in entries if e.get("category") == "runtime-monitoring"]
     runtime_monitoring_ids = {e.get("id") for e in runtime_monitoring}
     require(runtime_monitoring_ids == {
