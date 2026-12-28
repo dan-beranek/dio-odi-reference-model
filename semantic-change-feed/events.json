@@ -5957,7 +5957,7 @@
     {
       "id": "SCF-2026-087",
       "date": "2026-12-12",
-      "date_basis": "documentation_date",
+      "date_basis": "registry_publication_date",
       "event_class": "Mapping",
       "change_type": "synchronized",
       "title": "BioRegistry maps the DIO/ODI prefix to the TIB Terminology Service identifier",
@@ -6037,7 +6037,7 @@
     {
       "id": "SCF-2026-088",
       "date": "2026-08-12",
-      "date_basis": "documentation_date",
+      "date_basis": "repository_metadata_date",
       "event_class": "Artifact",
       "change_type": "published",
       "title": "The DIO Terminology Paradox is published as a self-referential case study",
@@ -6116,7 +6116,7 @@
     {
       "id": "SCF-2026-089",
       "date": "2026-09-14",
-      "date_basis": "documentation_date",
+      "date_basis": "repository_metadata_date",
       "event_class": "Artifact",
       "change_type": "published",
       "title": "Mapping Digital Optimizations in AI-Mediated Environments is published as a secondary visual synthesis",
