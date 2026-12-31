@@ -2,10 +2,10 @@
   "$schema": "./schemas/entity-registry.schema.json",
   "registry_id": "https://github.com/dan-beranek/dio-odi-entity-registry",
   "schema_version": "1.0.0",
-  "registry_version": "0.1.1",
+  "registry_version": "0.2.0",
   "status": "canonical-approved",
   "created": "2026-11-22",
-  "updated": "2026-11-28",
+  "updated": "2026-12-31",
   "scope": "Shared identity records for public entities reused across Daniel Beránek's web, research and software projects.",
   "authority_boundaries": {
     "entity_identity": "This registry is authoritative only for the stable @id, declared type, preferred name, canonical URL, verified sameAs identifiers and provenance fields explicitly recorded for each entity.",
@@ -185,6 +185,28 @@
           "repository": "dan-beranek/dio-odi-autorsky-koncept",
           "path": "metadata/artifact-metadata.json",
           "role": "Canonical site and artifact metadata."
+        }
+      ]
+    },
+    {
+      "key": "software-dio-intro",
+      "@id": "https://apps.danielberanek.cz/dio-intro/#software",
+      "@type": [
+        "https://schema.org/WebApplication"
+      ],
+      "name": "DIO Intro",
+      "url": "https://apps.danielberanek.cz/dio-intro/",
+      "status": "active",
+      "source_records": [
+        {
+          "repository": "dan-beranek-apps/dio-intro",
+          "path": "index.html",
+          "role": "Canonical WebApplication identity and introductory product metadata."
+        },
+        {
+          "repository": "dan-beranek-apps/dan-beranek-apps.github.io",
+          "path": "dio-intro/index.html",
+          "role": "Published DIO Intro application page and canonical hosted software identity."
         }
       ]
     }
