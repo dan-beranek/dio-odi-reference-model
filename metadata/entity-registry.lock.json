@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "registry_repository": "dan-beranek/dio-odi-entity-registry",
-  "registry_version": "0.1.1",
-  "registry_commit": "e9a1262f848628ffb365c1d2b961ba21647ded3a",
+  "registry_version": "0.2.0",
+  "registry_commit": "42729cbee0427d704ed32d7f1867c4b8c803997d",
   "source_path": "entities.json",
   "snapshot_path": "metadata/entity-registry.snapshot.json",
   "consumed_entities": [
